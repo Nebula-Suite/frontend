@@ -1,0 +1,45 @@
+{
+    "name": "nebula/magento2-cookie-consent",
+    "description": "Cookie consent for the Nebula NFT storefront: categories, a consent log and script gating. Off by default.",
+    "type": "magento2-module",
+    "license": [
+        "proprietary"
+    ],
+    "keywords": [
+        "magento2",
+        "magento2-module",
+        "cookie-consent",
+        "consent-mode"
+    ],
+    "authors": [
+        {
+            "name": "Siteation",
+            "email": "info@siteation.dev",
+            "homepage": "https://siteation.dev/"
+        }
+    ],
+    "config": {
+        "sort-packages": true
+    },
+    "require": {
+        "php": "~8.3.0 || ~8.4.0 || ~8.5.0",
+        "magento/framework": "~103.0.9",
+        "magento/module-config": "*",
+        "magento/module-cookie": "*",
+        "magento/module-store": "*",
+        "nebula/magento2-nft-core": "^1.0"
+    },
+    "autoload": {
+        "files": [
+            "registration.php"
+        ],
+        "psr-4": {
+            "Nebula\\CookieConsent\\": ""
+        }
+    },
+    "extra": {
+        "branch-alias": {
+            "dev-main": "1.0.x-dev"
+        }
+    }
+}

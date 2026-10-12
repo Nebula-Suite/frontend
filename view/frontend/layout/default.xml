@@ -1,0 +1,19 @@
+<?xml version="1.0"?>
+<!--
+    Probe for the consent banner (Siteation/nebula-frontend#947). The stylesheet is NOT declared
+    here: it ships as view/frontend/web/css/module.css, which NFT collects, because a <css>
+    element in a module layout file is what the layout strip drops. The block is kept in etc/di.xml.
+-->
+<page xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+      xsi:noNamespaceSchemaLocation="urn:magento:framework:View/Layout/etc/page_configuration.xsd">
+    <body>
+        <referenceContainer name="after.body.start">
+            <block name="nebula.cookie.consent.probe"
+                   template="Nebula_CookieConsent::probe.phtml">
+                <arguments>
+                    <argument name="view_model" xsi:type="object">Nebula\CookieConsent\ViewModel\Consent</argument>
+                </arguments>
+            </block>
+        </referenceContainer>
+    </body>
+</page>

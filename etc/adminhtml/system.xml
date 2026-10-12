@@ -1,0 +1,39 @@
+<?xml version="1.0"?>
+<config
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Config:etc/system_file.xsd"
+>
+    <system>
+        <!-- Declared here as well as in Nebula_NftCore so the module configures on its own; identical declarations merge. -->
+        <tab id="nebula" translate="label" sortOrder="900">
+            <label>Nebula</label>
+        </tab>
+        <section id="nebula_cookie_consent" translate="label" type="text" sortOrder="18" showInDefault="1" showInWebsite="1" showInStore="1">
+            <label>Cookie Consent</label>
+            <tab>nebula</tab>
+            <resource>Nebula_CookieConsent::config</resource>
+            <group id="general" translate="label" type="text" sortOrder="10" showInDefault="1" showInWebsite="1" showInStore="1">
+                <label>General</label>
+                <field id="enabled" translate="label comment" type="select" sortOrder="10" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Enabled</label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                    <comment><![CDATA[<b>No</b>: the storefront keeps the theme's own cookie notice. This tool helps you collect consent; it is not legal advice.]]></comment>
+                </field>
+                <field id="privacy_url" translate="label comment" type="text" sortOrder="20" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Privacy Policy URL</label>
+                    <comment><![CDATA[Path or full URL of your privacy policy, linked from the banner.]]></comment>
+                </field>
+                <field id="policy_version" translate="label comment" type="text" sortOrder="30" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Policy Version</label>
+                    <validate>validate-digits validate-greater-than-zero</validate>
+                    <comment><![CDATA[Raise this number after a material change to ask every visitor for consent again.]]></comment>
+                </field>
+                <field id="lifetime" translate="label comment" type="text" sortOrder="40" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Consent Lifetime (days)</label>
+                    <validate>validate-digits validate-greater-than-zero</validate>
+                    <comment><![CDATA[How long a stored choice is honoured before the banner asks again.]]></comment>
+                </field>
+            </group>
+        </section>
+    </system>
+</config>

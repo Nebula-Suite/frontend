@@ -1,0 +1,13 @@
+/*
+ * Nebula Cookie Consent: module stylesheet. Plain CSS on the token contract with literal
+ * fallbacks, collected by NFT from view/frontend/web/css/module.css.
+ */
+.nebula-cookie-consent {
+    color: var(--color-text, #1a1a1a);
+    background: var(--color-surface, #ffffff);
+    border-radius: var(--radius-md, 0.5rem);
+}
+
+.nebula-cookie-consent[hidden] {
+    display: none;
+}

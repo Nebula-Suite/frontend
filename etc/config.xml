@@ -1,0 +1,19 @@
+<?xml version="1.0"?>
+<config
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Store:etc/config.xsd"
+>
+    <default>
+        <nebula_cookie_consent>
+            <general>
+                <!-- Off by default: installing the package changes nothing until a merchant turns it on. -->
+                <enabled>0</enabled>
+                <privacy_url></privacy_url>
+                <!-- Bump to ask every visitor again. -->
+                <policy_version>1</policy_version>
+                <!-- Days a stored choice stays valid. -->
+                <lifetime>365</lifetime>
+            </general>
+        </nebula_cookie_consent>
+    </default>
+</config>

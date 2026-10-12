@@ -1,0 +1,15 @@
+<?php
+
+declare(strict_types=1);
+
+use Magento\Framework\View\Element\Template;
+use Magento\Framework\Escaper;
+use Nebula\CookieConsent\ViewModel\Consent;
+
+/** @var Template $block */
+/** @var Escaper $escaper */
+/** @var Consent $viewModel */
+$viewModel = $block->getData('view_model');
+?>
+<div class="nebula-cookie-consent" data-nebula-cookie-consent-probe hidden
+     data-config="<?= $escaper->escapeHtmlAttr($viewModel->getConfigJson()) ?>"></div>

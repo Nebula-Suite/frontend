@@ -1,0 +1,20 @@
+<?xml version="1.0"?>
+<!--
+    The layout strip drops every module block, so default.xml would render nothing on an NFT
+    storefront. Keeping the block by name lets it through. Strings and booleans only, so this
+    needs no dependency on Nebula_LayoutStrip, and the entry is inert on any other theme.
+-->
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:framework:ObjectManager/etc/config.xsd">
+    <type name="Nebula\LayoutStrip\Model\StripRules">
+        <arguments>
+            <argument name="keptBlocks" xsi:type="array">
+                <item name="Nebula_CookieConsent" xsi:type="array">
+                    <item name="default.xml" xsi:type="array">
+                        <item name="nebula.cookie.consent.probe" xsi:type="boolean">true</item>
+                    </item>
+                </item>
+            </argument>
+        </arguments>
+    </type>
+</config>
