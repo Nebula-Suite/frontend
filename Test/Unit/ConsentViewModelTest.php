@@ -5,6 +5,8 @@ declare(strict_types=1);
 namespace Nebula\CookieConsent\Test\Unit;
 
 use Magento\Framework\App\Config\ScopeConfigInterface;
+use Magento\Store\Api\Data\StoreInterface;
+use Magento\Store\Model\StoreManagerInterface;
 use Nebula\CookieConsent\Model\Config;
 use Nebula\CookieConsent\ViewModel\Consent;
 use PHPUnit\Framework\TestCase;
@@ -14,7 +16,7 @@ class ConsentViewModelTest extends TestCase
     /**
      * @param array<string, string|null> $values
      */
-    private function viewModel(array $values, bool $enabled = false): Consent
+    private function viewModel(array $values, bool $enabled = false, int|string $websiteId = 1): Consent
     {
         $scopeConfig = $this->createStub(ScopeConfigInterface::class);
         $scopeConfig->method('isSetFlag')->willReturn($enabled);
@@ -22,7 +24,12 @@ class ConsentViewModelTest extends TestCase
             static fn (string $path) => $values[$path] ?? null
         );
 
-        return new Consent(new Config($scopeConfig));
+        $store = $this->createStub(StoreInterface::class);
+        $store->method('getWebsiteId')->willReturn($websiteId);
+        $storeManager = $this->createStub(StoreManagerInterface::class);
+        $storeManager->method('getStore')->willReturn($store);
+
+        return new Consent(new Config($scopeConfig), $storeManager);
     }
 
     public function testReadsStoredSettings(): void
@@ -31,10 +38,18 @@ class ConsentViewModelTest extends TestCase
             Config::XML_PATH_PRIVACY_URL => ' /privacy ',
             Config::XML_PATH_POLICY_VERSION => '3',
             Config::XML_PATH_LIFETIME => '90',
-        ], true);
+            Config::XML_PATH_CORE_COOKIE_LIFETIME => '3600',
+        ], true, '2');
 
         self::assertSame(
-            ['enabled' => true, 'privacyUrl' => '/privacy', 'policyVersion' => 3, 'lifetimeDays' => 90],
+            [
+                'enabled' => true,
+                'privacyUrl' => '/privacy',
+                'policyVersion' => 3,
+                'lifetimeDays' => 90,
+                'websiteId' => 2,
+                'coreCookieLifetime' => 3600,
+            ],
             $vm->getConfig()
         );
     }
@@ -47,6 +62,7 @@ class ConsentViewModelTest extends TestCase
         self::assertSame('', $config['privacyUrl']);
         self::assertSame(1, $config['policyVersion']);
         self::assertSame(1, $config['lifetimeDays']);
+        self::assertSame(31536000, $config['coreCookieLifetime']);
     }
 
     public function testJsonIsDecodableAndCarriesTheSameConfig(): void

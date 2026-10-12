@@ -1,0 +1,19 @@
+{
+  "name": "nebula-cookie-consent-js",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Build for Nebula_CookieConsent's storefront script. Produces the committed module.js, which nft-core's module asset registry loads, so a store needs no Node.",
+  "scripts": {
+    "build": "node esbuild.mjs",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "esbuild": "^0.25.0",
+    "jsdom": "30.0.1",
+    "typescript": "^5.7.0",
+    "vite": "^6.4.0",
+    "vitest": "5.0.0"
+  }
+}

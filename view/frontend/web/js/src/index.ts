@@ -1,0 +1,116 @@
+/**
+ * Entry of module.js, which nft-core's module asset registry loads at the end of every
+ * storefront page. Reads the config island, settles the state and exposes `window.nebulaConsent`
+ * for the banner and for other modules.
+ *
+ * Events, all on `window`:
+ *   `nebula-consent-required`  no current answer (first visit, policy version bumped, expired).
+ *                              The banner opens on it.
+ *   `nebula-consent-change`    a choice was saved; `detail` is `{ choices, signals }`.
+ *   `nft-consent-granted`      the theme's event (web/ts/util/storage.ts): fired with every save,
+ *                              because every save writes Magento's cookie, which is what the
+ *                              theme's storage gate reads.
+ *
+ * `<html data-nebula-consent>` carries `required` or `given`, for CSS and for tests.
+ */
+import {
+    DENIED,
+    GRANTED,
+    currentChoices,
+    isCurrent,
+    readRecord,
+    save,
+    signals,
+    syncMirror,
+    type Choices,
+    type ConsentConfig,
+    type Signals,
+} from './state';
+
+export interface NebulaConsentApi {
+    config: ConsentConfig;
+    choices(): Choices;
+    signals(): Signals;
+    needsPrompt(): boolean;
+    save(choices: Choices): void;
+    acceptAll(): void;
+    rejectAll(): void;
+}
+
+declare global {
+    interface Window {
+        nebulaConsent?: NebulaConsentApi;
+    }
+}
+
+/** The island's config, or null when the island is missing, malformed or switched off. */
+export function readConfig(root: ParentNode = document): ConsentConfig | null {
+    const el = root.querySelector<HTMLElement>('.nebula-cookie-consent[data-config]');
+    if (!el) {
+        return null;
+    }
+    let raw: unknown;
+    try {
+        raw = JSON.parse(el.dataset.config || '');
+    } catch {
+        return null;
+    }
+    if (!raw || typeof raw !== 'object' || (raw as { enabled?: unknown }).enabled !== true) {
+        return null;
+    }
+    const r = raw as Record<string, unknown>;
+    const int = (value: unknown, fallback: number): number =>
+        Number.isInteger(value) && (value as number) > 0 ? (value as number) : fallback;
+    return {
+        enabled: true,
+        privacyUrl: typeof r.privacyUrl === 'string' ? r.privacyUrl : '',
+        policyVersion: int(r.policyVersion, 1),
+        lifetimeDays: int(r.lifetimeDays, 365),
+        websiteId: int(r.websiteId, 1),
+        coreCookieLifetime: int(r.coreCookieLifetime, 31_536_000),
+    };
+}
+
+function mark(required: boolean): void {
+    document.documentElement.dataset.nebulaConsent = required ? 'required' : 'given';
+}
+
+export function init(): NebulaConsentApi | null {
+    if (window.nebulaConsent) {
+        return window.nebulaConsent;
+    }
+    const config = readConfig();
+    if (!config) {
+        return null;
+    }
+
+    const store = (choices: Choices): void => {
+        const record = save(choices, config);
+        mark(false);
+        window.dispatchEvent(new CustomEvent('nebula-consent-change', {
+            detail: { choices: { ...record.c }, signals: signals(record.c) },
+        }));
+        window.dispatchEvent(new CustomEvent('nft-consent-granted'));
+    };
+
+    const api: NebulaConsentApi = {
+        config,
+        choices: () => currentChoices(config),
+        signals: () => signals(currentChoices(config)),
+        needsPrompt: () => !isCurrent(readRecord(), config),
+        save: store,
+        acceptAll: () => store({ ...GRANTED }),
+        rejectAll: () => store({ ...DENIED }),
+    };
+    window.nebulaConsent = api;
+
+    const record = readRecord();
+    const current = isCurrent(record, config);
+    // The cookie is the truth: a cleared localStorage comes back, a stale mirror goes.
+    syncMirror(current ? record.c : null);
+    mark(!current);
+    if (!current) {
+        window.dispatchEvent(new CustomEvent('nebula-consent-required'));
+    }
+    return api;
+}

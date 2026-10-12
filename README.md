@@ -23,3 +23,24 @@ enable, privacy policy URL, policy version (raise it to ask everyone again) and 
 The module block is kept through the NFT layout strip by name (`etc/di.xml`), and its stylesheet is plain
 token CSS at `view/frontend/web/css/module.css`. No inline script or style: configuration reaches the
 browser as a data attribute.
+
+### Consent state
+
+`view/frontend/web/js/module.js` is linked by nft-core's module asset registry at the end of every page.
+It is built from `view/frontend/web/js/src` (TypeScript) and committed, so a store needs no Node.
+
+| Where | What |
+| --- | --- |
+| cookie `nebula_consent` | The record and the source of truth: schema version, policy version, timestamp, a random consent id and the three switchable categories (preferences, statistics, marketing). First-party and readable by PHP |
+| localStorage `consent-mode` | The seven Google signals, the key and shape the Siteation consent modules wrote, so GTM setups reading it keep working. Rewritten from the cookie on each page, removed when there is no current answer |
+| cookie `user_allowed_save_cookie` | Magento's own cookie, merged per website id on every answer (a refusal too), so the server keeps setting the cookies the shop needs |
+
+A missing, corrupt or old-schema record, a different policy version or a record past its lifetime all
+mean "not answered": every category reads as denied and the visitor is asked again.
+
+The script exposes `window.nebulaConsent` (`choices()`, `signals()`, `needsPrompt()`, `save()`,
+`acceptAll()`, `rejectAll()`) and fires on `window`: `nebula-consent-required` when there is no current
+answer, `nebula-consent-change` (`detail: { choices, signals }`) and the theme's `nft-consent-granted` on
+every save. `<html data-nebula-consent>` reads `required` or `given`.
+
+Build and test: `npm ci && npm test && npm run build` in `view/frontend/web/js`.

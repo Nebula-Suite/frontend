@@ -17,6 +17,9 @@ class Config
     public const XML_PATH_PRIVACY_URL = 'nebula_cookie_consent/general/privacy_url';
     public const XML_PATH_POLICY_VERSION = 'nebula_cookie_consent/general/policy_version';
     public const XML_PATH_LIFETIME = 'nebula_cookie_consent/general/lifetime';
+    /** Magento's own `user_allowed_save_cookie` lifetime, the value Magento\Cookie\Helper\Cookie reads. */
+    public const XML_PATH_CORE_COOKIE_LIFETIME = 'web/cookie/cookie_restriction_lifetime';
+    private const CORE_COOKIE_LIFETIME_DEFAULT = 31536000;
 
     public function __construct(
         private readonly ScopeConfigInterface $scopeConfig
@@ -55,5 +58,17 @@ class Config
             ScopeInterface::SCOPE_STORE,
             $storeId
         ));
+    }
+
+    /** Seconds Magento keeps its `user_allowed_save_cookie`; the consent script writes it too. */
+    public function getCoreCookieLifetime(?int $storeId = null): int
+    {
+        $value = (int) $this->scopeConfig->getValue(
+            self::XML_PATH_CORE_COOKIE_LIFETIME,
+            ScopeInterface::SCOPE_STORE,
+            $storeId
+        );
+
+        return $value > 0 ? $value : self::CORE_COOKIE_LIFETIME_DEFAULT;
     }
 }
