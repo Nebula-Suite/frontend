@@ -32,4 +32,9 @@
         <plugin name="nebula_cookie_consent_gate_gtag_adwords"
                 type="Nebula\CookieConsent\Plugin\GoogleGtag\SuppressAdwords"/>
     </type>
+    <!-- Decision 2: with the module on, Magento's cookie notice (and any theme's template for it) renders nothing. -->
+    <type name="Magento\Cookie\Block\Html\Notices">
+        <plugin name="nebula_cookie_consent_suppress_theme_notice"
+                type="Nebula\CookieConsent\Plugin\SuppressThemeNotice"/>
+    </type>
 </config>

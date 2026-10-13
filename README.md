@@ -119,6 +119,14 @@ reload, and runs each one once. Withdrawing consent cannot unload a script that 
 takes effect on the next page. A theme or template can write the same markup by hand. Nothing
 is rendered while the module is off.
 
+### Theme handover
+
+While the module is on for a store view, Magento's cookie notice block (`Magento\Cookie\Block\Html\Notices`,
+the NFT theme's own banner) renders nothing, so the visitor sees one banner: this one. Switch the module off or
+remove it and the theme's notice comes back unchanged. The theme's storage helper asks `window.nebulaConsent`
+per category: dark mode and the recently viewed and compared lists are `preferences`, and stay in memory until
+the visitor allows that category.
+
 ### Not legal advice
 
 This module is a tool, not legal advice. Whether and how a shop must ask for consent depends on
