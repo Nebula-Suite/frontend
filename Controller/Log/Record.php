@@ -50,7 +50,7 @@ class Record implements HttpPostActionInterface, CsrfAwareActionInterface
         if (!$this->rateLimiter->allow((string) $this->remoteAddress->getRemoteAddress())) {
             return $this->respond(429);
         }
-        $entry = $this->payload->parse((string) $this->request->getContent());
+        $entry = $this->payload->parse((string) $this->request->getContent(), $storeId);
         if ($entry === null) {
             return $this->respond(400);
         }

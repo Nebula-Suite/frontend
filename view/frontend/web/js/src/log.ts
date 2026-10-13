@@ -5,6 +5,10 @@
  * The body is the record minus its timestamp: the server stamps its own time. It carries the
  * random consent id and nothing else that identifies the visitor (owner decision 5).
  * A failed post is dropped: the cookie still holds the choice, and logging never blocks the page.
+ *
+ * Audit keys: the island's `logKeys` lists the optional keys a server side audit field accepts
+ * (Payload::getAuditKeys). The script sends only those, from the values it knows: `src` is the
+ * save's source. Without a registered field the body is the four core keys, as the server expects.
  */
 import { readRecord, type ConsentRecord } from './state';
 
@@ -13,10 +17,19 @@ export interface LogBody {
     v: number;
     pv: number;
     c: ConsentRecord['c'];
+    [auditKey: string]: unknown;
 }
 
-/** The endpoint from the config island, or null while the module is off or the island is absent. */
-export function readLogUrl(root: ParentNode = document): string | null {
+export interface LogConfig {
+    url: string;
+    keys: string[];
+}
+
+/** Values the script can fill an audit key with, by key. */
+export type AuditValues = Record<string, string | number | boolean>;
+
+/** The endpoint and audit keys from the config island, or null while the module is off or the island is absent. */
+export function readLogConfig(root: ParentNode = document): LogConfig | null {
     const el = root.querySelector<HTMLElement>('.nebula-cookie-consent[data-config]');
     if (!el) {
         return null;
@@ -24,9 +37,12 @@ export function readLogUrl(root: ParentNode = document): string | null {
     try {
         const raw: unknown = JSON.parse(el.dataset.config || '');
         if (raw && typeof raw === 'object') {
-            const { enabled, logUrl } = raw as Record<string, unknown>;
+            const { enabled, logUrl, logKeys } = raw as Record<string, unknown>;
             if (enabled === true && typeof logUrl === 'string' && logUrl !== '') {
-                return logUrl;
+                const keys = Array.isArray(logKeys)
+                    ? logKeys.filter((key): key is string => typeof key === 'string')
+                    : [];
+                return { url: logUrl, keys };
             }
         }
     } catch {
@@ -35,17 +51,36 @@ export function readLogUrl(root: ParentNode = document): string | null {
     return null;
 }
 
-export function logBody(record: ConsentRecord): LogBody {
-    return { id: record.id, v: record.v, pv: record.pv, c: { ...record.c } };
+/** The endpoint from the config island, or null while the module is off or the island is absent. */
+export function readLogUrl(root: ParentNode = document): string | null {
+    return readLogConfig(root)?.url ?? null;
 }
 
-export function report(url: string, record: ConsentRecord): Promise<void> {
+/**
+ * The record minus its timestamp, plus each declared audit key the script has a value for.
+ *
+ * @param record The saved cookie record
+ * @param keys Audit keys the server accepts
+ * @param values Values the script knows, by key
+ * @returns The body to post
+ */
+export function logBody(record: ConsentRecord, keys: string[] = [], values: AuditValues = {}): LogBody {
+    const body: LogBody = { id: record.id, v: record.v, pv: record.pv, c: { ...record.c } };
+    for (const key of keys) {
+        if (Object.hasOwn(values, key) && !Object.hasOwn(body, key)) {
+            body[key] = values[key];
+        }
+    }
+    return body;
+}
+
+export function report(url: string, record: ConsentRecord, keys: string[] = [], values: AuditValues = {}): Promise<void> {
     return fetch(url, {
         method: 'POST',
         credentials: 'same-origin',
         keepalive: true,
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(logBody(record)),
+        body: JSON.stringify(logBody(record, keys, values)),
     }).then(
         () => undefined,
         () => undefined,
@@ -62,15 +97,16 @@ export function initLog(): (() => void) | null {
     if (stop) {
         return stop;
     }
-    const url = readLogUrl();
-    if (!url) {
+    const log = readLogConfig();
+    if (!log) {
         return null;
     }
     const controller = new AbortController();
-    window.addEventListener('nebula-consent-change', () => {
+    window.addEventListener('nebula-consent-change', (event) => {
         const record = readRecord();
         if (record && record.id) {
-            void report(url, record);
+            const source: unknown = (event as CustomEvent<{ source?: unknown } | null>).detail?.source;
+            void report(log.url, record, log.keys, typeof source === 'string' ? { src: source } : {});
         }
     }, { signal: controller.signal });
     stop = () => {

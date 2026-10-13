@@ -12,6 +12,7 @@ Versions move in **lockstep** across every package in the NFT stack. See
 
 ### Added
 
+- Consent log audit fields: `Api\Log\AuditFieldInterface`, registered in the `auditFields` argument of `Model\Log\Payload`, lets another module add a column and one optional body key. Fields that name personal data or overwrite a core column are refused, and undeclared keys still answer 400. The island's `logKeys` tells the script which keys to send, and `nebula-consent-change` now carries `source` (`accept_all`, `reject_all`, `custom`). Free registers none. Part of Siteation/nebula-pro#570.
 - A `mode` object in the `data-tags` island (`advanced`, `urlPassthrough`, `denied`) that the Pro edition fills: advanced Consent Mode (tags load denied before consent), `url_passthrough`, and `ad_user_data` / `ad_personalization` held at denied. Free never sets it, so basic mode is unchanged. Part of Siteation/nebula-pro#571.
 - Texts and cookie list per store view (`Siteation/nebula-pro#568`): `Config::getText()` reads `nebula_cookie_consent/texts/*` (`notice`, `dialog_intro`, `<category>_title`, `<category>_description`) and `Config::getCookieList()` reads the JSON in `nebula_cookie_consent/cookies/list`. The view model exposes them and falls back to the translated defaults. The dialog lists declared cookies per category.
 - Banner, preferences dialog and re-open button (F3): Accept all, Reject all and Customize at equal

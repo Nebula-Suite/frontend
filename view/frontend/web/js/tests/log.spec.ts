@@ -79,6 +79,46 @@ describe('consent log reporter', () => {
         });
     });
 
+    it('sends only the audit keys the island declares', async () => {
+        island({ enabled: true, logUrl: URL, logKeys: ['src', 'tv'] });
+        const { initLog } = await freshLog();
+        stop = initLog();
+        const record = save({ preferences: false, statistics: false, marketing: false }, config);
+        window.dispatchEvent(new CustomEvent('nebula-consent-change', { detail: { source: 'reject_all' } }));
+
+        const [, init] = fetchMock.mock.calls[0] as [string, RequestInit];
+        expect(JSON.parse(init.body as string)).toEqual({
+            id: record.id,
+            v: record.v,
+            pv: 3,
+            c: { preferences: false, statistics: false, marketing: false },
+            src: 'reject_all',
+        });
+    });
+
+    it('leaves the source out when no audit key asks for it', async () => {
+        island({ enabled: true, logUrl: URL });
+        const { initLog } = await freshLog();
+        stop = initLog();
+        save({ preferences: true, statistics: true, marketing: true }, config);
+        window.dispatchEvent(new CustomEvent('nebula-consent-change', { detail: { source: 'accept_all' } }));
+
+        const [, init] = fetchMock.mock.calls[0] as [string, RequestInit];
+        expect(Object.keys(JSON.parse(init.body as string)).sort()).toEqual(['c', 'id', 'pv', 'v']);
+    });
+
+    it('never lets an audit key overwrite a core key', async () => {
+        const { logBody } = await freshLog();
+        const record = save({ preferences: true, statistics: false, marketing: false }, config);
+        expect(logBody(record, ['id', 'src'], { id: 'x', src: 'custom' })).toEqual({
+            id: record.id,
+            v: record.v,
+            pv: 3,
+            c: { preferences: true, statistics: false, marketing: false },
+            src: 'custom',
+        });
+    });
+
     it('does nothing while the module is off', async () => {
         island({ enabled: false, logUrl: URL });
         const { initLog } = await freshLog();

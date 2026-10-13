@@ -4,13 +4,12 @@ declare(strict_types=1);
 
 namespace Nebula\CookieConsent\Test\Unit;
 
+use Nebula\CookieConsent\Model\ResourceModel\ConsentLog;
 use PHPUnit\Framework\TestCase;
 
 /** Owner decision 5: the log stores a random consent id only. Nothing that points at a person. */
 class ConsentLogSchemaTest extends TestCase
 {
-    private const FORBIDDEN = '/ip|addr|agent|ua$|customer|email|user|session|fingerprint|device|host/i';
-
     /** @return list<string> */
     private function columns(): array
     {
@@ -32,7 +31,7 @@ class ConsentLogSchemaTest extends TestCase
             $columns
         );
         foreach ($columns as $name) {
-            self::assertDoesNotMatchRegularExpression(self::FORBIDDEN, $name, "Column $name may identify a visitor.");
+            self::assertDoesNotMatchRegularExpression(ConsentLog::PERSONAL_DATA_PATTERN, $name, "Column $name may identify a visitor.");
         }
     }
 

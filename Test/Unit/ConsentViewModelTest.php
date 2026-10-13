@@ -10,6 +10,7 @@ use Magento\Framework\UrlInterface;
 use Magento\Store\Api\Data\StoreInterface;
 use Magento\Store\Model\StoreManagerInterface;
 use Nebula\CookieConsent\Model\Config;
+use Nebula\CookieConsent\Model\Log\Payload;
 use Nebula\CookieConsent\ViewModel\Consent;
 use PHPUnit\Framework\TestCase;
 
@@ -42,7 +43,7 @@ class ConsentViewModelTest extends TestCase
             static fn (string $route) => 'https://shop.test/' . $route . '/'
         );
 
-        return new Consent(new Config($scopeConfig), $storeManager, $escaper, $urlBuilder);
+        return new Consent(new Config($scopeConfig), $storeManager, $escaper, $urlBuilder, new Payload());
     }
 
     public function testReadsStoredSettings(): void
@@ -63,6 +64,7 @@ class ConsentViewModelTest extends TestCase
                 'websiteId' => 2,
                 'coreCookieLifetime' => 3600,
                 'logUrl' => 'https://shop.test/nebula_consent/log/record/',
+                'logKeys' => [],
             ],
             $vm->getConfig()
         );

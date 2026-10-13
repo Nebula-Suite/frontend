@@ -37,4 +37,14 @@
         <plugin name="nebula_cookie_consent_suppress_theme_notice"
                 type="Nebula\CookieConsent\Plugin\SuppressThemeNotice"/>
     </type>
+
+    <!--
+        Extra consent log columns from other modules (Api\Log\AuditFieldInterface, keyed by column).
+        Free registers none.
+    -->
+    <type name="Nebula\CookieConsent\Model\Log\Payload">
+        <arguments>
+            <argument name="auditFields" xsi:type="array"/>
+        </arguments>
+    </type>
 </config>

@@ -16,7 +16,9 @@ class Recorder
     }
 
     /**
-     * @param array{consent_id: string, categories: string, schema_version: int, policy_version: int} $entry
+     * @param array<string, string|int|null> $entry A row from Payload::parse
+     * @param int $storeId
+     * @return void
      */
     public function record(array $entry, int $storeId): void
     {

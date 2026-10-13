@@ -6,7 +6,8 @@
  * Events, all on `window`:
  *   `nebula-consent-required`  no current answer (first visit, policy version bumped, expired).
  *                              The banner opens on it.
- *   `nebula-consent-change`    a choice was saved; `detail` is `{ choices, signals }`.
+ *   `nebula-consent-change`    a choice was saved; `detail` is `{ choices, signals, source }`,
+ *                              `source` being how: `accept_all`, `reject_all` or `custom`.
  *   `nft-consent-granted`      the theme's event (web/ts/util/storage.ts): fired with every save,
  *                              because every save writes Magento's cookie, which is what the
  *                              theme's storage gate reads.
@@ -27,6 +28,9 @@ import {
     type ConsentConfig,
     type Signals,
 } from './state';
+
+/** How a choice was saved: one of the two banner shortcuts, or an explicit set of switches. */
+export type ConsentSource = 'accept_all' | 'reject_all' | 'custom';
 
 export interface NebulaConsentApi {
     config: ConsentConfig;
@@ -85,11 +89,11 @@ export function init(): NebulaConsentApi | null {
         return null;
     }
 
-    const store = (choices: Choices): void => {
+    const store = (choices: Choices, source: ConsentSource): void => {
         const record = save(choices, config);
         mark(false);
         window.dispatchEvent(new CustomEvent('nebula-consent-change', {
-            detail: { choices: { ...record.c }, signals: signals(record.c) },
+            detail: { choices: { ...record.c }, signals: signals(record.c), source },
         }));
         window.dispatchEvent(new CustomEvent('nft-consent-granted'));
     };
@@ -99,9 +103,9 @@ export function init(): NebulaConsentApi | null {
         choices: () => currentChoices(config),
         signals: () => signals(currentChoices(config)),
         needsPrompt: () => !isCurrent(readRecord(), config),
-        save: store,
-        acceptAll: () => store({ ...GRANTED }),
-        rejectAll: () => store({ ...DENIED }),
+        save: (choices) => store(choices, 'custom'),
+        acceptAll: () => store({ ...GRANTED }, 'accept_all'),
+        rejectAll: () => store({ ...DENIED }, 'reject_all'),
     };
     window.nebulaConsent = api;
 

@@ -307,7 +307,9 @@ describe('init and the event contract', () => {
         expect(change.mock.calls[0][0].detail.signals.ad_storage).toBe('granted');
         api?.rejectAll();
         expect(change.mock.calls[1][0].detail.signals.ad_storage).toBe('denied');
-        expect(granted).toHaveBeenCalledTimes(2);
+        api?.save({ preferences: true, statistics: false, marketing: false });
+        expect(change.mock.calls.map((call) => call[0].detail.source)).toEqual(['accept_all', 'reject_all', 'custom']);
+        expect(granted).toHaveBeenCalledTimes(3);
         expect(document.documentElement.dataset.nebulaConsent).toBe('given');
         expect(api?.needsPrompt()).toBe(false);
 

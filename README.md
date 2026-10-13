@@ -72,11 +72,24 @@ if such a column appears.
 | --- | --- |
 | CSRF | Pages are full page cached, so there is no form key. The endpoint requires `Content-Type: application/json` (a cross-site page cannot send it without a CORS preflight, which is never answered) and a same-origin `Origin` / `Sec-Fetch-Site` when the browser sends them |
 | Abuse | 10 posts a minute per client. The client key is an HMAC of the address with the install's crypt key, kept in the cache for one minute and never in the log |
-| Malformed body | Exactly `id`, `v`, `pv` and the three boolean categories, at most 1 KB; anything else is a 400 and writes nothing |
+| Malformed body | Exactly `id`, `v`, `pv` and the three boolean categories (plus any key a registered audit field declares), at most 1 KB; anything else is a 400 and writes nothing |
 | Retention | A daily cron (`nebula_cookie_consent_purge_log`) deletes rows older than **Consent Log > Keep Log Rows** (default 365 days) |
 | Admin | **Customers > Consent Log**, a read-only Nebula grid behind the ACL resource `Nebula_CookieConsent::log`. It needs `nebula/admin` (Nebula_Grid); without it the menu entry is hidden and the screen answers 404, while the log is still written and purged |
 
 Export and audit fields are Pro (`nebula/module-cookie-consent-pro`).
+
+#### Audit fields from another module
+
+Another module adds a log column by implementing `Nebula\CookieConsent\Api\Log\AuditFieldInterface`, adding
+the column in its own `db_schema.xml` and registering the class in the `auditFields` argument of
+`Nebula\CookieConsent\Model\Log\Payload` (di.xml, keyed by column). Free registers none.
+
+| Part | Rule |
+| --- | --- |
+| Column | Lowercase, not a core column, and nothing that names personal data (`ConsentLog::PERSONAL_DATA_PATTERN`); a field that breaks this fails at construction |
+| Body key | Optional. A declared key is accepted, never required, so a page cached before the module was enabled still logs. An undeclared key still answers 400 |
+| Storefront | The island's `logKeys` lists the declared keys; the script sends only those it has a value for. It knows `src`: how the choice was saved (`accept_all`, `reject_all` or `custom`, also in the `nebula-consent-change` detail as `source`) |
+| Server only | A field without a body key gets `null` and the store view, and resolves its value itself |
 
 Build and test: `npm ci && npm test && npm run build` in `view/frontend/web/js`.
 
