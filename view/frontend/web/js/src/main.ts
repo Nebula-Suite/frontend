@@ -1,3 +1,7 @@
+import { initBanner } from './banner';
 import { init } from './index';
 
-init();
+const api = init();
+if (api) {
+    initBanner(api);
+}

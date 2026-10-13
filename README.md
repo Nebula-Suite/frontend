@@ -44,3 +44,16 @@ answer, `nebula-consent-change` (`detail: { choices, signals }`) and the theme's
 every save. `<html data-nebula-consent>` reads `required` or `given`.
 
 Build and test: `npm ci && npm test && npm run build` in `view/frontend/web/js`.
+
+### Banner and preferences
+
+The banner, the preferences `<dialog>` and the re-open button are rendered hidden by
+`consent.phtml` and revealed by `module.js` from the consent cookie, so cached pages are the same
+for every visitor and a visitor without JavaScript sees an unchanged page. Any element with
+`data-nebula-consent-open` re-opens the dialog. Styles are plain token CSS in `module.css`.
+
+### Not legal advice
+
+This module is a tool, not legal advice. Whether and how a shop must ask for consent depends on
+the shop, its markets and the services it loads. Have your own legal adviser review the wording,
+the categories and your cookie policy before you go live.

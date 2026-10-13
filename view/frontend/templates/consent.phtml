@@ -1,0 +1,93 @@
+<?php
+
+declare(strict_types=1);
+
+use Magento\Framework\Escaper;
+use Magento\Framework\View\Element\Template;
+use Nebula\CookieConsent\ViewModel\Consent;
+
+/** @var Template $block */
+/** @var Escaper $escaper */
+/** @var Consent $viewModel */
+$viewModel = $block->getData('view_model');
+$privacyUrl = $viewModel->getConfig()['privacyUrl'];
+
+/*
+ * Everything below is static per store view, so the page stays cacheable. The banner, the
+ * dialog and the re-open button all start hidden; the module script reveals them from the
+ * visitor's cookie. Without JavaScript nothing shows and nothing breaks.
+ * Categories: [key, label, description]. Necessary is fixed on and never stored.
+ */
+$categories = [
+    ['necessary', __('Necessary cookies'), __('Necessary cookies help make a website usable by enabling basic functions like page navigation and access to secure areas of the website. The website cannot function properly without these cookies.')],
+    ['preferences', __('Preferences cookies'), __('Preference cookies enable a website to remember information that changes the way the website behaves or looks, like your preferred language or the region that you are in.')],
+    ['statistics', __('Statistic cookies'), __('Statistic cookies help website owners to understand how visitors interact with websites by collecting and reporting information anonymously.')],
+    ['marketing', __('Marketing cookies'), __('Marketing cookies are used to track visitors across websites. The intention is to display ads that are relevant and engaging for the individual user and thereby more valuable for publishers and third party advertisers.')],
+];
+?>
+<div class="nebula-cookie-consent" data-nebula-cookie-consent
+     data-config="<?= $escaper->escapeHtmlAttr($viewModel->getConfigJson()) ?>">
+    <section class="nebula-cookie-consent__banner" data-nebula-consent-banner hidden
+             aria-label="<?= $escaper->escapeHtmlAttr(__('Cookie consent')) ?>">
+        <p class="nebula-cookie-consent__text"><?= /* @noEscape */ $viewModel->getNoticeHtml() ?></p>
+        <div class="nebula-cookie-consent__actions">
+            <button type="button" class="nebula-cookie-consent__button" data-nebula-consent-action="accept">
+                <?= $escaper->escapeHtml(__('Accept all')) ?>
+            </button>
+            <button type="button" class="nebula-cookie-consent__button" data-nebula-consent-action="reject">
+                <?= $escaper->escapeHtml(__('Reject all')) ?>
+            </button>
+            <button type="button" class="nebula-cookie-consent__button" data-nebula-consent-open>
+                <?= $escaper->escapeHtml(__('Customize')) ?>
+            </button>
+        </div>
+    </section>
+
+    <dialog class="nebula-cookie-consent__dialog" data-nebula-consent-dialog
+            aria-labelledby="nebula-consent-title">
+        <form method="dialog" class="nebula-cookie-consent__form" data-nebula-consent-form>
+            <header class="nebula-cookie-consent__header">
+                <h2 id="nebula-consent-title"><?= $escaper->escapeHtml(__('Cookie Settings')) ?></h2>
+                <button type="button" class="nebula-cookie-consent__close" data-nebula-consent-close
+                        aria-label="<?= $escaper->escapeHtmlAttr(__('Close')) ?>">&times;</button>
+            </header>
+            <p><?= $escaper->escapeHtml(__('To use these Services, we need your consent. By clicking on “Accept all”, you declare your consent to the use of all Services. You can also declare your consent by individually clicking on the sliders for each category of cookies and save.')) ?></p>
+            <?php if ($privacyUrl !== ''): ?>
+                <p><a class="nebula-cookie-consent__link" href="<?= $escaper->escapeUrl($privacyUrl) ?>"><?= $escaper->escapeHtml(__('Learn more')) ?></a></p>
+            <?php endif ?>
+            <?php foreach ($categories as [$key, $label, $description]): ?>
+                <div class="nebula-cookie-consent__category">
+                    <div class="nebula-cookie-consent__category-head">
+                        <label for="nebula-consent-<?= $escaper->escapeHtmlAttr($key) ?>"><?= $escaper->escapeHtml($label) ?></label>
+                        <?php if ($key === 'necessary'): ?>
+                            <span class="nebula-cookie-consent__fixed"><?= $escaper->escapeHtml(__('Always on')) ?></span>
+                            <input type="checkbox" role="switch" class="nebula-cookie-consent__switch"
+                                   id="nebula-consent-necessary" checked disabled>
+                        <?php else: ?>
+                            <input type="checkbox" role="switch" class="nebula-cookie-consent__switch"
+                                   id="nebula-consent-<?= $escaper->escapeHtmlAttr($key) ?>"
+                                   name="<?= $escaper->escapeHtmlAttr($key) ?>"
+                                   data-nebula-consent-category="<?= $escaper->escapeHtmlAttr($key) ?>">
+                        <?php endif ?>
+                    </div>
+                    <p><?= $escaper->escapeHtml($description) ?></p>
+                </div>
+            <?php endforeach ?>
+            <div class="nebula-cookie-consent__actions">
+                <button type="button" class="nebula-cookie-consent__button" data-nebula-consent-action="accept">
+                    <?= $escaper->escapeHtml(__('Accept all')) ?>
+                </button>
+                <button type="button" class="nebula-cookie-consent__button" data-nebula-consent-action="reject">
+                    <?= $escaper->escapeHtml(__('Reject all')) ?>
+                </button>
+                <button type="button" class="nebula-cookie-consent__button" data-nebula-consent-action="save">
+                    <?= $escaper->escapeHtml(__('Save choices')) ?>
+                </button>
+            </div>
+        </form>
+    </dialog>
+
+    <button type="button" class="nebula-cookie-consent__reopen" data-nebula-consent-open hidden>
+        <?= $escaper->escapeHtml(__('Update Cookie Settings')) ?>
+    </button>
+</div>

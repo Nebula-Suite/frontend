@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Nebula\CookieConsent\Test\Unit;
 
 use Magento\Framework\App\Config\ScopeConfigInterface;
+use Magento\Framework\Escaper;
 use Magento\Store\Api\Data\StoreInterface;
 use Magento\Store\Model\StoreManagerInterface;
 use Nebula\CookieConsent\Model\Config;
@@ -29,7 +30,12 @@ class ConsentViewModelTest extends TestCase
         $storeManager = $this->createStub(StoreManagerInterface::class);
         $storeManager->method('getStore')->willReturn($store);
 
-        return new Consent(new Config($scopeConfig), $storeManager);
+        // The core escaper reaches for the ObjectManager when it keeps tags; its output is the
+        // framework's to test. The stub passes the text through, so these tests see the markup logic.
+        $escaper = $this->createStub(Escaper::class);
+        $escaper->method('escapeHtml')->willReturnArgument(0);
+
+        return new Consent(new Config($scopeConfig), $storeManager, $escaper);
     }
 
     public function testReadsStoredSettings(): void
@@ -70,5 +76,21 @@ class ConsentViewModelTest extends TestCase
         $vm = $this->viewModel([Config::XML_PATH_PRIVACY_URL => '/privacy']);
 
         self::assertSame($vm->getConfig(), json_decode($vm->getConfigJson(), true));
+    }
+
+    public function testNoticeKeepsTheCookiePolicyLink(): void
+    {
+        $html = $this->viewModel([Config::XML_PATH_PRIVACY_URL => '/privacy'])->getNoticeHtml();
+
+        self::assertStringContainsString('<a href="/privacy"', $html);
+        self::assertStringContainsString('nebula-cookie-consent__link', $html);
+    }
+
+    public function testNoticeDropsTheAnchorWithoutAPrivacyUrl(): void
+    {
+        $html = $this->viewModel([])->getNoticeHtml();
+
+        self::assertStringNotContainsString('<a', $html);
+        self::assertStringContainsString('Cookie Policy', $html);
     }
 }
