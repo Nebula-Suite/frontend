@@ -52,6 +52,18 @@ The banner, the preferences `<dialog>` and the re-open button are rendered hidde
 for every visitor and a visitor without JavaScript sees an unchanged page. Any element with
 `data-nebula-consent-open` re-opens the dialog. Styles are plain token CSS in `module.css`.
 
+### Texts and cookie list
+
+Nothing in the free admin edits these, but the storefront reads them from store view scoped config, so
+another module (the Pro admin) can write them. Unset or empty values fall back to the translated defaults.
+
+| Path under `nebula_cookie_consent/` | Use |
+| --- | --- |
+| `texts/notice` | Banner sentence. `%1` is the privacy URL and `%2` the link class, for an `<a>` tag (the only tag kept) |
+| `texts/dialog_intro` | Plain text above the category switches |
+| `texts/<category>_title`, `texts/<category>_description` | For `necessary`, `preferences`, `statistics`, `marketing` |
+| `cookies/list` | JSON array of rows with `category`, `name`, `provider`, `purpose`, `duration`; shown per category in the dialog |
+
 ### Not legal advice
 
 This module is a tool, not legal advice. Whether and how a shop must ask for consent depends on

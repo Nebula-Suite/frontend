@@ -20,6 +20,9 @@ class Config
     /** Magento's own `user_allowed_save_cookie` lifetime, the value Magento\Cookie\Helper\Cookie reads. */
     public const XML_PATH_CORE_COOKIE_LIFETIME = 'web/cookie/cookie_restriction_lifetime';
     private const CORE_COOKIE_LIFETIME_DEFAULT = 31536000;
+    private const XML_PATH_TEXTS = 'nebula_cookie_consent/texts/';
+    public const XML_PATH_COOKIE_LIST = 'nebula_cookie_consent/cookies/list';
+    private const COOKIE_FIELDS = ['category', 'name', 'provider', 'purpose', 'duration'];
 
     public function __construct(
         private readonly ScopeConfigInterface $scopeConfig
@@ -70,5 +73,53 @@ class Config
         );
 
         return $value > 0 ? $value : self::CORE_COOKIE_LIFETIME_DEFAULT;
+    }
+
+    /**
+     * A merchant-written text for this store view, or '' when none is set and the translated
+     * default applies. Keys: `notice`, `dialog_intro`, `<category>_title`, `<category>_description`.
+     */
+    public function getText(string $key, ?int $storeId = null): string
+    {
+        return trim((string) $this->scopeConfig->getValue(
+            self::XML_PATH_TEXTS . $key,
+            ScopeInterface::SCOPE_STORE,
+            $storeId
+        ));
+    }
+
+    /**
+     * The cookie list as stored: a JSON array of rows with category, name, provider, purpose
+     * and duration. Malformed JSON and rows without a name are dropped, never thrown.
+     *
+     * @return list<array{category: string, name: string, provider: string, purpose: string, duration: string}>
+     */
+    public function getCookieList(?int $storeId = null): array
+    {
+        $raw = trim((string) $this->scopeConfig->getValue(
+            self::XML_PATH_COOKIE_LIST,
+            ScopeInterface::SCOPE_STORE,
+            $storeId
+        ));
+        $rows = $raw === '' ? null : json_decode($raw, true);
+        if (!is_array($rows)) {
+            return [];
+        }
+
+        $list = [];
+        foreach ($rows as $row) {
+            if (!is_array($row)) {
+                continue;
+            }
+            $clean = [];
+            foreach (self::COOKIE_FIELDS as $field) {
+                $clean[$field] = is_scalar($row[$field] ?? null) ? trim((string) $row[$field]) : '';
+            }
+            if ($clean['name'] !== '') {
+                $list[] = $clean;
+            }
+        }
+
+        return $list;
     }
 }

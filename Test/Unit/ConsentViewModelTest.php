@@ -34,6 +34,7 @@ class ConsentViewModelTest extends TestCase
         // framework's to test. The stub passes the text through, so these tests see the markup logic.
         $escaper = $this->createStub(Escaper::class);
         $escaper->method('escapeHtml')->willReturnArgument(0);
+        $escaper->method('escapeUrl')->willReturnArgument(0);
 
         return new Consent(new Config($scopeConfig), $storeManager, $escaper);
     }
@@ -92,5 +93,73 @@ class ConsentViewModelTest extends TestCase
 
         self::assertStringNotContainsString('<a', $html);
         self::assertStringContainsString('Cookie Policy', $html);
+    }
+
+    public function testStoreViewNoticeReplacesTheTranslationAndPlacesTheLink(): void
+    {
+        $vm = $this->viewModel([
+            Config::XML_PATH_PRIVACY_URL => '/privacy',
+            'nebula_cookie_consent/texts/notice' => 'Hi. <a href="%1" class="%2">Policy</a>',
+        ]);
+
+        self::assertSame(
+            'Hi. <a href="/privacy" class="nebula-cookie-consent__link">Policy</a>',
+            $vm->getNoticeHtml()
+        );
+    }
+
+    public function testStoreViewNoticeDropsTheAnchorWithoutAPrivacyUrl(): void
+    {
+        $vm = $this->viewModel(['nebula_cookie_consent/texts/notice' => 'Hi. <a href="%1">Policy</a>']);
+
+        self::assertSame('Hi. Policy', $vm->getNoticeHtml());
+    }
+
+    public function testDialogIntroFallsBackToTheTranslationAndTakesAnOverride(): void
+    {
+        self::assertStringContainsString('we need your consent', $this->viewModel([])->getDialogIntro());
+        self::assertSame(
+            'Own intro',
+            $this->viewModel(['nebula_cookie_consent/texts/dialog_intro' => ' Own intro '])->getDialogIntro()
+        );
+    }
+
+    public function testCategoriesKeepTheirOrderAndOverrideTitleAndDescriptionIndividually(): void
+    {
+        $categories = $this->viewModel([
+            'nebula_cookie_consent/texts/marketing_title' => 'Ads',
+            'nebula_cookie_consent/texts/statistics_description' => 'Counts visits.',
+        ])->getCategories();
+
+        self::assertSame(
+            ['necessary', 'preferences', 'statistics', 'marketing'],
+            array_column($categories, 'key')
+        );
+        self::assertSame('Ads', $categories[3]['title']);
+        self::assertStringContainsString('track visitors', $categories[3]['description']);
+        self::assertSame('Counts visits.', $categories[2]['description']);
+        self::assertSame('Statistic cookies', $categories[2]['title']);
+    }
+
+    public function testCookieListKeepsNamedRowsAndIgnoresGarbage(): void
+    {
+        $json = (string) json_encode([
+            ['category' => 'statistics', 'name' => '_ga', 'provider' => 'Google', 'purpose' => 'Counts', 'duration' => '2 years'],
+            ['category' => 'marketing', 'name' => ' '],
+            'junk',
+            ['name' => 'x', 'category' => ['array']],
+        ]);
+
+        $cookies = $this->viewModel([Config::XML_PATH_COOKIE_LIST => $json])->getCookies();
+
+        self::assertSame(['_ga', 'x'], array_column($cookies, 'name'));
+        self::assertSame('', $cookies[1]['category']);
+        self::assertSame('Google', $cookies[0]['provider']);
+    }
+
+    public function testBrokenOrEmptyCookieListGivesNoRows(): void
+    {
+        self::assertSame([], $this->viewModel([])->getCookies());
+        self::assertSame([], $this->viewModel([Config::XML_PATH_COOKIE_LIST => '{nope'])->getCookies());
     }
 }

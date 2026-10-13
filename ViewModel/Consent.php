@@ -47,24 +47,90 @@ class Consent implements ArgumentInterface
     }
 
     /**
-     * The banner sentence with its policy link. The translation carries the anchor so a language
-     * can place the link where its grammar wants it; only that one tag survives escaping. With no
-     * privacy URL configured the anchor is dropped and its text stays.
+     * The banner sentence with its policy link. A store view text overrides the translation; both
+     * may place the anchor with `%1` (URL) and `%2` (class). Only that one tag survives escaping.
+     * With no privacy URL configured the anchor is dropped and its text stays.
      */
     public function getNoticeHtml(): string
     {
         $url = $this->config->getPrivacyUrl();
-        $text = (string) __(
-            'We use our own cookies as well as third-party cookies on our websites to enhance your '
-            . 'experience, analyze our traffic, and for security and marketing. Select "Accept All" to '
-            . 'allow them to be used. Read our <a href="%1" class="%2">Cookie Policy</a>.',
-            $url,
-            'nebula-cookie-consent__link'
-        );
+        $class = 'nebula-cookie-consent__link';
+        $custom = $this->config->getText('notice');
+        if ($custom !== '') {
+            $text = str_replace(['%1', '%2'], [$this->escaper->escapeUrl($url), $class], $custom);
+        } else {
+            $text = (string) __(
+                'We use our own cookies as well as third-party cookies on our websites to enhance your '
+                . 'experience, analyze our traffic, and for security and marketing. Select "Accept All" to '
+                . 'allow them to be used. Read our <a href="%1" class="%2">Cookie Policy</a>.',
+                $url,
+                $class
+            );
+        }
         if ($url === '') {
             $text = (string) preg_replace('#<a\b[^>]*>(.*?)</a>#s', '$1', $text);
         }
 
         return $this->escaper->escapeHtml($text, ['a']);
+    }
+
+    /** Plain text above the category switches in the preferences dialog. */
+    public function getDialogIntro(): string
+    {
+        $custom = $this->config->getText('dialog_intro');
+
+        return $custom !== '' ? $custom : (string) __(
+            'To use these Services, we need your consent. By clicking on “Accept all”, you declare your '
+            . 'consent to the use of all Services. You can also declare your consent by individually '
+            . 'clicking on the sliders for each category of cookies and save.'
+        );
+    }
+
+    /**
+     * Necessary is fixed on and never stored; the others are switchable.
+     *
+     * @return list<array{key: string, title: string, description: string}>
+     */
+    public function getCategories(): array
+    {
+        $defaults = [
+            'necessary' => [
+                __('Necessary cookies'),
+                __('Necessary cookies help make a website usable by enabling basic functions like page navigation and access to secure areas of the website. The website cannot function properly without these cookies.'),
+            ],
+            'preferences' => [
+                __('Preferences cookies'),
+                __('Preference cookies enable a website to remember information that changes the way the website behaves or looks, like your preferred language or the region that you are in.'),
+            ],
+            'statistics' => [
+                __('Statistic cookies'),
+                __('Statistic cookies help website owners to understand how visitors interact with websites by collecting and reporting information anonymously.'),
+            ],
+            'marketing' => [
+                __('Marketing cookies'),
+                __('Marketing cookies are used to track visitors across websites. The intention is to display ads that are relevant and engaging for the individual user and thereby more valuable for publishers and third party advertisers.'),
+            ],
+        ];
+
+        $categories = [];
+        foreach ($defaults as $key => [$title, $description]) {
+            $categories[] = [
+                'key' => $key,
+                'title' => $this->config->getText($key . '_title') ?: (string) $title,
+                'description' => $this->config->getText($key . '_description') ?: (string) $description,
+            ];
+        }
+
+        return $categories;
+    }
+
+    /**
+     * Cookies the merchant declared, each under one of the category keys.
+     *
+     * @return list<array{category: string, name: string, provider: string, purpose: string, duration: string}>
+     */
+    public function getCookies(): array
+    {
+        return $this->config->getCookieList();
     }
 }

@@ -16,14 +16,9 @@ $privacyUrl = $viewModel->getConfig()['privacyUrl'];
  * Everything below is static per store view, so the page stays cacheable. The banner, the
  * dialog and the re-open button all start hidden; the module script reveals them from the
  * visitor's cookie. Without JavaScript nothing shows and nothing breaks.
- * Categories: [key, label, description]. Necessary is fixed on and never stored.
  */
-$categories = [
-    ['necessary', __('Necessary cookies'), __('Necessary cookies help make a website usable by enabling basic functions like page navigation and access to secure areas of the website. The website cannot function properly without these cookies.')],
-    ['preferences', __('Preferences cookies'), __('Preference cookies enable a website to remember information that changes the way the website behaves or looks, like your preferred language or the region that you are in.')],
-    ['statistics', __('Statistic cookies'), __('Statistic cookies help website owners to understand how visitors interact with websites by collecting and reporting information anonymously.')],
-    ['marketing', __('Marketing cookies'), __('Marketing cookies are used to track visitors across websites. The intention is to display ads that are relevant and engaging for the individual user and thereby more valuable for publishers and third party advertisers.')],
-];
+$categories = $viewModel->getCategories();
+$cookies = $viewModel->getCookies();
 ?>
 <div class="nebula-cookie-consent" data-nebula-cookie-consent
      data-config="<?= $escaper->escapeHtmlAttr($viewModel->getConfigJson()) ?>">
@@ -51,11 +46,11 @@ $categories = [
                 <button type="button" class="nebula-cookie-consent__close" data-nebula-consent-close
                         aria-label="<?= $escaper->escapeHtmlAttr(__('Close')) ?>">&times;</button>
             </header>
-            <p><?= $escaper->escapeHtml(__('To use these Services, we need your consent. By clicking on “Accept all”, you declare your consent to the use of all Services. You can also declare your consent by individually clicking on the sliders for each category of cookies and save.')) ?></p>
+            <p><?= $escaper->escapeHtml($viewModel->getDialogIntro()) ?></p>
             <?php if ($privacyUrl !== ''): ?>
                 <p><a class="nebula-cookie-consent__link" href="<?= $escaper->escapeUrl($privacyUrl) ?>"><?= $escaper->escapeHtml(__('Learn more')) ?></a></p>
             <?php endif ?>
-            <?php foreach ($categories as [$key, $label, $description]): ?>
+            <?php foreach ($categories as ['key' => $key, 'title' => $label, 'description' => $description]): ?>
                 <div class="nebula-cookie-consent__category">
                     <div class="nebula-cookie-consent__category-head">
                         <label for="nebula-consent-<?= $escaper->escapeHtmlAttr($key) ?>"><?= $escaper->escapeHtml($label) ?></label>
@@ -71,6 +66,30 @@ $categories = [
                         <?php endif ?>
                     </div>
                     <p><?= $escaper->escapeHtml($description) ?></p>
+                    <?php $rows = array_filter($cookies, static fn (array $c): bool => $c['category'] === $key) ?>
+                    <?php if ($rows): ?>
+                        <table class="nebula-cookie-consent__cookies">
+                            <caption class="nebula-cookie-consent__sr"><?= $escaper->escapeHtml(__('Cookies in this category')) ?></caption>
+                            <thead>
+                                <tr>
+                                    <th scope="col"><?= $escaper->escapeHtml(__('Name')) ?></th>
+                                    <th scope="col"><?= $escaper->escapeHtml(__('Provider')) ?></th>
+                                    <th scope="col"><?= $escaper->escapeHtml(__('Purpose')) ?></th>
+                                    <th scope="col"><?= $escaper->escapeHtml(__('Duration')) ?></th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <?php foreach ($rows as $row): ?>
+                                    <tr>
+                                        <td><?= $escaper->escapeHtml($row['name']) ?></td>
+                                        <td><?= $escaper->escapeHtml($row['provider']) ?></td>
+                                        <td><?= $escaper->escapeHtml($row['purpose']) ?></td>
+                                        <td><?= $escaper->escapeHtml($row['duration']) ?></td>
+                                    </tr>
+                                <?php endforeach ?>
+                            </tbody>
+                        </table>
+                    <?php endif ?>
                 </div>
             <?php endforeach ?>
             <div class="nebula-cookie-consent__actions">
