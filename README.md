@@ -4,9 +4,8 @@
 Cookie consent for the Nebula NFT storefront. Off by default: installing it changes nothing until a
 merchant enables it. This package is a tool for collecting consent; it is not legal advice.
 
-This is the package skeleton (Siteation/nebula-frontend#947): configuration, a view model and a probe
-block. The banner, categories, consent log and script gating follow in later issues of
-Siteation/nebula-frontend#946.
+It holds the consent record, a banner with preferences, Consent Mode v2 for Google and Microsoft tags, and
+script gating. The consent log follows in a later issue of Siteation/nebula-frontend#946.
 
 ## Install
 
@@ -134,3 +133,5 @@ the visitor allows that category.
 This module is a tool, not legal advice. Whether and how a shop must ask for consent depends on
 the shop, its markets and the services it loads. Have your own legal adviser review the wording,
 the categories and your cookie policy before you go live.
+
+See `docs/guide.md` for settings, Consent Mode and the CSP hosts.
