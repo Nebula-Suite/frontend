@@ -12,6 +12,7 @@ Versions move in **lockstep** across every package in the NFT stack. See
 
 ### Added
 
+- A `mode` object in the `data-tags` island (`advanced`, `urlPassthrough`, `denied`) that the Pro edition fills: advanced Consent Mode (tags load denied before consent), `url_passthrough`, and `ad_user_data` / `ad_personalization` held at denied. Free never sets it, so basic mode is unchanged. Part of Siteation/nebula-pro#571.
 - Texts and cookie list per store view (`Siteation/nebula-pro#568`): `Config::getText()` reads `nebula_cookie_consent/texts/*` (`notice`, `dialog_intro`, `<category>_title`, `<category>_description`) and `Config::getCookieList()` reads the JSON in `nebula_cookie_consent/cookies/list`. The view model exposes them and falls back to the translated defaults. The dialog lists declared cookies per category.
 - Banner, preferences dialog and re-open button (F3): Accept all, Reject all and Customize at equal
   prominence, a native `<dialog>` with `role=switch` toggles, plain token CSS in `module.css`,

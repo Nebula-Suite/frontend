@@ -53,6 +53,8 @@ then `update` for a stored choice, then, only if allowed, the tags. A save sends
 reused. Under Stores > Configuration > Nebula > Cookie Consent > Consent Mode, "Denied-by-default Regions"
 limits the default to ISO codes (empty means everywhere).
 
+The Pro edition switches advanced mode, `url_passthrough` and the two ad signals through an optional `mode` object in `data-tags`; nothing in this package sets it.
+
 Magento_GoogleGtag prints its tags for everyone on a cached page, so while this module is enabled its
 Analytics and Ads output is switched off (`Plugin/GoogleGtag`) and `ViewModel\Tags` hands the same
 settings to the script as `data-tags`. Because the NFT layout strip removes core's Gtag blocks, the order of a success

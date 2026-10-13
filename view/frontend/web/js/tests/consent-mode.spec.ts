@@ -2,6 +2,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import {
     GTAG_SRC,
     WAIT_FOR_UPDATE,
+    NO_MODE,
     defaultPayload,
     readTags,
     startConsentMode,
@@ -10,7 +11,7 @@ import {
 import { DENIED, GRANTED, signals, type Choices } from '../src/state';
 import { init } from '../src/index';
 
-const tags = (over: Partial<TagsConfig> = {}): TagsConfig => ({ regions: [], ga: null, ads: null, ...over });
+const tags = (over: Partial<TagsConfig> = {}): TagsConfig => ({ regions: [], ga: null, ads: null, mode: NO_MODE, ...over });
 
 /** Each gtag() call as its array of arguments, in order. */
 function calls(): unknown[][] {
@@ -212,6 +213,7 @@ describe('readTags', () => {
             regions: ['DE'],
             ga: { id: 'G-1', orders: null },
             ads: { id: 'AW-1', label: 'x', conversion: true },
+            mode: NO_MODE,
         });
     });
 
@@ -267,5 +269,122 @@ describe('through init()', () => {
         island();
         init()!.acceptAll();
         expect(Object.keys(JSON.parse(localStorage.getItem('consent-mode')!))).toHaveLength(7);
+    });
+});
+
+describe('mode (Pro switches)', () => {
+    beforeEach(() => vi.useFakeTimers({ toFake: ['Date'] }));
+    afterEach(() => vi.useRealTimers());
+
+    const ga = { id: 'G-ABC', orders: null };
+    const modeOf = (over: Partial<NonNullable<TagsConfig['mode']>>): TagsConfig['mode'] => ({
+        advanced: false,
+        urlPassthrough: false,
+        denied: [],
+        ...over,
+    });
+
+    /** Run a whole visit and return the queue, so two runs can be compared byte for byte. */
+    function visit(config: TagsConfig): string {
+        reset();
+        vi.setSystemTime(new Date('2026-01-01T00:00:00Z'));
+        const api = start(config, null);
+        api.apply(GRANTED, signals(GRANTED));
+        api.dispose();
+        return JSON.stringify(calls()) + document.head.innerHTML;
+    }
+
+    it('is inert without a mode: the queue is byte-identical to an empty mode', () => {
+        const without = visit(tags({ ga }));
+        const empty = visit(tags({ ga, mode: modeOf({}) }));
+        expect(empty).toBe(without);
+    });
+
+    it('reads a missing, malformed or partial mode as everything off', () => {
+        const off = { advanced: false, urlPassthrough: false, denied: [] };
+        const read = (mode: unknown): unknown => {
+            document.body.innerHTML = `<div class="nebula-cookie-consent" data-tags='${JSON.stringify({ mode })}'></div>`;
+            return readTags().mode;
+        };
+        expect(read(undefined)).toEqual(off);
+        expect(read('yes')).toEqual(off);
+        expect(read([])).toEqual(off);
+        expect(read({ advanced: 'true', denied: ['ad_storage', 'analytics_storage'] })).toEqual(off);
+        expect(read({ advanced: true, urlPassthrough: true, denied: ['ad_user_data', 'junk'] })).toEqual({
+            advanced: true,
+            urlPassthrough: true,
+            denied: ['ad_user_data'],
+        });
+    });
+
+    it('url_passthrough is set right after the redaction and only when asked', () => {
+        start(tags({ mode: modeOf({ urlPassthrough: true }) }), null);
+        expect(calls().map((c) => c.slice(0, 2).join(' '))).toEqual([
+            'consent default',
+            'set ads_data_redaction',
+            'set url_passthrough',
+        ]);
+        reset();
+        start(tags({ mode: modeOf({}) }), null);
+        expect(calls().some((c) => c[1] === 'url_passthrough')).toBe(false);
+    });
+
+    describe('signal map, basic mode', () => {
+        it('loads nothing before consent and pins a denied signal on update', () => {
+            const api = start(tags({ ga, mode: modeOf({ denied: ['ad_personalization'] }) }), null);
+            expect(document.head.querySelector('script')).toBeNull();
+            api.apply(GRANTED, signals(GRANTED));
+            const update = calls().find((c) => c[1] === 'update')?.[2] as Record<string, string>;
+            expect(update).toEqual({ ...signals(GRANTED), ad_personalization: 'denied' });
+            expect(update.ad_user_data).toBe('granted');
+        });
+
+        it('pinning never grants: a denied choice stays denied', () => {
+            const api = start(tags({ mode: modeOf({ denied: ['ad_user_data'] }) }), null);
+            api.apply(DENIED, signals(DENIED));
+            expect(calls().find((c) => c[1] === 'update')?.[2]).toEqual(signals(DENIED));
+        });
+    });
+
+    describe('signal map, advanced mode', () => {
+        it('loads the tag at once, after the denied default, with every signal denied', () => {
+            start(tags({ ga, mode: modeOf({ advanced: true }) }), null);
+            const names = calls().map((c) => c.slice(0, 2).join(' '));
+            expect(names.indexOf('consent default')).toBe(0);
+            expect(document.head.querySelector('script')?.getAttribute('src')).toBe(GTAG_SRC + 'G-ABC');
+            expect(calls().find((c) => c[0] === 'config')?.[1]).toBe('G-ABC');
+            expect(calls().some((c) => c[1] === 'update')).toBe(false);
+            expect((calls()[0][2] as Record<string, string>).analytics_storage).toBe('denied');
+        });
+
+        it('loads the Ads tag before consent too, and the later grant adds no second script', () => {
+            const api = start(
+                tags({ ga, ads: { id: 'AW-1', label: '', conversion: false }, mode: modeOf({ advanced: true }) }),
+                null,
+            );
+            api.apply(GRANTED, signals(GRANTED));
+            expect(document.head.querySelectorAll('script')).toHaveLength(1);
+            expect(calls().filter((c) => c[0] === 'config' && c[1] === 'G-ABC')).toHaveLength(1);
+            expect(calls().filter((c) => c[0] === 'config' && c[1] === 'AW-1')).toHaveLength(1);
+        });
+
+        it('a refusal keeps the tag loaded and updates to denied', () => {
+            const api = start(tags({ ga, mode: modeOf({ advanced: true }) }), null);
+            api.apply(DENIED, signals(DENIED));
+            expect(document.head.querySelectorAll('script')).toHaveLength(1);
+            expect(calls().find((c) => c[1] === 'update')?.[2]).toEqual(signals(DENIED));
+        });
+
+        it('does nothing extra for a page with no Google tag', () => {
+            start(tags({ mode: modeOf({ advanced: true }) }), null);
+            expect(document.head.querySelector('script')).toBeNull();
+        });
+
+        it('with a stored choice, update comes before the tag loads', () => {
+            start(tags({ ga, mode: modeOf({ advanced: true, denied: ['ad_user_data'] }) }), { ...GRANTED });
+            const names = calls().map((c) => c[0] + ' ' + c[1]);
+            expect(names.indexOf('consent update')).toBeLessThan(names.indexOf('config G-ABC'));
+            expect((calls().find((c) => c[1] === 'update')?.[2] as Record<string, string>).ad_user_data).toBe('denied');
+        });
     });
 });
