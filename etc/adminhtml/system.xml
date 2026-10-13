@@ -34,6 +34,14 @@
                     <comment><![CDATA[How long a stored choice is honoured before the banner asks again.]]></comment>
                 </field>
             </group>
+            <group id="consent_mode" translate="label comment" type="text" sortOrder="20" showInDefault="1" showInWebsite="1" showInStore="1">
+                <label>Consent Mode</label>
+                <comment><![CDATA[Google Consent Mode v2 (basic): Google tags from Stores &gt; Configuration &gt; Sales &gt; Google API &gt; Google Tag Manager load only after the visitor allows them, and Microsoft UET and your GTM container are told the choice.]]></comment>
+                <field id="regions" translate="label comment" type="text" sortOrder="10" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Denied-by-default Regions</label>
+                    <comment><![CDATA[Comma separated ISO 3166 codes, for example <code>DE, NL, US-CA</code>. Leave empty to deny by default everywhere.]]></comment>
+                </field>
+            </group>
         </section>
     </system>
 </config>

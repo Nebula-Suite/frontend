@@ -12,6 +12,7 @@
                    template="Nebula_CookieConsent::consent.phtml">
                 <arguments>
                     <argument name="view_model" xsi:type="object">Nebula\CookieConsent\ViewModel\Consent</argument>
+                    <argument name="tags_view_model" xsi:type="object">Nebula\CookieConsent\ViewModel\Tags</argument>
                 </arguments>
             </block>
         </referenceContainer>

@@ -17,6 +17,7 @@ class Config
     public const XML_PATH_PRIVACY_URL = 'nebula_cookie_consent/general/privacy_url';
     public const XML_PATH_POLICY_VERSION = 'nebula_cookie_consent/general/policy_version';
     public const XML_PATH_LIFETIME = 'nebula_cookie_consent/general/lifetime';
+    public const XML_PATH_REGIONS = 'nebula_cookie_consent/consent_mode/regions';
     /** Magento's own `user_allowed_save_cookie` lifetime, the value Magento\Cookie\Helper\Cookie reads. */
     public const XML_PATH_CORE_COOKIE_LIFETIME = 'web/cookie/cookie_restriction_lifetime';
     private const CORE_COOKIE_LIFETIME_DEFAULT = 31536000;
@@ -121,5 +122,24 @@ class Config
         }
 
         return $list;
+    }
+
+    /**
+     * ISO 3166 country or subdivision codes (`DE`, `US-CA`) the denied Consent Mode default is
+     * limited to. Empty means everywhere. Anything that is not a code is dropped.
+     *
+     * @return string[]
+     */
+    public function getRegions(?int $storeId = null): array
+    {
+        $raw = (string) $this->scopeConfig->getValue(self::XML_PATH_REGIONS, ScopeInterface::SCOPE_STORE, $storeId);
+        $codes = [];
+        foreach (preg_split('/[\s,;]+/', strtoupper($raw), -1, PREG_SPLIT_NO_EMPTY) ?: [] as $code) {
+            if (preg_match('/^[A-Z]{2}(-[A-Z0-9]{1,3})?$/', $code) === 1) {
+                $codes[$code] = $code;
+            }
+        }
+
+        return array_values($codes);
     }
 }

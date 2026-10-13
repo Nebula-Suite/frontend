@@ -13,6 +13,7 @@
  *
  * `<html data-nebula-consent>` carries `required` or `given`, for CSS and for tests.
  */
+import { readTags, startConsentMode } from './consent-mode';
 import {
     DENIED,
     GRANTED,
@@ -106,6 +107,8 @@ export function init(): NebulaConsentApi | null {
 
     const record = readRecord();
     const current = isCurrent(record, config);
+    // Google's denied defaults go first; a stored choice is applied before any tag is requested.
+    startConsentMode(readTags(), current ? record.c : null);
     // The cookie is the truth: a cleared localStorage comes back, a stale mirror goes.
     syncMirror(current ? record.c : null);
     mark(!current);

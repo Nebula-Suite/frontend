@@ -5,11 +5,14 @@ declare(strict_types=1);
 use Magento\Framework\Escaper;
 use Magento\Framework\View\Element\Template;
 use Nebula\CookieConsent\ViewModel\Consent;
+use Nebula\CookieConsent\ViewModel\Tags;
 
 /** @var Template $block */
 /** @var Escaper $escaper */
 /** @var Consent $viewModel */
+/** @var Tags $tags */
 $viewModel = $block->getData('view_model');
+$tags = $block->getData('tags_view_model');
 $privacyUrl = $viewModel->getConfig()['privacyUrl'];
 
 /*
@@ -21,7 +24,8 @@ $categories = $viewModel->getCategories();
 $cookies = $viewModel->getCookies();
 ?>
 <div class="nebula-cookie-consent" data-nebula-cookie-consent
-     data-config="<?= $escaper->escapeHtmlAttr($viewModel->getConfigJson()) ?>">
+     data-config="<?= $escaper->escapeHtmlAttr($viewModel->getConfigJson()) ?>"
+     data-tags="<?= $escaper->escapeHtmlAttr($tags->getTagsJson()) ?>">
     <section class="nebula-cookie-consent__banner" data-nebula-consent-banner hidden
              aria-label="<?= $escaper->escapeHtmlAttr(__('Cookie consent')) ?>">
         <p class="nebula-cookie-consent__text"><?= /* @noEscape */ $viewModel->getNoticeHtml() ?></p>

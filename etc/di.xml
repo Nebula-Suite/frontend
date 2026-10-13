@@ -17,4 +17,18 @@
             </argument>
         </arguments>
     </type>
+
+    <!--
+        Magento_GoogleGtag prints its tags on every page, for everyone. While this module is enabled
+        the consent script loads them after consent instead (ViewModel\Tags hands it the settings).
+        Plugins on a type from an absent module are never instantiated.
+    -->
+    <type name="Magento\GoogleGtag\Block\Ga">
+        <plugin name="nebula_cookie_consent_gate_gtag_analytics"
+                type="Nebula\CookieConsent\Plugin\GoogleGtag\SuppressAnalytics"/>
+    </type>
+    <type name="Magento\GoogleGtag\ViewModel\Adwords">
+        <plugin name="nebula_cookie_consent_gate_gtag_adwords"
+                type="Nebula\CookieConsent\Plugin\GoogleGtag\SuppressAdwords"/>
+    </type>
 </config>

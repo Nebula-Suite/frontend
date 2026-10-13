@@ -26,3 +26,11 @@ Versions move in **lockstep** across every package in the NFT stack. See
   `user_allowed_save_cookie` merged per website id, and a re-prompt when the policy version
   changes or the lifetime runs out. Corrupt or old storage falls back to denied.
   Siteation/nebula-frontend#948.
+- Consent Mode v2 (basic): `gtag('consent','default')` with all seven signals denied, `wait_for_update`
+  500 and `ads_data_redaction` goes first, a stored choice is applied with `update` before any tag, and
+  every save sends `update` (`ad_user_data` and `ad_personalization` follow Marketing), the Microsoft
+  UET `window.uetq` consent default and update, and a `consent_update` dataLayer event for GTM.
+  New optional setting "Denied-by-default Regions". Magento_GoogleGtag's Analytics and Ads tags are
+  silenced server-side while the module is enabled and loaded by the script after consent instead
+  (Analytics on Statistics, Ads on Marketing), purchase and conversion events included. The advanced
+  switch and `url_passthrough` stay in Pro. Siteation/nebula-frontend#950.

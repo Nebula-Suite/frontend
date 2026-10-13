@@ -43,6 +43,24 @@ The script exposes `window.nebulaConsent` (`choices()`, `signals()`, `needsPromp
 answer, `nebula-consent-change` (`detail: { choices, signals }`) and the theme's `nft-consent-granted` on
 every save. `<html data-nebula-consent>` reads `required` or `given`.
 
+### Consent Mode and Google tags
+
+Basic Consent Mode v2, in the free edition (the advanced switch and `url_passthrough` are Pro). Order on
+every page: the `default` call (all seven signals denied, `wait_for_update` 500, `ads_data_redaction`),
+then `update` for a stored choice, then, only if allowed, the tags. A save sends `update`, pushes
+`{ event: 'consent_update', nebula_consent: choices }` to `dataLayer` and the Microsoft UET queue
+(`window.uetq`) gets the matching `ad_storage`. A `gtag` and `dataLayer` the page already defines are
+reused. Under Stores > Configuration > Nebula > Cookie Consent > Consent Mode, "Denied-by-default Regions"
+limits the default to ISO codes (empty means everywhere).
+
+Magento_GoogleGtag prints its tags for everyone on a cached page, so while this module is enabled its
+Analytics and Ads output is switched off (`Plugin/GoogleGtag`) and `ViewModel\Tags` hands the same
+settings to the script as `data-tags`. Because the NFT layout strip removes core's Gtag blocks, the order of a success
+page is captured from the same success events (`Observer\CaptureSuccessOrders`, `Model\SuccessOrders`). The script loads gtag.js when Statistics (Analytics) or Marketing
+(Ads) is allowed, configures each tag once, and sends the `purchase` and Ads `conversion` events of the
+order success page. UET itself is not loaded here: put your UET tag in GTM and let it read the consent
+state. Tags a merchant adds by hand to the theme are not gated by this module.
+
 Build and test: `npm ci && npm test && npm run build` in `view/frontend/web/js`.
 
 ### Banner and preferences
