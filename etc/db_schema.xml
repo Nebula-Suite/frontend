@@ -1,0 +1,39 @@
+<?xml version="1.0"?>
+<!--
+    The consent log (Siteation/nebula-frontend#953). One row per saved choice.
+
+    It holds the random consent id from the visitor's `nebula_consent` cookie and nothing else
+    that points at a person: no IP address, no user agent, no customer id (owner decision 5).
+    Test\Unit\ConsentLogSchemaTest fails the build if such a column appears.
+-->
+<schema xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:framework:Setup/Declaration/Schema/etc/schema.xsd">
+    <table name="nebula_consent_log" resource="default" engine="innodb" comment="Nebula Cookie Consent log">
+        <column xsi:type="int" name="log_id" unsigned="true" nullable="false" identity="true" comment="Log ID"/>
+        <column xsi:type="varchar" name="consent_id" nullable="false" length="64"
+                comment="Random id from the visitor's consent cookie"/>
+        <column xsi:type="varchar" name="categories" nullable="false" length="255"
+                comment="Granted categories, comma separated; necessary is always first"/>
+        <column xsi:type="smallint" name="schema_version" unsigned="true" nullable="false"
+                comment="Version of the cookie record's shape"/>
+        <column xsi:type="int" name="policy_version" unsigned="true" nullable="false"
+                comment="Policy version the visitor answered"/>
+        <column xsi:type="smallint" name="store_id" unsigned="true" nullable="true" comment="Store view"/>
+        <column xsi:type="timestamp" name="created_at" on_update="false" nullable="false"
+                default="CURRENT_TIMESTAMP" comment="When the choice was saved (server time)"/>
+        <constraint xsi:type="primary" referenceId="PRIMARY">
+            <column name="log_id"/>
+        </constraint>
+        <!-- A deleted store view keeps its rows: they are the evidence. -->
+        <constraint xsi:type="foreign" referenceId="NEBULA_CONSENT_LOG_STORE_ID_STORE_STORE_ID"
+                    table="nebula_consent_log" column="store_id" referenceTable="store"
+                    referenceColumn="store_id" onDelete="SET NULL"/>
+        <index referenceId="NEBULA_CONSENT_LOG_CONSENT_ID" indexType="btree">
+            <column name="consent_id"/>
+        </index>
+        <!-- The retention cron deletes by age. -->
+        <index referenceId="NEBULA_CONSENT_LOG_CREATED_AT" indexType="btree">
+            <column name="created_at"/>
+        </index>
+    </table>
+</schema>

@@ -1,0 +1,21 @@
+{
+    "nebula_consent_log": {
+        "column": {
+            "log_id": true,
+            "consent_id": true,
+            "categories": true,
+            "schema_version": true,
+            "policy_version": true,
+            "store_id": true,
+            "created_at": true
+        },
+        "index": {
+            "NEBULA_CONSENT_LOG_CONSENT_ID": true,
+            "NEBULA_CONSENT_LOG_CREATED_AT": true
+        },
+        "constraint": {
+            "PRIMARY": true,
+            "NEBULA_CONSENT_LOG_STORE_ID_STORE_STORE_ID": true
+        }
+    }
+}

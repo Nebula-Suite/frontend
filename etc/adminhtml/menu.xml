@@ -1,0 +1,13 @@
+<?xml version="1.0"?>
+<!--
+    Customers > Consent Log. The screen is a Nebula grid, so the entry only shows where
+    Nebula_Grid runs; without it the controller answers 404 as well.
+-->
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Backend:etc/menu.xsd">
+    <menu>
+        <add id="Nebula_CookieConsent::log" title="Consent Log" translate="title" module="Nebula_CookieConsent"
+             sortOrder="80" parent="Magento_Customer::customer" action="nebula_consent/log/index"
+             resource="Nebula_CookieConsent::log" dependsOnModule="Nebula_Grid"/>
+    </menu>
+</config>

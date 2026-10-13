@@ -24,10 +24,16 @@
     "require": {
         "php": "~8.3.0 || ~8.4.0 || ~8.5.0",
         "magento/framework": "~103.0.9",
+        "magento/module-backend": "*",
         "magento/module-config": "*",
         "magento/module-cookie": "*",
+        "magento/module-cron": "*",
+        "magento/module-customer": "*",
         "magento/module-store": "*",
         "nebula/magento2-nft-core": "^1.0"
+    },
+    "suggest": {
+        "nebula/admin": "Draws the consent log grid (Customers > Consent Log). Without it the log is still written and purged."
     },
     "autoload": {
         "files": [

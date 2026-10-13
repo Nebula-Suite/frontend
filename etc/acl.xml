@@ -7,6 +7,9 @@
         <resources>
             <!-- Full canonical path, so the node merges with the titled Magento_Config::config. -->
             <resource id="Magento_Backend::admin">
+                <resource id="Magento_Customer::customer">
+                    <resource id="Nebula_CookieConsent::log" title="Nebula Cookie Consent Log" translate="title" sortOrder="80"/>
+                </resource>
                 <resource id="Magento_Backend::stores">
                     <resource id="Magento_Backend::stores_settings">
                         <resource id="Magento_Config::config">

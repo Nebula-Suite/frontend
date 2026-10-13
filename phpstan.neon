@@ -13,6 +13,8 @@ parameters:
         - Observer
         - Plugin
         - ViewModel
+        - Controller
+        - Cron
     bootstrapFiles:
         - dev/phpstan-bootstrap.php
         - %rootDir%/../../bitexpert/phpstan-magento/autoload.php

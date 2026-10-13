@@ -18,6 +18,10 @@ Versions move in **lockstep** across every package in the NFT stack. See
   prominence, a native `<dialog>` with `role=switch` toggles, plain token CSS in `module.css`,
   strings in seven locales (de, en, es, fr, it, nl, pl). The markup is static per store view,
   so full page cache is safe. Siteation/nebula-frontend#949.
+- Consent log: table `nebula_consent_log` (random consent id, granted categories, schema and
+  policy version, store view, time; no IP or other visitor identifier), a same-origin JSON record
+  endpoint with a rate limit, a daily retention cron with configurable days, and a read-only
+  Nebula grid under Customers > Consent Log with its own ACL resource. Siteation/nebula-frontend#953.
 - Package skeleton for `nebula/magento2-cookie-consent` (off by default): system config
   (enable, privacy URL, policy version, lifetime), a view model feeding a data island, and a
   probe block that survives the layout strip. Siteation/nebula-frontend#947.

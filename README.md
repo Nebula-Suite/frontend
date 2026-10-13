@@ -61,6 +61,22 @@ page is captured from the same success events (`Observer\CaptureSuccessOrders`, 
 (Ads) is allowed, configures each tag once, and sends the `purchase` and Ads `conversion` events of the
 order success page. UET itself is not loaded here: put your UET tag in GTM and let it read the consent
 state. Tags a merchant adds by hand to the theme are not gated by this module.
+### Consent log
+
+Every save is posted to `POST nebula_consent/log/record` and written as one row of `nebula_consent_log`:
+the consent id, the granted categories (`necessary` first), the schema and policy version, the store view
+and the server's time. **No IP address, user agent or customer id is stored**; a unit test fails the build
+if such a column appears.
+
+| Concern | How |
+| --- | --- |
+| CSRF | Pages are full page cached, so there is no form key. The endpoint requires `Content-Type: application/json` (a cross-site page cannot send it without a CORS preflight, which is never answered) and a same-origin `Origin` / `Sec-Fetch-Site` when the browser sends them |
+| Abuse | 10 posts a minute per client. The client key is an HMAC of the address with the install's crypt key, kept in the cache for one minute and never in the log |
+| Malformed body | Exactly `id`, `v`, `pv` and the three boolean categories, at most 1 KB; anything else is a 400 and writes nothing |
+| Retention | A daily cron (`nebula_cookie_consent_purge_log`) deletes rows older than **Consent Log > Keep Log Rows** (default 365 days) |
+| Admin | **Customers > Consent Log**, a read-only Nebula grid behind the ACL resource `Nebula_CookieConsent::log`. It needs `nebula/admin` (Nebula_Grid); without it the menu entry is hidden and the screen answers 404, while the log is still written and purged |
+
+Export and audit fields are Pro (`nebula/module-cookie-consent-pro`).
 
 Build and test: `npm ci && npm test && npm run build` in `view/frontend/web/js`.
 

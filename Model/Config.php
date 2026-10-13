@@ -18,6 +18,7 @@ class Config
     public const XML_PATH_POLICY_VERSION = 'nebula_cookie_consent/general/policy_version';
     public const XML_PATH_LIFETIME = 'nebula_cookie_consent/general/lifetime';
     public const XML_PATH_REGIONS = 'nebula_cookie_consent/consent_mode/regions';
+    public const XML_PATH_LOG_RETENTION = 'nebula_cookie_consent/log/retention_days';
     /** Magento's own `user_allowed_save_cookie` lifetime, the value Magento\Cookie\Helper\Cookie reads. */
     public const XML_PATH_CORE_COOKIE_LIFETIME = 'web/cookie/cookie_restriction_lifetime';
     private const CORE_COOKIE_LIFETIME_DEFAULT = 31536000;
@@ -62,6 +63,12 @@ class Config
             ScopeInterface::SCOPE_STORE,
             $storeId
         ));
+    }
+
+    /** Days the consent log keeps a row. Global: one cron cleans every store's rows. */
+    public function getLogRetentionDays(): int
+    {
+        return max(1, (int) $this->scopeConfig->getValue(self::XML_PATH_LOG_RETENTION));
     }
 
     /** Seconds Magento keeps its `user_allowed_save_cookie`; the consent script writes it too. */

@@ -42,6 +42,14 @@
                     <comment><![CDATA[Comma separated ISO 3166 codes, for example <code>DE, NL, US-CA</code>. Leave empty to deny by default everywhere.]]></comment>
                 </field>
             </group>
+            <group id="log" translate="label" type="text" sortOrder="30" showInDefault="1">
+                <label>Consent Log</label>
+                <field id="retention_days" translate="label comment" type="text" sortOrder="10" showInDefault="1">
+                    <label>Keep Log Rows (days)</label>
+                    <validate>validate-digits validate-greater-than-zero</validate>
+                    <comment><![CDATA[A daily job deletes rows older than this. The log stores a random consent id per browser, never an IP address.]]></comment>
+                </field>
+            </group>
         </section>
     </system>
 </config>

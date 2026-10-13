@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Nebula\CookieConsent\ViewModel;
 
 use Magento\Framework\Escaper;
+use Magento\Framework\UrlInterface;
 use Magento\Framework\View\Element\Block\ArgumentInterface;
 use Magento\Store\Model\StoreManagerInterface;
 use Nebula\CookieConsent\Model\Config;
@@ -18,7 +19,8 @@ class Consent implements ArgumentInterface
     public function __construct(
         private readonly Config $config,
         private readonly StoreManagerInterface $storeManager,
-        private readonly Escaper $escaper
+        private readonly Escaper $escaper,
+        private readonly UrlInterface $urlBuilder
     ) {
     }
 
@@ -27,7 +29,7 @@ class Consent implements ArgumentInterface
      * `user_allowed_save_cookie` (merged per website id) the way Magento's own notice does.
      *
      * @return array{enabled: bool, privacyUrl: string, policyVersion: int, lifetimeDays: int,
-     *     websiteId: int, coreCookieLifetime: int}
+     *     websiteId: int, coreCookieLifetime: int, logUrl: string}
      */
     public function getConfig(): array
     {
@@ -38,6 +40,8 @@ class Consent implements ArgumentInterface
             'lifetimeDays' => $this->config->getLifetimeDays(),
             'websiteId' => (int) $this->storeManager->getStore()->getWebsiteId(),
             'coreCookieLifetime' => $this->config->getCoreCookieLifetime(),
+            // Where the script reports each saved choice for the consent log.
+            'logUrl' => $this->urlBuilder->getUrl('nebula_consent/log/record'),
         ];
     }
 

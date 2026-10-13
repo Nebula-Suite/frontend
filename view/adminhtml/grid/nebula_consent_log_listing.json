@@ -1,0 +1,64 @@
+{
+  "id": "nebula_consent_log_listing",
+  "acl": "Nebula_CookieConsent::log",
+  "dataSource": {
+    "provider": "grid.collection",
+    "config": {
+      "collection": "nebula_consent_log.collection"
+    }
+  },
+  "settings": {
+    "pageSize": 20,
+    "pageSizes": [20, 50, 100, 200],
+    "defaultSort": {
+      "field": "created_at",
+      "direction": "desc"
+    }
+  },
+  "columns": {
+    "log_id": {
+      "label": "ID",
+      "type": "text",
+      "sortable": true,
+      "filter": false,
+      "position": 10
+    },
+    "created_at": {
+      "label": "Saved At",
+      "type": "date",
+      "sortable": true,
+      "filter": "date",
+      "position": 20
+    },
+    "consent_id": {
+      "label": "Consent ID",
+      "type": "text",
+      "sortable": false,
+      "filter": "text",
+      "searchable": true,
+      "position": 30
+    },
+    "categories": {
+      "label": "Granted Categories",
+      "type": "text",
+      "sortable": true,
+      "filter": "text",
+      "position": 40
+    },
+    "policy_version": {
+      "label": "Policy Version",
+      "type": "text",
+      "sortable": true,
+      "filter": "range",
+      "position": 50
+    },
+    "store_id": {
+      "label": "Store View",
+      "type": "select",
+      "filter": "select",
+      "filterOptionsSource": "magento.store.system",
+      "sortable": false,
+      "position": 60
+    }
+  }
+}

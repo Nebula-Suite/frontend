@@ -6,6 +6,7 @@ namespace Nebula\CookieConsent\Test\Unit;
 
 use Magento\Framework\App\Config\ScopeConfigInterface;
 use Magento\Framework\Escaper;
+use Magento\Framework\UrlInterface;
 use Magento\Store\Api\Data\StoreInterface;
 use Magento\Store\Model\StoreManagerInterface;
 use Nebula\CookieConsent\Model\Config;
@@ -36,7 +37,12 @@ class ConsentViewModelTest extends TestCase
         $escaper->method('escapeHtml')->willReturnArgument(0);
         $escaper->method('escapeUrl')->willReturnArgument(0);
 
-        return new Consent(new Config($scopeConfig), $storeManager, $escaper);
+        $urlBuilder = $this->createStub(UrlInterface::class);
+        $urlBuilder->method('getUrl')->willReturnCallback(
+            static fn (string $route) => 'https://shop.test/' . $route . '/'
+        );
+
+        return new Consent(new Config($scopeConfig), $storeManager, $escaper, $urlBuilder);
     }
 
     public function testReadsStoredSettings(): void
@@ -56,6 +62,7 @@ class ConsentViewModelTest extends TestCase
                 'lifetimeDays' => 90,
                 'websiteId' => 2,
                 'coreCookieLifetime' => 3600,
+                'logUrl' => 'https://shop.test/nebula_consent/log/record/',
             ],
             $vm->getConfig()
         );
