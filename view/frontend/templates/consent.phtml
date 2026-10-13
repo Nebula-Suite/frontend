@@ -51,18 +51,18 @@ $cookies = $viewModel->getCookies();
                         aria-label="<?= $escaper->escapeHtmlAttr(__('Close')) ?>">&times;</button>
             </header>
             <p><?= $escaper->escapeHtml($viewModel->getDialogIntro()) ?></p>
-            <?php if ($privacyUrl !== ''): ?>
+            <?php if ($privacyUrl !== '') : ?>
                 <p><a class="nebula-cookie-consent__link" href="<?= $escaper->escapeUrl($privacyUrl) ?>"><?= $escaper->escapeHtml(__('Learn more')) ?></a></p>
             <?php endif ?>
-            <?php foreach ($categories as ['key' => $key, 'title' => $label, 'description' => $description]): ?>
+            <?php foreach ($categories as ['key' => $key, 'title' => $label, 'description' => $description]) : ?>
                 <div class="nebula-cookie-consent__category">
                     <div class="nebula-cookie-consent__category-head">
                         <label for="nebula-consent-<?= $escaper->escapeHtmlAttr($key) ?>"><?= $escaper->escapeHtml($label) ?></label>
-                        <?php if ($key === 'necessary'): ?>
+                        <?php if ($key === 'necessary') : ?>
                             <span class="nebula-cookie-consent__fixed"><?= $escaper->escapeHtml(__('Always on')) ?></span>
                             <input type="checkbox" role="switch" class="nebula-cookie-consent__switch"
                                    id="nebula-consent-necessary" checked disabled>
-                        <?php else: ?>
+                        <?php else : ?>
                             <input type="checkbox" role="switch" class="nebula-cookie-consent__switch"
                                    id="nebula-consent-<?= $escaper->escapeHtmlAttr($key) ?>"
                                    name="<?= $escaper->escapeHtmlAttr($key) ?>"
@@ -71,7 +71,7 @@ $cookies = $viewModel->getCookies();
                     </div>
                     <p><?= $escaper->escapeHtml($description) ?></p>
                     <?php $rows = array_filter($cookies, static fn (array $c): bool => $c['category'] === $key) ?>
-                    <?php if ($rows): ?>
+                    <?php if ($rows) : ?>
                         <table class="nebula-cookie-consent__cookies">
                             <caption class="nebula-cookie-consent__sr"><?= $escaper->escapeHtml(__('Cookies in this category')) ?></caption>
                             <thead>
@@ -83,7 +83,7 @@ $cookies = $viewModel->getCookies();
                                 </tr>
                             </thead>
                             <tbody>
-                                <?php foreach ($rows as $row): ?>
+                                <?php foreach ($rows as $row) : ?>
                                     <tr>
                                         <td><?= $escaper->escapeHtml($row['name']) ?></td>
                                         <td><?= $escaper->escapeHtml($row['provider']) ?></td>
