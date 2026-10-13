@@ -1,0 +1,25 @@
+<?php
+
+declare(strict_types=1);
+
+use Magento\Framework\View\Element\Template;
+use Magento\Framework\Escaper;
+use Nebula\CookieConsent\ViewModel\GatedScripts;
+
+/**
+ * Registered scripts, inert until their category is granted. `type="text/plain"` keeps the
+ * browser from fetching or running them; the consent script (src/gating.ts) swaps each one for a
+ * real script element once. Attributes travel as `data-attr-*` so nothing loads early.
+ */
+
+/** @var Template $block */
+/** @var Escaper $escaper */
+/** @var GatedScripts $viewModel */
+$viewModel = $block->getData('view_model');
+?>
+<?php foreach ($viewModel->getScripts() as $script): ?>
+<script type="text/plain" data-nebula-consent="<?= $escaper->escapeHtmlAttr($script['category']) ?>" data-src="<?= $escaper->escapeUrl($script['src']) ?>"<?= $script['module'] ? ' data-module' : '' ?>
+<?php foreach ($script['attributes'] as $name => $value): ?>
+ data-attr-<?= $escaper->escapeHtmlAttr($name) ?><?= $value === true ? '' : '="' . $escaper->escapeHtmlAttr($value) . '"' ?>
+<?php endforeach ?>></script>
+<?php endforeach ?>

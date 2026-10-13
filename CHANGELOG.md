@@ -34,3 +34,9 @@ Versions move in **lockstep** across every package in the NFT stack. See
   silenced server-side while the module is enabled and loaded by the script after consent instead
   (Analytics on Statistics, Ads on Marketing), purchase and conversion events included. The advanced
   switch and `url_passthrough` stay in Pro. Siteation/nebula-frontend#950.
+- Script gating registry (decision 6): any module registers a script by category, `src` (https URL
+  or `Vendor_Module::path`) and allowed attributes through `Model\GatedScripts` in its own
+  `di.xml`. Rendered as inert `<script type="text/plain">` before `</body>`, activated once by the
+  consent script when its category is granted, also on a later grant without a reload. Hosts go
+  in the registering module's `etc/csp_whitelist.xml`; inline bodies are refused.
+  Siteation/nebula-frontend#951.

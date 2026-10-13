@@ -12,6 +12,7 @@
                 <item name="Nebula_CookieConsent" xsi:type="array">
                     <item name="default.xml" xsi:type="array">
                         <item name="nebula.cookie.consent" xsi:type="boolean">true</item>
+                        <item name="nebula.cookie.consent.gated.scripts" xsi:type="boolean">true</item>
                     </item>
                 </item>
             </argument>

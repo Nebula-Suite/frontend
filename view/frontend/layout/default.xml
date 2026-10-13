@@ -16,5 +16,14 @@
                 </arguments>
             </block>
         </referenceContainer>
+        <!-- Gated scripts (Siteation/nebula-frontend#951): inert text/plain tags, see Model\GatedScripts. -->
+        <referenceContainer name="before.body.end">
+            <block name="nebula.cookie.consent.gated.scripts"
+                   template="Nebula_CookieConsent::gated-scripts.phtml">
+                <arguments>
+                    <argument name="view_model" xsi:type="object">Nebula\CookieConsent\ViewModel\GatedScripts</argument>
+                </arguments>
+            </block>
+        </referenceContainer>
     </body>
 </page>

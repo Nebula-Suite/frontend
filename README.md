@@ -82,6 +82,43 @@ another module (the Pro admin) can write them. Unset or empty values fall back t
 | `texts/<category>_title`, `texts/<category>_description` | For `necessary`, `preferences`, `statistics`, `marketing` |
 | `cookies/list` | JSON array of rows with `category`, `name`, `provider`, `purpose`, `duration`; shown per category in the dialog |
 
+### Script gating
+
+Any module can hold a script back until the visitor grants a category, with no change to this
+module. Register it in the module's own `etc/frontend/di.xml`:
+
+```xml
+<type name="Nebula\CookieConsent\Model\GatedScripts">
+    <arguments>
+        <argument name="scripts" xsi:type="array">
+            <item name="vendor_analytics" xsi:type="array">
+                <item name="category" xsi:type="string">statistics</item>
+                <item name="src" xsi:type="string">https://cdn.example.com/analytics.js</item>
+                <item name="sortOrder" xsi:type="number">10</item>
+                <item name="attributes" xsi:type="array">
+                    <item name="async" xsi:type="boolean">true</item>
+                </item>
+            </item>
+        </argument>
+    </arguments>
+</type>
+```
+
+* `category`: `preferences`, `statistics` or `marketing`. Necessary scripts need no gate.
+* `src`: an `https://` URL or a static asset id (`Vendor_Module::js/file.js`). Inline script
+  bodies are not supported, they would need `unsafe-inline`.
+* `attributes`: `async`, `defer`, `crossorigin`, `integrity`, `referrerpolicy`, `id`. `module`
+  (boolean, next to `src`) loads it as `type="module"`. `disabled` switches an entry off by name.
+* A host loaded by URL must be whitelisted under `script-src` in the registering module's
+  `etc/csp_whitelist.xml`.
+
+The entry is rendered as `<script type="text/plain" data-nebula-consent="statistics"
+data-src="...">`, which the browser neither fetches nor runs. The consent script swaps it for a
+real `<script src>` once the category is granted, on page load or on a later choice without a
+reload, and runs each one once. Withdrawing consent cannot unload a script that already ran; it
+takes effect on the next page. A theme or template can write the same markup by hand. Nothing
+is rendered while the module is off.
+
 ### Not legal advice
 
 This module is a tool, not legal advice. Whether and how a shop must ask for consent depends on
