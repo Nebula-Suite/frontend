@@ -108,7 +108,8 @@
 
 .nebula-cookie-consent__header h2 {
     margin: 0;
-    font-size: 1.25rem;
+    font-size: var(--font-size-5, 1.5rem);
+    font-weight: var(--font-weight-bold, 700);
 }
 
 .nebula-cookie-consent__close {
@@ -155,6 +156,8 @@
     width: 3rem;
     height: 1.75rem;
     margin: 0;
+    padding: 0;
+    border: 0;
     background: var(--color-muted, #4b5563);
     border-radius: 999px;
     cursor: pointer;
