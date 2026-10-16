@@ -79,12 +79,16 @@ export function initBanner(api: NebulaConsentApi, root: ParentNode = document): 
         target?.focus();
     });
 
-    // A click on the backdrop lands on the dialog element itself.
-    dialog.addEventListener('click', (event) => {
-        if (event.target === dialog) {
-            closeDialog();
-        }
-    });
+    // closedby="any" covers backdrop clicks natively; this is the fallback for browsers without it.
+    if (!('closedBy' in dialog)) {
+        dialog.addEventListener('click', (event) => {
+            if (event.target === dialog) {
+                closeDialog();
+            }
+        });
+    }
+    // command="close" on the close button needs Invoker Commands, which not every browser has.
+    const nativeClose = 'commandForElement' in HTMLButtonElement.prototype;
 
     wrapper.addEventListener('click', (event) => {
         const action = closest<HTMLElement>(event.target, '[data-nebula-consent-action]')?.dataset.nebulaConsentAction;
@@ -94,7 +98,7 @@ export function initBanner(api: NebulaConsentApi, root: ParentNode = document): 
             api.rejectAll();
         } else if (action === 'save') {
             api.save(readSwitches());
-        } else if (closest(event.target, '[data-nebula-consent-close]')) {
+        } else if (!nativeClose && closest(event.target, '[data-nebula-consent-close]')) {
             closeDialog();
         }
     });

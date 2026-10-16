@@ -138,7 +138,7 @@ describe('dialog', () => {
         expect(document.activeElement).toBe(el('footer'));
     });
 
-    it('closes from the close button and from a backdrop click', () => {
+    it('closes from the close button and from a backdrop click without native support', () => {
         teardown = initBanner(fakeApi(false));
         el('reopen').click();
         el('close').click();
@@ -146,6 +146,27 @@ describe('dialog', () => {
         el('reopen').click();
         dialog().click();
         expect(dialog().open).toBe(false);
+    });
+
+    it('leaves closing to the browser where closedby and command=close exist', () => {
+        const button = HTMLButtonElement.prototype as unknown as Record<string, unknown>;
+        const native = Object.getOwnPropertyDescriptor(button, 'commandForElement');
+        button.commandForElement = null;
+        Object.defineProperty(HTMLDialogElement.prototype, 'closedBy', { value: 'any', configurable: true });
+        try {
+            teardown = initBanner(fakeApi(false));
+            el('reopen').click();
+            el('close').click();
+            dialog().click();
+            expect(dialog().open).toBe(true);
+        } finally {
+            delete (HTMLDialogElement.prototype as unknown as Record<string, unknown>).closedBy;
+            if (native) {
+                Object.defineProperty(button, 'commandForElement', native);
+            } else {
+                delete button.commandForElement;
+            }
+        }
     });
 
     it('moves focus to the re-open button when the pressed banner button disappears', () => {
