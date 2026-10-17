@@ -10,6 +10,10 @@ Versions move in **lockstep** across every package in the NFT stack. See
 
 ## [Unreleased]
 
+### Changed
+
+- The config and tags payloads sit in two `<script type="application/json">` blocks (`data-nebula-consent-config`, `data-nebula-consent-tags`) inside the consent root instead of `data-config` / `data-tags` attributes. About a third smaller, readable in devtools, no CSP hash needed. Encoded with `JSON_HEX_TAG|JSON_HEX_AMP`. The script still reads the attributes for one release, for themes that override `consent.phtml`. Siteation/nebula-frontend#1082.
+
 ### Added
 
 - Consent log audit fields: `Api\Log\AuditFieldInterface`, registered in the `auditFields` argument of `Model\Log\Payload`, lets another module add a column and one optional body key. Fields that name personal data or overwrite a core column are refused, and undeclared keys still answer 400. The island's `logKeys` tells the script which keys to send, and `nebula-consent-change` now carries `source` (`accept_all`, `reject_all`, `custom`). Free registers none. Part of Siteation/nebula-pro#570.

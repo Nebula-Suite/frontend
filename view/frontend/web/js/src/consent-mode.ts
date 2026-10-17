@@ -11,8 +11,9 @@
  *
  * Magento_GoogleGtag's own output is switched off server-side while this module is enabled
  * (Plugin/*), so this file is the only thing that loads gtag.js. Its measurement id, Ads id and
- * order data arrive in the `data-tags` attribute of the config island.
+ * order data arrive in the tags JSON block.
  */
+import { islandText } from './island';
 import { DENIED, signals, type Choices, type Signals } from './state';
 
 /** Milliseconds a tag waits for an `update` after the `default` call. */
@@ -80,10 +81,9 @@ export function pinSignals(sig: Signals, mode: ModeConfig = NO_MODE): Signals {
 
 /** The tag settings from the island, or an empty set when missing or malformed. Never throws. */
 export function readTags(root: ParentNode = document): TagsConfig {
-    const el = root.querySelector<HTMLElement>('.nebula-cookie-consent[data-tags]');
     let raw: unknown;
     try {
-        raw = JSON.parse(el?.dataset.tags || '');
+        raw = JSON.parse(islandText('tags', root));
     } catch {
         return { ...EMPTY };
     }

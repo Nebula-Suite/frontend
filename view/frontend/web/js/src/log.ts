@@ -10,6 +10,7 @@
  * (Payload::getAuditKeys). The script sends only those, from the values it knows: `src` is the
  * save's source. Without a registered field the body is the four core keys, as the server expects.
  */
+import { islandRoot, islandText } from './island';
 import { readRecord, type ConsentRecord } from './state';
 
 export interface LogBody {
@@ -30,12 +31,12 @@ export type AuditValues = Record<string, string | number | boolean>;
 
 /** The endpoint and audit keys from the config island, or null while the module is off or the island is absent. */
 export function readLogConfig(root: ParentNode = document): LogConfig | null {
-    const el = root.querySelector<HTMLElement>('.nebula-cookie-consent[data-config]');
+    const el = islandRoot('config', root);
     if (!el) {
         return null;
     }
     try {
-        const raw: unknown = JSON.parse(el.dataset.config || '');
+        const raw: unknown = JSON.parse(islandText('config', root));
         if (raw && typeof raw === 'object') {
             const { enabled, logUrl, logKeys } = raw as Record<string, unknown>;
             if (enabled === true && typeof logUrl === 'string' && logUrl !== '') {

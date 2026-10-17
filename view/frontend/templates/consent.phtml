@@ -23,9 +23,10 @@ $privacyUrl = $viewModel->getConfig()['privacyUrl'];
 $categories = $viewModel->getCategories();
 $cookies = $viewModel->getCookies();
 ?>
-<div class="nebula-cookie-consent" data-nebula-cookie-consent
-     data-config="<?= $escaper->escapeHtmlAttr($viewModel->getConfigJson()) ?>"
-     data-tags="<?= $escaper->escapeHtmlAttr($tags->getTagsJson()) ?>">
+<?php /* Inert JSON blocks, not attributes: never executed, so no CSP hash or nonce. The view models encode with JSON_HEX_TAG|JSON_HEX_AMP, so no value can end the block. */ ?>
+<div class="nebula-cookie-consent" data-nebula-cookie-consent>
+    <script type="application/json" data-nebula-consent-config><?= /* @noEscape */ $viewModel->getConfigJson() ?></script>
+    <script type="application/json" data-nebula-consent-tags><?= /* @noEscape */ $tags->getTagsJson() ?></script>
     <section class="nebula-cookie-consent__banner" data-nebula-consent-banner hidden
              aria-label="<?= $escaper->escapeHtmlAttr(__('Cookie consent')) ?>">
         <p class="nebula-cookie-consent__text"><?= /* @noEscape */ $viewModel->getNoticeHtml() ?></p>

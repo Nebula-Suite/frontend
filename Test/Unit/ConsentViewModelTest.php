@@ -88,6 +88,17 @@ class ConsentViewModelTest extends TestCase
         self::assertSame($vm->getConfig(), json_decode($vm->getConfigJson(), true));
     }
 
+    public function testJsonCannotEndTheScriptBlockItSitsIn(): void
+    {
+        $vm = $this->viewModel([Config::XML_PATH_PRIVACY_URL => '/p?a=1&b=</script><b>']);
+        $json = $vm->getConfigJson();
+
+        self::assertStringNotContainsString('</', $json);
+        self::assertStringNotContainsString('<', $json);
+        self::assertStringNotContainsString('&', $json);
+        self::assertSame($vm->getConfig(), json_decode($json, true));
+    }
+
     public function testNoticeKeepsTheCookiePolicyLink(): void
     {
         $html = $this->viewModel([Config::XML_PATH_PRIVACY_URL => '/privacy'])->getNoticeHtml();

@@ -14,6 +14,7 @@
  *
  * `<html data-nebula-consent>` carries `required` or `given`, for CSS and for tests.
  */
+import { islandRoot, islandText } from './island';
 import { readTags, startConsentMode } from './consent-mode';
 import {
     DENIED,
@@ -50,13 +51,13 @@ declare global {
 
 /** The island's config, or null when the island is missing, malformed or switched off. */
 export function readConfig(root: ParentNode = document): ConsentConfig | null {
-    const el = root.querySelector<HTMLElement>('.nebula-cookie-consent[data-config]');
+    const el = islandRoot('config', root);
     if (!el) {
         return null;
     }
     let raw: unknown;
     try {
-        raw = JSON.parse(el.dataset.config || '');
+        raw = JSON.parse(islandText('config', root));
     } catch {
         return null;
     }

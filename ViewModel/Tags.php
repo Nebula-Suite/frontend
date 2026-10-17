@@ -50,7 +50,7 @@ class Tags implements ArgumentInterface
 
     public function getTagsJson(): string
     {
-        return (string) json_encode($this->getTags(), JSON_THROW_ON_ERROR | JSON_UNESCAPED_SLASHES);
+        return (string) json_encode($this->getTags(), JSON_THROW_ON_ERROR | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG | JSON_HEX_AMP);
     }
 
     /**
