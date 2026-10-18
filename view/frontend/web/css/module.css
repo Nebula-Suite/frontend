@@ -9,7 +9,7 @@
 }
 
 .nebula-cookie-consent [hidden] {
-    display: none !important;
+    display: none;
 }
 
 /* Banner: a bar along the bottom edge. The three buttons share one style on purpose. */
