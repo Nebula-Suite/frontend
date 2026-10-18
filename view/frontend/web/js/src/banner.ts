@@ -18,7 +18,7 @@ export function initBanner(api: NebulaConsentApi, root: ParentNode = document): 
     const wrapper = root.querySelector<HTMLElement>('[data-nebula-cookie-consent]');
     const banner = wrapper?.querySelector<HTMLElement>('[data-nebula-consent-banner]');
     const dialog = wrapper?.querySelector<HTMLDialogElement>('[data-nebula-consent-dialog]');
-    const reopen = wrapper?.querySelector<HTMLElement>('.nebula-cookie-consent__reopen');
+    const reopen = wrapper?.querySelector<HTMLElement>('[data-nebula-consent-reopen]');
     if (!wrapper || !banner || !dialog || !reopen) {
         return () => {};
     }

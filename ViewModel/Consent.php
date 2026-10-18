@@ -62,7 +62,7 @@ class Consent implements ArgumentInterface
     public function getNoticeHtml(): string
     {
         $url = $this->config->getPrivacyUrl();
-        $class = 'nebula-cookie-consent__link';
+        $class = 'nebula-cookie-consent-link';
         $custom = $this->config->getText('notice');
         if ($custom !== '') {
             $text = str_replace(['%1', '%2'], [$this->escaper->escapeUrl($url), $class], $custom);

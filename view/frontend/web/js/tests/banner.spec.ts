@@ -17,7 +17,7 @@ const MARKUP = `
     <input type="checkbox" role="switch" data-nebula-consent-category="marketing">
     <button id="save" data-nebula-consent-action="save">Save</button>
   </dialog>
-  <button class="nebula-cookie-consent__reopen" id="reopen" data-nebula-consent-open hidden>Reopen</button>
+  <button id="reopen" data-nebula-consent-open data-nebula-consent-reopen hidden>Reopen</button>
 </div>
 <a id="footer" href="#" data-nebula-consent-open>Footer</a>`;
 

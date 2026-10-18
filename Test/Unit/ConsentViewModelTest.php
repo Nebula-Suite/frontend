@@ -104,7 +104,7 @@ class ConsentViewModelTest extends TestCase
         $html = $this->viewModel([Config::XML_PATH_PRIVACY_URL => '/privacy'])->getNoticeHtml();
 
         self::assertStringContainsString('<a href="/privacy"', $html);
-        self::assertStringContainsString('nebula-cookie-consent__link', $html);
+        self::assertStringContainsString('nebula-cookie-consent-link', $html);
     }
 
     public function testNoticeDropsTheAnchorWithoutAPrivacyUrl(): void
@@ -123,7 +123,7 @@ class ConsentViewModelTest extends TestCase
         ]);
 
         self::assertSame(
-            'Hi. <a href="/privacy" class="nebula-cookie-consent__link">Policy</a>',
+            'Hi. <a href="/privacy" class="nebula-cookie-consent-link">Policy</a>',
             $vm->getNoticeHtml()
         );
     }
