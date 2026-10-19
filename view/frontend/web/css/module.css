@@ -3,6 +3,11 @@
  * fallbacks, collected by NFT from view/frontend/web/css/module.css. Every colour comes from a
  * --color-* token (light and dark are decided by the skin), so no rules of its own are needed.
  */
+
+@layer properties, theme, base, nft-prose, components, utilities;
+
+@layer components {
+
 .nebula-cookie-consent {
     color: var(--color-fg, #111827);
     font: inherit;
@@ -236,4 +241,5 @@
     overflow: hidden;
     clip-path: inset(50%);
     white-space: nowrap;
+}
 }
