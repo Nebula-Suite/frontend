@@ -100,6 +100,13 @@ The banner, the preferences `<dialog>` and the re-open button are rendered hidde
 for every visitor and a visitor without JavaScript sees an unchanged page. Any element with
 `data-nebula-consent-open` re-opens the dialog. Styles are plain token CSS in `module.css`.
 
+The dialog is opened and closed by Alpine's `x-htmldialog` plugin (Escape, backdrop click, the close
+button and a saved choice), with the `nftDialog` component. Both come from the NFT theme's bundle, which
+is why the package requires `nebula/magento2-theme-frontend-nft`. `module.js` itself does not use Alpine:
+it fills the switches, asks for the dialog with a `nebula-consent-open` event on `window` and returns focus
+on the dialog's `close` event. `module.js` is only linked by the NFT theme, so a Luma or Hyvä storefront
+never loaded the banner and is unaffected; there is no native fallback to maintain.
+
 ### Texts and cookie list
 
 Nothing in the free admin edits these, but the storefront reads them from store view scoped config, so

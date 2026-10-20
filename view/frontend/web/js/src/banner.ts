@@ -61,34 +61,16 @@ export function initBanner(api: NebulaConsentApi, root: ParentNode = document): 
     const openDialog = (from: HTMLElement | null): void => {
         opener = from;
         fill();
-        if (!dialog.open) {
-            dialog.showModal();
-        }
+        window.dispatchEvent(new CustomEvent('nebula-consent-open'));
     };
 
-    const closeDialog = (): void => {
-        if (dialog.open) {
-            dialog.close();
-        }
-    };
-
-    // Esc and the close button both end in the dialog's close event: focus goes back there.
+    // Opening and closing belong to x-htmldialog on the dialog (consent.phtml); every way of closing
+    // ends in the dialog's close event, where focus goes back.
     dialog.addEventListener('close', () => {
         const target = opener && opener.isConnected && !opener.hidden ? opener : reopen.hidden ? null : reopen;
         opener = null;
         target?.focus();
     });
-
-    // closedby="any" covers backdrop clicks natively; this is the fallback for browsers without it.
-    if (!('closedBy' in dialog)) {
-        dialog.addEventListener('click', (event) => {
-            if (event.target === dialog) {
-                closeDialog();
-            }
-        });
-    }
-    // command="close" on the close button needs Invoker Commands, which not every browser has.
-    const nativeClose = 'commandForElement' in HTMLButtonElement.prototype;
 
     wrapper.addEventListener('click', (event) => {
         const action = closest<HTMLElement>(event.target, '[data-nebula-consent-action]')?.dataset.nebulaConsentAction;
@@ -98,8 +80,6 @@ export function initBanner(api: NebulaConsentApi, root: ParentNode = document): 
             api.rejectAll();
         } else if (action === 'save') {
             api.save(readSwitches());
-        } else if (!nativeClose && closest(event.target, '[data-nebula-consent-close]')) {
-            closeDialog();
         }
     });
 
@@ -118,7 +98,6 @@ export function initBanner(api: NebulaConsentApi, root: ParentNode = document): 
         const focusLost = banner.contains(document.activeElement) || dialog.open;
         const wasDialog = dialog.open;
         opener = null;
-        closeDialog();
         sync();
         if (focusLost && !wasDialog) {
             reopen.focus();

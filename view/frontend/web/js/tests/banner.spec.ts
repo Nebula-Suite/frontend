@@ -49,6 +49,16 @@ const box = (name: string): HTMLInputElement =>
     document.querySelector(`[data-nebula-consent-category="${name}"]`) as HTMLInputElement;
 
 let teardown: () => void = () => {};
+let detachAlpine: () => void = () => {};
+
+/** Stands in for the nftDialog component and x-htmldialog, which the theme's bundle brings at runtime. */
+function attachAlpine(): () => void {
+    const off = new AbortController();
+    window.addEventListener('nebula-consent-open', () => dialog().showModal(), { signal: off.signal });
+    window.addEventListener('nebula-consent-change', () => dialog().close(), { signal: off.signal });
+    el('close').addEventListener('click', () => dialog().close(), { signal: off.signal });
+    return () => off.abort();
+}
 
 beforeEach(() => {
     document.body.innerHTML = MARKUP;
@@ -58,13 +68,17 @@ beforeEach(() => {
         this.setAttribute('open', '');
     };
     proto.close = function (this: HTMLDialogElement) {
-        this.removeAttribute('open');
-        this.dispatchEvent(new Event('close'));
+        if (this.hasAttribute('open')) {
+            this.removeAttribute('open');
+            this.dispatchEvent(new Event('close'));
+        }
     };
+    detachAlpine = attachAlpine();
 });
 
 afterEach(() => {
     teardown();
+    detachAlpine();
     document.body.innerHTML = '';
 });
 
@@ -138,35 +152,12 @@ describe('dialog', () => {
         expect(document.activeElement).toBe(el('footer'));
     });
 
-    it('closes from the close button and from a backdrop click without native support', () => {
+    it('asks x-htmldialog to open instead of calling showModal itself', () => {
+        const opened: Event[] = [];
+        window.addEventListener('nebula-consent-open', (event) => opened.push(event), { once: true });
         teardown = initBanner(fakeApi(false));
         el('reopen').click();
-        el('close').click();
-        expect(dialog().open).toBe(false);
-        el('reopen').click();
-        dialog().click();
-        expect(dialog().open).toBe(false);
-    });
-
-    it('leaves closing to the browser where closedby and command=close exist', () => {
-        const button = HTMLButtonElement.prototype as unknown as Record<string, unknown>;
-        const native = Object.getOwnPropertyDescriptor(button, 'commandForElement');
-        button.commandForElement = null;
-        Object.defineProperty(HTMLDialogElement.prototype, 'closedBy', { value: 'any', configurable: true });
-        try {
-            teardown = initBanner(fakeApi(false));
-            el('reopen').click();
-            el('close').click();
-            dialog().click();
-            expect(dialog().open).toBe(true);
-        } finally {
-            delete (HTMLDialogElement.prototype as unknown as Record<string, unknown>).closedBy;
-            if (native) {
-                Object.defineProperty(button, 'commandForElement', native);
-            } else {
-                delete button.commandForElement;
-            }
-        }
+        expect(opened).toHaveLength(1);
     });
 
     it('moves focus to the re-open button when the pressed banner button disappears', () => {
