@@ -1,11 +1,33 @@
 # Nebula Cookie Consent
-![Nebula Theme](https://img.shields.io/badge/Nebula-Theme-0E6B68) ![Free](https://img.shields.io/badge/Edition-Free-1C6B45)
 
 Cookie consent for the Nebula NFT storefront. Off by default: installing it changes nothing until a
 merchant enables it. This package is a tool for collecting consent; it is not legal advice.
 
-It holds the consent record, a banner with preferences, Consent Mode v2 for Google and Microsoft tags, and
-script gating. The consent log follows in a later issue of Siteation/nebula-frontend#946.
+It holds the consent record, a banner with preferences, Consent Mode v2 for Google and Microsoft tags,
+script gating and a consent log without IP addresses.
+
+## Standalone module
+
+This repository is a standalone Nebula Suite module. It was extracted with its git history from
+`packages/magento2-cookie-consent` in Siteation/nebula-frontend. The Magento module name
+(`Nebula_CookieConsent`), the `nebula_consent_log` table and the `nebula_consent` cookie are
+unchanged, so a shop keeps its log rows and no visitor is asked again.
+
+| Decision (owner, 2026-10-26) | Meaning for this repo |
+| --- | --- |
+| Storefront | NFT only, the same reach as before the move |
+| Admin | Screens require the free Nebula Admin (`nebula/admin`) |
+| Pro | `Nebula_CookieConsentPro` keeps today's split |
+| Consent log | No IP address, a random consent id only |
+| Lifetime | An answer is valid for 180 days, the log is kept for 365 (the code still defaults to 365 for both; an issue changes it) |
+| GDPR data requests | Not here; a separate Nebula Suite module later |
+| Visibility | Private. A legal review of the default texts and categories comes before the repository goes public |
+
+## Status
+
+Version 1.0.x-dev is the extracted package, with no code changes yet. It still requires
+`nebula/magento2-nft-core` and `nebula/magento2-theme-frontend-nft`, and the preferences dialog
+still opens through the theme's Alpine `x-htmldialog`. The roadmap is in the repository issues.
 
 ## Install
 
@@ -13,6 +35,10 @@ script gating. The consent log follows in a later issue of Siteation/nebula-fron
 composer require nebula/magento2-cookie-consent
 bin/magento setup:upgrade
 ```
+
+In a project that works from source clones, clone the repository beside the other Nebula sources
+and add a path repository that matches it, for example `{"type": "path", "url": "nebula-src/*"}`.
+Until nebula-frontend drops its copy of the package, do not install both.
 
 Configure under **Stores > Configuration > Nebula > Cookie Consent** (`nebula_cookie_consent/general/*`):
 enable, privacy policy URL, policy version (raise it to ask everyone again) and consent lifetime in days.
