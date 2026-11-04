@@ -11,4 +11,6 @@
 - Shop reply storage, saved from the admin review form (`shop_reply`, adminhtml only).
 - `Api\ProductReviewsInterface`: approved reviews with the author display name (the nickname; "Name at Company" is phase 3) and `verified`, the seam for other modules.
 - Opt-in package `nebula/module-reviews-rich-snippets-bridge` (`packages/`): nebula/module-rich-snippets reads its Product JSON-LD reviews through Nebula Reviews. Nebula Reviews itself does not depend on rich snippets.
+- Verified buyer badge in the NFT product page review list (shop colour pill, AA contrast in light and dark). Themes other than NFT keep their own list. Skins restyle it through `--nebula-review-verified-*`.
+- A review's star votes follow the review to the parent, so a variant review counts in the parent's rating summary.
 - Unit tests for the parent rule, verified buyer, shop reply storage and login required, run in CI without a Magento install (`dev-tools/unit`, public Mage-OS mirror).

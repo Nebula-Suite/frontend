@@ -1,0 +1,80 @@
+<?php
+
+/**
+ * Copyright © Siteation. All rights reserved.
+ */
+
+declare(strict_types=1);
+
+namespace Nebula\Reviews\ViewModel;
+
+use Magento\Framework\View\Design\ThemeInterface;
+use Magento\Framework\View\DesignInterface;
+use Magento\Framework\View\Element\Block\ArgumentInterface;
+use Nebula\Reviews\Model\ResourceModel\ReviewMeta;
+
+/**
+ * Verified buyer flags for the product page review list. The template calls load() once with the
+ * reviews on the page, so the flags cost one query however many reviews there are. The list template
+ * is a copy of NFT's, so it only renders on the themes named in $themeCodes.
+ */
+class VerifiedBadge implements ArgumentInterface
+{
+    /** @var array<int, bool> */
+    private array $verified = [];
+
+    /**
+     * @param ReviewMeta $reviewMeta
+     * @param DesignInterface $design
+     * @param array<string, bool> $themeCodes themes (and their children) the badge list is built for
+     */
+    public function __construct(
+        private readonly ReviewMeta $reviewMeta,
+        private readonly DesignInterface $design,
+        private readonly array $themeCodes = []
+    ) {
+    }
+
+    /**
+     * Whether the current theme is one the badge list template is built for. Any other theme keeps
+     * its own review list, without badges.
+     */
+    public function isSupportedTheme(): bool
+    {
+        $theme = $this->design->getDesignTheme();
+        while ($theme instanceof ThemeInterface) {
+            if (!empty($this->themeCodes[(string) $theme->getCode()])) {
+                return true;
+            }
+            $theme = $theme->getParentTheme();
+        }
+
+        return false;
+    }
+
+    /**
+     * @param iterable<\Magento\Framework\DataObject> $reviews
+     */
+    public function load(iterable $reviews): void
+    {
+        $ids = [];
+        foreach ($reviews as $review) {
+            $id = (int) $review->getId();
+            if ($id > 0 && !isset($this->verified[$id])) {
+                $ids[] = $id;
+            }
+        }
+        if ($ids === []) {
+            return;
+        }
+        $meta = $this->reviewMeta->getByReviewIds($ids);
+        foreach ($ids as $id) {
+            $this->verified[$id] = $meta[$id]['is_verified'] ?? false;
+        }
+    }
+
+    public function isVerified(int $reviewId): bool
+    {
+        return $this->verified[$reviewId] ?? false;
+    }
+}

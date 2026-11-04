@@ -7,4 +7,24 @@
     <type name="Magento\Review\Helper\Data">
         <plugin name="nebula_reviews_login_required" type="Nebula\Reviews\Plugin\LoginRequired"/>
     </type>
+    <!-- Strings and booleans only, so this needs no dependency on Nebula_LayoutStrip and is inert without it. -->
+    <type name="Nebula\LayoutStrip\Model\StripRules">
+        <arguments>
+            <argument name="excludedFiles" xsi:type="array">
+                <item name="Nebula_Reviews" xsi:type="array">
+                    <item name="catalog_product_view.xml" xsi:type="boolean">true</item>
+                </item>
+            </argument>
+        </arguments>
+    </type>
+    <type name="Nebula\Reviews\ViewModel\VerifiedBadge">
+        <arguments>
+            <argument name="themeCodes" xsi:type="array">
+                <item name="Nebula/Nft" xsi:type="boolean">true</item>
+            </argument>
+        </arguments>
+    </type>
+    <type name="Magento\Review\Model\Rating">
+        <plugin name="nebula_reviews_vote_on_parent" type="Nebula\Reviews\Plugin\VoteOnParent"/>
+    </type>
 </config>

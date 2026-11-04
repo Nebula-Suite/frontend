@@ -1,0 +1,20 @@
+/*
+ * Nebula Reviews on the NFT product page. Colours come from the theme tokens only: the badge text
+ * is --color-success with its lightness clamped, as NFT does for --color-accent, so 12px text keeps
+ * AA on the page in light and dark mode. A skin restyles it through the --nebula-review-verified-*
+ * properties.
+ */
+.nebula-review-verified {
+    display: inline-flex;
+    align-items: center;
+    padding-block: 0.125rem;
+    padding-inline: calc(var(--spacing) * 2);
+    border-radius: var(--nebula-review-verified-radius, calc(infinity * 1px));
+    background: var(--nebula-review-verified-bg, color-mix(in oklab, var(--color-success) 12%, var(--color-bg)));
+    color: var(--nebula-review-verified-color, light-dark(
+        oklch(from var(--color-success) min(l, 0.45) c h),
+        oklch(from var(--color-success) max(l, 0.8) c h)
+    ));
+    font-weight: var(--font-weight-semibold);
+    white-space: nowrap;
+}
