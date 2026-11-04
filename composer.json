@@ -1,0 +1,38 @@
+{
+    "name": "nebula/module-reviews",
+    "description": "Nebula Reviews: product reviews on Magento's own review tables for Nebula NFT storefronts. Reviews on a variant are stored on the parent, verified buyer flag, login required, shop reply. Standalone, no Nebula Pro dependency.",
+    "type": "magento2-component",
+    "license": "proprietary",
+    "authors": [
+        {
+            "name": "Siteation",
+            "homepage": "https://siteation.dev"
+        }
+    ],
+    "require": {
+        "php": "~8.3.0 || ~8.4.0 || ~8.5.0",
+        "magento/framework": "~103.0.9",
+        "magento/module-catalog": "*",
+        "magento/module-configurable-product": "*",
+        "magento/module-customer": "*",
+        "magento/module-review": "*",
+        "magento/module-sales": "*",
+        "magento/module-store": "*"
+    },
+    "suggest": {
+        "nebula/module-reviews-rich-snippets-bridge": "With nebula/module-rich-snippets: feeds the Product JSON-LD reviews through this module (packages/ in this repository)"
+    },
+    "autoload": {
+        "psr-4": {
+            "Nebula\\Reviews\\": "code/Nebula/Reviews/"
+        },
+        "files": [
+            "registration.php"
+        ]
+    },
+    "extra": {
+        "branch-alias": {
+            "dev-main": "1.0.x-dev"
+        }
+    }
+}

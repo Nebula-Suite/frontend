@@ -1,0 +1,39 @@
+{
+    "name": "nebula/module-reviews-unit-harness",
+    "description": "Runs this module's unit tests without a Magento install: the Magento packages they touch, from the public Mage-OS mirror, plus PHPUnit.",
+    "type": "project",
+    "license": "proprietary",
+    "_comment": [
+        "Separate from dev-tools/ so the phpcs harness stays small, and from the root manifest so the",
+        "package never grows a vendor/ of its own. The mirror needs no credentials. Plugins and scripts",
+        "stay off: nothing here is a Magento install, only the classes the tests mock and extend.",
+        "Bridge tests are not run here: they need nebula/module-rich-snippets, which is private."
+    ],
+    "repositories": [
+        {
+            "type": "composer",
+            "url": "https://mirror.mage-os.org/",
+            "only": ["magento/*"]
+        }
+    ],
+    "require": {
+        "php": "~8.3.0 || ~8.4.0 || ~8.5.0",
+        "magento/framework": "~103.0.9",
+        "magento/module-configurable-product": "*",
+        "magento/module-review": "*",
+        "magento/module-sales": "*",
+        "phpunit/phpunit": "^10.5 || ^11.5"
+    },
+    "autoload": {
+        "psr-4": {
+            "Nebula\\Reviews\\": "../../code/Nebula/Reviews/"
+        }
+    },
+    "minimum-stability": "stable",
+    "config": {
+        "allow-plugins": false,
+        "audit": {
+            "block-insecure": false
+        }
+    }
+}

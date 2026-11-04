@@ -1,0 +1,18 @@
+{
+    "nebula_review": {
+        "column": {
+            "review_id": true,
+            "is_verified": true,
+            "order_id": true,
+            "shop_reply": true,
+            "shop_reply_at": true
+        },
+        "index": {
+            "NEBULA_REVIEW_IS_VERIFIED": true
+        },
+        "constraint": {
+            "PRIMARY": true,
+            "NEBULA_REVIEW_REVIEW_ID_REVIEW_REVIEW_ID": true
+        }
+    }
+}

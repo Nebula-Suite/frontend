@@ -1,0 +1,16 @@
+<?xml version="1.0"?>
+<!--
+  Login required (owner, 2026-11-02). This default keeps the admin setting honest; the rule itself
+  does not depend on it. Plugin\LoginRequired answers "no guests" whatever the config says, and
+  Observer\RejectGuestReview refuses a guest save on the storefront and in GraphQL.
+-->
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Store:etc/config.xsd">
+    <default>
+        <catalog>
+            <review>
+                <allow_guest>0</allow_guest>
+            </review>
+        </catalog>
+    </default>
+</config>

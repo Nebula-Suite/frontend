@@ -1,0 +1,30 @@
+{
+    "name": "nebula/module-reviews-rich-snippets-bridge",
+    "description": "Nebula Reviews x Nebula Rich Snippets: feeds the review seam of Rich Snippets from Nebula Reviews, so the Product JSON-LD reads its reviews through Nebula Reviews (the author as \"Name at Company\" once phase 3 lands). Opt-in; requires both modules.",
+    "type": "magento2-component",
+    "license": "proprietary",
+    "authors": [
+        {
+            "name": "Siteation",
+            "homepage": "https://siteation.dev"
+        }
+    ],
+    "require": {
+        "php": "~8.3.0 || ~8.4.0 || ~8.5.0",
+        "nebula/module-reviews": "*",
+        "nebula/module-rich-snippets": "*"
+    },
+    "autoload": {
+        "psr-4": {
+            "Nebula\\ReviewsRichSnippetsBridge\\": "code/Nebula/ReviewsRichSnippetsBridge/"
+        },
+        "files": [
+            "registration.php"
+        ]
+    },
+    "extra": {
+        "branch-alias": {
+            "dev-main": "1.0.x-dev"
+        }
+    }
+}

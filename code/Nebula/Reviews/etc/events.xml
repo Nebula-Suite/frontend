@@ -1,0 +1,11 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:framework:Event/etc/events.xsd">
+    <!-- Every area, so imports and API saves follow the same parent rule. -->
+    <event name="review_save_before">
+        <observer name="nebula_reviews_parent_rule" instance="Nebula\Reviews\Observer\ParentRule"/>
+    </event>
+    <event name="review_save_after">
+        <observer name="nebula_reviews_verified_buyer" instance="Nebula\Reviews\Observer\FlagVerifiedBuyer"/>
+    </event>
+</config>

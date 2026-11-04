@@ -1,0 +1,10 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:framework:ObjectManager/etc/config.xsd">
+    <preference for="Nebula\Reviews\Api\ProductReviewsInterface"
+                type="Nebula\Reviews\Model\ProductReviews"/>
+    <!-- Global, so the storefront controller and the GraphQL resolver both see it. -->
+    <type name="Magento\Review\Helper\Data">
+        <plugin name="nebula_reviews_login_required" type="Nebula\Reviews\Plugin\LoginRequired"/>
+    </type>
+</config>

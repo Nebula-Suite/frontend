@@ -1,4 +1,66 @@
-# Nebula_Reviews
+# Nebula Reviews
 
-Product reviews for Nebula NFT storefronts, built on Magento's own review tables. Work in progress:
-the plan lives in Nebula-Suite/module-nebula-rich-snippets#36.
+Product reviews for Nebula NFT storefronts, built on Magento's own `review` tables so NFT, Nebula
+Admin and the rich snippets module keep working. Standalone: no Nebula Pro dependency. Plan and
+owner decisions: Nebula-Suite/module-nebula-rich-snippets#36; phase 1: Nebula-Suite/module-nebula-reviews#1.
+
+## What it adds
+
+| Feature | How |
+|---|---|
+| Reviews on a variant show on the parent | `Observer\ParentRule` on `review_save_before` swaps a child product id for its configurable parent before Magento stores the review. Runs in every area, so imports and API saves follow it. |
+| Verified buyer | `Observer\FlagVerifiedBuyer` on `review_save_after` looks up a processing or complete order by the review's customer for the product or any of its variants, and writes `nebula_review.is_verified` and `order_id`. Saved again, it re-checks. |
+| Login required | Enforced in code, whatever `catalog/review/allow_guest` says. `Plugin\LoginRequired` makes `Magento\Review\Helper\Data::getIsGuestAllowToWrite()` always false, which Magento reads in the form template (sign in link instead of the form), the review controller (a guest post goes to the login page unsaved) and the GraphQL `createProductReview` resolver (a guest gets an authorization error). `Observer\RejectGuestReview` on `review_save_before` (frontend and graphql areas only) refuses any review without a customer, as the backstop for save paths that skip Magento's check. `etc/config.xml` also defaults `allow_guest` to 0 so the admin setting matches. |
+| Shop reply | `Observer\SaveShopReply` (adminhtml only) stores `shop_reply` from the admin review form in `nebula_review`. |
+| Review data for other modules | `Api\ProductReviewsInterface::getApproved()` returns a product's approved reviews with the author display name and `verified`. The author is the nickname in this release; phase 3 makes it "Name at Company" behind the same interface. Other modules read reviews through this interface, never through `nebula_review`. |
+| Rich snippets (opt-in bridge) | The separate package `nebula/module-reviews-rich-snippets-bridge` in `packages/` feeds the Product JSON-LD reviews of nebula/module-rich-snippets through `Api\ProductReviewsInterface`. See below. |
+
+Core tables are never changed. A review without a `nebula_review` row is unverified and has no reply.
+
+## Not in this release (phase 1, still open)
+
+- Verified badge and shop reply in the NFT review list.
+- Nebula Admin moderation additions: rating and verified filters, the shop reply field on the review form. Status filter and bulk status update already come with Nebula Admin's review grid.
+- "Name at Company" as the author, and one review per company and product (phase 3: the company comes from the Nebula B2B company account module and is stored at submit time).
+
+## Install
+
+Add the repository as a composer path repository, `composer require nebula/module-reviews:@dev`, then
+`bin/magento setup:upgrade`.
+
+This module stands alone. It has no sequence on, and no composer requirement for, Nebula Rich
+Snippets or Nebula Pro, and it installs, upgrades and compiles without them.
+
+### Rich snippets bridge
+
+Nebula Rich Snippets (`nebula/module-rich-snippets`) prints Product reviews in the JSON-LD through
+its `ReviewSourceInterface`. To have it read reviews through Nebula Reviews (and so print the author
+display name, "Name at Company" once phase 3 lands), install the bridge as well:
+
+```
+composer require nebula/module-reviews-rich-snippets-bridge:@dev
+bin/magento setup:upgrade
+```
+
+With a path repository, add a second path entry for
+`packages/module-nebula-reviews-rich-snippets-bridge` in this repository.
+
+Why a bridge and not a soft dependency: the class that answers the rich snippets seam has to
+implement that module's interface. Inside this module that class would break `setup:di:compile` on
+every shop without rich snippets. A soft `<sequence>` does not help. The bridge requires both
+packages, so it only ever lands where both are installed. This is the same shape as
+`nebula/module-sitemap-robots-pro-bridge`. Each module keeps its own seam: Rich Snippets owns
+`ReviewSourceInterface`, Reviews owns `ProductReviewsInterface`, and the bridge is about 40 lines
+that join them.
+
+Rich Snippets' review shape has no verified field, and neither does Schema.org `Review`, so the
+bridge does not pass the verified flag on. The flag is for the storefront review list.
+
+## Test
+
+- Unit, no Magento install needed (what CI runs): `composer install -d dev-tools/unit --no-plugins --no-scripts`, then `dev-tools/unit/vendor/bin/phpunit`. The harness pulls only the Magento packages the tests touch from the public Mage-OS mirror. From a Magento root: `vendor/bin/phpunit -c dev/tests/unit/phpunit.xml.dist <path>/code/Nebula/Reviews/Test/Unit`. The bridge has its own tests under `packages/module-nebula-reviews-rich-snippets-bridge/code/Nebula/ReviewsRichSnippetsBridge/Test/Unit`; they need rich snippets installed.
+- Manual: as a logged-in customer with a completed order for a variant, post a review on the parent page; the review is stored on the parent, `nebula_review.is_verified` is 1. As a guest, the form shows a sign in link, also with `allow_guest` set to 1 in the admin, and a GraphQL `createProductReview` without a customer token is refused.
+
+## Extend
+
+The parent rule and the order lookup are plain services (`Model\ParentProduct`, `Model\VerifiedBuyer`); prefer your own in `di.xml` to change which orders count. To change what other modules see, prefer your own `Api\ProductReviewsInterface`. To feed another consumer, such as a feed or an API, write a small bridge that reads that interface, like the rich snippets one.

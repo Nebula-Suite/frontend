@@ -1,0 +1,14 @@
+# Changelog
+
+## Unreleased
+
+### Added
+
+- Module `Nebula_Reviews` on Magento's own review tables, with its own `nebula_review` table keyed on `review_id`.
+- Parent rule: a review on a configurable's variant is stored on the parent (`review_save_before`, every area).
+- Verified buyer flag: set after save when the author has a processing or complete order for the product or one of its variants.
+- Login required, enforced in code whatever `catalog/review/allow_guest` says: the review helper always answers "no guests" (form, controller, GraphQL), and a review without a customer is refused on save in the frontend and graphql areas.
+- Shop reply storage, saved from the admin review form (`shop_reply`, adminhtml only).
+- `Api\ProductReviewsInterface`: approved reviews with the author display name (the nickname; "Name at Company" is phase 3) and `verified`, the seam for other modules.
+- Opt-in package `nebula/module-reviews-rich-snippets-bridge` (`packages/`): nebula/module-rich-snippets reads its Product JSON-LD reviews through Nebula Reviews. Nebula Reviews itself does not depend on rich snippets.
+- Unit tests for the parent rule, verified buyer, shop reply storage and login required, run in CI without a Magento install (`dev-tools/unit`, public Mage-OS mirror).

@@ -1,0 +1,22 @@
+<?xml version="1.0"?>
+<schema xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:framework:Setup/Declaration/Schema/etc/schema.xsd">
+    <table name="nebula_review" resource="default" engine="innodb"
+           comment="Nebula Reviews: verified buyer flag and shop reply per Magento review">
+        <column xsi:type="bigint" name="review_id" unsigned="true" nullable="false" comment="Review ID"/>
+        <column xsi:type="smallint" name="is_verified" unsigned="true" nullable="false" default="0"
+                comment="Author bought the product (or a variant of it)"/>
+        <column xsi:type="int" name="order_id" unsigned="true" nullable="true" comment="Order that verified it"/>
+        <column xsi:type="text" name="shop_reply" nullable="true" comment="Public reply by the shop"/>
+        <column xsi:type="timestamp" name="shop_reply_at" nullable="true" comment="Reply saved at"/>
+        <constraint xsi:type="primary" referenceId="PRIMARY">
+            <column name="review_id"/>
+        </constraint>
+        <constraint xsi:type="foreign" referenceId="NEBULA_REVIEW_REVIEW_ID_REVIEW_REVIEW_ID"
+                    table="nebula_review" column="review_id" referenceTable="review"
+                    referenceColumn="review_id" onDelete="CASCADE"/>
+        <index referenceId="NEBULA_REVIEW_IS_VERIFIED" indexType="btree">
+            <column name="is_verified"/>
+        </index>
+    </table>
+</schema>
