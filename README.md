@@ -9,8 +9,9 @@ owner decisions: Nebula-Suite/module-nebula-rich-snippets#36; phase 1: Nebula-Su
 | Feature | How |
 |---|---|
 | Reviews on a variant show on the parent | `Observer\ParentRule` on `review_save_before` swaps a child product id for its configurable parent before Magento stores the review. Runs in every area, so imports and API saves follow it. |
-| Verified buyer | `Observer\FlagVerifiedBuyer` on `review_save_after` looks up a processing or complete order by the review's customer for the product or any of its variants, and writes `nebula_review.is_verified` and `order_id`. Saved again, it re-checks. |
+| Verified buyer | `Observer\FlagVerifiedBuyer` on `review_save_after` looks up a processing or complete order (the only states that count; pending, held, canceled and closed orders do not) by the review's customer for the product or any of its variants, and writes `nebula_review.is_verified` and `order_id`. Saved again, it re-checks. |
 | Login required | Enforced in code, whatever `catalog/review/allow_guest` says. `Plugin\LoginRequired` makes `Magento\Review\Helper\Data::getIsGuestAllowToWrite()` always false, which Magento reads in the form template (sign in link instead of the form), the review controller (a guest post goes to the login page unsaved) and the GraphQL `createProductReview` resolver (a guest gets an authorization error). `Observer\RejectGuestReview` on `review_save_before` (frontend and graphql areas only) refuses any review without a customer, as the backstop for save paths that skip Magento's check. `etc/config.xml` also defaults `allow_guest` to 0 so the admin setting matches. |
+| Verified badge | In the NFT product page review list, a shop colour pill marks verified reviews. Only themes with the NFT theme in their parent chain get it (`ViewModel\VerifiedBadge::isSupportedTheme()`); any other theme keeps its own review list. `etc/di.xml` also tells Nebula Layout Strip to leave this module's `catalog_product_view.xml` alone, which is inert without that package. |
 | Shop reply | `Observer\SaveShopReply` (adminhtml only) stores `shop_reply` from the admin review form in `nebula_review`. |
 | Review data for other modules | `Api\ProductReviewsInterface::getApproved()` returns a product's approved reviews with the author display name and `verified`. The author is the nickname in this release; phase 3 makes it "Name at Company" behind the same interface. Other modules read reviews through this interface, never through `nebula_review`. |
 | Rich snippets (opt-in bridge) | The separate package `nebula/module-reviews-rich-snippets-bridge` in `packages/` feeds the Product JSON-LD reviews of nebula/module-rich-snippets through `Api\ProductReviewsInterface`. See below. |
@@ -19,7 +20,7 @@ Core tables are never changed. A review without a `nebula_review` row is unverif
 
 ## Not in this release (phase 1, still open)
 
-- Verified badge and shop reply in the NFT review list.
+- Shop reply in the NFT review list. It is stored and saved from the admin review form, but the storefront list does not show it yet.
 - Nebula Admin moderation additions: rating and verified filters, the shop reply field on the review form. Status filter and bulk status update already come with Nebula Admin's review grid.
 - "Name at Company" as the author, and one review per company and product (phase 3: the company comes from the Nebula B2B company account module and is stored at submit time).
 
