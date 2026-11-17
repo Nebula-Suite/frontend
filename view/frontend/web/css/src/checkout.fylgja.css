@@ -1,0 +1,65 @@
+/*
+ * Nebula_Checkout — Fylgja skin (alternate). Co-maintained.
+ *
+ * A skin is a THIN override layered on top of the base skin: load order is
+ *   tokens.css  →  checkout.css (base structural skin)  →  THIS file.
+ * It re-declares a few `--checkout-*` tokens and tweaks a handful of rules; the
+ * base provides all the structure. Because it loads after the base and uses the
+ * same single-class `.c-*` selectors (specificity 0,1,0), its rules win by source
+ * order — and still beat a host theme's Tailwind Preflight resets. Zero markup
+ * change: same template, different look.
+ *
+ * Fylgja flavour: softer/rounded, pill primary buttons, and oklch accent driven by
+ * `--checkout-hue`/`--checkout-chroma` knobs — set either on :root (store-wide) or
+ * inline `style="--checkout-hue:320"` (per element / responsive), which the
+ * pragmatic-CSP stance allows. Change one number to re-theme.
+ *
+ * To activate: add this file as a third <css> after checkout.css in a layout
+ * override (or install a skin module that does — see the Shopify skin add-on).
+ * When Fylgja is available, @import its /props + the utilities you use here; the
+ * contract below stays identical either way. Build: bundle + cssnano, no transpile.
+ */
+@layer properties, theme, base, nft-prose, components, utilities;
+@layer components {
+
+:root {
+    /* Runtime re-theme knobs (Fylgja signature). */
+    --checkout-hue: 265;      /* indigo-violet */
+    --checkout-chroma: 0.17;
+    --checkout-lightness: 0.55;
+
+    /* Accent + brand derived from the knobs, so one number re-themes the skin. */
+    --checkout-accent:  oklch(var(--checkout-lightness) var(--checkout-chroma) var(--checkout-hue));
+    --checkout-primary: oklch(0.32 calc(var(--checkout-chroma) * 0.7) var(--checkout-hue));
+    --checkout-primary-hover: oklch(0.4 calc(var(--checkout-chroma) * 0.8) var(--checkout-hue));
+    --checkout-on-primary: #ffffff;
+
+    /* Softer, rounder shapes + a touch more air. */
+    --checkout-radius: 16px;
+    --checkout-radius-sm: 11px;
+    --checkout-surface-muted: color-mix(in oklab, var(--checkout-accent) 8%, transparent);
+    --checkout-focus-ring: 0 0 0 3px color-mix(in oklab, var(--checkout-accent) 45%, transparent);
+}
+
+/* Softer cards with a subtle lift. */
+.c-card {
+    border-color: color-mix(in oklab, var(--checkout-border) 70%, transparent);
+    box-shadow: 0 1px 2px color-mix(in oklab, var(--checkout-primary) 8%, transparent);
+}
+.c-summary { border: 1px solid color-mix(in oklab, var(--checkout-accent) 18%, transparent); }
+
+/* Roomier inputs. */
+.c-input { padding: 0.625rem 0.875rem; }
+
+/* Pill buttons — the Fylgja tell. */
+.c-btn { border-radius: 999px; padding-inline: 1.5rem; }
+.c-btn--outline { border-radius: 999px; }
+
+/* Accent-tinted selected option + the step badge already track --checkout-primary. */
+.c-option:hover { background: color-mix(in oklab, var(--checkout-accent) 7%, transparent); }
+.c-option:has(input:checked),
+.c-option[data-selected] {
+    border-color: var(--checkout-accent);
+    background: color-mix(in oklab, var(--checkout-accent) 6%, transparent);
+}
+}

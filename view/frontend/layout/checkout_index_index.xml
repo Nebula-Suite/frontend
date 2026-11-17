@@ -1,0 +1,74 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * Nebula_Checkout — native checkout page (self-contained, theme-agnostic).
+ *
+ * Renders the native Alpine checkout shell into `content`, replacing Magento's
+ * legacy KnockoutJS/RequireJS checkout. This layout is designed to work on ANY
+ * theme, with or without Nebula_LayoutStrip:
+ *
+ *  - On a layout strip theme (e.g. NFT) the stock Magento_Checkout
+ *    `checkout_index_index.xml` is stripped (its KO `checkout.root` block dropped),
+ *    and THIS file is opted OUT of the strip (excludedFiles, declared in nft-core)
+ *    so its own block survives. The `remove` below is then a harmless no-op.
+ *  - On any other theme there is no strip, so the `<referenceBlock remove>` below
+ *    removes the stock KO `checkout.root` itself, and our block is added under a
+ *    distinct name (`checkout.native`) to avoid colliding with it.
+ *
+ * `layout="1column"` overrides the stock `checkout` page layout (this file loads
+ * after Magento_Checkout in the module sequence, so it wins).
+ *
+ * The Price / ProductImage / Directory / ReCaptcha view models are the module's
+ * OWN (Nebula\Checkout\ViewModel) — the module has no external Siteation
+ * dependency (installs on any theme with just Magento).
+ */
+-->
+<page xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+      layout="1column"
+      xsi:noNamespaceSchemaLocation="urn:magento:framework:View/Layout/etc/page_configuration.xsd">
+    <head>
+        <!-- The checkout's own skin: the token contract + the default (hand-authored)
+             skin. Semantic .c-* classes only in the template, so a store can swap
+             the skin (Fylgja / custom) by overriding just the second <css> — no
+             template change. Self-contained: no theme Tailwind build is required. -->
+        <css src="Nebula_Checkout::css/tokens.css"/>
+        <css src="Nebula_Checkout::css/checkout.css"/>
+    </head>
+    <body>
+        <!-- The native checkout renders only when the per-store rollout toggle is on
+             (nebula_checkout/general/active). When off, this block is skipped and
+             the store's stock checkout renders instead. On any theme where the stock
+             KO checkout still exists, Plugin\DisableKnockoutCheckout blanks it while
+             this is active so the two never render together. -->
+        <referenceContainer name="content">
+            <block class="Nebula\Checkout\Block\Checkout" name="checkout.native"
+                   ifconfig="nebula_checkout/general/active"
+                   template="Nebula_Checkout::onepage.phtml" cacheable="false">
+                <arguments>
+                    <argument name="price" xsi:type="object">Nebula\Checkout\ViewModel\Price</argument>
+                    <argument name="product_image" xsi:type="object">Nebula\Checkout\ViewModel\ProductImage</argument>
+                    <argument name="directory" xsi:type="object">Nebula\Checkout\ViewModel\Directory</argument>
+                    <argument name="recaptcha" xsi:type="object">Nebula\Checkout\ViewModel\ReCaptcha</argument>
+                    <argument name="item_options" xsi:type="object">Nebula\Checkout\ViewModel\ItemOptions</argument>
+                </arguments>
+                <!-- Extension points: add-ons (e.g. a commercial skin, express-pay, an
+                     in-page payment SDK) inject blocks into these containers via a layout
+                     update, with NO template override. Rendered by getChildHtml() in
+                     onepage.phtml; empty by default. -->
+                <container name="checkout.express" as="express" label="Checkout: express-pay area (top)"/>
+                <container name="checkout.payment.extra" as="payment_extra" label="Checkout: payment-step extras"/>
+                <container name="checkout.summary.extra" as="summary_extra" label="Checkout: order-summary extras"/>
+                <!-- Per summary line, under the product name. Each child block gets the quote item
+                     as `item` before it renders, so it is not a getChildHtml() container. -->
+                <container name="checkout.summary.item.extra" label="Checkout: per order-summary line"/>
+                <!-- Marketing zones: trust, USP and CMS content. Empty here; an add-on such as
+                     nebula/magento2-checkout-marketing or the StoreInfo bridge fills them.
+                     Skin-agnostic (.c-mkt-* + tokens). -->
+                <container name="checkout.banner" as="banner" label="Checkout: top banner / announcement"/>
+                <container name="checkout.trust" as="trust" label="Checkout: trust &amp; security (above pay button)"/>
+                <container name="checkout.aside.extra" as="aside_extra" label="Checkout: order-summary aside marketing"/>
+                <container name="checkout.footer" as="footer" label="Checkout: footer bar (USPs / policy)"/>
+            </block>
+        </referenceContainer>
+    </body>
+</page>

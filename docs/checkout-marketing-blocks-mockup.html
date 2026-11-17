@@ -1,0 +1,411 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Checkout marketing blocks — design proposal (task 4)</title>
+</head>
+<body style="margin:0">
+<style>
+/* ============================================================================
+   Checkout marketing blocks — visual spec / mockup.
+   Faithful to the real Nebula_Checkout contract: --checkout-* tokens +
+   semantic .c-* classes. Every demo block below is styleable in production by
+   the same tokens, so this doubles as the CSS spec.
+   ============================================================================ */
+:root {
+    color-scheme: light dark;
+    /* checkout token contract (light) */
+    --checkout-bg:            #ffffff;
+    --checkout-surface:       #ffffff;
+    --checkout-surface-muted: #f5f6f8;
+    --checkout-fg:            #111827;
+    --checkout-muted:         #55607a;
+    --checkout-border:        #e5e7eb;
+    --checkout-primary:       #111827;
+    --checkout-on-primary:    #ffffff;
+    --checkout-accent:        #2563eb;
+    --checkout-success:       #157347;
+    --checkout-radius:        12px;
+    --checkout-radius-sm:     8px;
+    --checkout-focus-ring:    0 0 0 3px color-mix(in oklab, var(--checkout-accent) 38%, transparent);
+    /* page chrome (spec doc) — cool-biased neutrals */
+    --page-bg:      #eceef2;
+    --page-panel:   #ffffff;
+    --page-ink:     #0e1320;
+    --page-muted:   #55607a;
+    --page-line:    #dfe3ea;
+    --page-eyebrow: #6b74d6;
+    --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    --font-mono: ui-monospace, "SF Mono", "JetBrains Mono", Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+    :root {
+        --checkout-bg:            #12151c;
+        --checkout-surface:       #171b23;
+        --checkout-surface-muted: #1d222c;
+        --checkout-fg:            #e7ebf2;
+        --checkout-muted:         #9aa4b8;
+        --checkout-border:        #2b313d;
+        --checkout-primary:       #e7ebf2;
+        --checkout-on-primary:    #12151c;
+        --checkout-accent:        #6ea8ff;
+        --checkout-success:       #4ec98a;
+        --page-bg:      #0b0e14;
+        --page-panel:   #12151c;
+        --page-ink:     #e7ebf2;
+        --page-muted:   #9aa4b8;
+        --page-line:    #232a36;
+        --page-eyebrow: #99a0ff;
+    }
+}
+:root[data-theme="light"] {
+    --checkout-bg:#fff; --checkout-surface:#fff; --checkout-surface-muted:#f5f6f8; --checkout-fg:#111827;
+    --checkout-muted:#55607a; --checkout-border:#e5e7eb; --checkout-primary:#111827; --checkout-on-primary:#fff;
+    --checkout-accent:#2563eb; --checkout-success:#157347;
+    --page-bg:#eceef2; --page-panel:#fff; --page-ink:#0e1320; --page-muted:#55607a; --page-line:#dfe3ea; --page-eyebrow:#6b74d6;
+}
+:root[data-theme="dark"] {
+    --checkout-bg:#12151c; --checkout-surface:#171b23; --checkout-surface-muted:#1d222c; --checkout-fg:#e7ebf2;
+    --checkout-muted:#9aa4b8; --checkout-border:#2b313d; --checkout-primary:#e7ebf2; --checkout-on-primary:#12151c;
+    --checkout-accent:#6ea8ff; --checkout-success:#4ec98a;
+    --page-bg:#0b0e14; --page-panel:#12151c; --page-ink:#e7ebf2; --page-muted:#9aa4b8; --page-line:#232a36; --page-eyebrow:#99a0ff;
+}
+
+* { box-sizing: border-box; }
+.spec {
+    margin: 0; padding: 0 clamp(1rem, 4vw, 3rem) 5rem;
+    background: var(--page-bg); color: var(--page-ink);
+    font-family: var(--font-sans); font-size: 16px; line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+}
+.spec__wrap { max-width: 1080px; margin-inline: auto; }
+
+/* ---- header ---- */
+.mast { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 1rem; padding: 3rem 0 1.5rem; }
+.mast__eyebrow { font-family: var(--font-mono); font-size: .72rem; letter-spacing: .16em; text-transform: uppercase; color: var(--page-eyebrow); margin: 0 0 .6rem; }
+.mast__title { font-size: clamp(1.9rem, 4vw, 2.7rem); line-height: 1.05; font-weight: 720; letter-spacing: -.02em; text-wrap: balance; margin: 0; }
+.mast__sub { max-width: 60ch; margin: .8rem 0 0; color: var(--page-muted); font-size: 1.02rem; }
+.themebtn {
+    font-family: var(--font-mono); font-size: .72rem; letter-spacing: .1em; text-transform: uppercase;
+    padding: .5rem .8rem; border: 1px solid var(--page-line); border-radius: 999px;
+    background: var(--page-panel); color: var(--page-muted); cursor: pointer;
+}
+.themebtn:hover { color: var(--page-ink); border-color: var(--checkout-accent); }
+.themebtn:focus-visible { outline: none; box-shadow: var(--checkout-focus-ring); }
+
+.rule { height: 1px; background: var(--page-line); border: 0; margin: 0; }
+
+/* ---- section scaffold ---- */
+.sec { padding: 3rem 0 0; }
+.sec__num { font-family: var(--font-mono); font-size: .74rem; letter-spacing: .14em; color: var(--page-eyebrow); }
+.sec__h { font-size: 1.4rem; font-weight: 680; letter-spacing: -.01em; margin: .35rem 0 .4rem; }
+.sec__lead { max-width: 66ch; color: var(--page-muted); margin: 0 0 1.6rem; }
+
+/* ---- zone wireframe ---- */
+.wire {
+    display: grid; grid-template-columns: 1.55fr 1fr; gap: .9rem;
+    padding: 1.1rem; border: 1px solid var(--page-line); border-radius: 16px; background: var(--page-panel);
+}
+.wire__full { grid-column: 1 / -1; }
+.wf {
+    border: 1px dashed color-mix(in oklab, var(--page-line) 60%, var(--page-muted));
+    border-radius: 10px; padding: .85rem .9rem; background: var(--checkout-surface-muted);
+    min-height: 3.2rem; display: flex; flex-direction: column; gap: .3rem; justify-content: center;
+}
+.wf--solid { background: var(--page-panel); border-style: solid; border-color: var(--page-line); }
+.wf--zone { border-color: var(--checkout-accent); background: color-mix(in oklab, var(--checkout-accent) 8%, transparent); }
+.wf__tag { font-family: var(--font-mono); font-size: .68rem; letter-spacing: .04em; color: var(--checkout-accent); }
+.wf--solid .wf__tag { color: var(--page-muted); }
+.wf__t { font-size: .84rem; font-weight: 600; }
+.wf__d { font-size: .78rem; color: var(--page-muted); }
+.wf__col { display: flex; flex-direction: column; gap: .9rem; }
+.zonekey { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: .7rem; margin-top: 1rem; }
+.zk { display: flex; gap: .6rem; padding: .7rem .8rem; border: 1px solid var(--page-line); border-radius: 10px; background: var(--page-panel); }
+.zk__id { font-family: var(--font-mono); font-size: .74rem; font-weight: 700; color: var(--checkout-accent); flex: none; }
+.zk__b { font-size: .82rem; }
+.zk__b code { font-family: var(--font-mono); font-size: .74rem; color: var(--page-muted); }
+
+/* ---- block gallery ---- */
+.gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 1.1rem; }
+.demo { border: 1px solid var(--page-line); border-radius: 16px; overflow: hidden; background: var(--page-panel); display: flex; flex-direction: column; }
+.demo__head { display: flex; align-items: center; justify-content: space-between; gap: .6rem; padding: .7rem .95rem; border-bottom: 1px solid var(--page-line); }
+.demo__name { font-size: .9rem; font-weight: 650; }
+.demo__meta { font-family: var(--font-mono); font-size: .68rem; color: var(--page-muted); }
+.pill { font-family: var(--font-mono); font-size: .64rem; letter-spacing: .04em; text-transform: uppercase; padding: .2rem .5rem; border-radius: 999px; }
+.pill--core { color: var(--checkout-success); background: color-mix(in oklab, var(--checkout-success) 14%, transparent); }
+.pill--pro  { color: var(--page-eyebrow); background: color-mix(in oklab, var(--page-eyebrow) 16%, transparent); }
+.pill--soon { color: var(--page-muted); background: color-mix(in oklab, var(--page-muted) 15%, transparent); }
+/* the checkout canvas each block sits on (renders with real checkout tokens) */
+.canvas {
+    padding: 1.15rem; background: var(--checkout-bg); color: var(--checkout-fg);
+    font-size: .875rem; flex: 1; display: flex; align-items: center;
+}
+.canvas--muted { background: var(--checkout-surface-muted); }
+
+/* ============================================================================
+   PRODUCTION BLOCK STYLES — semantic .c-* against --checkout-* tokens.
+   These are the actual rules we'd ship (minimal preset shown here).
+   ============================================================================ */
+.c-ico { width: 1.15rem; height: 1.15rem; flex: none; }
+
+/* USP / value strip */
+.c-usp { display: flex; flex-wrap: wrap; gap: 1.1rem 1.6rem; width: 100%; }
+.c-usp-item { display: inline-flex; align-items: center; gap: .5rem; color: var(--checkout-fg); font-weight: 500; }
+.c-usp-item .c-ico { color: var(--checkout-accent); }
+
+/* trust & security badges */
+.c-trust { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem; width: 100%; }
+.c-trust-seal { display: inline-flex; align-items: center; gap: .4rem; color: var(--checkout-muted); font-weight: 500; margin-right: .3rem; }
+.c-trust-seal .c-ico { color: var(--checkout-success); }
+.c-mark { font-family: var(--font-mono); font-size: .66rem; font-weight: 700; letter-spacing: .02em; padding: .32rem .5rem; border: 1px solid var(--checkout-border); border-radius: 6px; color: var(--checkout-muted); background: var(--checkout-surface); }
+/* real payment marks from the icon library (24x16 brand SVGs on a white card) */
+.c-mark-logo { display: inline-flex; padding: .28rem .4rem; border: 1px solid var(--checkout-border); border-radius: 6px; background: #fff; }
+.c-mark-logo svg { display: block; height: 1.4rem; width: auto; }
+
+/* guarantee panel */
+.c-guarantee { display: flex; gap: .8rem; width: 100%; padding: .95rem 1rem; border: 1px solid var(--checkout-border); border-radius: var(--checkout-radius); background: var(--checkout-surface); }
+.c-guarantee-ico { width: 2rem; height: 2rem; flex: none; color: var(--checkout-success); }
+.c-guarantee-t { font-weight: 650; color: var(--checkout-fg); }
+.c-guarantee-d { margin: .15rem 0 0; color: var(--checkout-muted); font-size: .82rem; }
+
+/* testimonial */
+.c-testimonial { width: 100%; }
+.c-testimonial-stars { color: #f5a623; letter-spacing: .1em; font-size: .9rem; }
+.c-testimonial-q { margin: .35rem 0 .4rem; color: var(--checkout-fg); font-size: .95rem; line-height: 1.5; }
+.c-testimonial-by { color: var(--checkout-muted); font-size: .8rem; }
+
+/* announcement banner (task 5 shares this) */
+.c-mkt-banner { display: flex; align-items: center; gap: .6rem; width: 100%; padding: .7rem .9rem; border-radius: var(--checkout-radius-sm); background: color-mix(in oklab, var(--checkout-accent) 12%, var(--checkout-surface)); color: var(--checkout-fg); font-weight: 500; border: 1px solid color-mix(in oklab, var(--checkout-accent) 30%, transparent); }
+
+/* CMS slot placeholder */
+.c-mkt-cms { width: 100%; padding: 1rem; border: 1px dashed var(--checkout-border); border-radius: var(--checkout-radius); color: var(--checkout-muted); text-align: center; font-size: .82rem; }
+.c-mkt-cms code { font-family: var(--font-mono); font-size: .74rem; color: var(--checkout-accent); }
+
+/* ---- preset comparison ---- */
+.presets { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.1rem; }
+.preset__label { display: flex; align-items: baseline; justify-content: space-between; gap: .5rem; margin: 0 0 .55rem; }
+.preset__name { font-weight: 650; font-size: .98rem; }
+.preset__by { font-family: var(--font-mono); font-size: .68rem; color: var(--page-muted); }
+.preset__stage { padding: 1.15rem; border: 1px solid var(--page-line); border-radius: 14px; background: var(--checkout-bg); }
+.preset__note { margin: .6rem 0 0; font-size: .8rem; color: var(--page-muted); }
+
+/* preset A: minimal (base rules above already are 'minimal') */
+/* preset B: badges */
+.c-mkt--badges .c-usp { gap: .6rem; }
+.c-mkt--badges .c-usp-item { padding: .45rem .7rem; border: 1px solid var(--checkout-border); border-radius: 999px; background: var(--checkout-surface); font-size: .82rem; }
+/* preset C: cards */
+.c-mkt--cards .c-usp { display: grid; grid-template-columns: repeat(2, 1fr); gap: .7rem; }
+.c-mkt--cards .c-usp-item { flex-direction: column; align-items: flex-start; gap: .45rem; padding: .85rem; border: 1px solid var(--checkout-border); border-radius: var(--checkout-radius-sm); background: var(--checkout-surface); }
+.c-mkt--cards .c-usp-item .c-ico { width: 1.5rem; height: 1.5rem; padding: .3rem; border-radius: 8px; background: color-mix(in oklab, var(--checkout-accent) 14%, transparent); box-sizing: content-box; }
+
+.foot { margin-top: 3.5rem; padding-top: 1.2rem; border-top: 1px solid var(--page-line); color: var(--page-muted); font-size: .84rem; }
+.foot code { font-family: var(--font-mono); font-size: .78rem; }
+
+@media (max-width: 720px) {
+    .wire { grid-template-columns: 1fr; }
+}
+@media (prefers-reduced-motion: no-preference) {
+    .themebtn { transition: color .15s ease, border-color .15s ease; }
+}
+</style>
+
+<!-- icon sprite (CSP-safe inline SVG, currentColor) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-truck" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h11v9H3zM14 9h4l3 3v3h-7z"/><circle cx="7" cy="18" r="1.6"/><circle cx="17.5" cy="18" r="1.6"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></symbol>
+  <symbol id="i-return" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h11a5 5 0 0 1 0 10H8"/><path d="M7 4 4 7l3 3"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H9l-4 3z"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 5 6v5c0 4.5 3 8 7 10 4-2 7-5.5 7-10V6z"/><path d="m9 12 2 2 4-4"/></symbol>
+</svg>
+
+<div class="spec">
+<div class="spec__wrap">
+
+  <header class="mast">
+    <div>
+      <p class="mast__eyebrow">Nebula_Checkout · Task 4 · Design proposal</p>
+      <h1 class="mast__title">Marketing blocks for the checkout</h1>
+      <p class="mast__sub">Trust, reassurance and merchant content placed into the checkout the way high-converting Shopify checkouts do it — skimmable, opt-in, and never a new step. Same <code>--checkout-*</code> tokens and <code>.c-*</code> classes as the rest of the checkout, so every block tracks the active skin and theme.</p>
+    </div>
+    <button class="themebtn" id="themebtn" type="button">◐ Theme</button>
+  </header>
+  <hr class="rule">
+
+  <!-- 1. ZONES -->
+  <section class="sec">
+    <div class="sec__num">01 — Placement zones</div>
+    <h2 class="sec__h">Where blocks go</h2>
+    <p class="sec__lead">Four new layout containers, rendered empty by default via <code>getChildHtml()</code> — the same extension pattern the checkout already uses for express-pay and payment add-ons. Each zone stacks any number of blocks (built-in or a CMS block).</p>
+
+    <div class="wire">
+      <div class="wf wire__full wf--solid"><span class="wf__tag">top bar</span><span class="wf__t">Logo · Continue shopping</span><span class="wf__d">shipped (tasks 2–3)</span></div>
+      <div class="wf wire__full wf--zone"><span class="wf__tag">Z1 · checkout.banner</span><span class="wf__t">Announcement / notice banner</span><span class="wf__d">cut-off times, promos — shared with task 5</span></div>
+
+      <div class="wf__col">
+        <div class="wf wf--solid"><span class="wf__tag">form</span><span class="wf__t">Contact &amp; delivery → Payment</span></div>
+        <div class="wf wf--zone"><span class="wf__tag">Z3 · checkout.trust</span><span class="wf__t">Trust &amp; security badges</span><span class="wf__d">above the Place-order button</span></div>
+        <div class="wf wf--solid" style="background:var(--checkout-primary);color:var(--checkout-on-primary);border-color:transparent"><span class="wf__t">Place order</span></div>
+      </div>
+      <div class="wf__col">
+        <div class="wf wf--solid"><span class="wf__tag">summary</span><span class="wf__t">Order summary · totals</span></div>
+        <div class="wf wf--zone"><span class="wf__tag">Z2 · checkout.aside.extra</span><span class="wf__t">Guarantee · testimonial · USPs</span></div>
+      </div>
+
+      <div class="wf wire__full wf--zone"><span class="wf__tag">Z4 · checkout.footer</span><span class="wf__t">USP / value strip · policy links</span><span class="wf__d">full-width footer bar</span></div>
+    </div>
+
+    <div class="zonekey">
+      <div class="zk"><span class="zk__id">Z1</span><span class="zk__b">Top banner — <code>checkout.banner</code></span></div>
+      <div class="zk"><span class="zk__id">Z2</span><span class="zk__b">Summary aside — <code>checkout.aside.extra</code></span></div>
+      <div class="zk"><span class="zk__id">Z3</span><span class="zk__b">Above pay button — <code>checkout.trust</code></span></div>
+      <div class="zk"><span class="zk__id">Z4</span><span class="zk__b">Footer bar — <code>checkout.footer</code></span></div>
+    </div>
+  </section>
+
+  <!-- 2. BLOCK LIBRARY -->
+  <section class="sec">
+    <div class="sec__num">02 — Block library</div>
+    <h2 class="sec__h">The blocks, with sample content</h2>
+    <p class="sec__lead">Rendered here on the real checkout canvas in the <em>minimal</em> preset. <span class="pill pill--core">core</span> ships free; <span class="pill pill--soon">later</span> is a follow-up phase. <strong>USP rows and payment marks aren't re-entered</strong> — they come from the existing StoreInfo modules (payment badges below are real, drawn from the store's active gateways), so one config serves the whole storefront and the checkout.</p>
+
+    <div class="gallery">
+
+      <div class="demo">
+        <div class="demo__head"><span class="demo__name">USP / value strip</span><span class="pill pill--core">core</span></div>
+        <div class="canvas canvas--muted">
+          <div class="c-usp">
+            <span class="c-usp-item"><svg class="c-ico"><use href="#i-truck"/></svg>Free shipping over €50</span>
+            <span class="c-usp-item"><svg class="c-ico"><use href="#i-lock"/></svg>Secure checkout</span>
+            <span class="c-usp-item"><svg class="c-ico"><use href="#i-return"/></svg>30-day returns</span>
+            <span class="c-usp-item"><svg class="c-ico"><use href="#i-chat"/></svg>Support 7 days a week</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="demo">
+        <div class="demo__head"><span class="demo__name">Trust &amp; security badges</span><span class="pill pill--core">core</span></div>
+        <div class="canvas">
+          <div class="c-trust">
+            <span class="c-trust-seal"><svg class="c-ico"><use href="#i-shield"/></svg>256-bit SSL</span>
+            <span class="c-mark-logo"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 16"><path fill="#fff" d="M0 2a2 2 0 0 1 2-2h20a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2V2Z"/><path fill="#f9b50b" d="m2 5.076.03-.117h2.514c.35 0 .614.117.702.497L5.8 8.088C5.246 6.684 3.96 5.544 2 5.076Z"/><path fill="#3362ab" d="M20.655 5.018h-1.257c-.38 0-.673.116-.848.497l-2.398 5.467h1.696s.292-.73.35-.906h2.077c.058.205.205.877.205.877H22l-1.345-5.935Zm-1.988 3.83c.146-.351.643-1.667.643-1.667 0 .03.146-.35.205-.555l.117.526s.321 1.433.38 1.725h-1.345v-.03Zm-2.398.175c0 1.228-1.111 2.047-2.836 2.047-.731 0-1.433-.146-1.813-.322l.234-1.345.205.088c.526.234.877.322 1.52.322.468 0 .965-.176.965-.585 0-.263-.205-.439-.848-.73-.614-.293-1.433-.761-1.433-1.61 0-1.169 1.14-1.958 2.749-1.958.614 0 1.14.117 1.462.263L16.24 6.48l-.117-.117a3.142 3.142 0 0 0-1.228-.234c-.614.029-.907.292-.907.526 0 .263.351.468.907.731.935.439 1.374.936 1.374 1.637ZM9.34 5.018l-2.545 5.935H5.07l-1.462-4.97c1.053.672 1.93 1.725 2.252 2.456l.175.614 1.579-4.065h1.725v.03Zm.672-.03h1.608l-1.023 5.965H8.988l1.024-5.965Z"/></svg></span>
+            <span class="c-mark-logo"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 16"><path fill="#fff" d="M0 2a2 2 0 0 1 2-2h20a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2V2Z"/><path fill="#ff5a00" d="M14.624 12.718h-5.25V3.284h5.25v9.434Z"/><path fill="#eb001b" d="M9.711 8a5.99 5.99 0 0 1 2.292-4.717 6 6 0 1 0 0 9.434A5.99 5.99 0 0 1 9.71 8Z"/><path fill="#f79e1b" d="M21.704 8a6 6 0 0 1-9.707 4.717A5.989 5.989 0 0 0 14.289 8a5.99 5.99 0 0 0-2.292-4.717A6 6 0 0 1 21.704 8Z"/></svg></span>
+            <span class="c-mark-logo"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 16"><path fill="#fff" d="M0 2a2 2 0 0 1 2-2h20a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2V2Z"/><path fill="#003087" d="M5.385 5.759c-.25-.173-.577-.259-.981-.259H2.842c-.124 0-.192.062-.205.186l-.635 3.983a.13.13 0 0 0 .03.108.12.12 0 0 0 .097.049h.742c.13 0 .202-.062.215-.186l.176-1.074a.19.19 0 0 1 .068-.127.3.3 0 0 1 .146-.063.993.993 0 0 1 .166-.015c.052 0 .114.003.186.01.072.006.117.01.137.01.56 0 .999-.158 1.318-.474.319-.316.478-.753.478-1.313 0-.385-.125-.663-.376-.835ZM4.58 6.955c-.033.228-.117.377-.254.45-.137.07-.332.107-.586.107l-.322.01.166-1.046c.013-.071.055-.107.127-.107h.185c.26 0 .45.038.567.112.117.075.156.233.117.474Zm4.472-.019H8.31c-.091 0-.147.107-.166.322-.176-.26-.485-.39-.928-.39-.469 0-.867.175-1.196.527a1.756 1.756 0 0 0-.493 1.24c0 .384.112.69.337.918.224.228.525.341.903.341.182 0 .371-.039.566-.117a1.24 1.24 0 0 0 .47-.312.66.66 0 0 0-.04.205c0 .104.042.156.127.156h.674c.123 0 .195-.062.215-.186l.4-2.548a.132.132 0 0 0-.03-.108.12.12 0 0 0-.097-.048ZM7.778 8.864a.847.847 0 0 1-.61.24.646.646 0 0 1-.455-.157.552.552 0 0 1-.17-.43c0-.24.08-.444.244-.61a.813.813 0 0 1 .605-.249c.182 0 .334.054.454.161.12.108.18.256.18.445 0 .24-.082.44-.248.6Zm5.365-1.792a.138.138 0 0 0-.039-.092.116.116 0 0 0-.087-.044h-.752a.207.207 0 0 0-.176.097l-1.035 1.524-.43-1.465c-.033-.104-.104-.156-.215-.156h-.732a.115.115 0 0 0-.088.044.138.138 0 0 0-.039.092c0 .013.064.205.19.576l.41 1.202c.147.43.223.657.23.683-.534.73-.8 1.12-.8 1.172 0 .084.042.127.126.127h.752c.072 0 .13-.033.176-.098l2.49-3.593c.013-.013.02-.036.02-.069Z"/><path fill="#009cde" d="M16.478 5.759c-.25-.173-.578-.259-.981-.259h-1.553c-.13 0-.202.062-.215.186l-.634 3.983a.13.13 0 0 0 .029.108.12.12 0 0 0 .098.049h.8c.078 0 .13-.043.157-.127l.175-1.133a.19.19 0 0 1 .069-.127.3.3 0 0 1 .146-.063 1.02 1.02 0 0 1 .166-.015c.052 0 .114.003.186.01.071.006.117.01.136.01.56 0 1-.158 1.319-.474.319-.316.478-.753.478-1.313 0-.385-.125-.663-.376-.835Zm-1 1.606c-.144.098-.359.146-.645.146l-.313.01.166-1.045c.013-.071.056-.107.127-.107h.176c.143 0 .257.007.342.02a.484.484 0 0 1 .244.122c.078.068.117.167.117.297 0 .274-.072.46-.215.557Zm4.667-.429h-.742c-.092 0-.147.107-.166.322-.17-.26-.479-.39-.928-.39-.469 0-.867.175-1.196.527a1.756 1.756 0 0 0-.493 1.24c0 .384.112.69.337.918.224.228.525.341.903.341.189 0 .38-.039.576-.117.195-.078.348-.182.459-.312a.87.87 0 0 1-.02.088.527.527 0 0 0-.02.117c0 .104.043.156.128.156h.674c.123 0 .195-.062.214-.186l.4-2.548a.132.132 0 0 0-.029-.108.12.12 0 0 0-.097-.048ZM18.87 8.859a.827.827 0 0 1-.601.244.665.665 0 0 1-.459-.156.545.545 0 0 1-.176-.43c0-.24.082-.444.244-.61a.813.813 0 0 1 .606-.249.66.66 0 0 1 .454.161c.12.108.18.256.18.445a.803.803 0 0 1-.248.595ZM21.873 5.5h-.723c-.071 0-.114.036-.127.107L20.39 9.67l-.01.02c0 .032.013.063.04.092a.12.12 0 0 0 .097.044h.644c.124 0 .192-.062.205-.186L22 5.647v-.01c0-.091-.043-.137-.127-.137Z"/></svg></span>
+            <span class="c-mark-logo"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 16"><path fill="#fff" d="M0 2a2 2 0 0 1 2-2h20a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2V2Z"/><path fill="#c06" d="M8.813 3.982v8.841h3.849c3.496 0 5.012-1.975 5.012-4.763 0-2.67-1.516-4.744-5.012-4.744H9.48a.667.667 0 0 0-.667.666Z"/><path d="M6 2.333A.667.667 0 0 0 5.333 3v10.139c0 .368.299.666.667.667h6.22c4.157 0 6.447-2.042 6.447-5.75 0-4.98-4.04-5.723-6.447-5.723H6Zm6.22 11.806H6c-.552 0-1-.448-1-1V2.999c0-.551.448-.998 1-.999h6.22C18.12 2 19 5.794 19 8.056c0 3.923-2.408 6.083-6.78 6.083Z"/><path fill="#fff" d="M10.136 8.588c.066 0 .132-.01.195-.032a.427.427 0 0 0 .168-.108.536.536 0 0 0 .119-.197c.03-.08.044-.18.044-.296 0-.106-.01-.202-.03-.288a.574.574 0 0 0-.103-.22.455.455 0 0 0-.188-.14.75.75 0 0 0-.288-.05H9.72V8.59h.415Zm.032-1.721c.136 0 .263.022.38.065a.825.825 0 0 1 .305.195.904.904 0 0 1 .201.326c.048.13.073.283.073.458 0 .154-.02.296-.06.426-.04.13-.099.243-.179.337a.838.838 0 0 1-.298.224 1.01 1.01 0 0 1-.422.081h-.911V6.867h.911Zm2.846 0v.39H11.9v.453h1.023v.36H11.9v.519h1.139v.39h-1.603V6.867h1.58Zm1.617 1.295-.266-.775h-.006l-.275.775h.547Zm-.027-1.295.79 2.112h-.482l-.16-.47h-.79l-.165.47h-.468l.8-2.112h.475Zm1.547 0v1.721h1.03v.39h-1.495V6.868h.465Z"/><path d="M8.048 7.923a.974.974 0 1 1-1.949 0 .974.974 0 0 1 1.95 0Zm-.236 4.9a1.476 1.476 0 0 1-1.477-1.476v-1.151a.738.738 0 0 1 1.477 0v2.627Z"/></svg></span>
+            <span class="c-mark-logo"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 16"><path fill="#fff" d="M0 2a2 2 0 0 1 2-2h20a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2V2Z"/><path d="M18.605 12.564c.922 0 1.356-.351 1.735-1.418L22 6.49h-.961l-1.114 3.602h-.019l-1.113-3.597h-.989l1.602 4.432-.086.27a.751.751 0 0 1-.797.632c-.074 0-.219-.008-.277-.015v.732c.119.016.24.024.36.023v-.005Zm-3.203-2.332c-.504 0-.824-.244-.824-.613 0-.382.308-.605.898-.64l1.051-.067v.344a1.028 1.028 0 0 1-1.125.98v-.004Zm-.254.723a1.564 1.564 0 0 0 1.395-.777h.02v.731h.874V7.88c0-.88-.703-1.446-1.785-1.446-1.004 0-1.746.574-1.774 1.363h.852a.83.83 0 0 1 .895-.621c.578 0 .902.27.902.765v.336l-1.18.07c-1.097.067-1.69.516-1.69 1.298-.002.792.612 1.315 1.49 1.315l.001-.004Zm-5.07-5.34h1.09c.82 0 1.288.437 1.288 1.207s-.468 1.211-1.293 1.211h-1.086V5.615Zm-.946-.797v6.09h.945V8.832h1.31a1.933 1.933 0 0 0 2.034-2.008 1.911 1.911 0 0 0-2.003-2l-2.286-.006ZM5.994 5.954c-.543-.03-1.008.309-1.266.309-.257 0-.656-.293-1.086-.285-.569.015-1.088.33-1.363.829-.586 1.008-.152 2.5.414 3.32.277.407.61.852 1.047.836.414-.015.578-.27 1.078-.27.5 0 .649.27 1.086.262.453-.008.739-.407 1.017-.813a3.56 3.56 0 0 0 .453-.936 1.472 1.472 0 0 1-.883-1.341c.008-.514.277-.988.715-1.258a1.548 1.548 0 0 0-1.211-.656v.003Zm-.339-.538c-.238.3-.602.472-.984.465-.025-.373.102-.74.351-1.02.248-.287.598-.468.976-.503.027.384-.096.763-.344 1.057"/></svg></span>
+          </div>
+        </div>
+      </div>
+
+      <div class="demo">
+        <div class="demo__head"><span class="demo__name">Guarantee panel</span><span class="pill pill--core">core</span></div>
+        <div class="canvas canvas--muted">
+          <div class="c-guarantee">
+            <svg class="c-guarantee-ico"><use href="#i-shield"/></svg>
+            <div><div class="c-guarantee-t">30-day money-back guarantee</div><p class="c-guarantee-d">Not happy? Return any item within 30 days for a full refund.</p></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="demo">
+        <div class="demo__head"><span class="demo__name">Announcement banner</span><span class="pill pill--soon">task 5</span></div>
+        <div class="canvas">
+          <div class="c-mkt-banner"><span>🎁</span><span>Order before 22:00 for same-day dispatch.</span></div>
+        </div>
+      </div>
+
+      <div class="demo">
+        <div class="demo__head"><span class="demo__name">Testimonial / rating</span><span class="pill pill--soon">later</span></div>
+        <div class="canvas canvas--muted">
+          <blockquote class="c-testimonial">
+            <div class="c-testimonial-stars">★★★★★</div>
+            <p class="c-testimonial-q">“Easiest checkout I’ve used — order arrived in two days.”</p>
+            <span class="c-testimonial-by">— Marieke, Utrecht</span>
+          </blockquote>
+        </div>
+      </div>
+
+      <div class="demo">
+        <div class="demo__head"><span class="demo__name">CMS slot (per zone)</span><span class="pill pill--core">core</span></div>
+        <div class="canvas">
+          <div class="c-mkt-cms">Renders any CMS block a merchant selects — <code>checkout.banner</code> / <code>aside</code> / <code>footer</code>. Page-builder friendly, fully flexible.</div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- 3. PRESETS -->
+  <section class="sec">
+    <div class="sec__num">03 — Style presets</div>
+    <h2 class="sec__h">Pick a look — selectable, skin-extensible</h2>
+    <p class="sec__lead">One <code>Marketing style</code> config field selects the preset; it just adds a <code>c-mkt--*</code> wrapper class. Presets register like skins do (a <code>MarketingStylePool</code>): core ships <em>minimal</em>, the commercial Shopify skin adds <em>badges</em> and <em>cards</em>. Same USP content below, three treatments:</p>
+
+    <div class="presets">
+      <div>
+        <div class="preset__label"><span class="preset__name">Minimal</span><span class="preset__by pill pill--core">core</span></div>
+        <div class="preset__stage">
+          <div class="c-mkt--minimal">
+            <div class="c-usp">
+              <span class="c-usp-item"><svg class="c-ico"><use href="#i-truck"/></svg>Free shipping €50+</span>
+              <span class="c-usp-item"><svg class="c-ico"><use href="#i-lock"/></svg>Secure checkout</span>
+              <span class="c-usp-item"><svg class="c-ico"><use href="#i-return"/></svg>30-day returns</span>
+              <span class="c-usp-item"><svg class="c-ico"><use href="#i-chat"/></svg>7-day support</span>
+            </div>
+          </div>
+        </div>
+        <p class="preset__note">Understated line icons, no boxes. The Shopify-clean default.</p>
+      </div>
+
+      <div>
+        <div class="preset__label"><span class="preset__name">Badges</span><span class="preset__by pill pill--pro">shopify skin</span></div>
+        <div class="preset__stage">
+          <div class="c-mkt--badges">
+            <div class="c-usp">
+              <span class="c-usp-item"><svg class="c-ico"><use href="#i-truck"/></svg>Free shipping €50+</span>
+              <span class="c-usp-item"><svg class="c-ico"><use href="#i-lock"/></svg>Secure checkout</span>
+              <span class="c-usp-item"><svg class="c-ico"><use href="#i-return"/></svg>30-day returns</span>
+              <span class="c-usp-item"><svg class="c-ico"><use href="#i-chat"/></svg>7-day support</span>
+            </div>
+          </div>
+        </div>
+        <p class="preset__note">Bordered pills — more retail presence.</p>
+      </div>
+
+      <div>
+        <div class="preset__label"><span class="preset__name">Cards</span><span class="preset__by pill pill--pro">shopify skin</span></div>
+        <div class="preset__stage">
+          <div class="c-mkt--cards">
+            <div class="c-usp">
+              <span class="c-usp-item"><svg class="c-ico"><use href="#i-truck"/></svg>Free shipping €50+</span>
+              <span class="c-usp-item"><svg class="c-ico"><use href="#i-lock"/></svg>Secure checkout</span>
+              <span class="c-usp-item"><svg class="c-ico"><use href="#i-return"/></svg>30-day returns</span>
+              <span class="c-usp-item"><svg class="c-ico"><use href="#i-chat"/></svg>7-day support</span>
+            </div>
+          </div>
+        </div>
+        <p class="preset__note">Accent-tinted icon cards — bold DTC feel.</p>
+      </div>
+    </div>
+  </section>
+
+  <footer class="foot">
+    Visual spec for <code>docs/checkout-marketing-blocks-plan.md</code>. Blocks use the production <code>.c-*</code> classes + <code>--checkout-*</code> tokens — this page is the CSS reference, not a throwaway. Toggle the theme to check both grounds.
+  </footer>
+
+</div>
+</div>
+
+<script>
+(function () {
+  var btn = document.getElementById('themebtn');
+  var root = document.documentElement;
+  btn.addEventListener('click', function () {
+    var cur = root.getAttribute('data-theme');
+    if (!cur) { cur = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'; }
+    root.setAttribute('data-theme', cur === 'dark' ? 'light' : 'dark');
+  });
+})();
+</script>
+</body>
+</html>

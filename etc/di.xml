@@ -1,0 +1,94 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:framework:ObjectManager/etc/config.xsd">
+    <!--
+        Built-in checkout skins. Each is a store-config choice (system config field
+        nebula_checkout/general/skin); Block\Checkout loads the selected skin's CSS
+        via pageConfig (reset-immune). `default` is the base skin (no extra CSS);
+        `fylgja` is the alternate. Skin add-on modules merge their own entries into
+        this same argument (see nebula/magento2-checkout-skin-shopify).
+    -->
+    <type name="Nebula\Checkout\Model\SkinPool">
+        <arguments>
+            <argument name="skins" xsi:type="array">
+                <item name="default" xsi:type="array">
+                    <item name="label" xsi:type="string">Default</item>
+                </item>
+                <item name="fylgja" xsi:type="array">
+                    <item name="label" xsi:type="string">Fylgja</item>
+                    <item name="css" xsi:type="string">Nebula_Checkout::css/checkout.fylgja.css</item>
+                </item>
+            </argument>
+        </arguments>
+    </type>
+    <!--
+        Marketing style presets. `minimal` is the base look (no extra CSS — the
+        base skin already styles the marketing blocks). Skin add-ons register richer
+        presets by merging into this argument (see the Shopify skin: badges / cards).
+    -->
+    <type name="Nebula\Checkout\Model\MarketingStylePool">
+        <arguments>
+            <argument name="styles" xsi:type="array">
+                <item name="minimal" xsi:type="array">
+                    <item name="label" xsi:type="string">Minimal</item>
+                </item>
+            </argument>
+        </arguments>
+    </type>
+    <!--
+        Success-page order-status timeline steps. Carrier/tracking extensions merge
+        into this argument to map their custom order statuses to a step (e.g. add a
+        `delivered` status), or to add steps. Per-step tracking UI is injected via
+        the layout containers checkout.success.timeline.<code>.
+    -->
+    <type name="Nebula\Checkout\Model\Timeline\StepPool">
+        <arguments>
+            <argument name="steps" xsi:type="array">
+                <item name="placed" xsi:type="array">
+                    <item name="label" xsi:type="string">Order placed</item>
+                    <item name="always" xsi:type="boolean">true</item>
+                    <item name="sort_order" xsi:type="number">10</item>
+                </item>
+                <item name="processing" xsi:type="array">
+                    <item name="label" xsi:type="string">Processing</item>
+                    <item name="states" xsi:type="array">
+                        <item name="processing" xsi:type="string">processing</item>
+                        <item name="complete" xsi:type="string">complete</item>
+                    </item>
+                    <item name="sort_order" xsi:type="number">20</item>
+                </item>
+                <item name="shipped" xsi:type="array">
+                    <item name="label" xsi:type="string">Shipped</item>
+                    <!-- physical: left out of the timeline for an order with nothing to ship -->
+                    <item name="physical" xsi:type="boolean">true</item>
+                    <item name="has_shipment" xsi:type="boolean">true</item>
+                    <item name="states" xsi:type="array">
+                        <item name="complete" xsi:type="string">complete</item>
+                    </item>
+                    <item name="sort_order" xsi:type="number">30</item>
+                </item>
+                <item name="delivered" xsi:type="array">
+                    <item name="label" xsi:type="string">Delivered</item>
+                    <item name="physical" xsi:type="boolean">true</item>
+                    <!-- statuses empty by default; carrier extensions add their delivered status here -->
+                    <item name="sort_order" xsi:type="number">40</item>
+                </item>
+            </argument>
+        </arguments>
+    </type>
+    <!--
+        Keep the module's success-page layout alive through the layout strip (NFT theme),
+        like the checkout page. Merges with any exclusion declared elsewhere (nft-core
+        already excludes checkout_index_index.xml). Inert on themes the strip does not
+        apply to, and on stores without Nebula_LayoutStrip.
+    -->
+    <type name="Nebula\LayoutStrip\Model\StripRules">
+        <arguments>
+            <argument name="excludedFiles" xsi:type="array">
+                <item name="Nebula_Checkout" xsi:type="array">
+                    <item name="checkout_onepage_success.xml" xsi:type="boolean">true</item>
+                </item>
+            </argument>
+        </arguments>
+    </type>
+</config>

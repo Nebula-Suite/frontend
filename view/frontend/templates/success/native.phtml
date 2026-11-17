@@ -1,0 +1,121 @@
+<?php
+
+declare(strict_types=1);
+
+/**
+ * Nebula_Checkout — native order-success page.
+ *
+ * A designed order overview (items, totals, delivery, order number) styled with the
+ * checkout's own .c-* classes + --checkout-* tokens, so it matches the checkout the
+ * shopper just completed. Server-rendered, no JS.
+ *
+ * @var \Nebula\Checkout\Block\Success $block
+ * @var \Magento\Framework\Escaper $escaper
+ */
+$order = $block->getOrder();
+/** @var \Nebula\Checkout\ViewModel\OrderItemOptions|null $itemOptions */
+$itemOptions = $block->getData('item_options');
+$continueUrl = $block->getContinueUrl() ?: $block->getBaseUrl();
+?>
+<div class="c-success">
+    <div class="c-success-head">
+        <span class="c-success-badge" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m4.5 12.75 6 6 9-13.5"/></svg>
+        </span>
+        <h1 class="c-success-title"><?= $escaper->escapeHtml(__('Thank you for your purchase!')) ?></h1>
+        <?php if ($order) : ?>
+            <p class="c-success-meta">
+                <?= $escaper->escapeHtml(__('Order')) ?>
+                <span class="c-strong">#<?= $escaper->escapeHtml($order->getRealOrderId()) ?></span>
+                <?php if ($order->getCustomerEmail()) : ?>
+                    · <?= /* @noEscape */ __(
+                        'A confirmation is on its way to %1',
+                        '<span class="c-strong">' . $escaper->escapeHtml($order->getCustomerEmail()) . '</span>'
+                    ) ?>
+                <?php endif; ?>
+            </p>
+        <?php else : ?>
+            <p class="c-success-meta"><?= $escaper->escapeHtml(__('Your order has been placed. We will email you the details.')) ?></p>
+        <?php endif; ?>
+    </div>
+
+    <?php if ($order) : ?>
+        <div class="c-summary c-success-summary">
+            <h2 class="c-summary-title c-sr-only"><?= $escaper->escapeHtml(__('Order summary')) ?></h2>
+            <ul class="c-summary-items">
+                <?php foreach ($order->getAllVisibleItems() as $item) : ?>
+                    <li class="c-summary-item">
+                        <div class="c-summary-info">
+                            <p class="c-summary-name"><?= $escaper->escapeHtml($item->getName()) ?></p>
+                            <?php $optionLines = $itemOptions ? $itemOptions->lines($item) : []; ?>
+                            <?php if ($optionLines) : ?>
+                                <dl class="c-summary-options">
+                                    <?php foreach ($optionLines as $line) : ?>
+                                        <div><dt><?= $escaper->escapeHtml($line['label']) ?>:</dt> <dd><?= $escaper->escapeHtml($line['value']) ?></dd></div>
+                                    <?php endforeach; ?>
+                                </dl>
+                            <?php endif; ?>
+                            <p class="c-summary-qty"><?= $escaper->escapeHtml(__('Qty')) ?>: <?= $escaper->escapeHtml((string) (float) $item->getQtyOrdered()) ?></p>
+                        </div>
+                        <div class="c-summary-price">
+                            <?= /* @noEscape */ $order->formatPrice((float) ($item->getRowTotalInclTax() ?: $item->getRowTotal())) ?>
+                        </div>
+                    </li>
+                <?php endforeach; ?>
+            </ul>
+
+            <dl class="c-summary-totals">
+                <div class="c-summary-row">
+                    <dt><?= $escaper->escapeHtml(__('Subtotal')) ?></dt>
+                    <dd><?= /* @noEscape */ $order->formatPrice((float) $order->getSubtotal()) ?></dd>
+                </div>
+                <?php if (abs((float) $order->getDiscountAmount()) > 0.0001) : ?>
+                    <div class="c-summary-row">
+                        <dt><?= $escaper->escapeHtml((string) ($order->getDiscountDescription() ? __('Discount (%1)', $order->getDiscountDescription()) : __('Discount'))) ?></dt>
+                        <dd><?= /* @noEscape */ $order->formatPrice((float) $order->getDiscountAmount()) ?></dd>
+                    </div>
+                <?php endif; ?>
+                <?php if (!$order->getIsVirtual()) : ?>
+                    <div class="c-summary-row">
+                        <dt><?= $escaper->escapeHtml(__('Shipping & Handling')) ?></dt>
+                        <dd><?= /* @noEscape */ $order->formatPrice((float) $order->getShippingAmount()) ?></dd>
+                    </div>
+                <?php endif; ?>
+                <?php if ((float) $order->getTaxAmount() > 0.0001) : ?>
+                    <div class="c-summary-row">
+                        <dt><?= $escaper->escapeHtml(__('Tax')) ?></dt>
+                        <dd><?= /* @noEscape */ $order->formatPrice((float) $order->getTaxAmount()) ?></dd>
+                    </div>
+                <?php endif; ?>
+                <div class="c-summary-row c-summary-row--total">
+                    <dt><?= $escaper->escapeHtml(__('Order Total')) ?></dt>
+                    <dd><?= /* @noEscape */ $order->formatPrice((float) $order->getGrandTotal()) ?></dd>
+                </div>
+            </dl>
+
+            <?php if (!$order->getIsVirtual() && $order->getShippingDescription()) : ?>
+                <div class="c-success-delivery">
+                    <span class="c-muted"><?= $escaper->escapeHtml(__('Delivery method')) ?></span>
+                    <span class="c-strong"><?= $escaper->escapeHtml((string) $order->getShippingDescription()) ?></span>
+                </div>
+            <?php endif; ?>
+        </div>
+
+        <?php // Order-status timeline (generic + extensible; empty until enabled). ?>
+        <?= /* @noEscape */ $block->getChildHtml('timeline') ?>
+    <?php endif; ?>
+
+    <?php // A theme that keeps core's own registration block renders that one instead. ?>
+    <?php if (!$block->getLayout()->getBlock('checkout.registration')) : ?>
+        <?= /* @noEscape */ $block->getChildHtml('registration') ?>
+    <?php endif; ?>
+
+    <?= $block->getAdditionalInfoHtml() ?>
+
+    <div class="c-success-actions">
+        <a href="<?= $escaper->escapeUrl($continueUrl) ?>" class="c-btn c-btn--primary"><?= $escaper->escapeHtml(__('Continue shopping')) ?></a>
+        <?php if ($block->getCanViewOrder()) : ?>
+            <a href="<?= $escaper->escapeUrl($block->getViewOrderUrl()) ?>" class="c-link"><?= $escaper->escapeHtml(__('View your order')) ?></a>
+        <?php endif; ?>
+    </div>
+</div>

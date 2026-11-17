@@ -1,0 +1,47 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * Nebula_Checkout — order-success page.
+ *
+ * The checkout module owns the success page: it replaces the core success block
+ * with Block\Success, which renders the native designed template when
+ * nebula_checkout/success/active is on, or delegates to the theme's default
+ * success template when off (a store-config choice).
+ *
+ * On a layout strip theme (e.g. NFT) this file is opted OUT of the strip via
+ * etc/di.xml so its block survives — the theme no longer re-adds its own success
+ * block.
+ */
+-->
+<page xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+      layout="1column"
+      xsi:noNamespaceSchemaLocation="urn:magento:framework:View/Layout/etc/page_configuration.xsd">
+    <body>
+        <referenceContainer name="content">
+            <!-- Non-strip themes: drop the core success block; ours replaces it. -->
+            <referenceBlock name="checkout.success" remove="true"/>
+            <block class="Nebula\Checkout\Block\Success" name="siteation.checkout.success"
+                   template="Nebula_Checkout::success/native.phtml" cacheable="false">
+                <arguments>
+                    <argument name="item_options" xsi:type="object">Nebula\Checkout\ViewModel\OrderItemOptions</argument>
+                </arguments>
+                <container name="order.success.additional.info" label="Order Success Additional Info"/>
+                <!-- Core's registration block is a sibling rendered with Knockout; strip
+                     themes drop it, so the native template renders this one in its place. -->
+                <block class="Magento\Checkout\Block\Registration" name="siteation.checkout.registration"
+                       as="registration" template="Nebula_Checkout::success/registration.phtml" cacheable="false"/>
+                <!-- Order-status timeline (task 6 follow-up). Generic + extensible:
+                     the per-step containers below are where carrier/tracking
+                     extensions (PostNL, Sendcloud, …) inject their tracking UI. -->
+                <block class="Nebula\Checkout\Block\Success\Timeline" name="checkout.success.timeline" as="timeline"
+                       template="Nebula_Checkout::success/timeline.phtml"
+                       ifconfig="nebula_checkout/success/show_timeline" cacheable="false">
+                    <container name="checkout.success.timeline.placed" as="step_placed" label="Timeline: Order placed"/>
+                    <container name="checkout.success.timeline.processing" as="step_processing" label="Timeline: Processing"/>
+                    <container name="checkout.success.timeline.shipped" as="step_shipped" label="Timeline: Shipped (tracking)"/>
+                    <container name="checkout.success.timeline.delivered" as="step_delivered" label="Timeline: Delivered"/>
+                </block>
+            </block>
+        </referenceContainer>
+    </body>
+</page>

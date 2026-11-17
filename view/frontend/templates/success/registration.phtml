@@ -1,0 +1,23 @@
+<?php
+
+declare(strict_types=1);
+
+/**
+ * Nebula_Checkout — guest create-an-account offer on the native success page.
+ *
+ * Server-rendered stand-in for core's Knockout registration component. The core
+ * block's toHtml() keeps its gating: hidden when logged in, registration is off,
+ * the email already has an account, or an order address fails validation.
+ *
+ * @var \Magento\Checkout\Block\Registration $block
+ * @var \Magento\Framework\Escaper $escaper
+ */
+?>
+<div class="c-card c-success-register">
+    <p class="c-card-subtitle"><?= $escaper->escapeHtml(__('You can track your order status by creating an account.')) ?></p>
+    <p class="c-card-note">
+        <?= $escaper->escapeHtml(__('Email Address')) ?>:
+        <span class="c-strong"><?= $escaper->escapeHtml($block->getEmailAddress()) ?></span>
+    </p>
+    <a href="<?= $escaper->escapeUrl($block->getCreateAccountUrl()) ?>" class="c-btn c-btn--outline c-success-register-btn"><?= $escaper->escapeHtml(__('Create an Account')) ?></a>
+</div>
