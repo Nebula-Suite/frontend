@@ -1,0 +1,36 @@
+{
+    "name": "nebula/magento2-csp-utilities",
+    "description": "Reusable Content-Security-Policy tooling for Magento 2: an FPC-safe inline-script view model and a strict-CSP template auditor CLI.",
+    "type": "magento2-module",
+    "license": [
+        "proprietary"
+    ],
+    "config": {
+        "sort-packages": true
+    },
+    "require": {
+        "php": "~8.3.0 || ~8.4.0 || ~8.5.0",
+        "magento/framework": "~103.0.9",
+        "magento/module-csp": "*"
+    },
+    "require-dev": {
+        "bitexpert/phpstan-magento": "^0.11",
+        "phpstan/phpstan": "^1.12"
+    },
+    "autoload": {
+        "files": [
+            "registration.php"
+        ],
+        "psr-4": {
+            "Nebula\\CspUtilities\\": ""
+        }
+    },
+    "scripts": {
+        "analyse": "phpstan analyse -c phpstan.neon"
+    },
+    "extra": {
+        "branch-alias": {
+            "dev-main": "1.0.x-dev"
+        }
+    }
+}
