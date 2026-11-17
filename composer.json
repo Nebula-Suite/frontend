@@ -1,0 +1,40 @@
+{
+  "name": "nebula/magento2-layout-strip",
+  "license": [
+    "proprietary"
+  ],
+  "type": "magento2-module",
+  "description": "Strips markup from module frontend layout XML on Nebula storefront themes, so the theme composes every block itself. Other themes and areas are untouched.",
+  "keywords": [
+    "magento2",
+    "magento2-module",
+    "layout",
+    "theme"
+  ],
+  "authors": [
+    {
+      "name": "Siteation",
+      "email": "info@siteation.dev",
+      "homepage": "https://siteation.dev/"
+    }
+  ],
+  "require": {
+    "php": "~8.3.0 || ~8.4.0 || ~8.5.0",
+    "ext-dom": "*",
+    "magento/framework": "~103.0.9",
+    "magento/module-theme": "*"
+  },
+  "autoload": {
+    "files": [
+      "registration.php"
+    ],
+    "psr-4": {
+      "Nebula\\LayoutStrip\\": ""
+    }
+  },
+  "extra": {
+    "branch-alias": {
+      "dev-main": "1.0.x-dev"
+    }
+  }
+}

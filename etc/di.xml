@@ -1,0 +1,227 @@
+<?xml version="1.0"?>
+<config
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:noNamespaceSchemaLocation="urn:magento:framework:ObjectManager/etc/config.xsd"
+>
+    <!-- Global scope: the CLI build runs without a frontend area. -->
+    <virtualType name="nebulaLayoutStripBaseFiles" type="Nebula\LayoutStrip\Model\ModuleLayoutStripper">
+        <arguments>
+            <argument name="subject" xsi:type="object">layoutFileSourceBaseSorted</argument>
+            <argument name="pageLayoutFiles" xsi:type="object">pageLayoutFileSourceBaseSorted</argument>
+        </arguments>
+    </virtualType>
+
+    <!-- Page layouts use pageLayoutFileCollectorAggregated, which sets its own baseFiles, so they stay untouched. -->
+    <type name="Magento\Framework\View\Layout\File\Collector\Aggregated">
+        <arguments>
+            <argument name="baseFiles" xsi:type="object">nebulaLayoutStripBaseFiles</argument>
+        </arguments>
+    </type>
+
+    <type name="Nebula\LayoutStrip\Model\StorefrontThemeMatcher">
+        <arguments>
+            <argument name="themeCodes" xsi:type="array">
+                <item name="Nebula/Nft" xsi:type="boolean">true</item>
+            </argument>
+        </arguments>
+    </type>
+
+    <!--
+        Modules configure the strip here with strings and booleans only, so they can ship the entries
+        on stores without this package:
+        excludedFiles  Module_Name => [file.xml => true]
+        keptBlocks     Module_Name => [file.xml => [block.name => true]]
+        strategies     Module_Name => [file.xml => object implementing LayoutDomStrategyInterface]
+        excludedFilePatterns  file name glob => true, matched against the files of every module
+        keptBlocksAnywhere   [block.name => true], kept in every module file
+        keptShellAttributes  Module_Name => [file.xml => true | [block.name => true]], referenceBlock
+                             shells that keep class and template
+        moduleModes  Module_Name => strip (default) | pass | assetsOnly
+        ruleProviders  key => object implementing RuleProviderInterface, rules supplied at build time for
+                             configuration dependent keeps, layered over the above in key order
+        themeRules   theme code => [excludedFiles, keptBlocks, excludedFilePatterns, keptBlocksAnywhere,
+                             keptShellAttributes, moduleModes], layered over the above for that theme and
+                             its children
+
+        Price rendering is core plumbing a theme cannot re-add from its own layout: every price box
+        resolves product.price.render.default by name, and each product type's renderer is configured
+        through referenceBlock arguments in catalog_product_prices.xml, which a strip reduces to shells.
+
+        Email layouts build their item and totals blocks outside any page the theme declares, so every
+        *_email_*.xml file passes through untouched, whichever module ships it (Commerce and third party
+        emails included). The named email entries below predate that rule and stay as a fallback for a
+        store that switches the pattern off; productalert_unsubscribe_email.xml needs its own entry.
+
+        The robots.txt blocks (robotsData, sitemapRobotsLinks) are kept: the response is plain text, so no
+        theme layout re-adds them and no RequireJS is involved. Their parent, the root container, is
+        declared by the page layout and survives on its own.
+
+        The Swagger UI page is a standalone page whose assets and content block no theme layout re-adds.
+
+        The product page drops core's Product itemscope on <body>: the theme puts its own Product item on
+        the product block, and a second, empty one on <body> is invalid microdata.
+    -->
+    <type name="Nebula\LayoutStrip\Model\StripRules">
+        <arguments>
+            <argument name="excludedFiles" xsi:type="array">
+                <item name="Magento_Swagger" xsi:type="array">
+                    <item name="swagger_index_index.xml" xsi:type="boolean">true</item>
+                </item>
+                <item name="Magento_SwaggerWebapi" xsi:type="array">
+                    <item name="swagger_index_index.xml" xsi:type="boolean">true</item>
+                </item>
+                <item name="Magento_SwaggerWebapiAsync" xsi:type="array">
+                    <item name="swagger_index_index.xml" xsi:type="boolean">true</item>
+                </item>
+                <item name="Magento_Catalog" xsi:type="array">
+                    <item name="catalog_product_prices.xml" xsi:type="boolean">true</item>
+                </item>
+                <item name="Magento_Bundle" xsi:type="array">
+                    <item name="catalog_product_prices.xml" xsi:type="boolean">true</item>
+                    <item name="sales_email_order_creditmemo_renderers.xml" xsi:type="boolean">true</item>
+                    <item name="sales_email_order_invoice_renderers.xml" xsi:type="boolean">true</item>
+                    <item name="sales_email_order_renderers.xml" xsi:type="boolean">true</item>
+                    <item name="sales_email_order_shipment_renderers.xml" xsi:type="boolean">true</item>
+                </item>
+                <item name="Magento_ConfigurableProduct" xsi:type="array">
+                    <item name="catalog_product_prices.xml" xsi:type="boolean">true</item>
+                </item>
+                <item name="Magento_GroupedProduct" xsi:type="array">
+                    <item name="catalog_product_prices.xml" xsi:type="boolean">true</item>
+                    <item name="sales_email_order_creditmemo_renderers.xml" xsi:type="boolean">true</item>
+                    <item name="sales_email_order_invoice_renderers.xml" xsi:type="boolean">true</item>
+                    <item name="sales_email_order_renderers.xml" xsi:type="boolean">true</item>
+                </item>
+                <item name="Magento_Msrp" xsi:type="array">
+                    <item name="catalog_product_prices.xml" xsi:type="boolean">true</item>
+                </item>
+                <item name="Magento_Tax" xsi:type="array">
+                    <item name="catalog_product_prices.xml" xsi:type="boolean">true</item>
+                    <item name="sales_email_item_price.xml" xsi:type="boolean">true</item>
+                </item>
+                <item name="Magento_Weee" xsi:type="array">
+                    <item name="catalog_product_prices.xml" xsi:type="boolean">true</item>
+                    <item name="sales_email_item_price.xml" xsi:type="boolean">true</item>
+                    <item name="sales_email_order_creditmemo_items.xml" xsi:type="boolean">true</item>
+                    <item name="sales_email_order_invoice_items.xml" xsi:type="boolean">true</item>
+                    <item name="sales_email_order_items.xml" xsi:type="boolean">true</item>
+                </item>
+                <item name="Magento_Wishlist" xsi:type="array">
+                    <item name="catalog_product_prices.xml" xsi:type="boolean">true</item>
+                    <item name="wishlist_email_items.xml" xsi:type="boolean">true</item>
+                    <item name="wishlist_email_rss.xml" xsi:type="boolean">true</item>
+                </item>
+                <item name="Magento_ProductAlert" xsi:type="array">
+                    <item name="productalert_unsubscribe_email.xml" xsi:type="boolean">true</item>
+                </item>
+                <item name="Magento_ConfigurableProductSales" xsi:type="array">
+                    <item name="sales_email_order_creditmemo_items.xml" xsi:type="boolean">true</item>
+                    <item name="sales_email_order_invoice_items.xml" xsi:type="boolean">true</item>
+                    <item name="sales_email_order_items.xml" xsi:type="boolean">true</item>
+                </item>
+                <item name="Magento_Downloadable" xsi:type="array">
+                    <item name="sales_email_order_creditmemo_renderers.xml" xsi:type="boolean">true</item>
+                    <item name="sales_email_order_invoice_renderers.xml" xsi:type="boolean">true</item>
+                    <item name="sales_email_order_renderers.xml" xsi:type="boolean">true</item>
+                </item>
+                <item name="Magento_Sales" xsi:type="array">
+                    <item name="sales_email_item_price.xml" xsi:type="boolean">true</item>
+                    <item name="sales_email_order_creditmemo_items.xml" xsi:type="boolean">true</item>
+                    <item name="sales_email_order_creditmemo_renderers.xml" xsi:type="boolean">true</item>
+                    <item name="sales_email_order_invoice_items.xml" xsi:type="boolean">true</item>
+                    <item name="sales_email_order_invoice_renderers.xml" xsi:type="boolean">true</item>
+                    <item name="sales_email_order_items.xml" xsi:type="boolean">true</item>
+                    <item name="sales_email_order_renderers.xml" xsi:type="boolean">true</item>
+                    <item name="sales_email_order_shipment_items.xml" xsi:type="boolean">true</item>
+                    <item name="sales_email_order_shipment_renderers.xml" xsi:type="boolean">true</item>
+                    <item name="sales_email_order_shipment_track.xml" xsi:type="boolean">true</item>
+                </item>
+            </argument>
+            <argument name="keptBlocks" xsi:type="array">
+                <item name="Magento_Catalog" xsi:type="array">
+                    <item name="default.xml" xsi:type="array">
+                        <item name="product.price.render.default" xsi:type="boolean">true</item>
+                    </item>
+                    <item name="empty.xml" xsi:type="array">
+                        <item name="product.price.render.default" xsi:type="boolean">true</item>
+                    </item>
+                </item>
+                <item name="Magento_Robots" xsi:type="array">
+                    <item name="robots_index_index.xml" xsi:type="array">
+                        <item name="robotsData" xsi:type="boolean">true</item>
+                    </item>
+                </item>
+                <item name="Magento_Sitemap" xsi:type="array">
+                    <item name="robots_index_index.xml" xsi:type="array">
+                        <item name="sitemapRobotsLinks" xsi:type="boolean">true</item>
+                    </item>
+                </item>
+            </argument>
+            <argument name="strategies" xsi:type="array">
+                <item name="Magento_Catalog" xsi:type="array">
+                    <item name="catalog_product_view.xml" xsi:type="object">Nebula\LayoutStrip\Model\Strategy\DropBodyAttributes</item>
+                </item>
+            </argument>
+            <argument name="excludedFilePatterns" xsi:type="array">
+                <item name="*_email_*.xml" xsi:type="boolean">true</item>
+            </argument>
+            <argument name="keptBlocksAnywhere" xsi:type="array"/>
+            <argument name="keptShellAttributes" xsi:type="array"/>
+            <argument name="moduleModes" xsi:type="array"/>
+            <argument name="themeRules" xsi:type="array"/>
+            <argument name="ruleProviders" xsi:type="array"/>
+        </arguments>
+    </type>
+
+    <virtualType name="nebulaLayoutStripBaseFilesFactory" type="Nebula\LayoutStrip\Model\ModuleLayoutStripperFactory">
+        <arguments>
+            <argument name="instanceName" xsi:type="string">nebulaLayoutStripBaseFiles</argument>
+        </arguments>
+    </virtualType>
+
+    <type name="Nebula\LayoutStrip\Console\Command\Build">
+        <arguments>
+            <argument name="themeList" xsi:type="object">Nebula\LayoutStrip\Model\FrontendThemeList\Proxy</argument>
+            <argument name="stripperFactory" xsi:type="object">nebulaLayoutStripBaseFilesFactory</argument>
+            <argument name="store" xsi:type="object">Nebula\LayoutStrip\Model\GeneratedFileStore\Proxy</argument>
+        </arguments>
+    </type>
+    <type name="Nebula\LayoutStrip\Console\Command\Report">
+        <arguments>
+            <argument name="themeList" xsi:type="object">Nebula\LayoutStrip\Model\FrontendThemeList\Proxy</argument>
+            <argument name="sourceFiles" xsi:type="object">layoutFileSourceBaseSorted</argument>
+            <argument name="stripperFactory" xsi:type="object">nebulaLayoutStripBaseFilesFactory</argument>
+        </arguments>
+    </type>
+    <type name="Nebula\LayoutStrip\Console\Command\Diff">
+        <arguments>
+            <argument name="themeList" xsi:type="object">Nebula\LayoutStrip\Model\FrontendThemeList\Proxy</argument>
+            <argument name="sourceFiles" xsi:type="object">layoutFileSourceBaseSorted</argument>
+            <argument name="stripperFactory" xsi:type="object">nebulaLayoutStripBaseFilesFactory</argument>
+        </arguments>
+    </type>
+    <type name="Nebula\LayoutStrip\Console\Command\Status">
+        <arguments>
+            <argument name="themeList" xsi:type="object">Nebula\LayoutStrip\Model\FrontendThemeList\Proxy</argument>
+            <argument name="store" xsi:type="object">Nebula\LayoutStrip\Model\GeneratedFileStore\Proxy</argument>
+        </arguments>
+    </type>
+    <type name="Nebula\LayoutStrip\Console\Command\Clear">
+        <arguments>
+            <argument name="store" xsi:type="object">Nebula\LayoutStrip\Model\GeneratedFileStore\Proxy</argument>
+        </arguments>
+    </type>
+
+    <type name="Magento\Framework\Console\CommandListInterface">
+        <arguments>
+            <argument name="commands" xsi:type="array">
+                <item name="nebulaLayoutStripBuild" xsi:type="object">Nebula\LayoutStrip\Console\Command\Build</item>
+                <item name="nebulaLayoutStripReport" xsi:type="object">Nebula\LayoutStrip\Console\Command\Report</item>
+                <item name="nebulaLayoutStripDiff" xsi:type="object">Nebula\LayoutStrip\Console\Command\Diff</item>
+                <item name="nebulaLayoutStripLint" xsi:type="object">Nebula\LayoutStrip\Console\Command\Lint</item>
+                <item name="nebulaLayoutStripStatus" xsi:type="object">Nebula\LayoutStrip\Console\Command\Status</item>
+                <item name="nebulaLayoutStripClear" xsi:type="object">Nebula\LayoutStrip\Console\Command\Clear</item>
+            </argument>
+        </arguments>
+    </type>
+</config>
