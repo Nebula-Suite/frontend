@@ -1,0 +1,44 @@
+# Siteation — Checkout ⇢ StoreInfo bridge
+![Nebula Theme](https://img.shields.io/badge/Nebula-Theme-0E6B68) ![Standalone](https://img.shields.io/badge/Edition-Standalone-74817F)
+
+Renders the Siteation **StoreInfo** content into the [Siteation
+checkout](https://github.com/Siteation/magento2-checkout)'s marketing zones — with **no
+Hyvä dependency**:
+
+- **Payment / trust badges** above the pay button (`checkout.trust` zone): a
+  secure-checkout seal + the store's accepted payment marks, from
+  `siteation/magento2-storeinfo-payments` (the store's active gateways) rendered via the
+  framework-agnostic `siteation/magento2-icons-payment`.
+- **USP / value strip** in the checkout footer (`checkout.footer` zone): the merchant's
+  `siteation/magento2-storeinfo-usps` rows (icon + text), configured once for the whole
+  store.
+
+This is an **optional** bridge: the core checkout stays self-contained; install this only
+if you want StoreInfo content in the checkout. Everything renders in the checkout's own
+semantic `.c-*` classes + `--checkout-*` tokens, so it tracks the active checkout skin and
+needs no template override.
+
+## Installation
+
+```bash
+composer require nebula/magento2-checkout-storeinfo
+bin/magento setup:upgrade
+```
+
+Pulls in `magento2-checkout`, `magento2-storeinfo-usps`, `magento2-storeinfo-payments`
+and `magento2-icons-payment`.
+
+## Configuration
+
+Stores → Configuration → **Siteation → Checkout (Native) → Marketing**:
+
+- **Show Payment / Trust Badges** (default: yes) + **Payment Badge Style** (default / flat
+  / mono). Which marks appear is driven by *Siteation → Payment Methods* (active gateways).
+- **Show USP / Value Strip** (default: yes) + **USP Location** (which StoreInfo USPs
+  location to show; default `footer`). USP rows come from *Siteation → USPs*.
+
+## Notes
+
+- **Framework-agnostic** — works on Luma, Hyvä, Nebula or any theme (no Hyvä runtime).
+- On a `Nebula_LayoutStrip` theme (e.g. NFT), this module's checkout layout is
+  excluded from the strip via `etc/di.xml` so its blocks survive (inert on other themes).

@@ -1,0 +1,15 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Store:etc/config.xsd">
+    <default>
+        <nebula_checkout>
+            <marketing>
+                <!-- Show StoreInfo-backed content in the checkout by default once the
+                     bridge is installed; the merchant can toggle per store. -->
+                <show_trust_badges>1</show_trust_badges>
+                <badge_icon_style>default</badge_icon_style>
+                <show_usp>1</show_usp>
+                <usp_location>footer</usp_location>
+            </marketing>
+        </nebula_checkout>
+    </default>
+</config>

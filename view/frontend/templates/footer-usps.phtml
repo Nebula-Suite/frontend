@@ -1,0 +1,31 @@
+<?php
+
+declare(strict_types=1);
+
+/**
+ * USP / value strip (checkout.footer zone) — the merchant's StoreInfo USP rows,
+ * rendered in the checkout's semantic .c-usp classes with the StoreInfo USP sprite.
+ *
+ * @var \Nebula\CheckoutStoreInfo\Block\Usps $block
+ * @var \Magento\Framework\Escaper $escaper
+ */
+$usps = $block->getUsps();
+if (!$usps) {
+    return;
+}
+$sprite = $block->getSpriteUrl();
+?>
+<ul class="c-usp">
+    <?php foreach ($usps as $usp) : ?>
+        <?php if (empty($usp['content'])) {
+continue; } ?>
+        <li class="c-usp-item">
+            <?php if (!empty($usp['icon_name'])) : ?>
+                <svg class="c-usp-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" aria-hidden="true">
+                    <use href="<?= $escaper->escapeUrl($sprite) ?>#<?= $escaper->escapeHtmlAttr($usp['icon_name']) ?>"/>
+                </svg>
+            <?php endif; ?>
+            <span><?= $escaper->escapeHtml($usp['content'], ['a', 'strong', 'em', 'br']) ?></span>
+        </li>
+    <?php endforeach; ?>
+</ul>

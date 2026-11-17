@@ -1,0 +1,35 @@
+<?xml version="1.0"?>
+<!--
+    Extends the checkout's Marketing group (declared by Nebula_Checkout) with the
+    StoreInfo-backed block controls. These fields appear only when this bridge is
+    installed. Config path stays under nebula_checkout/marketing/*.
+-->
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Config:etc/system_file.xsd">
+    <system>
+        <section id="nebula_checkout">
+            <group id="marketing">
+                <field id="show_trust_badges" translate="label comment" type="select" sortOrder="40" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Show Payment / Trust Badges</label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                    <comment><![CDATA[Show the accepted-payment marks + a secure-checkout seal above the pay button. Which marks appear is driven by <b>Siteation → Payment Methods</b> (the store's active gateways).]]></comment>
+                </field>
+                <field id="badge_icon_style" translate="label comment" type="select" sortOrder="50" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Payment Badge Style</label>
+                    <source_model>Nebula\CheckoutStoreInfo\Model\Config\Source\IconStyle</source_model>
+                    <depends><field id="show_trust_badges">1</field></depends>
+                </field>
+                <field id="show_usp" translate="label comment" type="select" sortOrder="60" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Show USP / Value Strip</label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                    <comment><![CDATA[Show a USP strip in the checkout footer, from your <b>Siteation → USPs</b> configuration.]]></comment>
+                </field>
+                <field id="usp_location" translate="label comment" type="select" sortOrder="70" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>USP Location</label>
+                    <source_model>Nebula\CheckoutStoreInfo\Model\Config\Source\UspLocation</source_model>
+                    <comment><![CDATA[Which USP location (from the StoreInfo USPs config) to show in the checkout footer.]]></comment>
+                    <depends><field id="show_usp">1</field></depends>
+                </field>
+            </group>
+        </section>
+    </system>
+</config>
