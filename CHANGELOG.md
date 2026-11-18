@@ -19,7 +19,7 @@ alone, with no path repositories and no sibling packages present.
 
 ### Added
 
-- **Per line hook in the order summary (Siteation/nebula-pro#577).** The blocks of the new
+- **Per line hook in the order summary.** The blocks of the new
   `checkout.summary.item.extra` container render once per summary line, under the product name, with the
   quote item set as `item`. Empty by default; Nebula Pro product labels use it.
 - **The checkout.** A block, `nft/checkout/*` JSON controllers (estimate shipping, shipping information,
@@ -95,25 +95,25 @@ alone, with no path repositories and no sibling packages present.
 - **The checkout summary listed no item options.** Each line now shows what was chosen (variant,
   custom options, bundle choices, downloadable links), from core's configuration helper for the
   item's type, as the cart does.
-- **The success page summary had a hole above the totals (#479).** The totals kept the checkout
+- **The success page summary had a hole above the totals.** The totals kept the checkout
   summary's divider spacing, and on NFT that divider is the colour of the panel, so a blank band
   sat between the last item and Subtotal. On the success page the totals now follow the items at
   row spacing. The checkout summary is unchanged.
-- **The checkout summary had blank bands above the first item and above Subtotal (#474, #481).** The
+- **The checkout summary had blank bands above the first item and above Subtotal.** The
   hidden summary title kept the items' top margin, and the totals kept a divider and spacing that, on
   NFT, is the colour of the panel, so only a gap of about 45px showed. The items now start at the
   top of the summary and the totals follow them at row spacing, as on the success page.
-- **A guest could not create an account from the success page (#407).** The native success page
+- **A guest could not create an account from the success page.** The native success page
   replaced core's success block, and a reset theme such as NFT drops core's Knockout registration
   block with it. A server-rendered offer now shows the order email and a Create an Account button,
   with core's own gating (logged in, registration off, email taken, invalid address all hide it).
   A theme that keeps core's block renders that one instead, so the offer never shows twice.
-- **A region survived a country change (#286).** Core merges each posted address into the
+- **A region survived a country change.** Core merges each posted address into the
   quote's existing one key by key, and the checkout only set a region when one was given. So an
   address saved as US / Michigan and then changed to a country without regions kept Michigan.
   Shipping, a separate billing address, billing copied from shipping, and a virtual quote's
   billing step now always set the region and its id, empty when there is none.
-- **A US order could not be placed: "regionId is required" (#281).** The address forms offered
+- **A US order could not be placed: "regionId is required".** The address forms offered
   State / Province only as optional free text, for every country, and posted no region id.
   A country with a region list now gets a select, required where the store requires a region
   (`general/region/state_required`), and the chosen id is posted for shipping, a separate
