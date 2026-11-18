@@ -8,8 +8,8 @@ use Composer\InstalledVersions;
 use PHPUnit\Framework\TestCase;
 
 /**
- * The checkout marketing blocks are Pro and ship with nebula/magento2-checkout-marketing
- * (Siteation/nebula-frontend#1335). Free keeps the four zone containers, empty, and binds no
+ * The checkout marketing blocks are Pro and ship with nebula/magento2-checkout-marketing.
+ * Free keeps the four zone containers, empty, and binds no
  * marketing view model, so the checkout renders its Free default with no Pro class loaded.
  */
 final class MarketingZonesTierTest extends TestCase
