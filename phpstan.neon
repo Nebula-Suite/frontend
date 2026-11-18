@@ -1,8 +1,7 @@
 # PHPStan static-analysis gate for nebula/magento2-checkout.
 #
 # Run from this package dir (or via `composer analyse` at the repo root). Needs the
-# host Magento autoloader to resolve magento/framework, bootstrapped relatively below
-#.
+# host Magento autoloader to resolve magento/framework, bootstrapped relatively below.
 #
 # This package is deliberately standalone — zero `siteation/*` dependencies, enforced
 # by the `checkout — zero-dependency guardrail` CI job. Analysis adds no Composer
