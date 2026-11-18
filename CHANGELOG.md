@@ -16,7 +16,7 @@ Versions move in **lockstep** across every package in the NFT stack.
   hit after the first and a strict policy blocked the inline `<style>` or `<script>`. `Plugin\PageCachePolicies`
   stores the page's dynamic policies with its own full page cache entry (built-in cache) and replays
   them on a hit. Scoped to that entry, so another page never carries them and the entry's tags and
-  lifetime invalidate them. Siteation/nebula-pro#601.
+  lifetime invalidate them.
 - **`ViewModel/InlineScript` no longer drops attributes, or the rest of the buffer.** The attribute
   parser matched double-quoted assignments only: `type='module'` produced nothing, `type=module`
   produced nothing, and `type="module" defer` lost the `defer`. A module re-emitted as a classic
