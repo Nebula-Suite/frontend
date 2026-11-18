@@ -57,7 +57,7 @@ css/
 nesting/custom-media or add colour fallbacks (that transform work is what we avoid — **not** Lightning CSS).
 A modern `.browserslistrc` keeps nothing needlessly lowered. Modern features authored and shipped intact:
 custom properties, `color-mix()`, `:focus-visible`. Built files are **committed** so `composer require` works
-with no build. (Per okf/decisions/minimal-css-build.)
+with no build.
 
 ### Layers
 

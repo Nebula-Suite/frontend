@@ -70,6 +70,3 @@ config/layout/template edits; no static deploy. **NEVER** `s:s:d -f`.
 
 ## Context
 - Backlog: [`checkout-theme-todos.md`](checkout-theme-todos.md).
-- Prior session (how the header/footer bug + these TODOs were surfaced):
-  `magento2-nft-devdocs/okf/sessions/2026-07-16-variant-image-minicart-checkout.md`.
-- Checkout workstream pointer: `magento2-nft-devdocs/okf/workstreams/ws7-payments.md` (§ Related).
