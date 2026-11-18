@@ -79,7 +79,7 @@ alone, with no path repositories and no sibling packages present.
 
 ### Changed
 
-- **BREAKING: checkout marketing moved to nebula/magento2-checkout-marketing (Siteation/nebula-frontend#1335).** The notification banner, free-shipping bar, guarantee, testimonial and USP strip blocks, `ViewModel\Marketing`, `Model\Config\Source\NoticeType`, their templates, their CSS and every Marketing setting except Marketing Style now ship with the new package, in the `Nebula\CheckoutMarketing` namespace. The four zone containers stay and render empty without it; `onepage.phtml` renders a zone's CMS slot only when a `marketing` view model is set. `MarketingStylePool`, `Config::getMarketingStyle()` and `Config::getMarketingCmsBlock()` stay. Config paths are unchanged, so stored values carry over.
+- **BREAKING: checkout marketing moved to nebula/magento2-checkout-marketing.** The notification banner, free-shipping bar, guarantee, testimonial and USP strip blocks, `ViewModel\Marketing`, `Model\Config\Source\NoticeType`, their templates, their CSS and every Marketing setting except Marketing Style now ship with the new package, in the `Nebula\CheckoutMarketing` namespace. The four zone containers stay and render empty without it; `onepage.phtml` renders a zone's CMS slot only when a `marketing` view model is set. `MarketingStylePool`, `Config::getMarketingStyle()` and `Config::getMarketingCmsBlock()` stay. Config paths are unchanged, so stored values carry over.
 - **The `nebula/magento2-nft-core` dependency was removed.** The module now ships its own trimmed
   `Price`, `ProductImage`, `Directory` and `ReCaptcha` view models and declares its own route, so it depends
   on Magento alone. This is what makes it installable on any theme.
