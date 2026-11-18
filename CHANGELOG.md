@@ -5,8 +5,7 @@ All notable changes to this package are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-Versions move in **lockstep** across every package in the NFT stack — see
-`okf/decisions/versioning.md` in the monorepo.
+Versions move in **lockstep** across every package in the NFT stack.
 
 ## [Unreleased]
 
@@ -48,6 +47,5 @@ Luma, Hyvä, Nebula or any other theme.
 
 - The hardcoded `"version": "1.0.0"` in `composer.json`. Under lockstep versioning the git tag is the only
   source of version truth, and a declared version would have pinned this package while its siblings moved.
-  See `okf/decisions/versioning.md`.
 
 [Unreleased]: https://github.com/Siteation/nebula-frontend/commits/main
