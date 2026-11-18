@@ -2,7 +2,7 @@
 #
 # Run from this package dir (or via `composer analyse`). Needs the host Magento
 # autoloader to resolve magento/framework + magento/module-csp, bootstrapped
-# relatively below (see okf/architecture/static-analysis.md). This package is
+# relatively below. This package is
 # clean at level 6 with no baseline — keep it that way.
 includes:
     # Relative to PHPStan's own install dir (%rootDir% = <vendor>/phpstan/phpstan)

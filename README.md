@@ -12,7 +12,6 @@ installed standalone from a public registry.
 
 ## Docs
 
-- Knowledge catalog (OKF): [`../magento2-nft-devdocs/okf/index.md`](../magento2-nft-devdocs/okf/index.md)
 - Report site: `docs/nft-v2/`
 
 ## License
