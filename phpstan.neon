@@ -1,8 +1,7 @@
 # PHPStan static-analysis gate for nebula/magento2-checkout-storeinfo.
 #
 # Run from this package dir (or via `composer analyse` at the repo root). Needs the
-# host Magento autoloader to resolve magento/framework, bootstrapped relatively below
-#.
+# host Magento autoloader to resolve magento/framework, bootstrapped relatively below.
 includes:
     # Relative to PHPStan's own install dir (%rootDir% = <vendor>/phpstan/phpstan)
     # so it resolves in both dev (host Magento vendor) and standalone CI (./vendor).

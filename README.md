@@ -2,7 +2,7 @@
 ![Nebula Theme](https://img.shields.io/badge/Nebula-Theme-0E6B68) ![Standalone](https://img.shields.io/badge/Edition-Standalone-74817F)
 
 Renders the Siteation **StoreInfo** content into the [Siteation
-checkout](https://github.com/Siteation/magento2-checkout)'s marketing zones — with **no
+checkout](https://github.com/Nebula-Suite/magento2-checkout)'s marketing zones — with **no
 Hyvä dependency**:
 
 - **Payment / trust badges** above the pay button (`checkout.trust` zone): a
