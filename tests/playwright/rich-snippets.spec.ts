@@ -291,18 +291,18 @@ test.describe('guest Open Graph and X card tags', () => {
         ['category page', PLP, 'website'],
         ['product page', PDP, 'product'],
     ] as const) {
-        test(`${label}: og and twitter tags, once each, the card mirroring og`, async () => {
+        test(`${label}: og and twitter tags, once each, no twitter copy of og`, async () => {
             const tags = socialMeta(await fetchPage(path), path);
             console.log(`[rich-snippets] ${path} social:`, JSON.stringify(tags));
 
             expect(tags['og:type']).toBe(type);
-            for (const name of ['og:title', 'og:url', 'og:site_name', 'og:locale', 'twitter:title']) {
+            for (const name of ['og:title', 'og:url', 'og:site_name', 'og:locale', 'twitter:card']) {
                 expect(tags[name] ?? '', `${path} ${name}`).not.toBe('');
             }
             expect(tags['og:url']).toMatch(/^https:\/\//);
-            expect(tags['twitter:title']).toBe(tags['og:title']);
-            expect(tags['twitter:description']).toBe(tags['og:description']);
-            expect(tags['twitter:image']).toBe(tags['og:image']);
+            for (const name of ['twitter:title', 'twitter:description', 'twitter:image']) {
+                expect(tags[name], `${path} leaves ${name} to og:`).toBeUndefined();
+            }
             expect(tags['twitter:card']).toBe(tags['og:image'] ? 'summary_large_image' : 'summary');
             // Guest price only, and only on the product page; a shop that hides guest prices prints none.
             const hasAmount = 'product:price:amount' in tags;

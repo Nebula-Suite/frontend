@@ -36,14 +36,11 @@ class TagsTest extends TestCase
             'og:site_name' => 'Garnica',
             'og:locale' => 'nl_NL',
             'twitter:card' => 'summary_large_image',
-            'twitter:title' => 'Duraply',
-            'twitter:description' => 'Plaatmateriaal',
-            'twitter:image' => 'https://example.test/media/duraply.jpg',
             'twitter:site' => '@garnica',
         ], $tags);
     }
 
-    public function testTagsAnotherModuleSetAreKeptAndMirrored(): void
+    public function testTagsAnotherModuleSetAreKept(): void
     {
         $existing = [
             'og:type' => 'product',
@@ -60,8 +57,6 @@ class TagsTest extends TestCase
         self::assertSame([
             'og:url' => 'https://example.test/aluplex',
             'twitter:card' => 'summary_large_image',
-            'twitter:title' => 'Aluplex &amp; 40 mm',
-            'twitter:image' => 'https://example.test/aluplex.jpg',
         ], $tags);
     }
 
@@ -69,7 +64,7 @@ class TagsTest extends TestCase
     {
         $tags = Tags::missing(['twitter:site' => '@shop'], ['og:title' => 'Levering', 'og:image' => ' ', 'og:description' => ''], '@other');
 
-        self::assertSame(['og:title' => 'Levering', 'twitter:card' => 'summary', 'twitter:title' => 'Levering'], $tags);
+        self::assertSame(['og:title' => 'Levering', 'twitter:card' => 'summary'], $tags);
     }
 
     public function testACompletePageGetsNothing(): void
@@ -77,7 +72,6 @@ class TagsTest extends TestCase
         $page = [
             'og:title' => 'A',
             'twitter:card' => 'summary',
-            'twitter:title' => 'A',
         ];
 
         self::assertSame([], Tags::missing($page, ['og:title' => 'B']));

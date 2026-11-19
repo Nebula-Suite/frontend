@@ -10,8 +10,8 @@ namespace Nebula\Seo\RichSnippets\Model\SocialMeta;
 
 /**
  * Which Open Graph and Twitter card tags a page still needs. A tag another module already set (the
- * shop's own product OpenGraph, a landing page) is never overwritten; the twitter:* tags mirror the
- * og:* values the page ends up with, whoever set them.
+ * shop's own product OpenGraph, a landing page) is never overwritten. X falls back to the og:* title,
+ * description and image, so only twitter:card, twitter:site and twitter:creator are added.
  */
 class Tags
 {
@@ -21,13 +21,6 @@ class Tags
     private const OG_KEYS = [
         'og:type', 'og:title', 'og:description', 'og:image', 'og:url', 'og:site_name', 'og:locale',
         'product:price:amount', 'product:price:currency',
-    ];
-
-    /** twitter:* key => the og:* key it mirrors. */
-    private const MIRRORED = [
-        'twitter:title' => 'og:title',
-        'twitter:description' => 'og:description',
-        'twitter:image' => 'og:image',
     ];
 
     /**
@@ -54,11 +47,6 @@ class Tags
         $final = $add + $existing;
         if (self::isEmpty($existing, 'twitter:card')) {
             $add['twitter:card'] = self::isEmpty($final, 'og:image') ? 'summary' : 'summary_large_image';
-        }
-        foreach (self::MIRRORED as $twitter => $og) {
-            if (self::isEmpty($existing, $twitter) && !self::isEmpty($final, $og)) {
-                $add[$twitter] = (string) $final[$og];
-            }
         }
         if ($twitterSite !== '' && self::isEmpty($existing, 'twitter:site')) {
             $add['twitter:site'] = $twitterSite;

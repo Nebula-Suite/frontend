@@ -103,12 +103,12 @@ metadata renders in `<head>` on any theme, and NFT's layout strip does not touch
 | `og:site_name`, `og:locale` | store name ([Store details](#store-details)), `general/locale/code` | same | same | same |
 | `product:price:amount`, `product:price:currency` | | | | guest price from the price index (two decimals), base currency |
 | `twitter:card` | `summary_large_image` with an `og:image`, else `summary` | | | |
-| `twitter:title`, `twitter:description`, `twitter:image` | mirror the final `og:*` values | | | |
 | `twitter:site` | the X account of the shop setting (stored as `@name`, inherited from the Default Values), else the `@handle` of an x.com or twitter.com link in the store's social links | | | |
 | `twitter:creator` | the X account of the author setting (stored as `@name`, inherited from the Default Values), else not printed | | | |
 
-Only missing tags are added. The plugin runs after every observer and controller, so a module that sets its own tags keeps
-them, and the `twitter:*` tags mirror those: on De Gouw, `Siteation_Seo` sets the product `og:*` tags, and Nebula
+Only missing tags are added. X reads `og:title`, `og:description` and `og:image` when its own tags are missing, so no
+`twitter:title`, `twitter:description` or `twitter:image` is printed. The plugin runs after every observer and controller, so a module that sets its own tags keeps
+them: on De Gouw, `Siteation_Seo` sets the product `og:*` tags, and Nebula
 Landing Pages set their own. Metadata is keyed by name, so a tag is never printed twice. The
 `product:price:*` tags (Nebula-Suite/module-nebula-rich-snippets#9) come from `Model\GuestPrice`, never
 the request's price, so a B2B price cannot reach cached HTML. They follow the JSON-LD Offer: none when `product/offer_mode`
@@ -565,8 +565,8 @@ the script element.
   `nebula-src/Nebula-Admin/tests/playwright/specs/` and run it there with `--workers=1`. As a guest it
   fetches the home page, a category and a product, parses every ld+json script, checks the types, one
   Product, sequential breadcrumb positions, no Offer while guest prices are hidden, and no `require.js`.
-  On those pages and a CMS page it checks that every `og:`/`twitter:` tag prints once and that the card
-  mirrors the `og:` values.
+  On those pages and a CMS page it checks that every `og:`/`twitter:` tag prints once and that no
+  `twitter:title`, `twitter:description` or `twitter:image` is printed.
   It also opens the settings form; `RICH_SNIPPETS_ADMIN_WRITE=1` adds a save round trip on store view 1.
   It also opens the settings form and the locations grid and form; `RICH_SNIPPETS_ADMIN_WRITE=1` adds a
   save round trip on store view 1 and a location that must reach the cached home page and leave it again.
