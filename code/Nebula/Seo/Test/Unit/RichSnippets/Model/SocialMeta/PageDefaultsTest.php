@@ -21,7 +21,9 @@ use Nebula\Seo\RichSnippets\Model\DisplayPrice;
 use Nebula\Seo\RichSnippets\Model\GuestPrice;
 use Nebula\Seo\RichSnippets\Model\LogoUrl;
 use Nebula\Seo\RichSnippets\Model\Schema\ProductBuilder;
+use Nebula\Seo\RichSnippets\Model\SocialMeta\ListingImage;
 use Nebula\Seo\RichSnippets\Model\SocialMeta\PageDefaults;
+use Nebula\Seo\RichSnippets\Model\SocialMeta\Tags;
 use Nebula\Seo\RichSnippets\Model\StoreIdentity;
 use PHPUnit\Framework\TestCase;
 
@@ -54,18 +56,28 @@ class PageDefaultsTest extends TestCase
      * @param array<string, mixed> $data
      * @return array<string, string>
      */
-    private function category(array $data, string $pageDescription = self::PAGE_DESCRIPTION): array
-    {
+    private function category(
+        array $data,
+        string $pageDescription = self::PAGE_DESCRIPTION,
+        string|false $imageUrl = false,
+        string $listingImage = '',
+        string $logo = ''
+    ): array {
         $category = $this->getMockBuilder(Category::class)
             ->disableOriginalConstructor()
             ->onlyMethods(['getId', 'getUrl', 'getImageUrl'])
             ->getMock();
         $category->method('getId')->willReturn(3);
         $category->method('getUrl')->willReturn('https://shop.test/hout.html');
-        $category->method('getImageUrl')->willReturn(false);
+        $category->method('getImageUrl')->willReturn($imageUrl);
         $category->setData($data + ['description' => 'Category text']);
 
-        return $this->defaults(category: $category, pageDescription: $pageDescription)->forPage('catalog_category_view');
+        return $this->defaults(
+            category: $category,
+            pageDescription: $pageDescription,
+            listingImage: $listingImage,
+            logo: $logo
+        )->forPage('catalog_category_view');
     }
 
     /**
@@ -88,7 +100,9 @@ class PageDefaultsTest extends TestCase
         ?Product $product = null,
         ?Category $category = null,
         ?CmsPage $cmsPage = null,
-        string $pageDescription = self::PAGE_DESCRIPTION
+        string $pageDescription = self::PAGE_DESCRIPTION,
+        string $listingImage = '',
+        string $logo = ''
     ): PageDefaults {
         $title = $this->createStub(Title::class);
         $title->method('getShort')->willReturn(self::PAGE_TITLE);
@@ -117,6 +131,11 @@ class PageDefaultsTest extends TestCase
         $identity->method('getName')->willReturn('Shop');
         $identity->method('getBaseUrl')->willReturn('https://shop.test/');
 
+        $logoUrl = $this->createStub(LogoUrl::class);
+        $logoUrl->method('get')->willReturn($logo);
+        $listing = $this->createStub(ListingImage::class);
+        $listing->method('url')->willReturn($listingImage);
+
         return new PageDefaults(
             $pageConfig,
             $catalog,
@@ -125,12 +144,13 @@ class PageDefaultsTest extends TestCase
             $url,
             $this->createStub(ScopeConfigInterface::class),
             $identity,
-            $this->createStub(LogoUrl::class),
+            $logoUrl,
             $config,
             $productBuilder,
             $this->createStub(GuestPrice::class),
             $this->createStub(DisplayPrice::class),
-            $this->createStub(StoreManagerInterface::class)
+            $this->createStub(StoreManagerInterface::class),
+            $listing
         );
     }
 
@@ -158,13 +178,41 @@ class PageDefaultsTest extends TestCase
         self::assertSame('Hout meta', $tags['og:description']);
     }
 
-    public function testCategoryWithoutMetaFieldsUsesThePageThenTheCategoryDescription(): void
+    public function testCategoryDescriptionChainStopsAtTheFirstStepThatHasText(): void
     {
-        $tags = $this->category([]);
-        self::assertSame(self::PAGE_TITLE, $tags['og:title']);
-        self::assertSame(self::PAGE_DESCRIPTION, $tags['og:description']);
+        $meta = $this->category(['meta_description' => 'Hout meta', 'description' => '<p>Own text</p>']);
+        self::assertSame('Hout meta', $meta['og:description']);
 
-        self::assertSame('Category text', $this->category([], '')['og:description']);
+        $own = $this->category(['meta_description' => ' ', 'description' => '<p>Own <b>text</b></p>']);
+        self::assertSame('Own text', $own['og:description']);
+
+        $trimmed = $this->category(['description' => str_repeat('word ', 80)]);
+        self::assertLessThanOrEqual(Tags::DESCRIPTION_LENGTH, mb_strlen($trimmed['og:description']));
+        self::assertStringStartsWith('word word', $trimmed['og:description']);
+    }
+
+    public function testCategoryWithoutMetaOrDescriptionLeavesTheStoreDefaultToTheCaller(): void
+    {
+        $tags = $this->category(['description' => '<p> </p>']);
+
+        self::assertSame(self::PAGE_DESCRIPTION, $tags['og:description']);
+    }
+
+    public function testCategoryImageChainStopsAtTheFirstStepThatHasAnImage(): void
+    {
+        $own = $this->category([], imageUrl: 'https://shop.test/own.jpg', listingImage: 'https://shop.test/p.jpg', logo: 'https://shop.test/logo.png');
+        self::assertSame('https://shop.test/own.jpg', $own['og:image']);
+
+        $product = $this->category([], listingImage: 'https://shop.test/p.jpg', logo: 'https://shop.test/logo.png');
+        self::assertSame('https://shop.test/p.jpg', $product['og:image']);
+
+        $emptyOwn = $this->category([], imageUrl: '', listingImage: 'https://shop.test/p.jpg');
+        self::assertSame('https://shop.test/p.jpg', $emptyOwn['og:image']);
+
+        $logo = $this->category([], logo: 'https://shop.test/logo.png');
+        self::assertSame('https://shop.test/logo.png', $logo['og:image']);
+
+        self::assertArrayNotHasKey('og:image', $this->category([], logo: 'https://shop.test/logo.svg'));
     }
 
     public function testCmsPagePrefersMetaFields(): void

@@ -75,3 +75,6 @@
   registers its canonical and hreflang through the providers now, so a canonical asset added to the
   page config by another module is no longer turned into a candidate, and the head hreflang no
   longer yields to Pro's own mode. Older Nebula Pro versions need to be updated.
+- Category pages without an image take the first listed product's image as og:image, then the store
+  logo, so twitter:card is summary_large_image. og:description uses the category meta description, then
+  the category description, before the store default (#50).

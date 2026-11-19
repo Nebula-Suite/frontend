@@ -30,7 +30,8 @@ use Nebula\Seo\RichSnippets\Model\StoreIdentity;
  * The og:* values a page would carry on its own. Title and description prefer the entity's meta title
  * and meta description (what the shop owner wrote for search results), then the entity's own source
  * (product name and description attribute, category description), then the page's <title> and meta
- * description. Plus the entity's URL and image. A product also gets product:price:amount and
+ * description. Plus the entity's URL and image; a category without an image takes its first listed
+ * product's image, then the store logo. A product also gets product:price:amount and
  * product:price:currency, from the guest price index only (Model\GuestPrice): a B2B price must never reach
  * cached HTML. No tags when the offer mode hides the Offer, so they follow the JSON-LD Offer.
  */
@@ -54,7 +55,8 @@ class PageDefaults
         private readonly ProductBuilder $productBuilder,
         private readonly GuestPrice $guestPrice,
         private readonly DisplayPrice $displayPrice,
-        private readonly StoreManagerInterface $storeManager
+        private readonly StoreManagerInterface $storeManager,
+        private readonly ListingImage $listingImage
     ) {
     }
 
@@ -96,14 +98,19 @@ class PageDefaults
             return null;
         }
         $image = $category->getImageUrl();
-
-        $fallback = trim((string) $this->pageConfig->getDescription()) === '' ? (string) $category->getDescription() : '';
+        if (!is_string($image) || $image === '') {
+            $image = $this->listingImage->url();
+        }
 
         return array_filter([
             'og:url' => (string) $category->getUrl(),
-            'og:image' => is_string($image) ? $image : '',
+            'og:image' => $image !== '' ? $image : $this->logo(),
             'og:title' => Tags::first(120, $category->getData('meta_title')),
-            'og:description' => Tags::first(Tags::DESCRIPTION_LENGTH, $category->getData('meta_description'), $fallback),
+            'og:description' => Tags::first(
+                Tags::DESCRIPTION_LENGTH,
+                $category->getData('meta_description'),
+                $category->getDescription()
+            ),
         ]);
     }
 
