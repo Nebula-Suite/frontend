@@ -9,6 +9,9 @@ earlier packages into one Magento module, `Nebula_Seo`:
 | Sitemap and robots | `nebula/module-sitemap-robots` | Hreflang alternates in the sitemap, robots per entity, noindex exclusion, robots.txt presets, HTML sitemap | [docs/sitemap-robots.md](docs/sitemap-robots.md) |
 | Canonical | new | One canonical tag per page, whatever modules offer one | [docs/canonical.md](docs/canonical.md) |
 
+Who writes canonical, robots, hreflang, JSON-LD and Open Graph, and which source wins, is on one
+page: [docs/precedence.md](docs/precedence.md).
+
 It needs the free Nebula admin (`nebula/admin`) and no Nebula Pro package. With Nebula Canonical
 and Hreflang (Pro) installed, its bridge feeds the same hreflang set to the sitemap.
 
@@ -71,8 +74,8 @@ can disable the shim. The shim goes once those bridges move to `Nebula\Seo\Sitem
 ## Output on NFT storefronts
 
 NFT pages render through layout strip. Everything this package prints goes through PageConfig
-assets or the `before.body.end` container, never `head.additional`, and its blocks are listed in
-`keptBlocks` under `Nebula_Seo`.
+or the `before.body.end` container, never `head.additional`, and its blocks are listed in
+`keptBlocks` under `Nebula_Seo`. See [docs/precedence.md](docs/precedence.md#output-on-nft-storefronts).
 
 ## Development
 

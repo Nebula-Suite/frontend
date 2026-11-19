@@ -1,41 +1,14 @@
-# Nebula Sitemap & Robots
+# Sitemap and robots
 
-`nebula/module-sitemap-robots` (Magento module `Nebula_SitemapRobots`) extends core Magento_Sitemap
-and Magento_Robots. It does not replace them, so existing sitemap rows, the cron, the file limits
-and the admin Generate button keep working.
+The sitemap and robots part of `nebula/module-seo` (module `Nebula_Seo`, code in
+`code/Nebula/Seo/SitemapRobots`). It was the separate package `nebula/module-sitemap-robots`. It
+extends core Magento_Sitemap and Magento_Robots and does not replace them, so existing sitemap
+rows, the cron, the file limits and the admin Generate button keep working.
 
-It is a standalone Nebula Suite module. It needs Magento and the free Nebula Admin
-(`nebula/admin`) only. It pairs with Nebula Canonical & Hreflang (Nebula Pro) when that is
-installed, and it works the same without it.
-
-## Status
-
-Version 1.0.x-dev has the settings, the hreflang seam with its default provider, hreflang
-alternates in the XML sitemap (#2), and the robots meta seam with a default per page type (#4).
-The roadmap is in the repository issues:
-Version 1.0.x-dev has the settings, the hreflang seam with its default provider, and hreflang
-alternates in the XML sitemap (#2), and robots.txt presets with a preview and a Sitemap URL check
-(#6). The roadmap is in the repository issues:
-
-| Issue | Adds |
-| --- | --- |
-| #2 | Hreflang alternates (`xhtml:link`) and x-default in the XML sitemap (done) |
-| #3 | Robots meta per product, category and CMS page |
-| #4 | Default robots meta per page type (done) |
-| #5 | Leave noindex entities out of the sitemap, and `IndexabilityResolverInterface` for hreflang modules (done) |
-| #6 | robots.txt presets, preview and Sitemap URL check (done) |
-| #7 | CLI generate command and sitemap grid status columns |
-| #8 | HTML sitemap page (done) |
-
-## Install
-
-```bash
-composer require nebula/module-sitemap-robots
-bin/magento setup:upgrade
-```
-
-In a project that works from source clones, clone the repository beside the other Nebula sources
-and add a path repository that matches it, for example `{"type": "path", "url": "nebula-src/*"}`.
+It needs Magento and the free Nebula admin (`nebula/admin`) only. It pairs with Nebula Canonical
+and Hreflang (Nebula Pro) when that is installed, and works the same without it. Which source wins
+for robots, canonical and hreflang is summed up in [precedence.md](precedence.md); install and
+upgrade steps are in the [README](../README.md).
 
 ## Configuration
 
@@ -402,22 +375,8 @@ Limits:
 
 ## Development
 
-- Code lives in `code/Nebula/SitemapRobots/`; the root `registration.php` loads it.
-- `dev-tools/` is the tool harness (phpcs and the structural gates), a separate composer project
-  so the package never grows a `vendor/`:
-
-  ```bash
-  composer install --working-dir=dev-tools
-  dev-tools/vendor/bin/phpcs
-  dev-tools/vendor/bin/nebula-gates
-  ```
-
-- Unit tests are in `code/Nebula/SitemapRobots/Test/Unit`. They need a Magento root to resolve
-  Magento classes; run them from an install that has this package as a path repository:
-
-  ```bash
-  vendor/bin/phpunit vendor/nebula/module-sitemap-robots/code/Nebula/SitemapRobots/Test/Unit
-  ```
+See the [README](../README.md#development). Unit tests for this part are in
+`code/Nebula/Seo/Test/Unit/SitemapRobots`.
 
 ## License
 

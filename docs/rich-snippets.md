@@ -1,12 +1,13 @@
-# Nebula_RichSnippets
+# Rich snippets
 ![Nebula Admin](https://img.shields.io/badge/Nebula-Admin-0E6B68) ![Standalone](https://img.shields.io/badge/Edition-Standalone-4F46E5)
 
 Server side schema.org JSON-LD for a Nebula NFT storefront. No JavaScript, no RequireJS, no
 `x-magento-init`: every type is one `<script type="application/ld+json">`, printed with the page and
 stored with it in the full page cache.
 
-Standalone: it needs the free Nebula admin framework (`nebula/admin`) for its settings form and no
-Nebula Pro package. Ported from `Siteation_RichSnippets` (De Gouw), which it replaces one to one; see
+The rich snippets part of `nebula/module-seo` (module `Nebula_Seo`, code in
+`code/Nebula/Seo/RichSnippets`), formerly `nebula/module-rich-snippets`. It needs the free Nebula
+admin framework (`nebula/admin`) for its settings form and no Nebula Pro package. Ported from `Siteation_RichSnippets` (De Gouw), which it replaces one to one; see
 [Migrating from Siteation_RichSnippets](#migrating-from-siteation_richsnippets).
 
 | Type | Page | Source |
@@ -23,14 +24,7 @@ pages; see [Social sharing tags](#social-sharing-tags).
 
 ## Installation
 
-```bash
-composer require nebula/module-rich-snippets
-bin/magento module:enable Nebula_RichSnippets
-bin/magento setup:upgrade
-```
-
-The repository is private: add it as a VCS repository, or as a path repository from a clone (De Gouw
-uses `nebula-src/module-nebula-rich-snippets`).
+Installed with `nebula/module-seo`; see the [README](../README.md#install).
 
 ## FAQ component
 
@@ -585,7 +579,7 @@ The old rows stay, so the old module still finds its settings if you switch back
 
 ```bash
 bin/magento module:disable Siteation_RichSnippets
-bin/magento module:enable Nebula_RichSnippets
+bin/magento module:enable Nebula_Seo
 bin/magento setup:upgrade
 ```
 
