@@ -10,6 +10,7 @@ namespace Nebula\Seo\RichSnippets\Model;
 
 use Magento\Framework\App\Config\ScopeConfigInterface;
 use Magento\Store\Model\ScopeInterface;
+use Nebula\Seo\RichSnippets\Model\SocialMeta\Tags;
 
 /**
  * Reads the rich snippets settings for the current store view (store scope, falling back to the
@@ -159,6 +160,22 @@ class Config
     public function isSocialMetaEnabled(): bool
     {
         return $this->isEnabled() && $this->flag('social/enabled');
+    }
+
+    /**
+     * The twitter:site handle (`@name`); empty means the X link of the store's social links, if any.
+     */
+    public function getTwitterSite(): string
+    {
+        return Tags::handle($this->value('social/twitter_site'));
+    }
+
+    /**
+     * The twitter:creator handle (`@name`); empty prints no twitter:creator.
+     */
+    public function getTwitterCreator(): string
+    {
+        return Tags::handle($this->value('social/twitter_creator'));
     }
 
     public function isProductEnabled(): bool

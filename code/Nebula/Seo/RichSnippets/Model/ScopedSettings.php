@@ -13,6 +13,7 @@ use Magento\Framework\App\Cache\TypeListInterface;
 use Magento\Framework\App\Config\ScopeConfigInterface;
 use Magento\Framework\App\Config\Storage\WriterInterface;
 use Magento\Store\Model\ScopeInterface;
+use Nebula\Seo\RichSnippets\Model\SocialMeta\Tags;
 
 /**
  * Reads and writes the settings form at exactly one scope: default (store 0) or one store view.
@@ -69,6 +70,8 @@ class ScopedSettings
         'organization_description' => 300,
         'product_certification_issuers' => 200,
     ];
+    /** X/Twitter handles, stored as `@name`; see Tags::handle(). */
+    public const HANDLES = ['social_twitter_site', 'social_twitter_creator'];
     /** Contact point rows, posted as one JSON string; see ContactPoints. */
     public const CONTACT_POINTS = 'organization_contact_points';
     /** Attribute to schema.org property pairs; see VariesBy. */
@@ -101,6 +104,7 @@ class ScopedSettings
             ...self::ATTRIBUTES,
             ...array_keys(self::CHOICES),
             ...array_keys(self::TEXTS),
+            ...self::HANDLES,
             self::CONTACT_POINTS,
             self::VARIES_BY,
             self::SHIPPING_DETAILS,
@@ -192,6 +196,9 @@ class ScopedSettings
             $text = trim((string) preg_replace('/\s+/u', ' ', strip_tags($value)));
 
             return rtrim(mb_substr($text, 0, self::TEXTS[$key]));
+        }
+        if (in_array($key, self::HANDLES, true)) {
+            return Tags::handle($value);
         }
         if ($key === self::CONTACT_POINTS) {
             return ContactPoints::clean($value);

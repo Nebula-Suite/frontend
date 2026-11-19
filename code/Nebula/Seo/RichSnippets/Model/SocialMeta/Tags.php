@@ -34,10 +34,15 @@ class Tags
      * @param array<string, mixed> $existing the page metadata as set so far
      * @param array<string, string> $defaults og:* values for this page (see PageDefaults)
      * @param string $twitterSite the store's X/Twitter handle with its @, or empty
+     * @param string $twitterCreator the content author's X/Twitter handle with its @, or empty
      * @return array<string, string> only the tags to add
      */
-    public static function missing(array $existing, array $defaults, string $twitterSite = ''): array
-    {
+    public static function missing(
+        array $existing,
+        array $defaults,
+        string $twitterSite = '',
+        string $twitterCreator = ''
+    ): array {
         $add = [];
         foreach (self::OG_KEYS as $key) {
             $value = trim((string) ($defaults[$key] ?? ''));
@@ -57,6 +62,9 @@ class Tags
         }
         if ($twitterSite !== '' && self::isEmpty($existing, 'twitter:site')) {
             $add['twitter:site'] = $twitterSite;
+        }
+        if ($twitterCreator !== '' && self::isEmpty($existing, 'twitter:creator')) {
+            $add['twitter:creator'] = $twitterCreator;
         }
 
         return $add;
@@ -87,6 +95,35 @@ class Tags
         $space = mb_strrpos($cut, ' ');
 
         return rtrim($space !== false && $space > $length / 2 ? mb_substr($cut, 0, $space) : $cut, ' ,.;:') . '…';
+    }
+
+    /**
+     * The first candidate that is not empty as plain text (see plain()), or empty. Candidates go from
+     * most to least specific, such as the entity's meta title before its name.
+     */
+    public static function first(int $length, mixed ...$candidates): string
+    {
+        foreach ($candidates as $candidate) {
+            $text = is_scalar($candidate) ? self::plain((string) $candidate, $length) : '';
+            if ($text !== '') {
+                return $text;
+            }
+        }
+
+        return '';
+    }
+
+    /**
+     * An X/Twitter handle as `@name`, from `name`, `@name` or a profile URL; empty for anything else.
+     */
+    public static function handle(string $value): string
+    {
+        $value = trim($value);
+        if (preg_match('/^@?([A-Za-z0-9_]{1,15})$/', $value, $match) === 1) {
+            return '@' . $match[1];
+        }
+
+        return self::twitterHandle([$value]);
     }
 
     /**

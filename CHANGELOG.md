@@ -28,3 +28,8 @@
   into `Nebula_Seo`, so `Nebula_SitemapRobots` can be disabled, and it now loads after `Nebula_Seo`.
   Data patch `RenameRobotsSourceModel` points `nebula_robots` at the source model in `Nebula_Seo`.
   The README has the upgrade commands.
+- Open Graph and X card titles and descriptions use the meta title and meta description of the
+  product, category or CMS page (the home page included) when set, and the earlier sources when
+  empty (#6).
+- Settings for `twitter:site` and `twitter:creator` under Social sharing (#6). Both are empty by
+  default: `twitter:site` then still comes from the store's X link, `twitter:creator` prints nothing.

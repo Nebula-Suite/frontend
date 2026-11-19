@@ -45,7 +45,8 @@ class SocialMetaPlugin
         $tags = Tags::missing(
             $this->pageConfig->getMetadata(),
             $this->pageDefaults->forPage($page),
-            Tags::twitterHandle($this->storeDetails->getSocialLinks())
+            $this->config->getTwitterSite() ?: Tags::twitterHandle($this->storeDetails->getSocialLinks()),
+            $this->config->getTwitterCreator()
         );
         foreach ($tags as $name => $content) {
             $this->pageConfig->setMetadata($name, $content);

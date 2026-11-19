@@ -27,8 +27,10 @@ use Nebula\Seo\RichSnippets\Model\Schema\ProductBuilder;
 use Nebula\Seo\RichSnippets\Model\StoreIdentity;
 
 /**
- * The og:* values a page would carry on its own: title and description as the page's own <title> and
- * meta description, plus the entity's URL and image. A product also gets product:price:amount and
+ * The og:* values a page would carry on its own. Title and description prefer the entity's meta title
+ * and meta description (what the shop owner wrote for search results), then the entity's own source
+ * (product name and description attribute, category description), then the page's <title> and meta
+ * description. Plus the entity's URL and image. A product also gets product:price:amount and
  * product:price:currency, from the guest price index only (Model\GuestPrice): a B2B price must never reach
  * cached HTML. No tags when the offer mode hides the Offer, so they follow the JSON-LD Offer.
  */
@@ -64,7 +66,10 @@ class PageDefaults
         $entity = match ($fullActionName) {
             'catalog_category_view' => $this->category(),
             'catalog_product_view' => $this->product(),
-            'cms_index_index' => ['og:url' => $this->storeIdentity->getBaseUrl(), 'og:image' => $this->logo()],
+            'cms_index_index' => [
+                'og:url' => $this->storeIdentity->getBaseUrl(),
+                'og:image' => $this->logo(),
+            ] + $this->cmsMeta(),
             'cms_page_view' => $this->cmsPage(),
             default => null,
         };
@@ -92,12 +97,13 @@ class PageDefaults
         }
         $image = $category->getImageUrl();
 
+        $fallback = trim((string) $this->pageConfig->getDescription()) === '' ? (string) $category->getDescription() : '';
+
         return array_filter([
             'og:url' => (string) $category->getUrl(),
             'og:image' => is_string($image) ? $image : '',
-            'og:description' => trim((string) $this->pageConfig->getDescription()) === ''
-                ? Tags::plain((string) $category->getDescription())
-                : '',
+            'og:title' => Tags::first(120, $category->getData('meta_title')),
+            'og:description' => Tags::first(Tags::DESCRIPTION_LENGTH, $category->getData('meta_description'), $fallback),
         ]);
     }
 
@@ -114,10 +120,14 @@ class PageDefaults
 
         return array_filter([
             'og:type' => 'product',
-            'og:title' => Tags::plain((string) $product->getName(), 120),
+            'og:title' => Tags::first(120, $product->getData('meta_title'), $product->getName()),
             'og:url' => (string) $product->getProductUrl(),
             'og:image' => (string) $this->imageHelper->init($product, 'product_base_image')->getUrl(),
-            'og:description' => Tags::plain((string) $product->getData($attribute)),
+            'og:description' => Tags::first(
+                Tags::DESCRIPTION_LENGTH,
+                $product->getData('meta_description'),
+                $product->getData($attribute)
+            ),
         ] + $this->price($product));
     }
 
@@ -154,7 +164,24 @@ class PageDefaults
         return [
             'og:url' => $this->urlBuilder->getUrl(null, ['_direct' => (string) $this->cmsPage->getIdentifier()]),
             'og:image' => $this->logo(),
-        ];
+        ] + $this->cmsMeta();
+    }
+
+    /**
+     * The CMS page's meta title and description, when set; the home page is a CMS page too.
+     *
+     * @return array<string, string>
+     */
+    private function cmsMeta(): array
+    {
+        if (!$this->cmsPage->getId()) {
+            return [];
+        }
+
+        return array_filter([
+            'og:title' => Tags::first(120, $this->cmsPage->getMetaTitle()),
+            'og:description' => Tags::first(Tags::DESCRIPTION_LENGTH, $this->cmsPage->getMetaDescription()),
+        ]);
     }
 
     private function logo(): string

@@ -104,7 +104,8 @@ metadata renders in `<head>` on any theme, and NFT's layout strip does not touch
 | `product:price:amount`, `product:price:currency` | | | | guest price from the price index (two decimals), base currency |
 | `twitter:card` | `summary_large_image` with an `og:image`, else `summary` | | | |
 | `twitter:title`, `twitter:description`, `twitter:image` | mirror the final `og:*` values | | | |
-| `twitter:site` | `@handle` from an x.com or twitter.com link in the store's social links | | | |
+| `twitter:site` | the X account of the shop setting (stored as `@name`, inherited from the Default Values), else the `@handle` of an x.com or twitter.com link in the store's social links | | | |
+| `twitter:creator` | the X account of the author setting (stored as `@name`, inherited from the Default Values), else not printed | | | |
 
 Only missing tags are added. The plugin runs after every observer and controller, so a module that sets its own tags keeps
 them, and the `twitter:*` tags mirror those: on De Gouw, `Siteation_Seo` sets the product `og:*` tags, and Nebula

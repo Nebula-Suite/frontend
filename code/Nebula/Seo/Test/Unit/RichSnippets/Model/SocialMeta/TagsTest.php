@@ -125,4 +125,31 @@ class TagsTest extends TestCase
         self::assertSame('@garnica', Tags::twitterHandle(['https://twitter.com/@garnica']));
         self::assertSame('', Tags::twitterHandle(['https://x.com/degouw/status/1', 'https://linkedin.com/company/x']));
     }
+
+    public function testCreatorPrintsOnlyWhenSetAndMissing(): void
+    {
+        self::assertArrayNotHasKey('twitter:creator', Tags::missing([], ['og:title' => 'A'], '@shop'));
+        self::assertSame('@editor', Tags::missing([], ['og:title' => 'A'], '', '@editor')['twitter:creator']);
+        self::assertArrayNotHasKey(
+            'twitter:creator',
+            Tags::missing(['twitter:creator' => '@other'], ['og:title' => 'A'], '', '@editor')
+        );
+    }
+
+    public function testFirstTakesTheFirstCandidateWithText(): void
+    {
+        self::assertSame('Meta', Tags::first(120, 'Meta', 'Name'));
+        self::assertSame('Name', Tags::first(120, null, ' ', '<p></p>', 'Name'));
+        self::assertSame('', Tags::first(120, null, ''));
+        self::assertSame('een…', Tags::first(5, 'een twee'));
+    }
+
+    public function testHandleNormalisesNameAtNameAndUrl(): void
+    {
+        self::assertSame('@shop', Tags::handle('shop'));
+        self::assertSame('@shop', Tags::handle(' @shop '));
+        self::assertSame('@shop', Tags::handle('https://twitter.com/shop'));
+        self::assertSame('', Tags::handle(''));
+        self::assertSame('', Tags::handle('@sh op'));
+    }
 }

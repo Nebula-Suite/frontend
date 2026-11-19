@@ -30,6 +30,8 @@ class ScopedSettingsTest extends TestCase
         self::assertContains('product_shipping_details', ScopedSettings::keys());
         self::assertSame('nebula_richsnippets/product/shipping_details', ScopedSettings::path('product_shipping_details'));
         self::assertContains('organization_return_policies', ScopedSettings::keys());
+        self::assertContains('social_twitter_creator', ScopedSettings::keys());
+        self::assertSame('nebula_richsnippets/social/twitter_site', ScopedSettings::path('social_twitter_site'));
         self::assertSame('nebula_richsnippets/organization/name', ScopedSettings::path('organization_name'));
     }
 
@@ -74,6 +76,11 @@ class ScopedSettingsTest extends TestCase
             'name whitespace collapsed' => ['organization_name', "Garnica\n  multiplex", 'Garnica multiplex'],
             'name empty inherits' => ['organization_name', '   ', ''],
             'name cut at 120' => ['organization_name', str_repeat('a', 130), str_repeat('a', 120)],
+            'x site with @' => ['social_twitter_site', ' @myshop ', '@myshop'],
+            'x site bare name' => ['social_twitter_site', 'myshop', '@myshop'],
+            'x site profile url' => ['social_twitter_site', 'https://x.com/myshop', '@myshop'],
+            'x creator junk inherits' => ['social_twitter_creator', 'my shop!', ''],
+            'x creator too long inherits' => ['social_twitter_creator', str_repeat('a', 16), ''],
             'certification attribute' => ['product_certification_attribute', 'certificaat', 'certificaat'],
             'certification attribute bad code' => ['product_certification_attribute', 'cert body', ''],
             'certification issuers' => ['product_certification_issuers', " FSC,\n PEFC ", 'FSC, PEFC'],
