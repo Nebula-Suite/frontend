@@ -50,6 +50,9 @@ Stores > Configuration > Nebula > Sitemap & Robots (`nebula_sitemap_robots/*`, A
 | `html_sitemap/enabled` | store | `0` | The HTML sitemap page (also needs `general/enabled`) |
 | `html_sitemap/url_key` | store | `sitemap` | Its path after the store's base URL |
 | `html_sitemap/category_depth` | store | `3` | Category levels listed below the root category; `0` lists none |
+| `llms_txt/enabled` | store | `0` | Serves `/llms.txt`; works with the master switch off |
+| `llms_txt/summary` | store | empty | The blockquote under the H1; empty uses the Organization description |
+| `llms_txt/pages` | store | empty | CMS page identifiers listed under Store Information, in this order |
 | `robots_meta/product` | store | empty | Robots meta on product pages; empty keeps the store default |
 | `robots_meta/category` | store | empty | Robots meta on category pages; empty keeps the store default |
 | `robots_meta/cms_page` | store | empty | Robots meta on CMS pages and the home page; empty keeps the store default |
@@ -214,6 +217,38 @@ module holds no colour, not even a fallback.
 - Storefront: `tests/playwright/html-sitemap.spec.ts` checks the h1, the landmarks, the nesting, that the
   page loads no script, the 404 on the direct route, and axe AA contrast for shop mode x OS mode x
   both stores at 1280 and 390. The spec header explains how to run it.
+
+## llms.txt
+
+With `llms_txt/enabled` on for a store view, `<base URL>/llms.txt` serves a plain text file in the
+[llmstxt.org](https://llmstxt.org) format. Off, the path answers 404 as before. There is no
+`llms-full.txt` and no `.md` page variant.
+
+Search engines ignore the file: Google Search does not read it, no AI vendor states that it reads
+it, and most llms.txt files get no requests at all. It ships off by default and is not a ranking
+feature; the admin comment says so.
+
+- **H1:** the store name, from the same source as the Organization node (`RichSnippets\Model\StoreIdentity`).
+- **Summary:** `llms_txt/summary`, else the Organization description, as one blockquote line.
+- **Categories:** the menu categories one level below the store's root category, in menu order.
+- **Store Information:** the CMS pages chosen in `llms_txt/pages`, in that order, then the contact
+  form when Contact Us is enabled.
+- **Sitemap:** every generated XML sitemap of the store view.
+- **Optional:** the other active CMS pages, without the home, 404 and no-cookies pages.
+- **Indexable only:** a category or CMS page whose effective robots value has NOINDEX (the robots
+  pool, through `Api\IndexabilityResolverInterface`) is left out. Only absolute `http(s)` links print.
+- **URL:** `LlmsTxt\Controller\Router` (sortOrder 36) matches `llms.txt` only while it is on, so a
+  CMS page or rewrite on that path still works when off. The standard route
+  (`/nebula_sitemap/llmsTxt`) answers 404.
+- **Response:** a raw `text/plain` result, so no layout or theme wraps the file. Public cache
+  headers and the `nebula_llms_txt` tag put it in the full page cache for the configured TTL.
+  `LlmsTxt\Observer\CleanCache` clears it through `clean_cache_by_tags` (built in cache and
+  Varnish) after any category or CMS page save or delete. A config change needs a full page cache
+  refresh, as for every page.
+
+### Testing
+
+- Unit: `Test/Unit/LlmsTxt` (builder output, NOINDEX filter, router paths, controller headers).
 
 ## Robots meta per page type
 

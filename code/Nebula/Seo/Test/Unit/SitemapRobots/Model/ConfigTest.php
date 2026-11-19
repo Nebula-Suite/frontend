@@ -35,4 +35,17 @@ class ConfigTest extends TestCase
     {
         self::assertSame([], $this->config(null)->getFilterParams(1));
     }
+
+    public function testLlmsTxtPagesDropThePageIdSuffixAndDuplicates(): void
+    {
+        self::assertSame(
+            ['shipping', 'returns', 'about-us'],
+            $this->config('shipping, returns|12,,about-us,returns')->getLlmsTxtPages(1)
+        );
+    }
+
+    public function testNoLlmsTxtPagesChosen(): void
+    {
+        self::assertSame([], $this->config(null)->getLlmsTxtPages(1));
+    }
 }

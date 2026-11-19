@@ -103,6 +103,35 @@
                     </depends>
                 </field>
             </group>
+            <group id="llms_txt" translate="label comment" type="text" sortOrder="60" showInDefault="1"
+                showInWebsite="1" showInStore="1">
+                <label>AI: llms.txt</label>
+                <comment>Serves /llms.txt, a markdown summary of the store view with links to its indexable categories and CMS pages, in the llmstxt.org format. Search engines ignore this file (Google Search does not read it) and no AI vendor states that it reads it, so it does not help rankings.</comment>
+                <field id="enabled" translate="label comment" type="select" sortOrder="10" showInDefault="1"
+                    showInWebsite="1" showInStore="1">
+                    <label>Enable llms.txt</label>
+                    <comment>Off, /llms.txt answers 404 as before. Works with the master switch off too.</comment>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                </field>
+                <field id="summary" translate="label comment" type="textarea" sortOrder="20" showInDefault="1"
+                    showInWebsite="1" showInStore="1">
+                    <label>Summary</label>
+                    <comment>One or two sentences about the shop, printed under the store name. Empty uses the Organization description of the rich snippets settings.</comment>
+                    <depends>
+                        <field id="enabled">1</field>
+                    </depends>
+                </field>
+                <field id="pages" translate="label comment" type="multiselect" sortOrder="30" showInDefault="1"
+                    showInWebsite="1" showInStore="1">
+                    <label>Store Information Pages</label>
+                    <comment>CMS pages listed under their own heading, such as shipping, returns, contact and about us. The other CMS pages go under Optional. Pages set to NOINDEX are left out.</comment>
+                    <source_model>Magento\Cms\Model\Config\Source\Page</source_model>
+                    <can_be_empty>1</can_be_empty>
+                    <depends>
+                        <field id="enabled">1</field>
+                    </depends>
+                </field>
+            </group>
             <group id="robots_txt" translate="label comment" type="text" sortOrder="30" showInDefault="1"
                 showInWebsite="1" showInStore="0">
                 <label>robots.txt</label>

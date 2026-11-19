@@ -43,10 +43,34 @@ class LinkProvider
     public function getCategories(): array
     {
         $store = $this->storeManager->getStore();
-        $storeId = (int) $store->getId();
-        $depth = $this->config->getHtmlSitemapCategoryDepth($storeId);
+        $depth = $this->config->getHtmlSitemapCategoryDepth((int) $store->getId());
         $rootId = (int) $store->getRootCategoryId();
         if ($depth === 0 || $rootId === 0) {
+            return [];
+        }
+
+        return $this->categoryTree->build($this->categoryRows($depth), $rootId);
+    }
+
+    /**
+     * The menu categories one level below the store's root category, by position.
+     *
+     * @return list<array{id: int, parent_id: int, name: string, url: string}>
+     */
+    public function getTopCategories(): array
+    {
+        return $this->categoryRows(1);
+    }
+
+    /**
+     * @return list<array{id: int, parent_id: int, name: string, url: string}>
+     */
+    private function categoryRows(int $depth): array
+    {
+        $store = $this->storeManager->getStore();
+        $storeId = (int) $store->getId();
+        $rootId = (int) $store->getRootCategoryId();
+        if ($rootId === 0) {
             return [];
         }
 
@@ -72,13 +96,13 @@ class LinkProvider
             ];
         }
 
-        return $this->categoryTree->build($rows, $rootId);
+        return $rows;
     }
 
     /**
      * Active CMS pages of the store view, by title, without the home, 404 and no-cookies pages.
      *
-     * @return list<array{id: int, title: string, url: string}>
+     * @return list<array{id: int, identifier: string, title: string, url: string}>
      */
     public function getPages(): array
     {
@@ -100,6 +124,7 @@ class LinkProvider
             $url = $store->getUrl(null, ['_direct' => (string) $page->getIdentifier()]);
             $pages[$url] ??= [
                 'id' => (int) $page->getId(),
+                'identifier' => (string) $page->getIdentifier(),
                 'title' => (string) $page->getTitle(),
                 'url' => $url,
             ];

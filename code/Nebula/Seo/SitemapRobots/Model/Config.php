@@ -21,6 +21,9 @@ class Config
     private const XML_HTML_SITEMAP_ENABLED = 'nebula_sitemap_robots/html_sitemap/enabled';
     private const XML_HTML_SITEMAP_URL_KEY = 'nebula_sitemap_robots/html_sitemap/url_key';
     private const XML_HTML_SITEMAP_DEPTH = 'nebula_sitemap_robots/html_sitemap/category_depth';
+    private const XML_LLMS_TXT_ENABLED = 'nebula_sitemap_robots/llms_txt/enabled';
+    private const XML_LLMS_TXT_SUMMARY = 'nebula_sitemap_robots/llms_txt/summary';
+    private const XML_LLMS_TXT_PAGES = 'nebula_sitemap_robots/llms_txt/pages';
     private const XML_ROBOTS_DEFAULT = [
         RobotsMetaResolverInterface::ENTITY_PRODUCT => 'nebula_sitemap_robots/robots_meta/product',
         RobotsMetaResolverInterface::ENTITY_CATEGORY => 'nebula_sitemap_robots/robots_meta/category',
@@ -146,6 +149,43 @@ class Config
             ScopeInterface::SCOPE_STORE,
             $storeId
         ));
+    }
+
+    /**
+     * llms.txt has its own switch only, so it works with the master switch off.
+     */
+    public function isLlmsTxtEnabled(?int $storeId = null): bool
+    {
+        return $this->scopeConfig->isSetFlag(self::XML_LLMS_TXT_ENABLED, ScopeInterface::SCOPE_STORE, $storeId);
+    }
+
+    public function getLlmsTxtSummary(?int $storeId = null): string
+    {
+        return trim((string) $this->scopeConfig->getValue(
+            self::XML_LLMS_TXT_SUMMARY,
+            ScopeInterface::SCOPE_STORE,
+            $storeId
+        ));
+    }
+
+    /**
+     * Identifiers of the CMS pages listed under their own heading, in the order chosen.
+     *
+     * @return list<string>
+     */
+    public function getLlmsTxtPages(?int $storeId = null): array
+    {
+        $value = (string) $this->scopeConfig->getValue(self::XML_LLMS_TXT_PAGES, ScopeInterface::SCOPE_STORE, $storeId);
+        $identifiers = [];
+        foreach (explode(',', $value) as $option) {
+            // Core's page source stores "identifier|page_id" when two pages share an identifier.
+            $identifier = trim(explode('|', $option)[0]);
+            if ($identifier !== '') {
+                $identifiers[] = $identifier;
+            }
+        }
+
+        return array_values(array_unique($identifiers));
     }
 
     /**

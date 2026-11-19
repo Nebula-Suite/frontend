@@ -15,6 +15,12 @@
                     <item name="disable" xsi:type="boolean">false</item>
                     <item name="sortOrder" xsi:type="string">35</item>
                 </item>
+                <!-- /llms.txt; matches nothing while llms.txt is off for the store view. -->
+                <item name="nebula_llms_txt" xsi:type="array">
+                    <item name="class" xsi:type="string">Nebula\Seo\LlmsTxt\Controller\Router</item>
+                    <item name="disable" xsi:type="boolean">false</item>
+                    <item name="sortOrder" xsi:type="string">36</item>
+                </item>
             </argument>
         </arguments>
     </type>

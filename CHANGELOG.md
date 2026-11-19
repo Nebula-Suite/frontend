@@ -33,3 +33,7 @@
   empty (#6).
 - Settings for `twitter:site` and `twitter:creator` under Social sharing (#6). Both are empty by
   default: `twitter:site` then still comes from the store's X link, `twitter:creator` prints nothing.
+- Optional `/llms.txt` per store view in the llmstxt.org format, off by default (#11). Turn on under
+  Stores > Config > Nebula > Sitemap & Robots > AI: llms.txt. It lists the indexable top level
+  categories, chosen CMS pages, the XML sitemaps and the other CMS pages, and clears from the page
+  cache on any category or CMS page save. Search engines ignore the file; it is not a ranking feature.

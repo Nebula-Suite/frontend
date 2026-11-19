@@ -87,6 +87,11 @@
                 <url_key>sitemap</url_key>
                 <category_depth>3</category_depth>
             </html_sitemap>
+            <llms_txt>
+                <enabled>0</enabled>
+                <summary/>
+                <pages/>
+            </llms_txt>
             <robots_meta>
                 <product/>
                 <category/>

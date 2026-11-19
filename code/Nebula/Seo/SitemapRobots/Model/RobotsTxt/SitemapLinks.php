@@ -38,6 +38,25 @@ class SitemapLinks
             return [];
         }
 
+        return $this->urls($storeIds);
+    }
+
+    /**
+     * Every generated sitemap of one store view, whatever its robots.txt submission setting.
+     *
+     * @return list<string>
+     */
+    public function forStore(int $storeId): array
+    {
+        return $this->urls([$storeId]);
+    }
+
+    /**
+     * @param list<int> $storeIds
+     * @return list<string>
+     */
+    private function urls(array $storeIds): array
+    {
         $collection = $this->collectionFactory->create();
         $collection->addStoreFilter($storeIds);
 
