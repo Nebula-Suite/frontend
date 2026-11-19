@@ -9,6 +9,8 @@ parameters:
     phpVersion: 80300
 
     level: 6
+    scanFiles:
+        - dev/stubs/FormDataProviderInterface.php
     paths:
         - Model
         - Observer

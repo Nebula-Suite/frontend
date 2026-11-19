@@ -1,0 +1,26 @@
+{
+  "id": "nebula_cookie_consent_cookie_list",
+  "acl": "Nebula_CookieConsent::config",
+  "dataSource": {
+    "provider": "nebula_cookie_consent_cookie_list.form",
+    "config": {
+      "identifierParam": "store"
+    }
+  },
+  "settings": {
+    "title": "Cookie Consent Cookies",
+    "singleton": true,
+    "identifierField": "store",
+    "backUrl": "adminhtml/dashboard/index",
+    "saveUrl": "nebula_cookieconsent/cookielist/save",
+    "saveAndContinue": false
+  },
+  "fieldsets": {
+    "cookies": {
+      "label": "Cookie list",
+      "position": 10,
+      "open": true,
+      "renderer": "snippet.cookie_consent_cookie_list_editor"
+    }
+  }
+}

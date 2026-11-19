@@ -1,6 +1,6 @@
 <?xml version="1.0"?>
 <!--
-    Customers > Consent Log. The screen is a Nebula grid, so the entry only shows where
+    Customers > Consent Log, Stores > Cookie Consent Texts and Cookies. The screens are Nebula grid and form, so the entry only shows where
     Nebula_Grid runs; without it the controller answers 404 as well.
 -->
 <config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
@@ -9,5 +9,11 @@
         <add id="Nebula_CookieConsent::log" title="Consent Log" translate="title" module="Nebula_CookieConsent"
              sortOrder="80" parent="Magento_Customer::customer" action="nebula_consent/log/index"
              resource="Nebula_CookieConsent::log" dependsOnModule="Nebula_Grid"/>
+        <add id="Nebula_CookieConsent::banner_texts" title="Cookie Consent Texts" translate="title" module="Nebula_CookieConsent"
+             sortOrder="81" parent="Magento_Backend::stores_settings" action="nebula_cookieconsent/bannertexts/edit"
+             resource="Nebula_CookieConsent::config" dependsOnModule="Nebula_Form"/>
+        <add id="Nebula_CookieConsent::cookie_list" title="Cookie Consent Cookies" translate="title" module="Nebula_CookieConsent"
+             sortOrder="82" parent="Magento_Backend::stores_settings" action="nebula_cookieconsent/cookielist/edit"
+             resource="Nebula_CookieConsent::config" dependsOnModule="Nebula_Form"/>
     </menu>
 </config>

@@ -5,5 +5,8 @@
         <route id="nebula_consent" frontName="nebula_consent">
             <module name="Nebula_CookieConsent"/>
         </route>
+        <route id="nebula_cookieconsent" frontName="nebula_cookieconsent">
+            <module name="Nebula_CookieConsent"/>
+        </route>
     </router>
 </config>

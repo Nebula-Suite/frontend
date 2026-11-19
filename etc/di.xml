@@ -59,4 +59,14 @@
             </argument>
         </arguments>
     </type>
+
+    <!-- Global, not adminhtml: the registry is also resolved outside the adminhtml area. -->
+    <type name="Nebula\Component\Model\Registry\DataProviderRegistry">
+        <arguments>
+            <argument name="bindings" xsi:type="array">
+                <item name="nebula_cookie_consent_banner_texts.form" xsi:type="string">Nebula\CookieConsent\Model\DataProvider\TextsFormProvider</item>
+                <item name="nebula_cookie_consent_cookie_list.form" xsi:type="string">Nebula\CookieConsent\Model\DataProvider\CookieListFormProvider</item>
+            </argument>
+        </arguments>
+    </type>
 </config>

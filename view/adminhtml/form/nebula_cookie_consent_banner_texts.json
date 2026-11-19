@@ -1,0 +1,121 @@
+{
+  "id": "nebula_cookie_consent_banner_texts",
+  "acl": "Nebula_CookieConsent::config",
+  "dataSource": {
+    "provider": "nebula_cookie_consent_banner_texts.form",
+    "config": {
+      "identifierParam": "store"
+    }
+  },
+  "settings": {
+    "title": "Cookie Consent Texts",
+    "singleton": true,
+    "identifierField": "store",
+    "backUrl": "adminhtml/dashboard/index",
+    "saveUrl": "nebula_cookieconsent/bannertexts/save",
+    "saveAndContinue": false
+  },
+  "fieldsets": {
+    "banner": {
+      "label": "Banner",
+      "position": 10,
+      "open": true,
+      "fields": {
+        "notice": {
+          "label": "Notice",
+          "type": "textarea",
+          "rows": 4,
+          "position": 10,
+          "note": "The short text in the banner. Only links are kept. %1 is the privacy page URL and %2 the link class, as in <a href=\"%1\" class=\"%2\">privacy policy</a>. Leave empty to use the text one level up: the Default Values for a store view, the built-in translated text for the Default Values."
+        },
+        "dialog_intro": {
+          "label": "Settings intro",
+          "type": "textarea",
+          "rows": 4,
+          "position": 20,
+          "note": "The opening paragraph of the cookie settings dialog. Leave empty to use the text one level up: the Default Values for a store view, the built-in translated text for the Default Values."
+        }
+      }
+    },
+    "necessary": {
+      "label": "Strictly necessary",
+      "position": 20,
+      "open": true,
+      "fields": {
+        "necessary_title": {
+          "label": "Title",
+          "type": "text",
+          "position": 10,
+          "note": "One line, at most 80 characters. Leave empty to use the text one level up: the Default Values for a store view, the built-in translated text for the Default Values."
+        },
+        "necessary_description": {
+          "label": "Description",
+          "type": "textarea",
+          "rows": 3,
+          "position": 20,
+          "note": "Leave empty to use the text one level up: the Default Values for a store view, the built-in translated text for the Default Values."
+        }
+      }
+    },
+    "preferences": {
+      "label": "Preferences",
+      "position": 30,
+      "open": true,
+      "fields": {
+        "preferences_title": {
+          "label": "Title",
+          "type": "text",
+          "position": 10,
+          "note": "One line, at most 80 characters. Leave empty to use the text one level up: the Default Values for a store view, the built-in translated text for the Default Values."
+        },
+        "preferences_description": {
+          "label": "Description",
+          "type": "textarea",
+          "rows": 3,
+          "position": 20,
+          "note": "Leave empty to use the text one level up: the Default Values for a store view, the built-in translated text for the Default Values."
+        }
+      }
+    },
+    "statistics": {
+      "label": "Statistics",
+      "position": 40,
+      "open": true,
+      "fields": {
+        "statistics_title": {
+          "label": "Title",
+          "type": "text",
+          "position": 10,
+          "note": "One line, at most 80 characters. Leave empty to use the text one level up: the Default Values for a store view, the built-in translated text for the Default Values."
+        },
+        "statistics_description": {
+          "label": "Description",
+          "type": "textarea",
+          "rows": 3,
+          "position": 20,
+          "note": "Leave empty to use the text one level up: the Default Values for a store view, the built-in translated text for the Default Values."
+        }
+      }
+    },
+    "marketing": {
+      "label": "Marketing",
+      "position": 50,
+      "open": true,
+      "fields": {
+        "marketing_title": {
+          "label": "Title",
+          "type": "text",
+          "position": 10,
+          "note": "One line, at most 80 characters. Leave empty to use the text one level up: the Default Values for a store view, the built-in translated text for the Default Values."
+        },
+        "marketing_description": {
+          "label": "Description",
+          "type": "textarea",
+          "rows": 3,
+          "position": 20,
+          "note": "Leave empty to use the text one level up: the Default Values for a store view, the built-in translated text for the Default Values."
+        }
+      }
+    }
+  }
+}

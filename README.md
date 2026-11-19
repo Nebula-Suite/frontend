@@ -164,6 +164,8 @@ another module (the Pro admin) can write them. Unset or empty values fall back t
 | `texts/<category>_title`, `texts/<category>_description` | For `necessary`, `preferences`, `statistics`, `marketing` |
 | `cookies/list` | JSON array of rows with `category`, `name`, `provider`, `purpose`, `duration`; shown per category in the dialog |
 
+Edit both per store view in Nebula Admin under Stores > Cookie Consent Texts and Stores > Cookie Consent Cookies. A store view can use the list of the Default Values or its own.
+
 #### Known cookies
 
 A shop that declares no `cookies/list` shows the shipped list from `Model/KnownCookies.php`: the Magento

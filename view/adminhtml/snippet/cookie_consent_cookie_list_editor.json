@@ -1,0 +1,4 @@
+{
+  "id": "cookie_consent_cookie_list_editor",
+  "template": "Nebula_CookieConsent::snippet/cookie_list.phtml"
+}
