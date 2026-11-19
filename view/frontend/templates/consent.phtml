@@ -43,14 +43,12 @@ $cookies = $viewModel->getCookies();
         </div>
     </section>
 
-    <dialog id="nebula-consent-dialog" data-nebula-consent-dialog
-            x-data="nftDialog" x-show="open" x-htmldialog.closeby.any="close" @cancel="close"
-            @nebula-consent-open.window="show" @nebula-consent-change.window="close"
+    <dialog id="nebula-consent-dialog" data-nebula-consent-dialog closedby="any"
             aria-labelledby="nebula-consent-title">
         <form method="dialog" data-nebula-consent-form>
             <header>
                 <h2 id="nebula-consent-title"><?= $escaper->escapeHtml(__('Cookie Settings')) ?></h2>
-                <button type="button" @click="close"
+                <button type="button" data-nebula-consent-close
                         aria-label="<?= $escaper->escapeHtmlAttr(__('Close')) ?>">&times;</button>
             </header>
             <p><?= $escaper->escapeHtml($viewModel->getDialogIntro()) ?></p>

@@ -25,9 +25,8 @@ unchanged, so a shop keeps its log rows and no visitor is asked again.
 
 ## Status
 
-Version 1.0.x-dev is the extracted package, with no code changes yet. It still requires
-`nebula/magento2-nft-core` and `nebula/magento2-theme-frontend-nft`, and the preferences dialog
-still opens through the theme's Alpine `x-htmldialog`. The roadmap is in the repository issues.
+Version 1.0.x-dev is the extracted package. It requires `nebula/magento2-nft-core` and
+`nebula/magento2-theme-frontend-nft`. The preferences dialog is a native `<dialog>`. The roadmap is in the repository issues.
 
 ## Install
 
@@ -146,12 +145,12 @@ The banner, the preferences `<dialog>` and the re-open button are rendered hidde
 for every visitor and a visitor without JavaScript sees an unchanged page. Any element with
 `data-nebula-consent-open` re-opens the dialog. Styles are plain token CSS in `module.css`.
 
-The dialog is opened and closed by Alpine's `x-htmldialog` plugin (Escape, backdrop click, the close
-button and a saved choice), with the `nftDialog` component. Both come from the NFT theme's bundle, which
-is why the package requires `nebula/magento2-theme-frontend-nft`. `module.js` itself does not use Alpine:
-it fills the switches, asks for the dialog with a `nebula-consent-open` event on `window` and returns focus
-on the dialog's `close` event. `module.js` is only linked by the NFT theme, so a Luma or Hyvä storefront
-never loaded the banner and is unaffected; there is no native fallback to maintain.
+The dialog is the native `<dialog>`. `module.js` opens it with `showModal()` and closes it on the close
+button, a click on the backdrop (also `closedby="any"` on the element), a saved choice and Escape, which the
+browser handles through the `cancel` and `close` events. Focus returns to the element that opened it. No
+Alpine directive appears in the module templates and `module.js` does not use Alpine. `module.js` is only
+linked by the NFT theme, so a Luma or Hyvä storefront never loaded the banner and is unaffected. The package
+still requires `nebula/magento2-theme-frontend-nft`, which loads `module.js`.
 
 ### Texts and cookie list
 

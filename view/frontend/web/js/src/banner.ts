@@ -61,11 +61,13 @@ export function initBanner(api: NebulaConsentApi, root: ParentNode = document): 
     const openDialog = (from: HTMLElement | null): void => {
         opener = from;
         fill();
-        window.dispatchEvent(new CustomEvent('nebula-consent-open'));
+        if (!dialog.open) {
+            dialog.showModal();
+        }
     };
 
-    // Opening and closing belong to x-htmldialog on the dialog (consent.phtml); every way of closing
-    // ends in the dialog's close event, where focus goes back.
+    // Escape (the cancel event) is the browser's own. Every way of closing ends in the close event,
+    // where focus goes back.
     dialog.addEventListener('close', () => {
         const target = opener && opener.isConnected && !opener.hidden ? opener : reopen.hidden ? null : reopen;
         opener = null;
@@ -73,6 +75,11 @@ export function initBanner(api: NebulaConsentApi, root: ParentNode = document): 
     });
 
     wrapper.addEventListener('click', (event) => {
+        // The form fills the dialog, so a click that targets the dialog itself landed on the backdrop.
+        if (event.target === dialog || closest(event.target, '[data-nebula-consent-close]')) {
+            dialog.close();
+            return;
+        }
         const action = closest<HTMLElement>(event.target, '[data-nebula-consent-action]')?.dataset.nebulaConsentAction;
         if (action === 'accept') {
             api.acceptAll();
@@ -99,6 +106,7 @@ export function initBanner(api: NebulaConsentApi, root: ParentNode = document): 
         const wasDialog = dialog.open;
         opener = null;
         sync();
+        dialog.close();
         if (focusLost && !wasDialog) {
             reopen.focus();
         }

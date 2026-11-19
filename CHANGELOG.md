@@ -12,7 +12,7 @@ Versions move in **lockstep** across every package in the NFT stack. See
 
 ### Changed
 
-- The preferences dialog is opened and closed by `x-htmldialog` with the theme's `nftDialog` component, like the other NFT dialogs. `banner.ts` loses its `showModal()`, backdrop and `command="close"` fallbacks and asks for the dialog with a `nebula-consent-open` event. The package now requires `nebula/magento2-theme-frontend-nft`, which ships Alpine and the plugin. Siteation/nebula-frontend#1119.
+- The preferences dialog is the native `<dialog>` again, with no Alpine in the module templates: `banner.ts` calls `showModal()`, closes on the close button, a backdrop click and a saved choice, and leaves Escape to the browser. The `nebula-consent-open` event and the `x-htmldialog` and `nftDialog` attributes are gone. The package still requires `nebula/magento2-theme-frontend-nft`, which loads `module.js`.
 - The config and tags payloads sit in two `<script type="application/json">` blocks (`data-nebula-consent-config`, `data-nebula-consent-tags`) inside the consent root instead of `data-config` / `data-tags` attributes. About a third smaller, readable in devtools, no CSP hash needed. Encoded with `JSON_HEX_TAG|JSON_HEX_AMP`. The script still reads the attributes for one release, for themes that override `consent.phtml`. Siteation/nebula-frontend#1082.
 
 ### Added

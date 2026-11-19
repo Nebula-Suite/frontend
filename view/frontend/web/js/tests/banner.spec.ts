@@ -49,17 +49,6 @@ const box = (name: string): HTMLInputElement =>
     document.querySelector(`[data-nebula-consent-category="${name}"]`) as HTMLInputElement;
 
 let teardown: () => void = () => {};
-let detachAlpine: () => void = () => {};
-
-/** Stands in for the nftDialog component and x-htmldialog, which the theme's bundle brings at runtime. */
-function attachAlpine(): () => void {
-    const off = new AbortController();
-    window.addEventListener('nebula-consent-open', () => dialog().showModal(), { signal: off.signal });
-    window.addEventListener('nebula-consent-change', () => dialog().close(), { signal: off.signal });
-    el('close').addEventListener('click', () => dialog().close(), { signal: off.signal });
-    return () => off.abort();
-}
-
 beforeEach(() => {
     document.body.innerHTML = MARKUP;
     // jsdom has no modal dialog; model just what the script relies on.
@@ -73,12 +62,10 @@ beforeEach(() => {
             this.dispatchEvent(new Event('close'));
         }
     };
-    detachAlpine = attachAlpine();
 });
 
 afterEach(() => {
     teardown();
-    detachAlpine();
     document.body.innerHTML = '';
 });
 
@@ -152,12 +139,41 @@ describe('dialog', () => {
         expect(document.activeElement).toBe(el('footer'));
     });
 
-    it('asks x-htmldialog to open instead of calling showModal itself', () => {
-        const opened: Event[] = [];
-        window.addEventListener('nebula-consent-open', (event) => opened.push(event), { once: true });
+    it('opens as a modal through the native showModal', () => {
+        teardown = initBanner(fakeApi(false));
+        const calls: number[] = [];
+        const original = dialog().showModal;
+        dialog().showModal = function (this: HTMLDialogElement) {
+            calls.push(1);
+            original.call(this);
+        };
+        el('reopen').click();
+        expect(calls).toHaveLength(1);
+        expect(dialog().open).toBe(true);
+    });
+
+    it('closes from the close button and returns focus', () => {
         teardown = initBanner(fakeApi(false));
         el('reopen').click();
-        expect(opened).toHaveLength(1);
+        el('close').click();
+        expect(dialog().open).toBe(false);
+        expect(document.activeElement).toBe(el('reopen'));
+    });
+
+    it('closes on a backdrop click but not on a click inside the dialog', () => {
+        teardown = initBanner(fakeApi(false));
+        el('reopen').click();
+        box('statistics').click();
+        expect(dialog().open).toBe(true);
+        dialog().click();
+        expect(dialog().open).toBe(false);
+    });
+
+    it('closes the dialog when a choice is saved elsewhere', () => {
+        teardown = initBanner(fakeApi(false));
+        el('reopen').click();
+        window.dispatchEvent(new CustomEvent('nebula-consent-change'));
+        expect(dialog().open).toBe(false);
     });
 
     it('moves focus to the re-open button when the pressed banner button disappears', () => {
