@@ -27,4 +27,18 @@
     <type name="Magento\Review\Model\Rating">
         <plugin name="nebula_reviews_vote_on_parent" type="Nebula\Reviews\Plugin\VoteOnParent"/>
     </type>
+    <type name="Nebula\Grid\Model\Registry\CollectionRegistry">
+        <arguments>
+            <argument name="bindings" xsi:type="array">
+                <item name="nebula_reviews_request.collection" xsi:type="string">Nebula\Reviews\Model\ResourceModel\QueuedRequest\Collection</item>
+            </argument>
+        </arguments>
+    </type>
+    <type name="Nebula\Component\Model\Registry\FilterOptionSourceRegistry">
+        <arguments>
+            <argument name="bindings" xsi:type="array">
+                <item name="nebula.reviews.request_status" xsi:type="string">Nebula\Reviews\Model\Config\Source\RequestStatus</item>
+            </argument>
+        </arguments>
+    </type>
 </config>

@@ -1,0 +1,10 @@
+<?xml version="1.0"?>
+<!-- A Nebula grid, so the entry only shows where Nebula_Grid runs; the controller answers 404 without it as well. -->
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Backend:etc/menu.xsd">
+    <menu>
+        <add id="Nebula_Reviews::requests" title="Review Requests" translate="title" module="Nebula_Reviews"
+             sortOrder="60" parent="Magento_Backend::marketing_user_content" action="nebula_reviews/request/index"
+             resource="Nebula_Reviews::requests" dependsOnModule="Nebula_Grid"/>
+    </menu>
+</config>

@@ -22,6 +22,7 @@
         "magento/module-store": "*"
     },
     "suggest": {
+        "nebula/admin": "Draws the review request queue grid (Marketing > User Content > Review Requests). Without it the queue still runs.",
         "nebula/module-reviews-rich-snippets-bridge": "With nebula/module-rich-snippets: feeds the Product JSON-LD reviews through this module (packages/ in this repository)",
         "nebula/module-b2b-core": "B2B orders: the review request also goes to the company admin, and skips products anyone at the company already reviewed"
     },
