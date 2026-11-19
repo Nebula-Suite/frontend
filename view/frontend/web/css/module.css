@@ -17,9 +17,10 @@
     display: none;
 }
 
-/* Banner: a bar along the bottom edge. Every action button shares one style on purpose. */
+/* Banner: data-layout and data-position come from the store view config. Every action button shares one style on purpose. */
 .nebula-cookie-consent > section {
     position: fixed;
+    box-sizing: border-box;
     inset-inline: 0;
     bottom: 0;
     z-index: 1000;
@@ -32,12 +33,63 @@
     box-shadow: 0 -0.25rem 1rem rgb(0 0 0 / 0.12);
 }
 
+.nebula-cookie-consent > section[data-layout="bar"][data-position^="top"] {
+    inset-block: 0 auto;
+    border-top: 0;
+    border-bottom: 1px solid var(--color-border, #e5e7eb);
+    box-shadow: 0 0.25rem 1rem rgb(0 0 0 / 0.12);
+}
+
 @media (min-width: 48rem) {
-    .nebula-cookie-consent > section {
+    .nebula-cookie-consent > section[data-layout="bar"] {
         grid-template-columns: 1fr auto;
         align-items: center;
         padding-inline: max(1rem, calc((100vw - 72rem) / 2));
     }
+}
+
+/* Box and corner are floating cards. On a narrow screen both stay full width along the edge. */
+.nebula-cookie-consent > section:is([data-layout="box"], [data-layout="corner"]) {
+    inset-inline: 0.75rem;
+    inset-block: auto 0.75rem;
+    border: 1px solid var(--color-border, #e5e7eb);
+    border-radius: var(--radius-surface, 0.75rem);
+    box-shadow: 0 0.5rem 1.5rem rgb(0 0 0 / 0.18);
+}
+
+.nebula-cookie-consent > section:is([data-layout="box"], [data-layout="corner"])[data-position^="top"] {
+    inset-block: 0.75rem auto;
+}
+
+@media (min-width: 48rem) {
+    .nebula-cookie-consent > section[data-layout="box"] {
+        inline-size: min(32rem, calc(100vw - 1.5rem));
+        inset-inline: 0;
+        margin-inline: auto;
+    }
+
+    .nebula-cookie-consent > section[data-layout="corner"] {
+        inline-size: min(22rem, calc(100vw - 1.5rem));
+        inset-inline: auto 0.75rem;
+    }
+
+    .nebula-cookie-consent > section[data-layout="box"][data-position$="-start"] {
+        inset-inline: 0.75rem auto;
+        margin-inline: 0;
+    }
+
+    .nebula-cookie-consent > section[data-layout="box"][data-position$="-end"] {
+        inset-inline: auto 0.75rem;
+        margin-inline: 0;
+    }
+
+    .nebula-cookie-consent > section[data-layout="corner"][data-position$="-start"] {
+        inset-inline: 0.75rem auto;
+    }
+}
+
+.nebula-cookie-consent > section:is([data-layout="box"], [data-layout="corner"]) div:has(> button) {
+    flex-direction: column;
 }
 
 .nebula-cookie-consent p {

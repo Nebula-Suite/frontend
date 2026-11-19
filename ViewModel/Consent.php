@@ -51,6 +51,16 @@ class Consent implements ArgumentInterface
         ];
     }
 
+    public function getBannerLayout(): string
+    {
+        return $this->config->getBannerLayout();
+    }
+
+    public function getBannerPosition(): string
+    {
+        return $this->config->getBannerPosition();
+    }
+
     public function getConfigJson(): string
     {
         return (string) json_encode($this->getConfig(), JSON_THROW_ON_ERROR | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG | JSON_HEX_AMP);

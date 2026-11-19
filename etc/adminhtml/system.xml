@@ -34,6 +34,18 @@
                     <comment><![CDATA[How long a stored choice is honoured before the banner asks again.]]></comment>
                 </field>
             </group>
+            <group id="banner" translate="label comment" type="text" sortOrder="15" showInDefault="1" showInWebsite="1" showInStore="1">
+                <label>Banner</label>
+                <comment><![CDATA[Colours follow the theme's colour tokens, in light and dark. A bar uses only the top or bottom edge. A box is centred on a plain edge and sits in the chosen corner otherwise. A corner card without a side goes to the end side.]]></comment>
+                <field id="layout" translate="label" type="select" sortOrder="10" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Layout</label>
+                    <source_model>Nebula\CookieConsent\Model\Config\Source\BannerLayout</source_model>
+                </field>
+                <field id="position" translate="label" type="select" sortOrder="20" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Position</label>
+                    <source_model>Nebula\CookieConsent\Model\Config\Source\BannerPosition</source_model>
+                </field>
+            </group>
             <group id="consent_mode" translate="label comment" type="text" sortOrder="20" showInDefault="1" showInWebsite="1" showInStore="1">
                 <label>Consent Mode</label>
                 <comment><![CDATA[Google Consent Mode v2 (basic): Google tags from Stores &gt; Configuration &gt; Sales &gt; Google API &gt; Google Tag Manager load only after the visitor allows them, and Microsoft UET and your GTM container are told the choice.]]></comment>

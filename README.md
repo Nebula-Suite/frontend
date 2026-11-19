@@ -40,7 +40,9 @@ and add a path repository that matches it, for example `{"type": "path", "url": 
 Until nebula-frontend drops its copy of the package, do not install both.
 
 Configure under **Stores > Configuration > Nebula > Cookie Consent** (`nebula_cookie_consent/general/*`):
-enable, privacy policy URL, policy version (raise it to ask everyone again) and consent lifetime in days.
+enable, privacy policy URL, policy version (raise it to ask everyone again) and consent lifetime in days. **Banner** picks the layout (bar, box or corner) and the position per store view.
+A bar uses only the top or bottom edge, a box is centred on a plain edge and sits in the chosen corner otherwise,
+and a corner card without a side goes to the end side. Colours always come from the theme tokens.
 
 ## Development
 

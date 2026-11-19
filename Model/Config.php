@@ -6,6 +6,8 @@ namespace Nebula\CookieConsent\Model;
 
 use Magento\Framework\App\Config\ScopeConfigInterface;
 use Magento\Store\Model\ScopeInterface;
+use Nebula\CookieConsent\Model\Config\Source\BannerLayout;
+use Nebula\CookieConsent\Model\Config\Source\BannerPosition;
 
 /**
  * Store-scoped settings of the consent banner. Off by default: installing the package changes
@@ -17,6 +19,8 @@ class Config
     public const XML_PATH_PRIVACY_URL = 'nebula_cookie_consent/general/privacy_url';
     public const XML_PATH_POLICY_VERSION = 'nebula_cookie_consent/general/policy_version';
     public const XML_PATH_LIFETIME = 'nebula_cookie_consent/general/lifetime';
+    public const XML_PATH_BANNER_LAYOUT = 'nebula_cookie_consent/banner/layout';
+    public const XML_PATH_BANNER_POSITION = 'nebula_cookie_consent/banner/position';
     public const XML_PATH_REGIONS = 'nebula_cookie_consent/consent_mode/regions';
     public const XML_PATH_LOG_RETENTION = 'nebula_cookie_consent/log/retention_days';
     /** Magento's own `user_allowed_save_cookie` lifetime, the value Magento\Cookie\Helper\Cookie reads. */
@@ -63,6 +67,28 @@ class Config
             ScopeInterface::SCOPE_STORE,
             $storeId
         ));
+    }
+
+    /** One of the BannerLayout values; anything else falls back to the bar. */
+    public function getBannerLayout(?int $storeId = null): string
+    {
+        $value = (string) $this->scopeConfig->getValue(self::XML_PATH_BANNER_LAYOUT, ScopeInterface::SCOPE_STORE, $storeId);
+
+        return in_array($value, [BannerLayout::BAR, BannerLayout::BOX, BannerLayout::CORNER], true)
+            ? $value
+            : BannerLayout::BAR;
+    }
+
+    /** One of the BannerPosition values; anything else falls back to the bottom edge. */
+    public function getBannerPosition(?int $storeId = null): string
+    {
+        $value = (string) $this->scopeConfig->getValue(self::XML_PATH_BANNER_POSITION, ScopeInterface::SCOPE_STORE, $storeId);
+        $known = [
+            BannerPosition::BOTTOM, BannerPosition::TOP, BannerPosition::BOTTOM_START,
+            BannerPosition::BOTTOM_END, BannerPosition::TOP_START, BannerPosition::TOP_END,
+        ];
+
+        return in_array($value, $known, true) ? $value : BannerPosition::BOTTOM;
     }
 
     /** Days the consent log keeps a row. Global: one cron cleans every store's rows. */

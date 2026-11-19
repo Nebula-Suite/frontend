@@ -28,6 +28,8 @@ $cookies = $viewModel->getCookies();
     <script type="application/json" data-nebula-consent-config><?= /* @noEscape */ $viewModel->getConfigJson() ?></script>
     <script type="application/json" data-nebula-consent-tags><?= /* @noEscape */ $tags->getTagsJson() ?></script>
     <section data-nebula-consent-banner hidden
+             data-layout="<?= $escaper->escapeHtmlAttr($viewModel->getBannerLayout()) ?>"
+             data-position="<?= $escaper->escapeHtmlAttr($viewModel->getBannerPosition()) ?>"
              aria-label="<?= $escaper->escapeHtmlAttr(__('Cookie consent')) ?>">
         <p><?= /* @noEscape */ $viewModel->getNoticeHtml() ?></p>
         <div>
