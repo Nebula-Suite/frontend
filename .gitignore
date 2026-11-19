@@ -2,3 +2,7 @@
 .DS_Store
 .idea/
 *.log
+/.phpunit.cache/
+/dev-tools/unit/vendor/
+/dev-tools/unit/composer.lock
+node_modules/

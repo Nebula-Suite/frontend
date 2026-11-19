@@ -23,6 +23,7 @@
 declare(strict_types=1);
 
 $candidates = [
+    __DIR__ . '/../dev-tools/unit/vendor/autoload.php', // standalone repo and CI (the rootless harness)
     __DIR__ . '/../vendor/autoload.php',              // standalone repo (split mirror / CI)
     __DIR__ . '/../../../vendor/autoload.php',        // monorepo root dev harness
     __DIR__ . '/../../../../../vendor/autoload.php',  // host Magento app root (dev)

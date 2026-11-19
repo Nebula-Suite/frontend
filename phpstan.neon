@@ -1,6 +1,7 @@
 # PHPStan static-analysis gate for nebula/magento2-cookie-consent.
 #
-# Run from the repo root (`composer analyse:cookie-consent`). Needs the host Magento autoloader.
+# Run from the repo root: `dev-tools/unit/vendor/bin/phpstan analyse`. Needs only dev-tools/unit installed,
+# or a host Magento autoloader (see dev/phpstan-bootstrap.php).
 includes:
     - %rootDir%/../../bitexpert/phpstan-magento/extension.neon
 

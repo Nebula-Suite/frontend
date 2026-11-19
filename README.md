@@ -43,6 +43,26 @@ Until nebula-frontend drops its copy of the package, do not install both.
 Configure under **Stores > Configuration > Nebula > Cookie Consent** (`nebula_cookie_consent/general/*`):
 enable, privacy policy URL, policy version (raise it to ask everyone again) and consent lifetime in days.
 
+## Development
+
+The tests run without a Magento install. The harness pulls only the Magento packages it needs from the
+public Mage-OS mirror.
+
+```bash
+composer install --working-dir=dev-tools/unit --no-plugins --no-scripts
+dev-tools/unit/vendor/bin/phpunit
+dev-tools/unit/vendor/bin/phpstan analyse
+
+cd view/frontend/web/js
+npm ci
+npm test
+npm run typecheck
+npm run build   # rewrites the committed module.js
+```
+
+CI (`.github/workflows/ci.yml`) runs the same commands on PHP 8.3 and 8.4, and fails when `module.js`
+differs from what the sources build.
+
 ## How it works
 
 The module block is kept through the NFT layout strip by name (`etc/di.xml`), and its stylesheet is plain
