@@ -4,9 +4,12 @@ declare(strict_types=1);
 
 namespace Nebula\Seo\Test\Unit\SitemapRobots\Model\RobotsTxt;
 
+use Magento\Store\Api\Data\StoreInterface;
+use Magento\Store\Model\StoreManagerInterface;
 use Nebula\Seo\SitemapRobots\Model\Config;
 use Nebula\Seo\SitemapRobots\Model\Config\Source\AiBotPolicy;
 use Nebula\Seo\SitemapRobots\Model\RobotsTxt\AiCrawlers;
+use Nebula\Seo\SitemapRobots\Model\Robots\Provider\FilterProvider;
 use Nebula\Seo\SitemapRobots\Model\RobotsTxt\Presets;
 use PHPUnit\Framework\TestCase;
 
@@ -16,13 +19,15 @@ class PresetsTest extends TestCase
 
     /**
      * @param array<string, string> $botPolicies field id => policy
+     * @param array<int, list<string>> $watched Parameters the filter noindex rule watches, per store view.
      */
     private function presets(
         bool $enabled,
         bool $trainingBlocked,
         bool $private,
         array $params = ['price'],
-        array $botPolicies = []
+        array $botPolicies = [],
+        array $watched = [1 => []]
     ): Presets {
         $config = $this->createStub(Config::class);
         $config->method('isEnabledForWebsite')->willReturn($enabled);
@@ -33,7 +38,19 @@ class PresetsTest extends TestCase
         $config->method('isPrivateUrlsDisallowed')->willReturn($private);
         $config->method('getFilterParams')->willReturn($params);
 
-        return new Presets($config, new AiCrawlers());
+        $filters = $this->createStub(FilterProvider::class);
+        $filters->method('watched')->willReturnCallback(static fn (int $storeId): array => $watched[$storeId]);
+        $stores = [];
+        foreach (array_keys($watched) as $storeId) {
+            $store = $this->createStub(StoreInterface::class);
+            $store->method('getId')->willReturn($storeId);
+            $store->method('getWebsiteId')->willReturn(1);
+            $stores[] = $store;
+        }
+        $storeManager = $this->createStub(StoreManagerInterface::class);
+        $storeManager->method('getStores')->willReturn($stores);
+
+        return new Presets($config, new AiCrawlers(), $filters, $storeManager);
     }
 
     public function testMasterSwitchOffKeepsCoreValueByteForByte(): void
@@ -95,7 +112,7 @@ class PresetsTest extends TestCase
 
         self::assertStringContainsString(
             "User-agent: CCBot\nAllow: /\nDisallow: /checkout/\nDisallow: /customer/\n"
-            . "Disallow: /catalogsearch/\nDisallow: /search/\nDisallow: /*?*price=\n\nUser-agent: ",
+            . "Disallow: /catalogsearch/\nDisallow: /search/\nDisallow: /*?price=\nDisallow: /*&price=\n\nUser-agent: ",
             $text
         );
         self::assertStringContainsString("User-agent: GPTBot\nDisallow: /\n\n", $text);
@@ -129,6 +146,39 @@ class PresetsTest extends TestCase
         self::assertSame('disallow', $results['ClaudeBot']);
     }
 
+    public function testFilterParamsAddWhatTheNoindexRuleWatchesInEveryStoreView(): void
+    {
+        $presets = $this->presets(true, false, true, ['price', 'product_list_order'], [], [
+            1 => ['brand', 'colour', 'price'],
+            2 => ['brand', 'price'],
+        ]);
+
+        self::assertSame(['price', 'product_list_order', 'brand'], $presets->filterParams(1));
+    }
+
+    public function testFilterParamsWithoutWatchedAttributesAreTheConfiguredOnes(): void
+    {
+        self::assertSame(['price', 'cat'], $this->presets(true, false, true, ['price', 'cat'])->filterParams(1));
+    }
+
+    public function testPrivatePresetDisallowsTheWatchedAttributes(): void
+    {
+        $text = $this->presets(true, false, true, ['price'], [], [1 => ['brand']])->compose('', 1);
+
+        self::assertStringEndsWith(
+            "Disallow: /*?price=\nDisallow: /*&price=\nDisallow: /*?brand=\nDisallow: /*&brand=",
+            $text
+        );
+    }
+
+    public function testParameterLinesDoNotMatchACodeThatEndsWithTheParameter(): void
+    {
+        $text = $this->presets(true, false, true, ['colour'])->compose('', 1);
+
+        self::assertStringContainsString("Disallow: /*?colour=\nDisallow: /*&colour=", $text);
+        self::assertStringNotContainsString('/*?*colour=', $text);
+    }
+
     public function testPrivatePresetDisallowsPathsAndEachFilterParameter(): void
     {
         $text = $this->presets(true, false, true, ['price', 'product_list_order'])->compose('', 1);
@@ -136,7 +186,7 @@ class PresetsTest extends TestCase
         self::assertSame(
             "\n\n# Nebula preset: checkout, account, search and filter URLs\nUser-agent: *\n"
             . "Disallow: /checkout/\nDisallow: /customer/\nDisallow: /catalogsearch/\nDisallow: /search/\n"
-            . "Disallow: /*?*price=\nDisallow: /*?*product_list_order=",
+            . "Disallow: /*?price=\nDisallow: /*&price=\nDisallow: /*?product_list_order=\nDisallow: /*&product_list_order=",
             $text
         );
     }

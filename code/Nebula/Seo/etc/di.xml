@@ -167,6 +167,11 @@
             <argument name="filter" xsi:type="object">Nebula\Seo\SitemapRobots\Model\Robots\Provider\FilterQuery</argument>
         </arguments>
     </type>
+    <type name="Nebula\Seo\SitemapRobots\Model\RobotsTxt\Presets">
+        <arguments>
+            <argument name="filters" xsi:type="object">Nebula\Seo\SitemapRobots\Model\Robots\Provider\FilterQuery</argument>
+        </arguments>
+    </type>
     <type name="Nebula\Seo\SitemapRobots\Model\Robots\EntityRobotsResolver">
         <arguments>
             <argument name="fallback" xsi:type="object">Nebula\Seo\SitemapRobots\Model\Robots\PageTypeDefaultResolver</argument>

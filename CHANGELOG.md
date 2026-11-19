@@ -62,3 +62,7 @@
   carries Nebula's alternates and x-default. Side effect: MageOS rebuild-on-change skips the
   sitemaps of store views where Nebula is on, because Nebula's sitemap serves them. Core cron
   generation is unaffected. Store views with Nebula off keep MageOS_Seo as configured.
+- robots.txt Disallows the same filter parameters the `filter` robots rule noindexes (#22): `cat`
+  and every filterable attribute, minus Keep Indexable, added to the configured Filter
+  Parameters. Each parameter gets `/*?<code>=` and `/*&<code>=` lines, so `colour` doesn't match `base_colour`. A crawler can't read a NOINDEX on a URL robots.txt blocks, so Disallow is the
+  crawl control and a kept attribute is neither disallowed nor noindexed.

@@ -4,8 +4,10 @@ declare(strict_types=1);
 
 namespace Nebula\Seo\SitemapRobots\Model\RobotsTxt;
 
+use Magento\Store\Model\StoreManagerInterface;
 use Nebula\Seo\SitemapRobots\Model\Config;
 use Nebula\Seo\SitemapRobots\Model\Config\Source\AiBotPolicy;
+use Nebula\Seo\SitemapRobots\Model\Robots\Provider\FilterProvider;
 
 /**
  * Turns a website's robots.txt preset settings into the text appended after the core
@@ -30,8 +32,31 @@ class Presets
 
     public function __construct(
         private readonly Config $config,
-        private readonly AiCrawlers $aiCrawlers
+        private readonly AiCrawlers $aiCrawlers,
+        private readonly FilterProvider $filters,
+        private readonly StoreManagerInterface $storeManager
     ) {
+    }
+
+    /**
+     * The query parameters the private URLs preset disallows: the configured ones, plus every
+     * parameter the filter noindex rule watches in all store views of the website. A parameter
+     * a store view keeps indexable is left out, because a crawler can't index what it can't fetch.
+     *
+     * @return list<string>
+     */
+    public function filterParams(int $websiteId): array
+    {
+        $watched = null;
+        foreach ($this->storeManager->getStores() as $store) {
+            if ((int) $store->getWebsiteId() !== $websiteId) {
+                continue;
+            }
+            $forStore = $this->filters->watched((int) $store->getId());
+            $watched = $watched === null ? $forStore : array_intersect($watched, $forStore);
+        }
+
+        return array_values(array_unique([...$this->config->getFilterParams($websiteId), ...($watched ?? [])]));
     }
 
     /**
@@ -61,7 +86,7 @@ class Presets
             [
                 'preset' => self::PRIVATE_URLS,
                 'enabled' => $enabled && $this->config->isPrivateUrlsDisallowed($websiteId),
-                'text' => "\n\n" . $this->privateUrlsBlock($this->config->getFilterParams($websiteId)),
+                'text' => "\n\n" . $this->privateUrlsBlock($this->filterParams($websiteId)),
             ],
         ];
     }
@@ -114,7 +139,7 @@ class Presets
         $results = $this->aiBotResults($websiteId);
         $groups = ['# Nebula preset: AI training crawlers'];
         $privateLines = $this->config->isPrivateUrlsDisallowed($websiteId)
-            ? $this->privateLines($this->config->getFilterParams($websiteId))
+            ? $this->privateLines($this->filterParams($websiteId))
             : [];
         foreach ($this->aiCrawlers->byPurpose(AiCrawlers::PURPOSE_TRAINING) as $bot) {
             $allowed = $results[$bot['token']] === AiBotPolicy::ALLOW;
@@ -169,7 +194,8 @@ class Presets
             $lines[] = 'Disallow: ' . $path;
         }
         foreach ($filterParams as $param) {
-            $lines[] = 'Disallow: /*?*' . $param . '=';
+            $lines[] = 'Disallow: /*?' . $param . '=';
+            $lines[] = 'Disallow: /*&' . $param . '=';
         }
 
         return $lines;

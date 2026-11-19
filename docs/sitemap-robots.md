@@ -33,7 +33,7 @@ Stores > Configuration > Nebula > Sitemap & Robots (`nebula_sitemap_robots/*`, A
 | `robots_txt/block_ai_training` | website | `0` | Adds a group per AI training crawler (and the `__usage_ai-training` opt-out token) that disallows the whole shop. Search and user fetch crawlers stay allowed |
 | `robots_txt/ai_bot_<token>` | website | `follow` | Per crawler override: `follow` (the purpose default), `allow` or `disallow`. 18 crawlers, field id is the lower case token with underscores, such as `ai_bot_oai_searchbot` |
 | `robots_txt/disallow_private` | website | `0` | Adds a `User-agent: *` group that disallows checkout, account, search and filter URLs |
-| `robots_txt/filter_params` | website | `price,cat,product_list_order,product_list_dir,product_list_mode,product_list_limit` | Query parameters the private preset disallows, one `Disallow: /*?*<param>=` line each |
+| `robots_txt/filter_params` | website | `price,cat,product_list_order,product_list_dir,product_list_mode,product_list_limit` | Extra query parameters the private preset disallows (sorting, page size), a `Disallow: /*?<param>=` and a `Disallow: /*&<param>=` line each. The parameters of the `filter` rule below are added automatically |
 
 The `hreflang/*` values are read only by the default provider. With Nebula Canonical & Hreflang
 and its bridge installed, that module's own settings decide the alternates.
@@ -360,7 +360,11 @@ robots.txt group sets them per website.
   admin table). The old `block_ai_crawlers` value is migrated to `block_ai_training` by
   `Setup\Patch\Data\SplitAiCrawlerPreset`.
 - **Checkout, account, search and filter URLs:** a `User-agent: *` group with `/checkout/`,
-  `/customer/`, `/catalogsearch/`, `/search/` and one line per filter parameter. Crawlers merge
+  `/customer/`, `/catalogsearch/`, `/search/` and two lines per filter parameter (`/*?<param>=` and `/*&<param>=`, so `colour` never matches `base_colour`): the configured
+  ones plus every parameter the `filter` robots rule watches (`cat`, filterable attributes), minus
+  Layered Navigation Filters > Keep Indexable. A website with several store views disallows only
+  what every one of them watches. Robots.txt and the NOINDEX rule share one list, so Google never
+  meets a NOINDEX on a URL it may not fetch. Crawlers merge
   groups for the same user agent (RFC 9309), so this adds to the custom instructions' own
   `User-agent: *` group. Off by default.
 - **How it's served:** `Plugin\Robots\AppendPresets` on `Magento\Robots\Model\Robots::getData()`

@@ -265,7 +265,7 @@
                 <field id="filter_params" translate="label comment" type="textarea" sortOrder="50" showInDefault="1"
                     showInWebsite="1" showInStore="0">
                     <label>Filter Parameters</label>
-                    <comment>Query parameters of layered navigation, sorting and page size, separated by commas or new lines. Each becomes a Disallow: /*?*parameter= line.</comment>
+                    <comment>Extra query parameters, such as sorting and page size, separated by commas or new lines. Each becomes Disallow: /*?parameter= and Disallow: /*&amp;parameter= lines. Filterable attributes and cat are added automatically, except those listed under Layered Navigation Filters > Keep Indexable.</comment>
                     <depends>
                         <field id="disallow_private">1</field>
                     </depends>
