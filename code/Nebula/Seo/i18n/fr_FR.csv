@@ -274,3 +274,5 @@
 "One or two sentences about the shop, printed under the store name. Empty uses the Organization description of the rich snippets settings.","Une ou deux phrases sur la boutique, affichées sous son nom. Vide utilise la description Organization des réglages rich snippets."
 "Store Information Pages","Pages d'informations sur la boutique"
 "CMS pages listed under their own heading, such as shipping, returns, contact and about us. The other CMS pages go under Optional. Pages set to NOINDEX are left out.","Pages CMS listées sous leur propre titre, comme livraison, retours, contact et à propos. Les autres pages CMS vont sous Optional. Les pages en NOINDEX sont exclues."
+"Managed by Nebula SEO: one canonical tag per page, this setting is not used.","Géré par Nebula SEO : une balise canonical par page, ce paramètre n’est pas utilisé."
+"Open the canonical settings","Ouvrir les paramètres canonical"

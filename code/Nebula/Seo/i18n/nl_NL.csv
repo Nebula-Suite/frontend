@@ -274,3 +274,5 @@
 "One or two sentences about the shop, printed under the store name. Empty uses the Organization description of the rich snippets settings.","Een of twee zinnen over de winkel, onder de winkelnaam. Leeg gebruikt de Organization-beschrijving uit de rich snippets-instellingen."
 "Store Information Pages","Pagina's met winkelinformatie"
 "CMS pages listed under their own heading, such as shipping, returns, contact and about us. The other CMS pages go under Optional. Pages set to NOINDEX are left out.","CMS-pagina's onder een eigen kop, zoals verzending, retourneren, contact en over ons. De andere CMS-pagina's staan onder Optional. Pagina's met NOINDEX worden weggelaten."
+"Managed by Nebula SEO: one canonical tag per page, this setting is not used.","Beheerd door Nebula SEO: één canonical-tag per pagina, deze instelling wordt niet gebruikt."
+"Open the canonical settings","Canonical-instellingen openen"

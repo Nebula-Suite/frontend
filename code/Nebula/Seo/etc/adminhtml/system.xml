@@ -271,5 +271,15 @@
                 </field>
             </group>
         </section>
+        <section id="catalog">
+            <group id="seo">
+                <field id="category_canonical_tag">
+                    <comment model="Nebula\Seo\Canonical\Model\Config\CoreCanonicalComment"/>
+                </field>
+                <field id="product_canonical_tag">
+                    <comment model="Nebula\Seo\Canonical\Model\Config\CoreCanonicalComment"/>
+                </field>
+            </group>
+        </section>
     </system>
 </config>

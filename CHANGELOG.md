@@ -42,3 +42,5 @@
   Stores > Config > Nebula > Sitemap & Robots > AI: llms.txt. It lists the indexable top level
   categories, chosen CMS pages, the XML sitemaps and the other CMS pages, and clears from the page
   cache on any category or CMS page save. Search engines ignore the file; it is not a ranking feature.
+- Magento's "Use Canonical Link Meta Tag" fields for categories and products now say they are managed by
+  Nebula SEO, with a link to Nebula Canonical & Hreflang where that is installed (#18). The fields stay.
