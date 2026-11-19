@@ -9,6 +9,9 @@
             <resource id="Magento_Backend::admin">
                 <resource id="Magento_Customer::customer">
                     <resource id="Nebula_CookieConsent::log" title="Nebula Cookie Consent Log" translate="title" sortOrder="80"/>
+                    <resource id="Nebula_CookieConsent::policy" title="Nebula Cookie Consent Policy History" translate="title" sortOrder="81">
+                        <resource id="Nebula_CookieConsent::policy_publish" title="Publish Policy Texts" translate="title" sortOrder="10"/>
+                    </resource>
                 </resource>
                 <resource id="Magento_Backend::stores">
                     <resource id="Magento_Backend::stores_settings">

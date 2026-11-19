@@ -17,5 +17,21 @@
             "PRIMARY": true,
             "NEBULA_CONSENT_LOG_STORE_ID_STORE_STORE_ID": true
         }
+    },
+    "nebula_consent_policy": {
+        "column": {
+            "policy_id": true,
+            "store_id": true,
+            "policy_version": true,
+            "content_hash": true,
+            "notice": true,
+            "content": true,
+            "created_at": true
+        },
+        "constraint": {
+            "PRIMARY": true,
+            "NEBULA_CONSENT_POLICY_STORE_ID_STORE_STORE_ID": true,
+            "NEBULA_CONSENT_POLICY_STORE_ID_POLICY_VERSION": true
+        }
     }
 }

@@ -48,7 +48,7 @@
         </arguments>
     </type>
     <!--
-        Binds the log collection for the Nebula grid by alias, so the grid definition never names a
+        Binds the log and policy history collections for the Nebula grid by alias, so the grid definition never names a
         class. Global, not adminhtml: an area file replaces the registry's whole bindings array, which
         drops every other module's grid collection. Inert where Nebula_Grid is not installed.
     -->
@@ -56,6 +56,7 @@
         <arguments>
             <argument name="bindings" xsi:type="array">
                 <item name="nebula_consent_log.collection" xsi:type="string">Nebula\CookieConsent\Model\ResourceModel\ConsentLog\Collection</item>
+                <item name="nebula_consent_policy.collection" xsi:type="string">Nebula\CookieConsent\Model\ResourceModel\PolicyVersion\Collection</item>
             </argument>
         </arguments>
     </type>

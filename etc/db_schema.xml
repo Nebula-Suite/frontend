@@ -36,4 +36,30 @@
             <column name="created_at"/>
         </index>
     </table>
+
+    <!--
+        The text history. A row is one published version of one store view's banner texts, with what the
+        visitor was shown: notice, dialog intro, categories and cookie list as the storefront resolved
+        them. consent_log.policy_version plus store_id points here. Rows are proof, so no cron deletes them.
+    -->
+    <table name="nebula_consent_policy" resource="default" engine="innodb" comment="Nebula Cookie Consent policy text history">
+        <column xsi:type="int" name="policy_id" unsigned="true" nullable="false" identity="true" comment="Policy ID"/>
+        <column xsi:type="smallint" name="store_id" unsigned="true" nullable="false" comment="Store view"/>
+        <column xsi:type="int" name="policy_version" unsigned="true" nullable="false" comment="Version the visitors were asked"/>
+        <column xsi:type="char" name="content_hash" nullable="false" length="64" comment="SHA-256 of the content"/>
+        <column xsi:type="text" name="notice" nullable="false" comment="Banner sentence, for the grid"/>
+        <column xsi:type="mediumtext" name="content" nullable="false" comment="Full text snapshot, JSON"/>
+        <column xsi:type="timestamp" name="created_at" on_update="false" nullable="false"
+                default="CURRENT_TIMESTAMP" comment="When the version was published (server time)"/>
+        <constraint xsi:type="primary" referenceId="PRIMARY">
+            <column name="policy_id"/>
+        </constraint>
+        <constraint xsi:type="foreign" referenceId="NEBULA_CONSENT_POLICY_STORE_ID_STORE_STORE_ID"
+                    table="nebula_consent_policy" column="store_id" referenceTable="store"
+                    referenceColumn="store_id" onDelete="CASCADE"/>
+        <constraint xsi:type="unique" referenceId="NEBULA_CONSENT_POLICY_STORE_ID_POLICY_VERSION">
+            <column name="store_id"/>
+            <column name="policy_version"/>
+        </constraint>
+    </table>
 </schema>

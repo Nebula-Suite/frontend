@@ -1,0 +1,72 @@
+{
+  "id": "nebula_consent_policy_listing",
+  "acl": "Nebula_CookieConsent::policy",
+  "dataSource": {
+    "provider": "grid.collection",
+    "config": {
+      "collection": "nebula_consent_policy.collection"
+    }
+  },
+  "settings": {
+    "pageSize": 20,
+    "pageSizes": [20, 50, 100, 200],
+    "defaultSort": {
+      "field": "created_at",
+      "direction": "desc"
+    },
+    "buttons": [
+      {
+        "label": "Publish Changed Texts",
+        "url": "nebula_consent/policy/publish",
+        "variant": "primary",
+        "confirm": "Every store view whose banner texts changed since its last published version gets a new policy version, and its visitors are asked for consent again. Continue?"
+      }
+    ]
+  },
+  "columns": {
+    "policy_id": {
+      "label": "ID",
+      "type": "text",
+      "sortable": true,
+      "filter": false,
+      "position": 10
+    },
+    "created_at": {
+      "label": "Published At",
+      "type": "date",
+      "sortable": true,
+      "filter": "date",
+      "position": 20
+    },
+    "store_id": {
+      "label": "Store View",
+      "type": "select",
+      "filter": "select",
+      "filterOptionsSource": "magento.store.system",
+      "sortable": false,
+      "position": 30
+    },
+    "policy_version": {
+      "label": "Policy Version",
+      "type": "text",
+      "sortable": true,
+      "filter": "range",
+      "position": 40
+    },
+    "notice": {
+      "label": "Banner Text",
+      "type": "text",
+      "sortable": false,
+      "filter": "text",
+      "searchable": true,
+      "position": 50
+    },
+    "content_hash": {
+      "label": "Content Hash",
+      "type": "text",
+      "sortable": false,
+      "filter": "text",
+      "position": 60
+    }
+  }
+}

@@ -140,6 +140,21 @@ the column in its own `db_schema.xml` and registering the class in the `auditFie
 
 Build and test: `npm ci && npm test && npm run build` in `view/frontend/web/js`.
 
+### Policy history
+
+The consent log stores the policy version a visitor answered. `nebula_consent_policy` stores the text behind
+that number: one row per published version of one store view, with the banner sentence, the dialog intro,
+the categories, the cookie list and the privacy URL as the storefront resolved them (translated defaults
+included), as JSON plus its SHA-256. A log row's `store_id` and `policy_version` point at it.
+
+| Concern | How |
+| --- | --- |
+| Admin | **Customers > Consent Policy History**, a read-only Nebula grid behind `Nebula_CookieConsent::policy`. Needs `nebula/admin` (Nebula_Grid), like the log |
+| Publish | The grid's **Publish Changed Texts** button (ACL `Nebula_CookieConsent::policy_publish`) snapshots every enabled store view, compares it with that store view's last row and, where it differs, adds a row and raises **Policy Version** at store view scope to one above both the stored and the configured version. Visitors of that store view are asked again once the full page cache, which the publish marks invalid, is refreshed; unchanged store views keep their version |
+| Saving texts | Saving the texts or the cookie list does not publish. Edit, check the storefront, then publish |
+| Before the first publish | A store view without a row counts as changed, so its first publish raises its version. Log rows answered before that have no stored text |
+| Retention | Never purged. The rows are the proof of what a visitor agreed to; a store view's rows go only when the store view is deleted |
+
 ### Cookie list on the privacy page
 
 In the Nebula CMS block editor add the **Cookie List** component (Content panel) to the privacy page. It prints the
