@@ -18,3 +18,13 @@
     font-weight: var(--font-weight-semibold);
     white-space: nowrap;
 }
+
+.nebula-review-reply {
+    margin-block-start: calc(var(--spacing) * 3);
+    padding-inline-start: calc(var(--spacing) * 4);
+    border-inline-start: 3px solid var(--nebula-review-reply-border, var(--color-border));
+}
+
+.nebula-review-reply-label {
+    font-weight: var(--font-weight-semibold);
+}

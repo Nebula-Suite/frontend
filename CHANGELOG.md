@@ -15,6 +15,7 @@
 - Shop reply storage, saved from the admin review form (`shop_reply`, adminhtml only).
 - `Api\ProductReviewsInterface`: approved reviews with the author display name (the nickname, or "Name at Company" for a B2B author) and `verified`, the seam for other modules.
 - Opt-in package `nebula/module-reviews-rich-snippets-bridge` (`packages/`): nebula/module-rich-snippets reads its Product JSON-LD reviews through Nebula Reviews. Nebula Reviews itself does not depend on rich snippets.
+- Shop reply shown under the review in the NFT product page list, labelled "Reply from <store name>" (the store information name, else the store view name). Nebula-Suite/module-nebula-reviews#18.
 - Verified buyer badge in the NFT product page review list (shop colour pill, AA contrast in light and dark). Themes other than NFT keep their own list. Skins restyle it through `--nebula-review-verified-*`.
 - A review's star votes follow the review to the parent, so a variant review counts in the parent's rating summary.
 - Moderation in Nebula Admin: Rating and Verified columns and filters on the review grid, Approve and Reject mass actions, and a Shop Reply field on the review edit screen (overlays on `review_product` and `review_product_edit`).
