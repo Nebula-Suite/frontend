@@ -1,0 +1,47 @@
+{
+  "settings": {
+    "massActions": [
+      {
+        "id": "approve",
+        "label": "Approve",
+        "field": "reviews",
+        "url": "review/product/massUpdateStatus/status/1/ret/index"
+      },
+      {
+        "id": "reject",
+        "label": "Reject",
+        "field": "reviews",
+        "url": "review/product/massUpdateStatus/status/3/ret/index",
+        "confirm": "Reject the selected reviews?"
+      }
+    ]
+  },
+  "columns": {
+    "rating_stars": {
+      "label": "Rating",
+      "hideBelow": "md",
+      "type": "text",
+      "sortable": false,
+      "filter": "select",
+      "filterOptions": {"5": "5 stars", "4": "4 stars", "3": "3 stars", "2": "2 stars", "1": "1 star"},
+      "index": "rating_stars",
+      "filter_index": "nrv.stars",
+      "position": 35
+    },
+    "is_verified": {
+      "label": "Verified",
+      "hideBelow": "lg",
+      "type": "badge",
+      "sortable": false,
+      "filter": "select",
+      "filterOptions": {"1": "Verified buyer", "0": "Not verified"},
+      "index": "is_verified",
+      "filter_index": "nr.is_verified",
+      "options": {
+        "1": {"label": "Verified buyer", "class": "success"},
+        "0": {"label": "Not verified", "class": "neutral"}
+      },
+      "position": 36
+    }
+  }
+}

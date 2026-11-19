@@ -1,0 +1,17 @@
+{
+  "fieldsets": {
+    "shop_reply": {
+      "label": "Shop Reply",
+      "position": 15,
+      "open": true,
+      "fields": {
+        "shop_reply": {
+          "label": "Public reply from the shop",
+          "type": "textarea",
+          "required": false,
+          "position": 10
+        }
+      }
+    }
+  }
+}
