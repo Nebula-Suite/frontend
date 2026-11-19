@@ -33,5 +33,20 @@
             "NEBULA_CONSENT_POLICY_STORE_ID_STORE_STORE_ID": true,
             "NEBULA_CONSENT_POLICY_STORE_ID_POLICY_VERSION": true
         }
+    },
+    "nebula_cookie_consent_unknown_cookie": {
+        "column": {
+            "entity_id": true,
+            "store_id": true,
+            "name": true,
+            "status": true,
+            "reports": true,
+            "first_seen_at": true,
+            "last_seen_at": true
+        },
+        "constraint": {
+            "PRIMARY": true,
+            "NEBULA_COOKIE_CONSENT_UNKNOWN_COOKIE_STORE_ID_NAME": true
+        }
     }
 }

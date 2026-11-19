@@ -57,6 +57,7 @@
             <argument name="bindings" xsi:type="array">
                 <item name="nebula_consent_log.collection" xsi:type="string">Nebula\CookieConsent\Model\ResourceModel\ConsentLog\Collection</item>
                 <item name="nebula_consent_policy.collection" xsi:type="string">Nebula\CookieConsent\Model\ResourceModel\PolicyVersion\Collection</item>
+                <item name="nebula_cookie_consent_unknown_cookie.collection" xsi:type="string">Nebula\CookieConsent\Model\ResourceModel\UnknownCookie\Collection</item>
             </argument>
         </arguments>
     </type>
@@ -67,6 +68,15 @@
             <argument name="bindings" xsi:type="array">
                 <item name="nebula_cookie_consent_banner_texts.form" xsi:type="string">Nebula\CookieConsent\Model\DataProvider\TextsFormProvider</item>
                 <item name="nebula_cookie_consent_cookie_list.form" xsi:type="string">Nebula\CookieConsent\Model\DataProvider\CookieListFormProvider</item>
+            </argument>
+        </arguments>
+    </type>
+    <!-- Options of the unknown cookie grid's status filter and its Add to Cookie List action. -->
+    <type name="Nebula\Component\Model\Registry\FilterOptionSourceRegistry">
+        <arguments>
+            <argument name="bindings" xsi:type="array">
+                <item name="nebula.cookie_consent.unknown_status" xsi:type="string">Nebula\CookieConsent\Model\Config\Source\UnknownCookieStatus</item>
+                <item name="nebula.cookie_consent.category" xsi:type="string">Nebula\CookieConsent\Model\Config\Source\CookieCategory</item>
             </argument>
         </arguments>
     </type>

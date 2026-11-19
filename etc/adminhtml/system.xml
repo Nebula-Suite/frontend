@@ -75,6 +75,14 @@
                     <comment><![CDATA[A daily job deletes rows older than this. The log stores a random consent id per browser, never an IP address.]]></comment>
                 </field>
             </group>
+            <group id="scanner" translate="label" sortOrder="90" showInDefault="1" showInWebsite="1" showInStore="1">
+                <label>Cookie Scanner</label>
+                <field id="enabled" translate="label comment" type="select" sortOrder="10" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Report Unknown Cookies</label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                    <comment><![CDATA[Browsers send the names of cookies your cookie list does not declare, never their values. Review them under Stores &gt; Settings &gt; Unknown Cookies.]]></comment>
+                </field>
+            </group>
         </section>
     </system>
 </config>

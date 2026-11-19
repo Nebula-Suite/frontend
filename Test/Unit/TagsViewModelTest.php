@@ -7,6 +7,7 @@ namespace Nebula\CookieConsent\Test\Unit;
 use Magento\Framework\App\Config\ScopeConfigInterface;
 use Magento\Framework\App\Request\Http;
 use Nebula\CookieConsent\Model\Config;
+use Nebula\CookieConsent\Model\ScannerConfig;
 use Nebula\CookieConsent\Model\SuccessOrders;
 use Nebula\CookieConsent\Plugin\GoogleGtag\SuppressAdwords;
 use Nebula\CookieConsent\Plugin\GoogleGtag\SuppressAnalytics;
@@ -88,6 +89,21 @@ class TagsViewModelTest extends TestCase
 
         self::assertSame($orders, $result['ga']['orders'] ?? null);
         self::assertTrue($result['ads']['conversion'] ?? false);
+    }
+
+    public function testScanSettingsOnlyWhileTheScannerIsOn(): void
+    {
+        $scopeConfig = $this->scopeConfig(self::SETTINGS);
+        $request = $this->createStub(Http::class);
+        $scan = ['endpoint' => '/nebula_consent/scanner/report/', 'known' => ['PHPSESSID']];
+        foreach ([true, false] as $on) {
+            $scanner = $this->createStub(ScannerConfig::class);
+            $scanner->method('isEnabled')->willReturn($on);
+            $scanner->method('getFrontendData')->willReturn($scan);
+            $tags = new Tags(new Config($scopeConfig), $scopeConfig, $this->createStub(SuccessOrders::class), $request, $scanner);
+
+            self::assertSame($on ? $scan : null, $tags->getTags()['scan'] ?? null);
+        }
     }
 
     public function testJsonRoundTrips(): void

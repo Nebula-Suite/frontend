@@ -1,6 +1,6 @@
 <?xml version="1.0"?>
 <!--
-    Customers > Consent Log and Consent Policy History, Stores > Cookie Consent Texts and Cookies. The screens are Nebula grid and form, so the entry only shows where
+    Customers > Consent Log and Consent Policy History, Stores > Cookie Consent Texts, Cookies and Unknown Cookies. The screens are Nebula grid and form, so the entry only shows where
     Nebula_Grid runs; without it the controller answers 404 as well.
 -->
 <config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
@@ -18,5 +18,8 @@
         <add id="Nebula_CookieConsent::cookie_list" title="Cookie Consent Cookies" translate="title" module="Nebula_CookieConsent"
              sortOrder="82" parent="Magento_Backend::stores_settings" action="nebula_cookieconsent/cookielist/edit"
              resource="Nebula_CookieConsent::config" dependsOnModule="Nebula_Form"/>
+        <add id="Nebula_CookieConsent::unknown_cookies" title="Unknown Cookies" translate="title" module="Nebula_CookieConsent"
+             sortOrder="83" parent="Magento_Backend::stores_settings" action="nebula_cookieconsent/unknowncookie/index"
+             resource="Nebula_CookieConsent::config" dependsOnModule="Nebula_Grid"/>
     </menu>
 </config>

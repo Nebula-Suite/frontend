@@ -62,4 +62,32 @@
             <column name="policy_version"/>
         </constraint>
     </table>
+    <!--
+        The cookie scanner's review queue (#15): cookie names browsers found that the cookie list does
+        not declare. Names only, no value and nothing about the visitor. Same definition as
+        Nebula_CookieConsentPro's, so the queue survives Pro dropping its own.
+    -->
+    <table name="nebula_cookie_consent_unknown_cookie" resource="default" engine="innodb"
+           comment="Nebula Cookie Consent unknown cookie names reported by browsers">
+        <column xsi:type="int" name="entity_id" unsigned="true" nullable="false" identity="true"
+                comment="Entity ID"/>
+        <column xsi:type="smallint" name="store_id" unsigned="true" nullable="false" default="0"
+                comment="Store view the browser reported from"/>
+        <column xsi:type="varchar" name="name" length="120" nullable="false" comment="Cookie name, never a value"/>
+        <column xsi:type="varchar" name="status" length="10" nullable="false" default="new"
+                comment="new or ignored; classified names leave the queue"/>
+        <column xsi:type="int" name="reports" unsigned="true" nullable="false" default="1"
+                comment="How many browsers reported it"/>
+        <column xsi:type="timestamp" name="first_seen_at" on_update="false" nullable="false"
+                default="CURRENT_TIMESTAMP" comment="First seen at"/>
+        <column xsi:type="timestamp" name="last_seen_at" on_update="false" nullable="false"
+                default="CURRENT_TIMESTAMP" comment="Last seen at"/>
+        <constraint xsi:type="primary" referenceId="PRIMARY">
+            <column name="entity_id"/>
+        </constraint>
+        <constraint xsi:type="unique" referenceId="NEBULA_COOKIE_CONSENT_UNKNOWN_COOKIE_STORE_ID_NAME">
+            <column name="store_id"/>
+            <column name="name"/>
+        </constraint>
+    </table>
 </schema>

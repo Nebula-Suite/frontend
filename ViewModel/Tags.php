@@ -9,6 +9,7 @@ use Magento\Framework\App\RequestInterface;
 use Magento\Framework\View\Element\Block\ArgumentInterface;
 use Magento\Store\Model\ScopeInterface;
 use Nebula\CookieConsent\Model\Config;
+use Nebula\CookieConsent\Model\ScannerConfig;
 use Nebula\CookieConsent\Model\SuccessOrders;
 
 /**
@@ -31,21 +32,30 @@ class Tags implements ArgumentInterface
         private readonly Config $config,
         private readonly ScopeConfigInterface $scopeConfig,
         private readonly SuccessOrders $successOrders,
-        private readonly RequestInterface $request
+        private readonly RequestInterface $request,
+        private readonly ?ScannerConfig $scannerConfig = null
     ) {
     }
 
     /**
+     * `scan` (the cookie scanner's endpoint and known names) is present only while the scanner is on.
+     *
      * @return array{regions: string[], ga: ?array{id: string, orders: ?array<string, mixed>},
-     *     ads: ?array{id: string, label: string, conversion: bool}}
+     *     ads: ?array{id: string, label: string, conversion: bool},
+     *     scan?: array{endpoint: string, known: list<string>}}
      */
     public function getTags(): array
     {
-        return [
+        $tags = [
             'regions' => $this->config->getRegions(),
             'ga' => $this->analytics(),
             'ads' => $this->ads(),
         ];
+        if ($this->scannerConfig?->isEnabled()) {
+            $tags['scan'] = $this->scannerConfig->getFrontendData();
+        }
+
+        return $tags;
     }
 
     public function getTagsJson(): string

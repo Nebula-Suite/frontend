@@ -213,6 +213,28 @@ Necessary rows, rows without a category and the consent cookies are never touche
 Out of reach: third-party cookies (set by another domain, only that domain can remove them), HttpOnly
 cookies, and cookies that are on neither list. Declare every first-party cookie a gated script sets.
 
+### Cookie scanner
+
+Tags often set cookies the cookie list does not mention. With **Cookie Scanner > Report Unknown Cookies**
+on (the default), the storefront script reads `document.cookie` a few seconds after load and after every
+consent change, and posts the names no cookie list entry covers to `nebula_consent/scanner/report`. Names
+only: no value, nothing about the visitor. Each name is sent once per browser tab.
+The report runs whatever the visitor chose, before or without consent, since it sends no identifier;
+a shop whose privacy text lists what runs before consent should mention it.
+
+An entry ending in `*` (`_gcl_*`) or holding an angle bracket placeholder (`_ga_<container id>`) covers every
+name it matches. A wildcard whose fixed start is shorter than three characters covers nothing, as in the
+removal of declined cookies.
+
+| Concern | How |
+| --- | --- |
+| CSRF | Same as the consent log endpoint: JSON content type and a same-origin `Origin` / `Sec-Fetch-Site` |
+| Abuse | 120 reports a minute per store view, at most 20 names per report and 500 queued names per store view; a full queue drops its weakest row (ignored first, then fewest reports, then oldest) |
+| Admin | **Stores > Unknown Cookies**, a Nebula grid behind `Nebula_CookieConsent::config`. **Add to Cookie List** puts the selected names on the store view's own list (or the Default Values list) under a category; **Ignore** keeps a name in the queue without raising the admin message again. Needs `nebula/admin` (Nebula_Grid); without it the menu entry and the message are hidden and the screen answers 404 |
+
+A shop that declared no list shows the shipped known cookies. The first classified name therefore saves the
+known cookies plus that name, so the storefront keeps showing them.
+
 ### Script gating
 
 Any module can hold a script back until the visitor grants a category, with no change to this

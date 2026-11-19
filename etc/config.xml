@@ -27,6 +27,9 @@
                 <!-- Days a consent log row is kept before the daily cron deletes it. -->
                 <retention_days>365</retention_days>
             </log>
+            <scanner>
+                <enabled>1</enabled>
+            </scanner>
         </nebula_cookie_consent>
     </default>
 </config>
