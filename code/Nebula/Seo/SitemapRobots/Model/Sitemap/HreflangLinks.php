@@ -9,6 +9,7 @@ use Magento\Framework\App\Config\ScopeConfigInterface;
 use Magento\Framework\Escaper;
 use Magento\Store\Model\ScopeInterface;
 use Nebula\Seo\SitemapRobots\Api\HreflangAlternatesProviderInterface as Provider;
+use Nebula\Seo\SitemapRobots\Api\SitemapUrlAlternatesProviderInterface;
 use Nebula\Seo\SitemapRobots\Model\Config;
 
 /**
@@ -21,11 +22,17 @@ use Nebula\Seo\SitemapRobots\Model\Config;
  * Landing pages ask $landingPageProvider, the same one their page head asks
  * (Model\Hreflang\LandingPageHeadAlternates). Pro's language graph has no landing pages, so
  * di.xml keeps the store locale provider there even when a bridge replaces the seam.
+ *
+ * A URL with no recorded entity asks $urlProviders (#46), so a module that adds its own sitemap
+ * items, such as Find Pro's filter pages, can give them alternates.
  */
 class HreflangLinks
 {
     public const XHTML_NAMESPACE = 'http://www.w3.org/1999/xhtml';
 
+    /**
+     * @param array<string, SitemapUrlAlternatesProviderInterface> $urlProviders
+     */
     public function __construct(
         private readonly Config $config,
         private readonly EntityIndex $index,
@@ -33,7 +40,8 @@ class HreflangLinks
         private readonly PageResource $pageResource,
         private readonly ScopeConfigInterface $scopeConfig,
         private readonly Escaper $escaper,
-        private readonly Provider $landingPageProvider
+        private readonly Provider $landingPageProvider,
+        private readonly array $urlProviders = []
     ) {
     }
 
@@ -48,13 +56,7 @@ class HreflangLinks
      */
     public function render(int $storeId, string $url): string
     {
-        $entity = $url === '' ? $this->homePage($storeId) : $this->index->find($storeId, $url);
-        if ($entity === null) {
-            return '';
-        }
-
-        $provider = $entity[0] === Provider::ENTITY_LANDING_PAGE ? $this->landingPageProvider : $this->provider;
-        $alternates = $provider->getAlternates($entity[0], $entity[1], $storeId);
+        $alternates = $this->alternates($storeId, $url);
         if (count($alternates) < 2) {
             return '';
         }
@@ -72,6 +74,30 @@ class HreflangLinks
         }
 
         return $links;
+    }
+
+    /**
+     * @return list<array{store_id: int, hreflang_code: string, url: string, is_x_default: bool}>
+     */
+    private function alternates(int $storeId, string $url): array
+    {
+        $entity = $url === '' ? $this->homePage($storeId) : $this->index->find($storeId, $url);
+        if ($entity !== null) {
+            $provider = $entity[0] === Provider::ENTITY_LANDING_PAGE ? $this->landingPageProvider : $this->provider;
+
+            return $provider->getAlternates($entity[0], $entity[1], $storeId);
+        }
+        if ($url === '') {
+            return [];
+        }
+        foreach ($this->urlProviders as $urlProvider) {
+            $alternates = $urlProvider->getAlternates($storeId, $url);
+            if ($alternates !== null) {
+                return $alternates;
+            }
+        }
+
+        return [];
     }
 
     private function link(string $hreflang, string $href): string

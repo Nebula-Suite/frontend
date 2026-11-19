@@ -8,6 +8,7 @@ use Magento\Cms\Model\ResourceModel\Page as PageResource;
 use Magento\Framework\App\Config\ScopeConfigInterface;
 use Magento\Framework\Escaper;
 use Nebula\Seo\SitemapRobots\Api\HreflangAlternatesProviderInterface as Provider;
+use Nebula\Seo\SitemapRobots\Api\SitemapUrlAlternatesProviderInterface;
 use Nebula\Seo\SitemapRobots\Model\Config;
 use Nebula\Seo\SitemapRobots\Model\Sitemap\EntityIndex;
 use Nebula\Seo\SitemapRobots\Model\Sitemap\HreflangLinks;
@@ -23,9 +24,15 @@ class HreflangLinksTest extends TestCase
 
     /**
      * @param list<array{store_id: int, hreflang_code: string, url: string, is_x_default: bool}> $alternates
+     * @param array<string, SitemapUrlAlternatesProviderInterface> $urlProviders
      */
-    private function links(EntityIndex $index, array $alternates, string $home = 'home', int|false $homeId = 2): HreflangLinks
-    {
+    private function links(
+        EntityIndex $index,
+        array $alternates,
+        string $home = 'home',
+        int|false $homeId = 2,
+        array $urlProviders = []
+    ): HreflangLinks {
         $provider = $this->createStub(Provider::class);
         $provider->method('getAlternates')->willReturnCallback(
             function (string $type, int $id, int $storeId) use ($alternates): array {
@@ -59,7 +66,8 @@ class HreflangLinksTest extends TestCase
             $pages,
             $scopeConfig,
             $escaper,
-            $landingPages
+            $landingPages,
+            $urlProviders
         );
     }
 
@@ -136,5 +144,63 @@ class HreflangLinksTest extends TestCase
 
         self::assertSame('', $links);
         self::assertSame([['landing provider', 4, 3]], $this->calls);
+    }
+
+    /**
+     * @param array<string, list<array{store_id: int, hreflang_code: string, url: string, is_x_default: bool}>> $owned
+     */
+    private function urlProvider(string $name, array $owned): SitemapUrlAlternatesProviderInterface
+    {
+        $provider = $this->createStub(SitemapUrlAlternatesProviderInterface::class);
+        $provider->method('getAlternates')->willReturnCallback(
+            function (int $storeId, string $url) use ($name, $owned): ?array {
+                $this->calls[] = [$name, $url, $storeId];
+                return $owned[$url] ?? null;
+            }
+        );
+
+        return $provider;
+    }
+
+    public function testUnrecordedUrlAsksTheUrlProvidersFirstAnswerWins(): void
+    {
+        $nl = ['url' => 'https://shop.test/a/kleur-rood.html'] + self::NL;
+        $de = ['url' => 'https://shop.test/de/a/farbe-rot.html'] + self::DE;
+        $links = $this->links(new EntityIndex(), [], 'home', 2, [
+            'none' => $this->urlProvider('none', []),
+            'filters' => $this->urlProvider('filters', ['a/kleur-rood.html' => [$nl, $de]]),
+            'later' => $this->urlProvider('later', ['a/kleur-rood.html' => [self::NL, self::DE]]),
+        ])->render(1, 'a/kleur-rood.html');
+
+        $this->assertSame(
+            '<xhtml:link rel="alternate" hreflang="nl-NL" href="https://shop.test/a/kleur-rood.html"/>'
+            . '<xhtml:link rel="alternate" hreflang="de-DE" href="https://shop.test/de/a/farbe-rot.html"/>'
+            . '<xhtml:link rel="alternate" hreflang="x-default" href="https://shop.test/a/kleur-rood.html"/>',
+            $links
+        );
+        $this->assertSame([['none', 'a/kleur-rood.html', 1], ['filters', 'a/kleur-rood.html', 1]], $this->calls);
+    }
+
+    public function testAnOwnedUrlWithNoAlternatesStopsTheSearch(): void
+    {
+        $links = $this->links(new EntityIndex(), [], 'home', 2, [
+            'filters' => $this->urlProvider('filters', ['a/kleur-rood.html' => []]),
+            'later' => $this->urlProvider('later', ['a/kleur-rood.html' => [self::NL, self::DE]]),
+        ])->render(1, 'a/kleur-rood.html');
+
+        $this->assertSame('', $links);
+        $this->assertSame([['filters', 'a/kleur-rood.html', 1]], $this->calls);
+    }
+
+    public function testRecordedEntitiesAndTheStoreRootNeverAskTheUrlProviders(): void
+    {
+        $index = new EntityIndex();
+        $index->add(1, 'a.html', Provider::ENTITY_CATEGORY, 7);
+        $urlProviders = ['filters' => $this->urlProvider('filters', ['a.html' => [], '' => []])];
+
+        $this->links($index, [self::NL, self::DE], 'home', 2, $urlProviders)->render(1, 'a.html');
+        $this->links($index, [self::NL, self::DE], 'home', false, $urlProviders)->render(1, '');
+
+        $this->assertSame([[Provider::ENTITY_CATEGORY, 7, 1]], $this->calls);
     }
 }

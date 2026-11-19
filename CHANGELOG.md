@@ -30,6 +30,9 @@
   into `Nebula_Seo`, so `Nebula_SitemapRobots` can be disabled, and it now loads after `Nebula_Seo`.
   Data patch `RenameRobotsSourceModel` points `nebula_robots` at the source model in `Nebula_Seo`.
   The README has the upgrade commands.
+- A module that adds its own sitemap URLs, such as Find Pro's filter pages, can give them hreflang
+  alternates through `Api\SitemapUrlAlternatesProviderInterface` (#46). Nothing changes for products,
+  categories, CMS pages and landing pages.
 - `twitter:title`, `twitter:description` and `twitter:image` are no longer printed (#30). X reads the
   `og:` tags instead. `twitter:card`, `twitter:site` and `twitter:creator` stay. Tags another module
   sets itself are left alone.

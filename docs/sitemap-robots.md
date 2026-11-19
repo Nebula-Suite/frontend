@@ -69,6 +69,28 @@ Both read the `landingPageProvider` argument of `Model\Sitemap\HreflangLinks` an
 graph has no landing pages yet. `di.xml` sets it to the store locale provider below, so a Pro shop
 keeps landing page alternates. A bridge whose graph knows landing pages overrides both arguments.
 
+### Other sitemap URLs
+
+A module that adds its own sitemap items, such as Find Pro's filter pages, gives them alternates
+through `Nebula\Seo\SitemapRobots\Api\SitemapUrlAlternatesProviderInterface`. It gets the store id
+and the item URL as core passes it to the row, and returns the alternates in the shape above, an
+empty list when the URL is its own but has none, or null when the URL is not its own. Register it
+on the `urlProviders` argument of `Model\Sitemap\HreflangLinks`:
+
+```xml
+<type name="Nebula\Seo\SitemapRobots\Model\Sitemap\HreflangLinks">
+    <arguments>
+        <argument name="urlProviders" xsi:type="array">
+            <item name="vendor_filters" xsi:type="object">Vendor\Module\Model\Sitemap\FilterAlternates</item>
+        </argument>
+    </arguments>
+</type>
+```
+
+These are asked only for a URL with no recorded product, category, CMS page or landing page, in
+`di.xml` order; the first answer that is not null wins. The row prints under the same rule as any
+other: at least two alternates, plus x-default.
+
 ### Default: store locales
 
 `Model\Hreflang\StoreLocaleAlternatesProvider` is the `di.xml` preference.
