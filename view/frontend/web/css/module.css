@@ -219,7 +219,8 @@
     }
 }
 
-.nebula-cookie-consent table {
+.nebula-cookie-consent table,
+.nebula-cookie-list table {
     width: 100%;
     margin-top: 0.5rem;
     border-collapse: collapse;
@@ -227,14 +228,17 @@
 }
 
 .nebula-cookie-consent table th,
-.nebula-cookie-consent table td {
+.nebula-cookie-consent table td,
+.nebula-cookie-list table th,
+.nebula-cookie-list table td {
     padding: 0.25rem 0.5rem;
     border-bottom: 1px solid var(--color-border, #e5e7eb);
     text-align: start;
     vertical-align: top;
 }
 
-.nebula-cookie-consent caption {
+.nebula-cookie-consent caption,
+.nebula-cookie-list caption {
     position: absolute;
     width: 1px;
     height: 1px;

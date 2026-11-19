@@ -138,6 +138,12 @@ the column in its own `db_schema.xml` and registering the class in the `auditFie
 
 Build and test: `npm ci && npm test && npm run build` in `view/frontend/web/js`.
 
+### Cookie list on the privacy page
+
+In the Nebula CMS block editor add the **Cookie List** component (Content panel) to the privacy page. It prints the
+declared cookies per category as tables and has an optional heading and heading level. It needs Nebula CMS
+(`Nebula_Component`); there is no Magento widget, since the shop is NFT only.
+
 ### Banner and preferences
 
 The banner, the preferences `<dialog>` and the re-open button are rendered hidden by

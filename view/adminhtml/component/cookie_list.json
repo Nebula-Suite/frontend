@@ -1,0 +1,43 @@
+{
+  "name": "cookie-list",
+  "label": "Cookie List",
+  "icon": "fa-solid fa-cookie-bite",
+  "category": "content",
+  "sortOrder": 90,
+  "isContainer": false,
+  "parents": {"defaultPolicy": "allow"},
+  "children": {"defaultPolicy": "deny"},
+  "template": "Nebula_CookieConsent::component/cookie-list.phtml",
+  "fields": {
+    "content": {
+      "heading": {
+        "label": "Heading",
+        "type": "text",
+        "translate": true,
+        "position": 10,
+        "note": "Leave empty to show no heading."
+      },
+      "heading_tag": {
+        "label": "Heading tag",
+        "type": "select",
+        "position": 20,
+        "default": "h2",
+        "options": [
+          {"value": "h2", "label": "H2"},
+          {"value": "h3", "label": "H3"},
+          {"value": "h4", "label": "H4"}
+        ]
+      }
+    },
+    "advanced": {
+      "css_classes": {
+        "label": "CSS classes",
+        "type": "text",
+        "position": 10
+      }
+    }
+  },
+  "defaults": {
+    "heading_tag": "h2"
+  }
+}
