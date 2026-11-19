@@ -121,7 +121,7 @@ if such a column appears.
 | Retention | A daily cron (`nebula_cookie_consent_purge_log`) deletes rows older than **Consent Log > Keep Log Rows** (default 365 days) |
 | Admin | **Customers > Consent Log**, a read-only Nebula grid behind the ACL resource `Nebula_CookieConsent::log`. It needs `nebula/admin` (Nebula_Grid); without it the menu entry is hidden and the screen answers 404, while the log is still written and purged |
 
-Export and audit fields are Pro (`nebula/module-cookie-consent-pro`).
+Export: Nebula Grid toolbar, date range via the `created_at` filter. The export is Nebula_Grid's own and covers the consent log only. The dashboard widget stays in Pro (`nebula/module-cookie-consent-pro`).
 
 #### Audit fields from another module
 
