@@ -33,6 +33,12 @@
                     <comment>The store view searchers get when no language matches. Empty uses the website's default store view.</comment>
                     <source_model>Nebula\Seo\SitemapRobots\Model\Config\Source\StoreView</source_model>
                 </field>
+                <field id="self_canonical_only" translate="label comment" type="select" sortOrder="30" showInDefault="1"
+                    showInWebsite="1" showInStore="0">
+                    <label>Only on Self Canonical URLs</label>
+                    <comment>Print hreflang in the page head only when the URL is its own canonical, so a later page or a filtered listing carries none.</comment>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                </field>
             </group>
             <group id="robots_meta" translate="label comment" type="text" sortOrder="40" showInDefault="1"
                 showInWebsite="1" showInStore="1">

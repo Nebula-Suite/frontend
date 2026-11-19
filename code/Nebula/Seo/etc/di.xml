@@ -162,6 +162,11 @@
             <argument name="robots" xsi:type="string">NOINDEX,FOLLOW</argument>
         </arguments>
     </virtualType>
+    <type name="Nebula\Seo\Canonical\Model\Hreflang\SelfCanonicalRule">
+        <arguments>
+            <argument name="filter" xsi:type="object">Nebula\Seo\SitemapRobots\Model\Robots\Provider\FilterQuery</argument>
+        </arguments>
+    </type>
     <type name="Nebula\Seo\SitemapRobots\Model\Robots\EntityRobotsResolver">
         <arguments>
             <argument name="fallback" xsi:type="object">Nebula\Seo\SitemapRobots\Model\Robots\PageTypeDefaultResolver</argument>

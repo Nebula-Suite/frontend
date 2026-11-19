@@ -75,6 +75,7 @@
             <hreflang>
                 <scope>website</scope>
                 <x_default_store/>
+                <self_canonical_only>1</self_canonical_only>
             </hreflang>
             <search>
                 <noindex>1</noindex>

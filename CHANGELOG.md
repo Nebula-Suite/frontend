@@ -44,3 +44,9 @@
   cache on any category or CMS page save. Search engines ignore the file; it is not a ranking feature.
 - Magento's "Use Canonical Link Meta Tag" fields for categories and products now say they are managed by
   Nebula SEO, with a link to Nebula Canonical & Hreflang where that is installed (#18). The fields stay.
+- The page head prints hreflang alternates for products, categories and CMS pages (#23), from
+  the same provider as the sitemap, plus x-default. Only on a URL that is its own canonical by
+  default: a later page (`p` above 1) or a filtered listing carries none. Turn that off under
+  Stores > Config > Nebula > Sitemap & Robots > Hreflang Alternates > Only on Self Canonical URLs.
+  Nothing prints while Nebula Canonical & Hreflang has its hreflang mode enabled, so the head never
+  carries two sets. Store codes that are not valid BCP 47 are skipped.

@@ -18,6 +18,7 @@ class Config
     private const XML_ENABLED = 'nebula_sitemap_robots/general/enabled';
     private const XML_HREFLANG_SCOPE = 'nebula_sitemap_robots/hreflang/scope';
     private const XML_X_DEFAULT_STORE = 'nebula_sitemap_robots/hreflang/x_default_store';
+    private const XML_HREFLANG_SELF_CANONICAL_ONLY = 'nebula_sitemap_robots/hreflang/self_canonical_only';
     private const XML_HTML_SITEMAP_ENABLED = 'nebula_sitemap_robots/html_sitemap/enabled';
     private const XML_HTML_SITEMAP_URL_KEY = 'nebula_sitemap_robots/html_sitemap/url_key';
     private const XML_HTML_SITEMAP_DEPTH = 'nebula_sitemap_robots/html_sitemap/category_depth';
@@ -119,6 +120,21 @@ class Config
         );
 
         return $value === '' ? null : (int) $value;
+    }
+
+    /**
+     * Whether the head prints hreflang only on a URL that is its own canonical.
+     *
+     * @param int $storeId
+     * @return bool
+     */
+    public function isHreflangSelfCanonicalOnly(int $storeId): bool
+    {
+        return $this->scopeConfig->isSetFlag(
+            self::XML_HREFLANG_SELF_CANONICAL_ONLY,
+            ScopeInterface::SCOPE_STORE,
+            $storeId
+        );
     }
 
     /**

@@ -276,3 +276,5 @@
 "CMS pages listed under their own heading, such as shipping, returns, contact and about us. The other CMS pages go under Optional. Pages set to NOINDEX are left out.","CMS-Seiten unter einer eigenen Überschrift, etwa Versand, Rückgabe, Kontakt und Über uns. Die übrigen CMS-Seiten stehen unter Optional. Seiten mit NOINDEX werden weggelassen."
 "Managed by Nebula SEO: one canonical tag per page, this setting is not used.","Wird von Nebula SEO verwaltet: ein Canonical-Tag pro Seite, diese Einstellung wird nicht verwendet."
 "Open the canonical settings","Canonical-Einstellungen öffnen"
+"Only on Self Canonical URLs","Nur auf selbstkanonischen URLs"
+"Print hreflang in the page head only when the URL is its own canonical, so a later page or a filtered listing carries none.","Hreflang nur dann im Seitenkopf ausgeben, wenn die URL ihre eigene Canonical-URL ist, sodass eine Folgeseite oder eine gefilterte Liste keines erhält."

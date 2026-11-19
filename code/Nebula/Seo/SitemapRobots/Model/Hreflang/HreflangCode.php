@@ -50,6 +50,23 @@ class HreflangCode
                 : strtoupper($part);
         }
 
-        return implode('-', $subtags);
+        $code = implode('-', $subtags);
+
+        return self::isValid($code) ? $code : '';
+    }
+
+    /**
+     * Whether a code is a BCP47 language tag usable as hreflang (language, optional script,
+     * region and variants; no extensions or private use).
+     *
+     * @param string $code
+     * @return bool
+     */
+    public static function isValid(string $code): bool
+    {
+        return preg_match(
+            '/^[a-z]{2,3}(-[A-Z][a-z]{3})?(-([A-Z]{2}|[0-9]{3}))?(-([A-Za-z0-9]{5,8}|[0-9][A-Za-z0-9]{3}))*$/',
+            $code
+        ) === 1;
     }
 }
