@@ -13,8 +13,14 @@
                 comment="Nebula B2B company of the author at submit"/>
         <column xsi:type="varchar" name="company_name" length="255" nullable="true"
                 comment="Company name at submit, never rewritten"/>
+        <column xsi:type="int" name="company_product_id" unsigned="true" nullable="true"
+                comment="Product the company reviewed, unique per company"/>
         <constraint xsi:type="primary" referenceId="PRIMARY">
             <column name="review_id"/>
+        </constraint>
+        <constraint xsi:type="unique" referenceId="NEBULA_REVIEW_COMPANY_ID_COMPANY_PRODUCT_ID">
+            <column name="company_id"/>
+            <column name="company_product_id"/>
         </constraint>
         <constraint xsi:type="foreign" referenceId="NEBULA_REVIEW_REVIEW_ID_REVIEW_REVIEW_ID"
                     table="nebula_review" column="review_id" referenceTable="review"

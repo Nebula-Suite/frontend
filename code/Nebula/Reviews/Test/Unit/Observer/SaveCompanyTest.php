@@ -11,6 +11,9 @@ namespace Nebula\Reviews\Test\Unit\Observer;
 use Magento\Framework\Event;
 use Magento\Framework\Event\Observer;
 use Magento\Review\Model\Review;
+use Magento\Framework\DB\Adapter\DuplicateException;
+use Magento\Framework\GraphQl\Exception\GraphQlInputException;
+use Nebula\Reviews\Model\CompanyReviewRule;
 use Nebula\Reviews\Model\ResourceModel\ReviewMeta;
 use Nebula\Reviews\Observer\CompanyRule;
 use Nebula\Reviews\Observer\SaveCompany;
@@ -21,9 +24,9 @@ class SaveCompanyTest extends TestCase
     public function testStoresTheCompanyOfANewReview(): void
     {
         $meta = $this->createMock(ReviewMeta::class);
-        $meta->expects(self::once())->method('saveCompany')->with(12, 3, 'Acme BV');
+        $meta->expects(self::once())->method('saveCompany')->with(12, 3, 'Acme BV', 5);
 
-        (new SaveCompany($meta))->execute($this->event([
+        (new SaveCompany($meta, $this->createStub(CompanyReviewRule::class)))->execute($this->event([
             CompanyRule::COMPANY_ID => 3,
             CompanyRule::COMPANY_NAME => 'Acme BV',
         ]));
@@ -34,15 +37,41 @@ class SaveCompanyTest extends TestCase
         $meta = $this->createMock(ReviewMeta::class);
         $meta->expects(self::never())->method('saveCompany');
 
-        (new SaveCompany($meta))->execute($this->event([]));
+        (new SaveCompany($meta, $this->createStub(CompanyReviewRule::class)))->execute($this->event([]));
     }
 
-    public function testCompanyWithoutANameIsNotStored(): void
+    public function testModerationSaveOfAnExistingReviewNeverTouchesTheKey(): void
+    {
+        $meta = $this->createStub(ReviewMeta::class);
+        $meta->method('saveCompany')->willThrowException(new DuplicateException('Duplicate entry'));
+
+        (new SaveCompany($meta, $this->createStub(CompanyReviewRule::class)))->execute($this->event(['status_id' => 1]));
+        $this->addToAssertionCount(1);
+    }
+
+    public function testCompanyWithoutANameIsStillStoredByItsId(): void
     {
         $meta = $this->createMock(ReviewMeta::class);
-        $meta->expects(self::never())->method('saveCompany');
+        $meta->expects(self::once())->method('saveCompany')->with(12, 3, null, 5);
 
-        (new SaveCompany($meta))->execute($this->event([CompanyRule::COMPANY_ID => 3, CompanyRule::COMPANY_NAME => null]));
+        (new SaveCompany($meta, $this->createStub(CompanyReviewRule::class)))
+            ->execute($this->event([CompanyRule::COMPANY_ID => 3, CompanyRule::COMPANY_NAME => null]));
+    }
+
+    public function testParallelReviewOfTheSameProductIsRefused(): void
+    {
+        $meta = $this->createStub(ReviewMeta::class);
+        $meta->method('saveCompany')->willThrowException(new DuplicateException('Duplicate entry'));
+        $rule = $this->createMock(CompanyReviewRule::class);
+        $rule->expects(self::once())->method('racedRefusal')->with('Acme BV')
+            ->willReturn(new GraphQlInputException(__('Acme BV already reviewed this product.')));
+
+        $this->expectException(GraphQlInputException::class);
+
+        (new SaveCompany($meta, $rule))->execute($this->event([
+            CompanyRule::COMPANY_ID => 3,
+            CompanyRule::COMPANY_NAME => 'Acme BV',
+        ]));
     }
 
     /**
@@ -53,7 +82,7 @@ class SaveCompanyTest extends TestCase
     {
         $review = $this->getMockBuilder(Review::class)->disableOriginalConstructor()->onlyMethods([])->getMock();
         $review->setIdFieldName('review_id');
-        $review->setData(['review_id' => 12] + $data);
+        $review->setData(['review_id' => 12, 'entity_pk_value' => 5] + $data);
 
         return new Observer(['event' => new Event(['object' => $review])]);
     }

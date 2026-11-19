@@ -19,6 +19,8 @@ use Nebula\Reviews\Model\ResourceModel\ReviewMeta;
  */
 class CompanyReviewRule
 {
+    private ?string $racedMessage = null;
+
     /**
      * @param CompanyMembers $companyMembers
      * @param ReviewedProducts $reviewedProducts
@@ -45,13 +47,48 @@ class CompanyReviewRule
         }
         $companyName = $this->companyMembers->companyName($companyId);
         if ($this->alreadyReviewed($companyId, $productId)) {
-            throw new GraphQlInputException(__(
-                '%1 already reviewed this product. Each company can leave one review per product.',
-                $companyName ?? __('Your company')
-            ));
+            throw $this->refusal($companyName);
         }
 
         return ['id' => $companyId, 'name' => $companyName];
+    }
+
+    /**
+     * The refusal for a parallel submit caught on the unique key. Magento's review controller
+     * swallows any save exception into a generic message, so the plugin asks for this one afterwards.
+     *
+     * @param string|null $companyName
+     * @return GraphQlInputException
+     */
+    public function racedRefusal(?string $companyName): GraphQlInputException
+    {
+        $refusal = $this->refusal($companyName);
+        $this->racedMessage = $refusal->getMessage();
+
+        return $refusal;
+    }
+
+    /**
+     * @return string|null the message of a parallel-submit refusal in this request, once
+     */
+    public function takeRacedMessage(): ?string
+    {
+        $message = $this->racedMessage;
+        $this->racedMessage = null;
+
+        return $message;
+    }
+
+    /**
+     * @param string|null $companyName
+     * @return GraphQlInputException
+     */
+    public function refusal(?string $companyName): GraphQlInputException
+    {
+        return new GraphQlInputException(__(
+            '%1 already reviewed this product. Each company can leave one review per product.',
+            $companyName ?? __('Your company')
+        ));
     }
 
     /**

@@ -9,6 +9,7 @@ declare(strict_types=1);
 namespace Nebula\Reviews\Model\ResourceModel;
 
 use Magento\Framework\App\ResourceConnection;
+use Magento\Framework\DB\Adapter\DuplicateException;
 use Magento\Review\Model\Review;
 
 /**
@@ -49,19 +50,25 @@ class ReviewMeta
 
     /**
      * Stores the author's company as it was at submit; later renames of the company leave it alone.
+     * The unique key on company and product is the guard against two members submitting at once.
+     * Update or insert rather than insertOnDuplicate: with two unique keys that statement would
+     * overwrite the other review's row instead of failing.
      *
      * @param int $reviewId
      * @param int $companyId
-     * @param string $companyName
+     * @param string|null $companyName
+     * @param int $productId
      * @return void
+     * @throws DuplicateException when the company already has a review of the product
      */
-    public function saveCompany(int $reviewId, int $companyId, string $companyName): void
+    public function saveCompany(int $reviewId, int $companyId, ?string $companyName, int $productId): void
     {
-        $this->connection()->insertOnDuplicate(
-            $this->table(),
-            ['review_id' => $reviewId, 'company_id' => $companyId, 'company_name' => $companyName],
-            ['company_id', 'company_name']
-        );
+        $data = ['company_id' => $companyId, 'company_name' => $companyName, 'company_product_id' => $productId];
+        $connection = $this->connection();
+        $updated = $connection->update($this->table(), $data, ['review_id = ?' => $reviewId]);
+        if ($updated === 0) {
+            $connection->insert($this->table(), ['review_id' => $reviewId] + $data);
+        }
     }
 
     /**

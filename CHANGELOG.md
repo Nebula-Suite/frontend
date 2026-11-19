@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+### Fixed
+
+- One review per company and product is now also enforced by the database: new nullable column `nebula_review.company_product_id` with a unique key on `company_id` and `company_product_id`, so two members submitting the same product at once cannot both save. The loser gets the same "already reviewed" message on the storefront and in GraphQL. A company id is now stored even when the company has no name. Existing reviews keep `company_product_id` NULL (no backfill), so the upgrade cannot fail on old duplicates. Nebula-Suite/module-nebula-reviews#20.
+
 ### Added
 
 - Review request queue grid under Marketing > User Content > Review Requests (Nebula Admin): order, status, store view, due, sent, recipients and reason with filters, and a Send Again mass action that requeues the selected rows as due now. New ACL resource `Nebula_Reviews::requests`.

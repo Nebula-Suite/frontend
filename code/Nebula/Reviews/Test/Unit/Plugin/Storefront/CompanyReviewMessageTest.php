@@ -41,6 +41,39 @@ class CompanyReviewMessageTest extends TestCase
         self::assertSame($redirect, $result);
     }
 
+    public function testAllowedCompanyReachesTheController(): void
+    {
+        $rule = $this->createStub(CompanyReviewRule::class);
+        $rule->method('companyFor')->willReturn(['id' => 3, 'name' => 'Acme BV']);
+        $messages = $this->createMock(ManagerInterface::class);
+        $messages->expects(self::never())->method('addErrorMessage');
+        $proceeded = 0;
+
+        $result = $this->plugin(5, $rule, $messages)->aroundExecute(
+            $this->post(17),
+            function () use (&$proceeded) {
+                $proceeded++;
+
+                return 'posted';
+            }
+        );
+
+        self::assertSame('posted', $result);
+        self::assertSame(1, $proceeded);
+    }
+
+    public function testParallelSubmitReplacesTheGenericMessage(): void
+    {
+        $rule = $this->createStub(CompanyReviewRule::class);
+        $rule->method('companyFor')->willReturn(['id' => 3, 'name' => 'Acme BV']);
+        $rule->method('takeRacedMessage')->willReturn('Acme BV already reviewed this product.');
+        $messages = $this->createMock(ManagerInterface::class);
+        $messages->expects(self::once())->method('getMessages')->with(true);
+        $messages->expects(self::once())->method('addErrorMessage')->with('Acme BV already reviewed this product.');
+
+        $this->plugin(5, $rule, $messages)->aroundExecute($this->post(17), static fn () => 'posted');
+    }
+
     public function testVariantIsCheckedOnItsParent(): void
     {
         $rule = $this->createMock(CompanyReviewRule::class);
