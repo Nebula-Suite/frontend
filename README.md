@@ -164,6 +164,18 @@ another module (the Pro admin) can write them. Unset or empty values fall back t
 | `texts/<category>_title`, `texts/<category>_description` | For `necessary`, `preferences`, `statistics`, `marketing` |
 | `cookies/list` | JSON array of rows with `category`, `name`, `provider`, `purpose`, `duration`; shown per category in the dialog |
 
+#### Known cookies
+
+A shop that declares no `cookies/list` shows the shipped list from `Model/KnownCookies.php`: the Magento
+core cookies and the Nebula consent cookie (necessary), and the cookies of Google Analytics 4, Google Ads,
+Meta, Microsoft Advertising (UET), Microsoft Clarity and Hotjar, each with provider, lifetime and purpose.
+Purposes and lifetimes are translated in all seven locales (`en_US`, `de_DE`, `es_ES`, `fr_FR`, `it_IT`,
+`nl_NL`, `pl_PL`). A declared list replaces the shipped one, it is not merged.
+
+**Draft texts.** The shipped purposes, lifetimes and category assignments are drafts. They fall under the
+legal review that comes before this repository goes public (owner decision 9). The list names cookies the
+shop may not set at all, so a shop that uses none of the listed tools should declare its own list.
+
 ### Script gating
 
 Any module can hold a script back until the visitor grants a category, with no change to this

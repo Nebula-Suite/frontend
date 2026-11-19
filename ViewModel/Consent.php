@@ -9,6 +9,7 @@ use Magento\Framework\UrlInterface;
 use Magento\Framework\View\Element\Block\ArgumentInterface;
 use Magento\Store\Model\StoreManagerInterface;
 use Nebula\CookieConsent\Model\Config;
+use Nebula\CookieConsent\Model\KnownCookies;
 use Nebula\CookieConsent\Model\Log\Payload;
 
 /**
@@ -22,7 +23,8 @@ class Consent implements ArgumentInterface
         private readonly StoreManagerInterface $storeManager,
         private readonly Escaper $escaper,
         private readonly UrlInterface $urlBuilder,
-        private readonly Payload $payload
+        private readonly Payload $payload,
+        private readonly KnownCookies $knownCookies = new KnownCookies()
     ) {
     }
 
@@ -133,12 +135,13 @@ class Consent implements ArgumentInterface
     }
 
     /**
-     * Cookies the merchant declared, each under one of the category keys.
+     * Cookies the merchant declared, each under one of the category keys. A merchant who declared
+     * none gets the shipped list of known cookies.
      *
      * @return list<array{category: string, name: string, provider: string, purpose: string, duration: string}>
      */
     public function getCookies(): array
     {
-        return $this->config->getCookieList();
+        return $this->config->getCookieList() ?: $this->knownCookies->getAll();
     }
 }

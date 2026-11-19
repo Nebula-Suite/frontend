@@ -10,6 +10,7 @@ use Magento\Framework\UrlInterface;
 use Magento\Store\Api\Data\StoreInterface;
 use Magento\Store\Model\StoreManagerInterface;
 use Nebula\CookieConsent\Model\Config;
+use Nebula\CookieConsent\Model\KnownCookies;
 use Nebula\CookieConsent\Model\Log\Payload;
 use Nebula\CookieConsent\ViewModel\Consent;
 use PHPUnit\Framework\TestCase;
@@ -179,7 +180,8 @@ class ConsentViewModelTest extends TestCase
 
     public function testBrokenOrEmptyCookieListGivesNoRows(): void
     {
-        self::assertSame([], $this->viewModel([])->getCookies());
-        self::assertSame([], $this->viewModel([Config::XML_PATH_COOKIE_LIST => '{nope'])->getCookies());
+        $known = (new KnownCookies())->getAll();
+        self::assertSame($known, $this->viewModel([])->getCookies());
+        self::assertSame($known, $this->viewModel([Config::XML_PATH_COOKIE_LIST => '{nope'])->getCookies());
     }
 }
