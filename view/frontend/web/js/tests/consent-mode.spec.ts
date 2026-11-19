@@ -20,6 +20,11 @@ function calls(): unknown[][] {
         .map((e) => Array.from(e));
 }
 
+/** Each queued Clarity command as its array of arguments. */
+function clarityCalls(): unknown[][] {
+    return (window.clarity?.q ?? []).map((e) => Array.from(e as ArrayLike<unknown>));
+}
+
 const start = startConsentMode;
 
 /** Window listeners added by a test (init() registers one), removed again so tests stay apart. */
@@ -32,6 +37,7 @@ function reset(): void {
     delete window.dataLayer;
     delete window.gtag;
     delete window.uetq;
+    delete window.clarity;
     delete window.nebulaConsent;
     document.head.innerHTML = '';
     document.body.innerHTML = '';
@@ -87,12 +93,43 @@ describe('default call', () => {
         expect(window.uetq).toEqual(['consent', 'default', { ad_storage: 'denied' }]);
     });
 
+    it('queues the Clarity default as denied', () => {
+        start(tags(), null);
+        expect(clarityCalls()).toEqual([['consentv2', { ad_Storage: 'denied', analytics_Storage: 'denied' }]]);
+    });
+
     it('keeps a gtag that the page already defined', () => {
         const seen: unknown[][] = [];
         window.gtag = (...args: unknown[]) => void seen.push(args);
         window.dataLayer = [];
         start(tags(), null);
         expect(seen[0][0]).toBe('consent');
+    });
+});
+
+describe('Clarity consent signal', () => {
+    it('sends granted on accept and denied on reject', () => {
+        const api = start(tags(), null);
+        api.apply(GRANTED, signals(GRANTED));
+        api.apply(DENIED, signals(DENIED));
+        expect(clarityCalls().slice(-2)).toEqual([
+            ['consentv2', { ad_Storage: 'granted', analytics_Storage: 'granted' }],
+            ['consentv2', { ad_Storage: 'denied', analytics_Storage: 'denied' }],
+        ]);
+    });
+
+    it('splits the two signals by category', () => {
+        const api = start(tags(), null);
+        const choices = { ...DENIED, statistics: true };
+        api.apply(choices, signals(choices));
+        expect(clarityCalls().at(-1)).toEqual(['consentv2', { ad_Storage: 'denied', analytics_Storage: 'granted' }]);
+    });
+
+    it('calls a Clarity that the page already loaded', () => {
+        const seen: unknown[][] = [];
+        window.clarity = (...args: unknown[]) => void seen.push(args);
+        start(tags(), { ...DENIED, marketing: true });
+        expect(seen.at(-1)).toEqual(['consentv2', { ad_Storage: 'granted', analytics_Storage: 'denied' }]);
     });
 });
 

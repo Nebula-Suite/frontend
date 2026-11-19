@@ -95,7 +95,8 @@ Basic Consent Mode v2, in the free edition (the advanced switch and `url_passthr
 every page: the `default` call (all seven signals denied, `wait_for_update` 500, `ads_data_redaction`),
 then `update` for a stored choice, then, only if allowed, the tags. A save sends `update`, pushes
 `{ event: 'consent_update', nebula_consent: choices }` to `dataLayer` and the Microsoft UET queue
-(`window.uetq`) gets the matching `ad_storage`. A `gtag` and `dataLayer` the page already defines are
+(`window.uetq`) gets the matching `ad_storage`. Microsoft Clarity gets `clarity('consentv2', ...)` with
+`ad_Storage` and `analytics_Storage`, on the default, on accept and on reject. A `gtag` and `dataLayer` the page already defines are
 reused. Under Stores > Configuration > Nebula > Cookie Consent > Consent Mode, "Denied-by-default Regions"
 limits the default to ISO codes (empty means everywhere).
 

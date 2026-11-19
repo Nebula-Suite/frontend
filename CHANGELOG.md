@@ -14,6 +14,7 @@ Versions move in **lockstep** across every package in the NFT stack. See
 
 - Policy text history: table `nebula_consent_policy` keeps every published version of a store view's banner texts, categories and cookie list, so a consent log row's policy version resolves to the text the visitor saw. **Customers > Consent Policy History** (Nebula grid, ACL `Nebula_CookieConsent::policy`) lists them, and its **Publish Changed Texts** button (ACL `Nebula_CookieConsent::policy_publish`) records changed store views and raises their policy version, which asks their visitors again. Labels in seven locales, draft translations pending the legal review. Closes #11.
 - Shipped list of known cookies (Magento core, Nebula consent, Google Analytics 4, Google Ads, Meta, Microsoft Advertising, Microsoft Clarity, Hotjar) with provider, lifetime and purpose in seven locales. The dialog shows it when no `cookies/list` is declared. Draft texts, pending the legal review. Nebula-Suite/module-nebula-cookie-consent#17.
+- Microsoft Clarity consent signal: `clarity('consentv2', ...)` with `ad_Storage` and `analytics_Storage` on the denied default, on accept and on reject. Closes #18.
 
 ### Changed
 

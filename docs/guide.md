@@ -25,7 +25,7 @@ category is granted.
 
 Basic Consent Mode v2: before the tags load, `gtag('consent', 'default', ...)` denies all seven
 signals, then `update` follows the stored choice. A save also pushes `consent_update` to
-`dataLayer` and sets `ad_storage` on `window.uetq` for Microsoft UET. The advanced switch is Pro.
+`dataLayer` and sets `ad_storage` on `window.uetq` for Microsoft UET. Microsoft Clarity gets a `consentv2` call with `ad_Storage` and `analytics_Storage` at the same moments. The advanced switch is Pro.
 UET itself is not loaded here: add your UET tag in GTM and let it read the consent state.
 
 ## Gating scripts from another module

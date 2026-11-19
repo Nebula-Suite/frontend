@@ -1,5 +1,5 @@
 /**
- * Consent Mode v2 (basic) for Google, the Microsoft UET consent queue, the GTM `consent_update`
+ * Consent Mode v2 (basic) for Google, the Microsoft UET and Clarity consent signals, the GTM `consent_update`
  * event, and the gate for Magento_GoogleGtag's tags.
  *
  * Basic mode means no Google tag loads until the visitor has allowed it: the `default` call
@@ -46,11 +46,15 @@ export interface TagsConfig {
 
 type Gtag = (...args: unknown[]) => void;
 
+/** Microsoft Clarity's command function; before its script loads it only queues on `q`. */
+type Clarity = ((...args: unknown[]) => void) & { q?: unknown[] };
+
 declare global {
     interface Window {
         dataLayer?: unknown[];
         gtag?: Gtag;
         uetq?: unknown[];
+        clarity?: Clarity;
     }
 }
 
@@ -122,6 +126,19 @@ function uet(...args: unknown[]): void {
     window.uetq.push(...args);
 }
 
+/** Send a Clarity consent v2 signal, queueing it the way Clarity's snippet does if its script has not loaded. */
+function clarity(sig: Signals): void {
+    if (!window.clarity) {
+        const queue: Clarity = function clarityQueue(): void {
+            // Clarity's script replays `q` and expects `arguments` objects.
+            // eslint-disable-next-line prefer-rest-params
+            (queue.q = queue.q || []).push(arguments);
+        };
+        window.clarity = queue;
+    }
+    window.clarity('consentv2', { ad_Storage: sig.ad_storage, analytics_Storage: sig.analytics_storage });
+}
+
 /** What the `default` call carries: every signal denied (security_storage excepted), plus the wait. */
 export function defaultPayload(regions: string[]): Record<string, unknown> {
     return {
@@ -152,6 +169,7 @@ export function startConsentMode(tags: TagsConfig, stored: Choices | null): Cons
         gtag('set', 'url_passthrough', true);
     }
     uet('consent', 'default', { ad_storage: signals(DENIED).ad_storage });
+    clarity(signals(DENIED));
 
     const state = { loaded: false, ga: false, ads: false };
 
@@ -198,6 +216,7 @@ export function startConsentMode(tags: TagsConfig, stored: Choices | null): Cons
             const pinned = pinSignals(sig, mode);
             gtag('consent', 'update', pinned);
             uet('consent', 'update', { ad_storage: pinned.ad_storage });
+            clarity(pinned);
             (window.dataLayer as unknown[]).push({ event: 'consent_update', nebula_consent: { ...choices } });
             loadTags(choices);
         },
