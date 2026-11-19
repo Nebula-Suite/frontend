@@ -22,12 +22,21 @@ class Config
     public const XML_PATH_BANNER_LAYOUT = 'nebula_cookie_consent/banner/layout';
     public const XML_PATH_BANNER_POSITION = 'nebula_cookie_consent/banner/position';
     public const XML_PATH_REGIONS = 'nebula_cookie_consent/consent_mode/regions';
+    public const XML_PATH_COUNTRY_HEADER = 'nebula_cookie_consent/consent_mode/country_header';
+    public const XML_PATH_REGION_HEADER = 'nebula_cookie_consent/consent_mode/region_header';
+    public const XML_PATH_GPC = 'nebula_cookie_consent/consent_mode/gpc';
     public const XML_PATH_LOG_RETENTION = 'nebula_cookie_consent/log/retention_days';
     /** Magento's own `user_allowed_save_cookie` lifetime, the value Magento\Cookie\Helper\Cookie reads. */
     public const XML_PATH_CORE_COOKIE_LIFETIME = 'web/cookie/cookie_restriction_lifetime';
     private const CORE_COOKIE_LIFETIME_DEFAULT = 31536000;
     private const XML_PATH_TEXTS = 'nebula_cookie_consent/texts/';
     public const XML_PATH_COOKIE_LIST = 'nebula_cookie_consent/cookies/list';
+    /** Names a merchant can write in the region list, expanded to ISO 3166 codes. */
+    public const REGION_GROUPS = [
+        'EU' => ['AT', 'BE', 'BG', 'HR', 'CY', 'CZ', 'DK', 'EE', 'FI', 'FR', 'DE', 'GR', 'HU', 'IE', 'IT', 'LV', 'LT', 'LU', 'MT', 'NL', 'PL', 'PT', 'RO', 'SK', 'SI', 'ES', 'SE'],
+        'EEA' => ['AT', 'BE', 'BG', 'HR', 'CY', 'CZ', 'DK', 'EE', 'FI', 'FR', 'DE', 'GR', 'HU', 'IE', 'IT', 'LV', 'LT', 'LU', 'MT', 'NL', 'PL', 'PT', 'RO', 'SK', 'SI', 'ES', 'SE', 'IS', 'LI', 'NO'],
+        'UK' => ['GB'],
+    ];
     private const COOKIE_FIELDS = ['category', 'name', 'provider', 'purpose', 'duration'];
 
     public function __construct(
@@ -158,8 +167,9 @@ class Config
     }
 
     /**
-     * ISO 3166 country or subdivision codes (`DE`, `US-CA`) the denied Consent Mode default is
-     * limited to. Empty means everywhere. Anything that is not a code is dropped.
+     * ISO 3166 country or subdivision codes (`DE`, `US-CA`) consent is asked in: the denied Consent
+     * Mode default and the banner. `EU`, `EEA` and `UK` expand to their country codes. Empty means
+     * everywhere. Anything that is not a code is dropped.
      *
      * @return string[]
      */
@@ -168,11 +178,31 @@ class Config
         $raw = (string) $this->scopeConfig->getValue(self::XML_PATH_REGIONS, ScopeInterface::SCOPE_STORE, $storeId);
         $codes = [];
         foreach (preg_split('/[\s,;]+/', strtoupper($raw), -1, PREG_SPLIT_NO_EMPTY) ?: [] as $code) {
-            if (preg_match('/^[A-Z]{2}(-[A-Z0-9]{1,3})?$/', $code) === 1) {
-                $codes[$code] = $code;
+            foreach (self::REGION_GROUPS[$code] ?? [$code] as $member) {
+                if (preg_match('/^[A-Z]{2}(-[A-Z0-9]{1,3})?$/', $member) === 1) {
+                    $codes[$member] = $member;
+                }
             }
         }
 
         return array_values($codes);
+    }
+
+    /** Request header the CDN puts the visitor's ISO country in (Cloudflare: `CF-IPCountry`). */
+    public function getCountryHeader(?int $storeId = null): string
+    {
+        return trim((string) $this->scopeConfig->getValue(self::XML_PATH_COUNTRY_HEADER, ScopeInterface::SCOPE_STORE, $storeId));
+    }
+
+    /** Request header with the subdivision code, for US states (Cloudflare: `CF-Region-Code`). */
+    public function getRegionHeader(?int $storeId = null): string
+    {
+        return trim((string) $this->scopeConfig->getValue(self::XML_PATH_REGION_HEADER, ScopeInterface::SCOPE_STORE, $storeId));
+    }
+
+    /** Whether a Global Privacy Control signal in the browser denies marketing. */
+    public function isGpcHonoured(?int $storeId = null): bool
+    {
+        return $this->scopeConfig->isSetFlag(self::XML_PATH_GPC, ScopeInterface::SCOPE_STORE, $storeId);
     }
 }

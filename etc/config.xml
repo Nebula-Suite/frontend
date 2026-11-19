@@ -18,6 +18,11 @@
                 <layout>bar</layout>
                 <position>bottom</position>
             </banner>
+            <consent_mode>
+                <country_header>CF-IPCountry</country_header>
+                <region_header>CF-Region-Code</region_header>
+                <gpc>1</gpc>
+            </consent_mode>
             <log>
                 <!-- Days a consent log row is kept before the daily cron deletes it. -->
                 <retention_days>365</retention_days>

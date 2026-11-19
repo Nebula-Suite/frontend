@@ -12,7 +12,10 @@
  *                              because every save writes Magento's cookie, which is what the
  *                              theme's storage gate reads.
  *
- * `<html data-nebula-consent>` carries `required` or `given`, for CSS and for tests.
+ * `<html data-nebula-consent>` carries `required`, `given`, or `pending` while the visitor's country
+ * is being checked (consent regions are set). A visitor outside those regions is `given` without a
+ * stored answer: everything is allowed (marketing not under Global Privacy Control), nothing is
+ * saved or logged, and the banner never opens. A failed or slow check asks, like an unknown country.
  */
 import { removeDeclined } from './cleanup';
 import { islandRoot, islandText } from './island';
@@ -21,6 +24,7 @@ import {
     DENIED,
     GRANTED,
     currentChoices,
+    honourGpc,
     isCurrent,
     readRecord,
     save,
@@ -76,6 +80,8 @@ export function readConfig(root: ParentNode = document): ConsentConfig | null {
         websiteId: int(r.websiteId, 1),
         coreCookieLifetime: int(r.coreCookieLifetime, 31_536_000),
         cookies: readCookieNames(r.cookies),
+        geoUrl: typeof r.geoUrl === 'string' ? r.geoUrl : '',
+        gpc: r.gpc === true,
     };
 }
 
@@ -92,8 +98,25 @@ function readCookieNames(value: unknown): ConsentConfig['cookies'] {
     return out;
 }
 
-function mark(required: boolean): void {
-    document.documentElement.dataset.nebulaConsent = required ? 'required' : 'given';
+const GEO_TIMEOUT_MS = 3000;
+
+function mark(state: 'required' | 'given' | 'pending'): void {
+    document.documentElement.dataset.nebulaConsent = state;
+}
+
+/** Whether consent is asked of this visitor. Any failure answers true: asking is the safe side. */
+async function asksHere(url: string): Promise<boolean> {
+    try {
+        const response = await fetch(url, {
+            credentials: 'same-origin',
+            cache: 'no-store',
+            signal: AbortSignal.timeout(GEO_TIMEOUT_MS),
+        });
+        const body: unknown = response.ok ? await response.json() : null;
+        return !(body && typeof body === 'object' && (body as { applies?: unknown }).applies === false);
+    } catch {
+        return true;
+    }
 }
 
 export function init(): NebulaConsentApi | null {
@@ -106,8 +129,8 @@ export function init(): NebulaConsentApi | null {
     }
 
     const store = (choices: Choices, source: ConsentSource): void => {
-        const record = save(choices, config);
-        mark(false);
+        const record = save(honourGpc(choices, config), config);
+        mark('given');
         removeDeclined(record.c, config.cookies);
         window.dispatchEvent(new CustomEvent('nebula-consent-change', {
             detail: { choices: { ...record.c }, signals: signals(record.c), source },
@@ -129,15 +152,31 @@ export function init(): NebulaConsentApi | null {
     const record = readRecord();
     const current = isCurrent(record, config);
     // Google's denied defaults go first; a stored choice is applied before any tag is requested.
-    startConsentMode(readTags(), current ? record.c : null);
+    const consentMode = startConsentMode(readTags(), current ? honourGpc(record.c, config) : null);
     // The cookie is the truth: a cleared localStorage comes back, a stale mirror goes.
     syncMirror(current ? record.c : null);
     if (current) {
         removeDeclined(record.c, config.cookies);
+        mark('given');
+        return api;
     }
-    mark(!current);
-    if (!current) {
+    const ask = (): void => {
+        mark('required');
         window.dispatchEvent(new CustomEvent('nebula-consent-required'));
+    };
+    if (config.geoUrl === '') {
+        ask();
+        return api;
     }
+    mark('pending');
+    void asksHere(config.geoUrl).then((asked) => {
+        if (asked) {
+            ask();
+            return;
+        }
+        const allowed = honourGpc(GRANTED, config);
+        consentMode.apply(allowed, signals(allowed));
+        mark('given');
+    });
     return api;
 }

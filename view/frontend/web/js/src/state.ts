@@ -53,6 +53,10 @@ export interface ConsentConfig {
     coreCookieLifetime: number;
     /** Declared cookie names per switchable category; a trailing `*` matches a prefix. */
     cookies?: Partial<Record<keyof Choices, string[]>>;
+    /** Endpoint that says whether the visitor's country is asked; empty means everyone is. */
+    geoUrl: string;
+    /** Honour the Global Privacy Control signal. */
+    gpc: boolean;
 }
 
 export type Signal = 'granted' | 'denied';
@@ -82,6 +86,17 @@ export function signals(choices: Choices): Signals {
         personalization_storage: s(choices.preferences),
         security_storage: 'granted',
     };
+}
+
+declare global {
+    interface Navigator {
+        globalPrivacyControl?: boolean;
+    }
+}
+
+/** Choices with marketing off when the browser sends Global Privacy Control and the shop honours it. */
+export function honourGpc(choices: Choices, config: ConsentConfig): Choices {
+    return config.gpc && navigator.globalPrivacyControl === true ? { ...choices, marketing: false } : choices;
 }
 
 function readCookie(name: string): string | null {

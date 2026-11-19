@@ -8,6 +8,8 @@ const config: ConsentConfig = {
     lifetimeDays: 365,
     websiteId: 1,
     coreCookieLifetime: 31_536_000,
+    geoUrl: '',
+    gpc: false,
 };
 const URL = 'https://shop.test/nebula_consent/log/record/';
 

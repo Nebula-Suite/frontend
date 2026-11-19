@@ -68,9 +68,18 @@ class ConsentViewModelTest extends TestCase
                 'logUrl' => 'https://shop.test/nebula_consent/log/record/',
                 'logKeys' => [],
                 'cookies' => ['preferences' => [], 'statistics' => [], 'marketing' => []],
+                'geoUrl' => '',
+                'gpc' => true,
             ],
             $vm->getConfig()
         );
+    }
+
+    public function testGeoUrlAppearsOnlyWithConsentRegions(): void
+    {
+        $with = $this->viewModel([Config::XML_PATH_REGIONS => 'EEA, CH'])->getConfig();
+        self::assertSame('https://shop.test/nebula_consent/geo/scope/', $with['geoUrl']);
+        self::assertSame('', $this->viewModel([])->getConfig()['geoUrl']);
     }
 
     public function testUnsetValuesFallBackToSafeFloors(): void

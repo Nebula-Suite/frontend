@@ -34,7 +34,7 @@ class Consent implements ArgumentInterface
      *
      * @return array{enabled: bool, privacyUrl: string, policyVersion: int, lifetimeDays: int,
      *     websiteId: int, coreCookieLifetime: int, logUrl: string, logKeys: list<string>,
-     *     cookies: array<string, list<string>>}
+     *     cookies: array<string, list<string>>, geoUrl: string, gpc: bool}
      */
     public function getConfig(): array
     {
@@ -51,6 +51,9 @@ class Consent implements ArgumentInterface
             'logKeys' => $this->payload->getAuditKeys(),
             // Names of the declared cookies per switchable category; the script removes them on decline.
             'cookies' => $this->getCookieNamesByCategory(),
+            // Empty without consent regions: everyone is asked and the script never calls the endpoint.
+            'geoUrl' => $this->config->getRegions() === [] ? '' : $this->urlBuilder->getUrl('nebula_consent/geo/scope'),
+            'gpc' => $this->config->isGpcHonoured(),
         ];
     }
 

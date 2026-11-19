@@ -50,8 +50,21 @@
                 <label>Consent Mode</label>
                 <comment><![CDATA[Google Consent Mode v2 (basic): Google tags from Stores &gt; Configuration &gt; Sales &gt; Google API &gt; Google Tag Manager load only after the visitor allows them, and Microsoft UET and your GTM container are told the choice.]]></comment>
                 <field id="regions" translate="label comment" type="text" sortOrder="10" showInDefault="1" showInWebsite="1" showInStore="1">
-                    <label>Denied-by-default Regions</label>
-                    <comment><![CDATA[Comma separated ISO 3166 codes, for example <code>DE, NL, US-CA</code>. Leave empty to deny by default everywhere.]]></comment>
+                    <label>Consent Regions</label>
+                    <comment><![CDATA[Where consent is asked: the banner shows and Google tags start denied only there. Comma separated ISO 3166 codes and the names <code>EEA</code>, <code>EU</code> and <code>UK</code>, for example <code>EEA, UK, CH, US-CA</code>. Visitors elsewhere get no banner and everything allowed. Leave empty to ask everywhere. Needs the country header below; a visitor whose country is unknown is asked.]]></comment>
+                </field>
+                <field id="country_header" translate="label comment" type="text" sortOrder="20" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Country Header</label>
+                    <comment><![CDATA[Request header your CDN sets with the visitor's country: <code>CF-IPCountry</code> (Cloudflare), <code>CloudFront-Viewer-Country</code> (CloudFront). Only used when Consent Regions is filled.]]></comment>
+                </field>
+                <field id="region_header" translate="label comment" type="text" sortOrder="30" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Region Header</label>
+                    <comment><![CDATA[Request header with the state or subdivision code, needed for <code>US-CA</code> style entries: <code>CF-Region-Code</code> (Cloudflare, enable "Add visitor location headers"), <code>CloudFront-Viewer-Country-Region</code>.]]></comment>
+                </field>
+                <field id="gpc" translate="label comment" type="select" sortOrder="40" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Honour Global Privacy Control</label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                    <comment><![CDATA[A browser sending the GPC signal never gets marketing allowed, whatever the banner answer.]]></comment>
                 </field>
             </group>
             <group id="log" translate="label" type="text" sortOrder="30" showInDefault="1">

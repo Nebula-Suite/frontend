@@ -19,7 +19,9 @@ category is granted.
 | General > Privacy Policy URL | Linked from the banner |
 | General > Policy Version | Raise it after a material change to ask every visitor again |
 | General > Consent Lifetime (days) | How long a stored choice is honoured |
-| Consent Mode > Denied-by-default Regions | ISO 3166 codes (`DE, NL, US-CA`). Empty denies everywhere |
+| Consent Mode > Consent Regions | Where consent is asked: ISO 3166 codes and the names `EEA`, `EU`, `UK` (`EEA, UK, CH, US-CA`). Empty asks everywhere |
+| Consent Mode > Country Header, Region Header | Request headers your CDN sets with the visitor's country and state. Defaults `CF-IPCountry` and `CF-Region-Code` (Cloudflare, with "Add visitor location headers" on) |
+| Consent Mode > Honour Global Privacy Control | Marketing stays denied for a browser that sends the GPC signal |
 
 ## Consent Mode
 
@@ -43,3 +45,9 @@ The module uses no inline script, no inline style and needs no `unsafe-inline` o
 `img-src`. Country domains such as `www.google.de` differ per shop: add the ones your report-only
 CSP log shows to the shop's own whitelist. Hosts of gated scripts belong in the registering
 module's whitelist.
+
+## Geo rules and cached pages
+
+With Consent Regions filled, a visitor without a current answer is checked once through `GET nebula_consent/geo/scope`, which reads the country header and answers `{"applies": true|false}` with `Cache-Control: no-store, private`. The page itself never contains the country, so full page cache, Varnish and the CDN keep serving one identical page to everyone. The banner waits (`<html data-nebula-consent="pending">`) until the answer arrives. Inside the regions, an unknown country or a failed check, the banner opens as usual. Outside them nothing is asked, stored or logged and every category is allowed (marketing stays denied under GPC).
+
+Your CDN must send the header to the origin, and the origin must not be reachable around it: a visitor who reaches the origin directly can send any country and only downgrades their own banner. Google tags use the same list as Consent Mode `region`, so Google also keeps its denied default only in those regions.

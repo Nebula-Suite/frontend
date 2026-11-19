@@ -26,6 +26,8 @@ const config = (overrides: Partial<ConsentConfig> = {}): ConsentConfig => ({
     lifetimeDays: 365,
     websiteId: 1,
     coreCookieLifetime: 31_536_000,
+    geoUrl: '',
+    gpc: false,
     ...overrides,
 });
 
