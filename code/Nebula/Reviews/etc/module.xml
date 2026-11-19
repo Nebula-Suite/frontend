@@ -9,6 +9,7 @@
             <module name="Magento_Review"/>
             <module name="Magento_Sales"/>
             <module name="Nebula_Theme"/>
+            <module name="Magento_Email"/>
         </sequence>
     </module>
 </config>

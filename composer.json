@@ -13,14 +13,17 @@
         "php": "~8.3.0 || ~8.4.0 || ~8.5.0",
         "magento/framework": "~103.0.9",
         "magento/module-catalog": "*",
+        "magento/module-config": "*",
         "magento/module-configurable-product": "*",
         "magento/module-customer": "*",
+        "magento/module-email": "*",
         "magento/module-review": "*",
         "magento/module-sales": "*",
         "magento/module-store": "*"
     },
     "suggest": {
-        "nebula/module-reviews-rich-snippets-bridge": "With nebula/module-rich-snippets: feeds the Product JSON-LD reviews through this module (packages/ in this repository)"
+        "nebula/module-reviews-rich-snippets-bridge": "With nebula/module-rich-snippets: feeds the Product JSON-LD reviews through this module (packages/ in this repository)",
+        "nebula/module-b2b-core": "B2B orders: the review request also goes to the company admin, and skips products anyone at the company already reviewed"
     },
     "autoload": {
         "psr-4": {

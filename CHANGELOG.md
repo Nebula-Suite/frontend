@@ -4,6 +4,7 @@
 
 ### Added
 
+- Review request email (phase 2): a queue row per order on its first shipment, due after a store view setting (default 7 days); a cron sends one email per recipient with one link per product, a variant linked to its parent. B2B orders also mail each company admin. Skips canceled, fully refunded and guest orders and products already reviewed (by anyone at the company for B2B). Signed opt out link and stored opt out per address. No email without the store view's consent setting. Template editable in the email template editor. New tables `nebula_review_request` and `nebula_review_optout`.
 - Module `Nebula_Reviews` on Magento's own review tables, with its own `nebula_review` table keyed on `review_id`.
 - Parent rule: a review on a configurable's variant is stored on the parent (`review_save_before`, every area).
 - Verified buyer flag: set after save when the author has a processing or complete order for the product or one of its variants. Only these two states count, on purpose: pending, held, canceled and closed (refunded) orders do not verify a buyer. This is narrower than the earlier draft in Nebula-Suite/module-nebula-reviews#5, which counted every order that was not canceled.

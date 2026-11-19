@@ -12,5 +12,14 @@
                 <allow_guest>0</allow_guest>
             </review>
         </catalog>
+        <nebula_reviews>
+            <request>
+                <enabled>0</enabled>
+                <consent>0</consent>
+                <delay_days>7</delay_days>
+                <template>nebula_reviews_request_template</template>
+                <identity>general</identity>
+            </request>
+        </nebula_reviews>
     </default>
 </config>

@@ -19,6 +19,7 @@
     "require": {
         "php": "~8.3.0 || ~8.4.0 || ~8.5.0",
         "magento/framework": "~103.0.9",
+        "magento/module-catalog": "*",
         "magento/module-configurable-product": "*",
         "magento/module-review": "*",
         "magento/module-sales": "*",
