@@ -20,3 +20,7 @@
   Keep chosen attributes indexable under Stores > Config > Nebula > Sitemap & Robots > Layered
   Navigation Filters > Keep Indexable. `Provider\QueryParamProvider` is replaced by
   `Provider\FilterProvider`.
+- Upgrade path from the separate packages (#2): the default hreflang provider moved from the shim
+  into `Nebula_Seo`, so `Nebula_SitemapRobots` can be disabled, and it now loads after `Nebula_Seo`.
+  Data patch `RenameRobotsSourceModel` points `nebula_robots` at the source model in `Nebula_Seo`.
+  The README has the upgrade commands.

@@ -27,12 +27,46 @@ Reviews from Nebula Reviews reach the Product JSON-LD through the opt-in bridge 
 `packages/module-seo-reviews-bridge` (`nebula/module-seo-reviews-bridge`, module
 `Nebula_SeoReviewsBridge`). It replaces `nebula/module-reviews-rich-snippets-bridge`.
 
+## Upgrading from the separate packages
+
+A shop on `nebula/module-rich-snippets` and `nebula/module-sitemap-robots` upgrades in place. Run
+these from the shop root, in this order:
+
+```sh
+composer require nebula/module-seo
+# only if the shop had the reviews bridge
+composer remove nebula/module-reviews-rich-snippets-bridge
+composer require nebula/module-seo-reviews-bridge
+bin/magento setup:upgrade
+bin/magento setup:di:compile        # production mode only
+bin/magento cache:clean config compiled_config full_page
+```
+
+`composer require` removes the old packages itself (they are `replace`d). Run `setup:upgrade`
+before `setup:di:compile`: compilation only scans enabled modules, and `Nebula_Seo` is enabled by
+`setup:upgrade`. The other order fails with "has not been included in dependency injection
+compilation".
+
+`setup:upgrade` also rewrites the stored source model of the `nebula_robots` attribute to the class
+in `Nebula_Seo` (patch `RenameRobotsSourceModel`). Without it the product and category edit forms
+fail on a class that no longer exists.
+
+After the upgrade `app/etc/config.php` lists these modules (commit that file):
+
+| Before | After |
+|---|---|
+| `Nebula_RichSnippets` | removed |
+| `Nebula_SitemapRobots` | `Nebula_SitemapRobots` (shim, see below) |
+| `Nebula_ReviewsRichSnippetsBridge` | `Nebula_SeoReviewsBridge` |
+| | `Nebula_Seo` |
+
 ## Compatibility shim
 
 `code/Nebula/SitemapRobots` is a deprecated module, `Nebula_SitemapRobots`, that keeps only the
 old `Nebula\SitemapRobots\Api\HreflangAlternatesProviderInterface`. Bridges written against the
 old package (the Nebula Pro sitemap bridge) keep compiling, and their preference still reaches
-`Nebula_Seo`. It goes once those bridges move to `Nebula\Seo\SitemapRobots\Api`.
+`Nebula_Seo`. The default hreflang provider lives in `Nebula_Seo`, so a shop without such a bridge
+can disable the shim. The shim goes once those bridges move to `Nebula\Seo\SitemapRobots\Api`.
 
 ## Output on NFT storefronts
 

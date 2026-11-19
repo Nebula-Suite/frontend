@@ -89,10 +89,13 @@
             </argument>
         </arguments>
     </type>
-    <!-- The seam resolves through the deprecated Nebula_SitemapRobots name, so a bridge that
-         replaces that preference (nebula-pro SitemapRobotsProBridge) still wins. -->
+    <!-- The seam resolves through the deprecated Nebula_SitemapRobots interface name, so a bridge
+         that replaces that preference (nebula-pro SitemapRobotsProBridge) still wins. The default
+         lives here, not in the shim, so the shim module can be disabled. -->
     <preference for="Nebula\Seo\SitemapRobots\Api\HreflangAlternatesProviderInterface"
                 type="Nebula\SitemapRobots\Api\HreflangAlternatesProviderInterface"/>
+    <preference for="Nebula\SitemapRobots\Api\HreflangAlternatesProviderInterface"
+                type="Nebula\Seo\SitemapRobots\Model\Hreflang\StoreLocaleAlternatesProvider"/>
 
     <!-- The robots pool: every robots source is a provider. Overrides run in sortOrder and the
          first value wins; restricts can only add NOINDEX or NOFOLLOW. Add a provider here rather
