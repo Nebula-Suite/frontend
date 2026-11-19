@@ -79,6 +79,9 @@
             <search>
                 <noindex>1</noindex>
             </search>
+            <filter>
+                <keep_indexable/>
+            </filter>
             <html_sitemap>
                 <enabled>0</enabled>
                 <url_key>sitemap</url_key>

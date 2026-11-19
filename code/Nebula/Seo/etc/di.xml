@@ -151,10 +151,9 @@
         </arguments>
     </virtualType>
     <virtualType name="Nebula\Seo\SitemapRobots\Model\Robots\Provider\FilterQuery"
-                 type="Nebula\Seo\SitemapRobots\Model\Robots\Provider\QueryParamProvider">
+                 type="Nebula\Seo\SitemapRobots\Model\Robots\Provider\FilterProvider">
         <arguments>
             <argument name="params" xsi:type="array">
-                <item name="price" xsi:type="string">price</item>
                 <item name="cat" xsi:type="string">cat</item>
             </argument>
             <argument name="robots" xsi:type="string">NOINDEX,FOLLOW</argument>

@@ -64,6 +64,17 @@
                     <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
                 </field>
             </group>
+            <group id="filter" translate="label" type="text" sortOrder="47" showInDefault="1"
+                showInWebsite="1" showInStore="1">
+                <label>Layered Navigation Filters</label>
+                <field id="keep_indexable" translate="label comment" type="multiselect" sortOrder="10"
+                    showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                    <label>Keep Indexable</label>
+                    <comment>Category and search pages filtered by any layered navigation attribute print NOINDEX,FOLLOW. Pages filtered only by the attributes selected here keep their own robots value. Works with the master switch off too.</comment>
+                    <source_model>Nebula\Seo\SitemapRobots\Model\Config\Source\FilterableAttribute</source_model>
+                    <can_be_empty>1</can_be_empty>
+                </field>
+            </group>
             <group id="html_sitemap" translate="label comment" type="text" sortOrder="50" showInDefault="1"
                 showInWebsite="1" showInStore="1">
                 <label>HTML Sitemap</label>

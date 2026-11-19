@@ -9,7 +9,6 @@ use Nebula\Seo\SitemapRobots\Model\Config;
 use Nebula\Seo\SitemapRobots\Model\Robots\EntityRobotsResolver;
 use Nebula\Seo\SitemapRobots\Model\Robots\Provider\ActionProvider;
 use Nebula\Seo\SitemapRobots\Model\Robots\Provider\EntityProvider;
-use Nebula\Seo\SitemapRobots\Model\Robots\Provider\QueryParamProvider;
 use Nebula\Seo\SitemapRobots\Model\Robots\Provider\StoreDefaultProvider;
 use Nebula\Seo\SitemapRobots\Model\Robots\RobotsContext;
 use PHPUnit\Framework\TestCase;
@@ -49,15 +48,6 @@ class ProvidersTest extends TestCase
         $this->assertNull($provider->provide(new RobotsContext(1, fullActionName: 'cms_page_view')));
     }
 
-    public function testFilterQueryNeedsAValue(): void
-    {
-        $provider = new QueryParamProvider(['price', 'cat'], 'NOINDEX,FOLLOW');
-
-        $this->assertSame('NOINDEX,FOLLOW', $provider->provide(new RobotsContext(1, params: ['price' => '10-20'])));
-        $this->assertSame('NOINDEX,FOLLOW', $provider->provide(new RobotsContext(1, params: ['cat' => ['3']])));
-        $this->assertNull($provider->provide(new RobotsContext(1, params: ['price' => ''])));
-        $this->assertNull($provider->provide(new RobotsContext(1, params: ['p' => '2'])));
-    }
 
     public function testEntityProviderNeedsAnEntityAndTheMasterSwitch(): void
     {

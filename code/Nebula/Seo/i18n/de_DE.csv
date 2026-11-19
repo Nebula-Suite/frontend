@@ -257,3 +257,6 @@
 "A storefront page that lists the categories and CMS pages of the store view. It needs the master switch above as well.","Eine Shopseite mit den Kategorien und CMS-Seiten der Store-View. Der Hauptschalter oben muss ebenfalls aktiv sein."
 "The page path after the store's base URL, for example ""sitemap"". It takes precedence over a CMS page or URL rewrite with the same path while the page is enabled.","Der Seitenpfad nach der Basis-URL des Shops, zum Beispiel ""sitemap"". Solange die Seite aktiv ist, hat sie Vorrang vor einer CMS-Seite oder URL-Umschreibung mit demselben Pfad."
 "How many levels below the root category are listed. 0 lists no categories.","Wie viele Ebenen unterhalb der Stammkategorie aufgelistet werden. Bei 0 werden keine Kategorien aufgelistet."
+"Layered Navigation Filters","Filter der Ebenennavigation"
+"Keep Indexable","Indexierbar lassen"
+"Category and search pages filtered by any layered navigation attribute print NOINDEX,FOLLOW. Pages filtered only by the attributes selected here keep their own robots value. Works with the master switch off too.","Kategorie- und Suchseiten, die nach einem Attribut der Ebenennavigation gefiltert sind, erhalten NOINDEX,FOLLOW. Seiten, die nur nach den hier gewählten Attributen gefiltert sind, behalten ihren eigenen Robots-Wert. Funktioniert auch bei ausgeschaltetem Hauptschalter."

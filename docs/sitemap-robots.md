@@ -270,7 +270,7 @@ Restrict providers then tighten that value. They add NOINDEX or NOFOLLOW and nev
 |---|---|---|---|
 | 10 | `not_found` | NOINDEX | the CMS 404 page (`cms_noroute_index`) |
 | 20 | `search` | NOINDEX,FOLLOW | quick and advanced search results, unless Search Results > Noindex Search Results is No for the store view (default Yes) |
-| 30 | `filter` | NOINDEX,FOLLOW | any URL with a non empty `price` or `cat` parameter (Free's layered navigation puts each filter in its own query parameter, so other attribute filters such as `brand` are not covered) |
+| 30 | `filter` | NOINDEX,FOLLOW | any URL with a non empty `cat` parameter or a parameter named after a filterable attribute (Filterable in layered navigation or in search results, `price` included), unless every such attribute on the URL is in Layered Navigation Filters > Keep Indexable for the store view (default empty) |
 
 A value set on the page itself still wins over the pool: layout XML, Find Pro's filtered
 category rule, NFT's 404 rule. `Test/Unit/SitemapRobots/Model/Robots/RobotsPoolTest` pins this

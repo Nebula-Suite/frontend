@@ -257,3 +257,6 @@
 "A storefront page that lists the categories and CMS pages of the store view. It needs the master switch above as well.","Une page de la boutique qui liste les catégories et les pages CMS de la vue magasin. L'interrupteur principal ci-dessus doit aussi être activé."
 "The page path after the store's base URL, for example ""sitemap"". It takes precedence over a CMS page or URL rewrite with the same path while the page is enabled.","Le chemin de la page après l'URL de base de la boutique, par exemple ""sitemap"". Tant que la page est activée, elle a priorité sur une page CMS ou une réécriture d'URL au même chemin."
 "How many levels below the root category are listed. 0 lists no categories.","Nombre de niveaux listés sous la catégorie racine. 0 ne liste aucune catégorie."
+"Layered Navigation Filters","Filtres de la navigation à facettes"
+"Keep Indexable","Garder indexable"
+"Category and search pages filtered by any layered navigation attribute print NOINDEX,FOLLOW. Pages filtered only by the attributes selected here keep their own robots value. Works with the master switch off too.","Les pages de catégorie et de recherche filtrées par un attribut de la navigation à facettes affichent NOINDEX,FOLLOW. Les pages filtrées uniquement par les attributs choisis ici gardent leur propre valeur robots. Fonctionne aussi avec l'interrupteur principal désactivé."

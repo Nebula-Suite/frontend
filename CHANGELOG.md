@@ -15,3 +15,8 @@
   filter rules apply even with the Sitemap & Robots master switch off. One robots pool decides every page's robots
   value and the sitemap's NOINDEX exclusion, with a documented precedence; the CMS 404 page and
   layered navigation URLs with a `price` or `cat` parameter are NOINDEX too. Add a robots source through `Api\RobotsProviderInterface`.
+- Every layered navigation filter is NOINDEX,FOLLOW now, not only `price` and `cat`: a URL
+  with any filterable attribute's parameter, such as `brand` or `color`, is a filter page (#19).
+  Keep chosen attributes indexable under Stores > Config > Nebula > Sitemap & Robots > Layered
+  Navigation Filters > Keep Indexable. `Provider\QueryParamProvider` is replaced by
+  `Provider\FilterProvider`.
