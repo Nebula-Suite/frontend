@@ -1,4 +1,5 @@
 import { expect, request as playwrightRequest, test, type Page } from '@playwright/test';
+import { readAdminSession } from '../support/admin-secret-key';
 import { adminUrl, env } from '../support/env';
 
 /**
@@ -67,18 +68,19 @@ async function robots(store: Store): Promise<Record<string, string | null>> {
 
 /**
  * Refreshes only the full page cache through Cache Management so a guest sees the new value. The Nebula admin
- * has no window.FORM_KEY, so the key is read from the form input. A wrong key redirects to the dashboard and
- * fetch follows it with a 200, which is why the final URL is asserted too.
+ * has no window.FORM_KEY, and its newer cache grid has no form_key input either, so the key the auth setup
+ * recorded is the fallback. A wrong key redirects to the dashboard and fetch follows it with a 200, which is
+ * why the final URL is asserted too.
  */
 async function refreshFullPageCache(page: Page): Promise<void> {
     await page.goto(adminUrl('admin/cache/'));
-    const result = await page.evaluate(async (url) => {
-        const key = document.querySelector<HTMLInputElement>('input[name=form_key]')!.value;
+    const result = await page.evaluate(async ({ url, recorded }) => {
+        const key = document.querySelector<HTMLInputElement>('input[name=form_key]')?.value ?? recorded;
         const body = new URLSearchParams({ form_key: key });
         body.append('types[]', 'full_page');
         const response = await fetch(url, { method: 'POST', body });
         return { status: response.status, url: response.url };
-    }, adminUrl('admin/cache/massRefresh/'));
+    }, { url: adminUrl('admin/cache/massRefresh/'), recorded: readAdminSession()?.formKey ?? '' });
     expect(result.status).toBeLessThan(400);
     expect(result.url).toContain('/cache/');
 }
