@@ -5,7 +5,6 @@ declare(strict_types=1);
 namespace Nebula\Seo\SitemapRobots\Plugin\MageOs;
 
 use Magento\Store\Model\StoreManagerInterface;
-use Nebula\Seo\Canonical\Model\Hreflang\ProHreflang;
 use Nebula\Seo\SitemapRobots\Model\Config;
 
 /**
@@ -18,7 +17,6 @@ class YieldToNebulaHreflang
 {
     public function __construct(
         private readonly Config $config,
-        private readonly ProHreflang $pro,
         private readonly StoreManagerInterface $storeManager
     ) {
     }
@@ -38,7 +36,7 @@ class YieldToNebulaHreflang
         }
         $storeId = $this->resolveStoreId($storeId);
 
-        return !$this->config->isEnabled($storeId) && !$this->pro->isActive($storeId);
+        return !$this->config->isEnabled($storeId);
     }
 
     /**

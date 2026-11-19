@@ -11,10 +11,8 @@ use Nebula\Seo\Canonical\Api\CanonicalProviderInterface;
 /**
  * Collects canonical candidates and writes exactly one canonical page asset per page.
  *
- * Candidates come from the registered providers and from any canonical asset another module adds
- * to the page config (core, Nebula Canonical & Hreflang), which Plugin\CollectCanonicalAsset turns
- * into a candidate instead of a second tag. The highest priority wins; on a tie the earlier
- * candidate wins, providers first in their registered order.
+ * Candidates come from the registered providers and from offer(). The highest priority wins; on a
+ * tie the earlier candidate wins, providers first in their registered order.
  */
 class CanonicalManager
 {

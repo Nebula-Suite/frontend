@@ -13,9 +13,9 @@ of `CanonicalManager` in `etc/frontend/di.xml`.
 
 ## Other modules
 
-A module can call `CanonicalManager::offer($url, $priority)`. A `canonical` asset that any other
-module adds to PageConfig (Nebula Canonical and Hreflang in Pro, or core) is turned into a candidate
-too, so it can never print a second tag.
+A module can call `CanonicalManager::offer($url, $priority)`. Register a
+`CanonicalProviderInterface` for a source of canonicals. A `canonical` asset added straight to
+PageConfig is not collected.
 
 ## Priorities
 

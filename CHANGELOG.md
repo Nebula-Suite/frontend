@@ -66,3 +66,7 @@
   and every filterable attribute, minus Keep Indexable, added to the configured Filter
   Parameters. Each parameter gets `/*?<code>=` and `/*&<code>=` lines, so `colour` doesn't match `base_colour`. A crawler can't read a NOINDEX on a URL robots.txt blocks, so Disallow is the
   crawl control and a kept attribute is neither disallowed nor noindexed.
+- Removed `Plugin\CollectCanonicalAsset` and `Model\Hreflang\ProHreflang` (#38). Nebula Pro
+  registers its canonical and hreflang through the providers now, so a canonical asset added to the
+  page config by another module is no longer turned into a candidate, and the head hreflang no
+  longer yields to Pro's own mode. Older Nebula Pro versions need to be updated.

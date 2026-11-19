@@ -9,7 +9,7 @@ what an NFT storefront needs. The detail pages are [canonical.md](canonical.md),
 | `<link rel="canonical">` | `Canonical\Model\CanonicalManager` | PageConfig remote asset, in `<head>` |
 | `<meta name="robots">` | `SitemapRobots\Model\Robots\RobotsPool`, through `Plugin\Page\ApplyDefaultRobots` | PageConfig robots, in `<head>` |
 | Hreflang in the XML sitemap | `SitemapRobots\Model\Sitemap` and `Model\Batch\Sitemap`, from `Api\HreflangAlternatesProviderInterface` | `xhtml:link` per `<url>` |
-| Hreflang in the head | Nebula Canonical and Hreflang (Pro) when its hreflang mode is enabled, otherwise `Canonical\Model\Hreflang\HeadAlternates` (Free) on product, category and CMS pages; `Nebula_LandingPage` on landing pages | `<link rel="alternate">` in `<head>` |
+| Hreflang in the head | `Canonical\Model\Hreflang\HeadAlternates` on product, category and CMS pages; `Nebula_LandingPage` on landing pages | `<link rel="alternate">` in `<head>` |
 | JSON-LD | `RichSnippets` blocks (`nebula.richsnippets.*`) | `before.body.end` |
 | Open Graph and X cards | `RichSnippets\Plugin\SocialMetaPlugin` | page metadata, in `<head>` |
 
@@ -77,8 +77,7 @@ is the configured one, or the website's default store view, no longer the shop's
 Mage-OS 4 ships `MageOS_Seo` enabled, which prints its own head hreflang and replaces the sitemap
 generator, so a shop would get double head alternates and no sitemap alternates from Nebula.
 [PR #41](https://github.com/Nebula-Suite/module-nebula-seo/pull/41) shipped a plugin on
-`MageOS\Seo\Model\Config` that stands down per store view where Nebula Sitemap & Robots is on (or
-Pro hreflang is active). No need to disable `MageOS_Seo`.
+`MageOS\Seo\Model\Config` that stands down per store view where Nebula Sitemap & Robots is on. No need to disable `MageOS_Seo`.
 
 ## JSON-LD and Open Graph
 

@@ -9,7 +9,6 @@ use Magento\Framework\View\Page\Config as PageConfig;
 use Magento\Store\Api\Data\StoreInterface;
 use Magento\Store\Model\StoreManagerInterface;
 use Nebula\Seo\Canonical\Model\Hreflang\HeadAlternates;
-use Nebula\Seo\Canonical\Model\Hreflang\ProHreflang;
 use Nebula\Seo\Canonical\Model\Hreflang\SelfCanonicalRule;
 use Nebula\Seo\SitemapRobots\Api\HreflangAlternatesProviderInterface;
 use Nebula\Seo\SitemapRobots\Model\Config;
@@ -44,11 +43,6 @@ class HeadAlternatesTest extends TestCase
         self::assertSame([], $this->collect(entity: ['cms_page', 2], enabled: false));
     }
 
-    public function testNothingWhenProPrintsHreflang(): void
-    {
-        self::assertSame([], $this->collect(entity: ['catalog_category', 3], pro: true));
-    }
-
     public function testNothingOnLaterPage(): void
     {
         self::assertSame([], $this->collect(entity: ['catalog_category', 3], query: ['p' => '2']));
@@ -73,7 +67,6 @@ class HeadAlternatesTest extends TestCase
     private function collect(
         ?array $entity,
         bool $enabled = true,
-        bool $pro = false,
         array $query = [],
         bool $selfOnly = true,
         array $alternates = self::ALTERNATES
@@ -81,9 +74,6 @@ class HeadAlternatesTest extends TestCase
         $config = $this->createMock(Config::class);
         $config->method('isEnabled')->willReturn($enabled);
         $config->method('isHreflangSelfCanonicalOnly')->willReturn($selfOnly);
-
-        $proHreflang = $this->createMock(ProHreflang::class);
-        $proHreflang->method('isActive')->willReturn($pro);
 
         $currentEntity = new CurrentEntity();
         if ($entity !== null) {
@@ -118,7 +108,7 @@ class HeadAlternatesTest extends TestCase
             }
         );
 
-        $head = new HeadAlternates($config, $proHreflang, $currentEntity, $rule, $provider, $storeManager, $request);
+        $head = new HeadAlternates($config, $currentEntity, $rule, $provider, $storeManager, $request);
         $head->apply($pageConfig);
         $head->apply($pageConfig);
 

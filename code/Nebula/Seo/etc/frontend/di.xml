@@ -87,9 +87,6 @@
         <plugin name="nebula_seo_canonical_write" type="Nebula\Seo\Canonical\Plugin\WriteCanonicalAsset"/>
         <plugin name="nebula_seo_hreflang_write" type="Nebula\Seo\Canonical\Plugin\WriteHreflangAssets"/>
     </type>
-    <type name="Magento\Framework\View\Page\Config">
-        <plugin name="nebula_seo_canonical_collect" type="Nebula\Seo\Canonical\Plugin\CollectCanonicalAsset"/>
-    </type>
     <type name="Magento\Catalog\Helper\Product">
         <plugin name="nebula_seo_canonical_core_off" type="Nebula\Seo\Canonical\Plugin\DisableCoreCanonical"/>
     </type>

@@ -23,7 +23,6 @@ class HeadAlternates
 
     public function __construct(
         private readonly Config $config,
-        private readonly ProHreflang $pro,
         private readonly CurrentEntity $currentEntity,
         private readonly SelfCanonicalRule $selfCanonicalRule,
         private readonly HreflangAlternatesProviderInterface $provider,
@@ -45,7 +44,7 @@ class HeadAlternates
 
         $storeId = (int) $this->storeManager->getStore()->getId();
         $entity = $this->currentEntity->get();
-        if ($entity === null || !$this->config->isEnabled($storeId) || $this->pro->isActive($storeId)) {
+        if ($entity === null || !$this->config->isEnabled($storeId)) {
             return;
         }
         $query = (array) $this->request->getQueryValue();
