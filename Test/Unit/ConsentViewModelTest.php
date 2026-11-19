@@ -54,6 +54,7 @@ class ConsentViewModelTest extends TestCase
             Config::XML_PATH_POLICY_VERSION => '3',
             Config::XML_PATH_LIFETIME => '90',
             Config::XML_PATH_CORE_COOKIE_LIFETIME => '3600',
+            Config::XML_PATH_COOKIE_LIST => (string) json_encode([['category' => 'necessary', 'name' => 'PHPSESSID']]),
         ], true, '2');
 
         self::assertSame(
@@ -66,6 +67,7 @@ class ConsentViewModelTest extends TestCase
                 'coreCookieLifetime' => 3600,
                 'logUrl' => 'https://shop.test/nebula_consent/log/record/',
                 'logKeys' => [],
+                'cookies' => ['preferences' => [], 'statistics' => [], 'marketing' => []],
             ],
             $vm->getConfig()
         );
@@ -183,5 +185,34 @@ class ConsentViewModelTest extends TestCase
         $known = (new KnownCookies())->getAll();
         self::assertSame($known, $this->viewModel([])->getCookies());
         self::assertSame($known, $this->viewModel([Config::XML_PATH_COOKIE_LIST => '{nope'])->getCookies());
+    }
+
+    public function testConfigListsCookieNamesOfSwitchableCategoriesOnly(): void
+    {
+        $json = (string) json_encode([
+            ['category' => 'statistics', 'name' => '_ga'],
+            ['category' => 'statistics', 'name' => '_ga_*'],
+            ['category' => 'marketing', 'name' => '_fbp'],
+            ['category' => 'necessary', 'name' => 'PHPSESSID'],
+            ['category' => '', 'name' => 'mystery'],
+        ]);
+
+        $cookies = $this->viewModel([Config::XML_PATH_COOKIE_LIST => $json])->getConfig()['cookies'];
+
+        self::assertSame(
+            ['preferences' => [], 'statistics' => ['_ga', '_ga_*'], 'marketing' => ['_fbp']],
+            $cookies
+        );
+    }
+
+    public function testConfigFallsBackToShippedCookieNamesWhenNoneDeclared(): void
+    {
+        $cookies = $this->viewModel([])->getConfig()['cookies'];
+
+        self::assertContains('_ga', $cookies['statistics']);
+        self::assertContains('_ga_*', $cookies['statistics']);
+        self::assertContains('_gcl_au', $cookies['marketing']);
+        self::assertNotContains('PHPSESSID', array_merge(...array_values($cookies)));
+        self::assertSame([], array_filter(array_merge(...array_values($cookies)), static fn (string $n): bool => str_contains($n, '<')));
     }
 }

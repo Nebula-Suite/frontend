@@ -51,6 +51,8 @@ export interface ConsentConfig {
     lifetimeDays: number;
     websiteId: number;
     coreCookieLifetime: number;
+    /** Declared cookie names per switchable category; a trailing `*` matches a prefix. */
+    cookies?: Partial<Record<keyof Choices, string[]>>;
 }
 
 export type Signal = 'granted' | 'denied';

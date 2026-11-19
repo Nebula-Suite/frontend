@@ -186,6 +186,17 @@ Purposes and lifetimes are translated in all seven locales (`en_US`, `de_DE`, `e
 legal review that comes before this repository goes public (owner decision 9). The list names cookies the
 shop may not set at all, so a shop that uses none of the listed tools should declare its own list.
 
+### Removing declined cookies
+
+After a Reject, a withdrawal or any custom choice, and again on every page view with a current answer,
+`module.js` expires the first-party cookies of each declined category (`preferences`, `statistics`,
+`marketing`) from the effective cookie list: the declared `cookies/list`, else the shipped known cookies.
+A `<placeholder>` in a name acts as `*`. A name ending in `*` matches a prefix (`_ga_*`) of at least three characters; a bare `*` is ignored.
+Necessary rows, rows without a category and the consent cookies are never touched.
+
+Out of reach: third-party cookies (set by another domain, only that domain can remove them), HttpOnly
+cookies, and cookies that are on neither list. Declare every first-party cookie a gated script sets.
+
 ### Script gating
 
 Any module can hold a script back until the visitor grants a category, with no change to this

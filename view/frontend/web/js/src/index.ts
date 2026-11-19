@@ -14,6 +14,7 @@
  *
  * `<html data-nebula-consent>` carries `required` or `given`, for CSS and for tests.
  */
+import { removeDeclined } from './cleanup';
 import { islandRoot, islandText } from './island';
 import { readTags, startConsentMode } from './consent-mode';
 import {
@@ -74,7 +75,21 @@ export function readConfig(root: ParentNode = document): ConsentConfig | null {
         lifetimeDays: int(r.lifetimeDays, 180),
         websiteId: int(r.websiteId, 1),
         coreCookieLifetime: int(r.coreCookieLifetime, 31_536_000),
+        cookies: readCookieNames(r.cookies),
     };
+}
+
+/** The declared cookie names per category, with anything that is not a string list dropped. */
+function readCookieNames(value: unknown): ConsentConfig['cookies'] {
+    if (!value || typeof value !== 'object') {
+        return undefined;
+    }
+    const out: NonNullable<ConsentConfig['cookies']> = {};
+    for (const key of ['preferences', 'statistics', 'marketing'] as const) {
+        const list = (value as Record<string, unknown>)[key];
+        out[key] = Array.isArray(list) ? list.filter((n): n is string => typeof n === 'string' && n !== '') : [];
+    }
+    return out;
 }
 
 function mark(required: boolean): void {
@@ -93,6 +108,7 @@ export function init(): NebulaConsentApi | null {
     const store = (choices: Choices, source: ConsentSource): void => {
         const record = save(choices, config);
         mark(false);
+        removeDeclined(record.c, config.cookies);
         window.dispatchEvent(new CustomEvent('nebula-consent-change', {
             detail: { choices: { ...record.c }, signals: signals(record.c), source },
         }));
@@ -116,6 +132,9 @@ export function init(): NebulaConsentApi | null {
     startConsentMode(readTags(), current ? record.c : null);
     // The cookie is the truth: a cleared localStorage comes back, a stale mirror goes.
     syncMirror(current ? record.c : null);
+    if (current) {
+        removeDeclined(record.c, config.cookies);
+    }
     mark(!current);
     if (!current) {
         window.dispatchEvent(new CustomEvent('nebula-consent-required'));

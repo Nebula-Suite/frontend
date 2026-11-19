@@ -33,7 +33,8 @@ class Consent implements ArgumentInterface
      * `user_allowed_save_cookie` (merged per website id) the way Magento's own notice does.
      *
      * @return array{enabled: bool, privacyUrl: string, policyVersion: int, lifetimeDays: int,
-     *     websiteId: int, coreCookieLifetime: int, logUrl: string, logKeys: list<string>}
+     *     websiteId: int, coreCookieLifetime: int, logUrl: string, logKeys: list<string>,
+     *     cookies: array<string, list<string>>}
      */
     public function getConfig(): array
     {
@@ -48,6 +49,8 @@ class Consent implements ArgumentInterface
             'logUrl' => $this->urlBuilder->getUrl('nebula_consent/log/record'),
             // Optional body keys a registered audit field accepts; the script sends no others.
             'logKeys' => $this->payload->getAuditKeys(),
+            // Names of the declared cookies per switchable category; the script removes them on decline.
+            'cookies' => $this->getCookieNamesByCategory(),
         ];
     }
 
@@ -153,5 +156,24 @@ class Consent implements ArgumentInterface
     public function getCookies(): array
     {
         return $this->config->getCookieList() ?: $this->knownCookies->getAll();
+    }
+
+    /**
+     * Cookie names per switchable category, from the effective list (declared, else shipped).
+     * Rows without a switchable category are left out: necessary cookies are never removed. A
+     * `<placeholder>` in a name becomes a `*` wildcard (`_ga_<container id>` removes `_ga_*`).
+     *
+     * @return array<string, list<string>>
+     */
+    private function getCookieNamesByCategory(): array
+    {
+        $names = ['preferences' => [], 'statistics' => [], 'marketing' => []];
+        foreach ($this->getCookies() as $row) {
+            if (isset($names[$row['category']])) {
+                $names[$row['category']][] = (string) preg_replace('/<[^>]*>/', '*', $row['name']);
+            }
+        }
+
+        return $names;
     }
 }
