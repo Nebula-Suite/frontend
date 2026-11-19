@@ -18,6 +18,7 @@ interface HreflangAlternatesProviderInterface
     public const ENTITY_PRODUCT = 'catalog_product';
     public const ENTITY_CATEGORY = 'catalog_category';
     public const ENTITY_CMS_PAGE = 'cms_page';
+    public const ENTITY_LANDING_PAGE = 'nebula_landing_page';
 
     /**
      * Alternates for $entityId as seen from $currentStoreId, the current store included (self

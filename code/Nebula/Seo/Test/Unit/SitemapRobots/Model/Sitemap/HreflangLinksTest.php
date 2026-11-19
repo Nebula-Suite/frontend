@@ -44,7 +44,23 @@ class HreflangLinksTest extends TestCase
         $escaper->method('escapeHtmlAttr')->willReturnArgument(0);
         $escaper->method('escapeUrl')->willReturnArgument(0);
 
-        return new HreflangLinks($this->createStub(Config::class), $index, $provider, $pages, $scopeConfig, $escaper);
+        $landingPages = $this->createStub(Provider::class);
+        $landingPages->method('getAlternates')->willReturnCallback(
+            function (string $type, int $id, int $storeId): array {
+                $this->calls[] = ['landing provider', $id, $storeId];
+                return [];
+            }
+        );
+
+        return new HreflangLinks(
+            $this->createStub(Config::class),
+            $index,
+            $provider,
+            $pages,
+            $scopeConfig,
+            $escaper,
+            $landingPages
+        );
     }
 
     public function testRendersOneLinkPerAlternatePlusXDefault(): void
@@ -106,5 +122,19 @@ class HreflangLinksTest extends TestCase
     {
         $this->assertSame('', $this->links(new EntityIndex(), [self::NL, self::DE], 'home', false)->render(1, ''));
         $this->assertSame([], $this->calls);
+    }
+
+    public function testLandingPageAsksTheLandingPageProvider(): void
+    {
+        $index = new EntityIndex();
+        $index->add(3, 'zomer-sale', Provider::ENTITY_LANDING_PAGE, 4);
+
+        $links = $this->links($index, [
+            ['store_id' => 3, 'hreflang_code' => 'nl-nl', 'url' => 'https://shop/nl/zomer-sale', 'is_x_default' => false],
+            ['store_id' => 1, 'hreflang_code' => 'en-us', 'url' => 'https://shop/summer-sale', 'is_x_default' => true],
+        ])->render(3, 'zomer-sale');
+
+        self::assertSame('', $links);
+        self::assertSame([['landing provider', 4, 3]], $this->calls);
     }
 }

@@ -15,6 +15,7 @@ use Magento\UrlRewrite\Model\UrlFinderInterface;
 use Magento\UrlRewrite\Service\V1\Data\UrlRewrite;
 use Nebula\Seo\SitemapRobots\Api\HreflangAlternatesProviderInterface as Provider;
 use Nebula\Seo\SitemapRobots\Model\Hreflang\EntityUrlResolver;
+use Nebula\Seo\SitemapRobots\Model\Hreflang\LandingPageUrlPath;
 use PHPUnit\Framework\TestCase;
 
 class EntityUrlResolverTest extends TestCase
@@ -22,8 +23,12 @@ class EntityUrlResolverTest extends TestCase
     /**
      * @param array<string, int> $servedIdentifiers identifier => page id the router serves
      */
-    private function resolver(?string $rewritePath, string $pageIdentifier, array $servedIdentifiers): EntityUrlResolver
-    {
+    private function resolver(
+        ?string $rewritePath,
+        string $pageIdentifier,
+        array $servedIdentifiers,
+        ?string $landingPath = null
+    ): EntityUrlResolver {
         $store = $this->createStub(Store::class);
         $store->method('getBaseUrl')->willReturn('https://shop/de/');
         $storeManager = $this->createStub(StoreManagerInterface::class);
@@ -54,7 +59,10 @@ class EntityUrlResolverTest extends TestCase
         $pageResource->method('checkIdentifier')
             ->willReturnCallback(fn (string $identifier) => (string) ($servedIdentifiers[$identifier] ?? ''));
 
-        return new EntityUrlResolver($storeManager, $scopeConfig, $urlFinder, $pages, $pageResource);
+        $landing = $this->createStub(LandingPageUrlPath::class);
+        $landing->method('resolve')->willReturn($landingPath);
+
+        return new EntityUrlResolver($storeManager, $scopeConfig, $urlFinder, $pages, $pageResource, $landing);
     }
 
     public function testProductUsesItsRewritePath(): void
@@ -92,5 +100,17 @@ class EntityUrlResolverTest extends TestCase
     public function testMissingCmsPageHasNoUrl(): void
     {
         self::assertNull($this->resolver(null, '', [])->resolve(Provider::ENTITY_CMS_PAGE, 404, 3));
+    }
+
+    public function testLandingPageUsesItsStoreViewPath(): void
+    {
+        $url = $this->resolver('wrong.html', '', [], 'zomer-sale')->resolve(Provider::ENTITY_LANDING_PAGE, 4, 3);
+
+        self::assertSame('https://shop/de/zomer-sale', $url);
+    }
+
+    public function testLandingPageNotLiveInTheStoreHasNoUrl(): void
+    {
+        self::assertNull($this->resolver('wrong.html', '', [], null)->resolve(Provider::ENTITY_LANDING_PAGE, 4, 3));
     }
 }

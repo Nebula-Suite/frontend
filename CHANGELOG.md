@@ -51,3 +51,9 @@
   Stores > Config > Nebula > Sitemap & Robots > Hreflang Alternates > Only on Self Canonical URLs.
   Nothing prints while Nebula Canonical & Hreflang has its hreflang mode enabled, so the head never
   carries two sets. Store codes that are not valid BCP 47 are skipped.
+- Landing pages print the same hreflang alternates in their page head and in the XML sitemap (#25).
+  Both come from the store locale provider, so the hreflang scope and x-default settings under
+  Sitemap & Robots now apply to landing pages too. The x-default used to be the default store view
+  of the whole shop; it is now the configured one, or the website's default store view. With Nebula
+  Canonical & Hreflang installed, landing pages keep these alternates until its language graph
+  covers landing pages.

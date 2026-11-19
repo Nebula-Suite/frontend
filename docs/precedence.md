@@ -68,8 +68,9 @@ or a filtered listing carries none), set under Nebula > Sitemap & Robots > Hrefl
 Only on Self Canonical URLs (`nebula_sitemap_robots/hreflang/self_canonical_only`). It stays silent
 while Pro's hreflang mode is enabled, so the head never lists alternates twice.
 
-Landing pages are still without Free head hreflang (#25). Until it lands, `Nebula_LandingPage`
-prints its own alternates and a Free shop without it has sitemap alternates only on those pages.
+Landing pages (`Nebula_LandingPage`) print the same Free head hreflang as the sitemap row, from the
+store locale provider, with or without Pro (Pro's language graph has no landing pages). The x-default
+is the configured one, or the website's default store view, no longer the shop's default store view.
 
 ## JSON-LD and Open Graph
 

@@ -24,6 +24,7 @@ use Nebula\Seo\SitemapRobots\Api\HreflangAlternatesProviderInterface as Provider
  * (Page::checkIdentifier, the same lookup the CMS router uses). This does not rely on cms-page
  * url_rewrites, which a store view can lack, and it picks the right page when two pages share an
  * identifier in different store views. The store's home page maps to the base URL itself.
+ * Landing page: see LandingPageUrlPath.
  */
 class EntityUrlResolver
 {
@@ -37,15 +38,18 @@ class EntityUrlResolver
         private readonly ScopeConfigInterface $scopeConfig,
         private readonly UrlFinderInterface $urlFinder,
         private readonly PageRepositoryInterface $pageRepository,
-        private readonly PageResource $pageResource
+        private readonly PageResource $pageResource,
+        private readonly LandingPageUrlPath $landingPageUrlPath
     ) {
     }
 
     public function resolve(string $entityType, int $entityId, int $storeId): ?string
     {
-        $path = $entityType === Provider::ENTITY_CMS_PAGE
-            ? $this->cmsPath($entityId, $storeId)
-            : $this->catalogPath($entityType, $entityId, $storeId);
+        $path = match ($entityType) {
+            Provider::ENTITY_CMS_PAGE => $this->cmsPath($entityId, $storeId),
+            Provider::ENTITY_LANDING_PAGE => $this->landingPageUrlPath->resolve($entityId, $storeId),
+            default => $this->catalogPath($entityType, $entityId, $storeId),
+        };
         if ($path === null) {
             return null;
         }

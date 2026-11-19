@@ -17,6 +17,10 @@ use Nebula\Seo\SitemapRobots\Model\Config;
  * Same output rule as the page head of Nebula Canonical & Hreflang, so the two agree: nothing
  * when fewer than two alternates exist (hreflang needs at least two language URLs), else one
  * link per alternate plus an x-default link to the x-default entry's URL.
+ *
+ * Landing pages ask $landingPageProvider, the same one their page head asks
+ * (Model\Hreflang\LandingPageHeadAlternates). Pro's language graph has no landing pages, so
+ * di.xml keeps the store locale provider there even when a bridge replaces the seam.
  */
 class HreflangLinks
 {
@@ -28,7 +32,8 @@ class HreflangLinks
         private readonly Provider $provider,
         private readonly PageResource $pageResource,
         private readonly ScopeConfigInterface $scopeConfig,
-        private readonly Escaper $escaper
+        private readonly Escaper $escaper,
+        private readonly Provider $landingPageProvider
     ) {
     }
 
@@ -48,7 +53,8 @@ class HreflangLinks
             return '';
         }
 
-        $alternates = $this->provider->getAlternates($entity[0], $entity[1], $storeId);
+        $provider = $entity[0] === Provider::ENTITY_LANDING_PAGE ? $this->landingPageProvider : $this->provider;
+        $alternates = $provider->getAlternates($entity[0], $entity[1], $storeId);
         if (count($alternates) < 2) {
             return '';
         }

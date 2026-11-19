@@ -16,6 +16,7 @@
             <module name="Nebula_Cms"/>
             <module name="Nebula_Form"/>
             <module name="Nebula_Grid"/>
+            <module name="Nebula_LandingPage"/>
             <module name="Magento_Eav"/>
             <module name="Magento_UrlRewrite"/>
             <module name="Magento_Sitemap"/>

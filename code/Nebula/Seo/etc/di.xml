@@ -200,6 +200,28 @@
                 type="Nebula\Seo\SitemapRobots\Plugin\Sitemap\RecordBatchProducts"/>
     </type>
 
+    <!-- Landing pages (#25): head and sitemap alternates come from one provider. Not the seam's
+         preference, because Pro's language graph has no landing pages yet; a bridge whose
+         graph has them overrides both landingPageProvider arguments. -->
+    <type name="Nebula\Seo\SitemapRobots\Model\Sitemap\HreflangLinks">
+        <arguments>
+            <argument name="landingPageProvider" xsi:type="object">Nebula\Seo\SitemapRobots\Model\Hreflang\StoreLocaleAlternatesProvider</argument>
+        </arguments>
+    </type>
+    <type name="Nebula\Seo\SitemapRobots\Model\Hreflang\LandingPageHeadAlternates">
+        <arguments>
+            <argument name="landingPageProvider" xsi:type="object">Nebula\Seo\SitemapRobots\Model\Hreflang\StoreLocaleAlternatesProvider</argument>
+        </arguments>
+    </type>
+    <type name="Nebula\LandingPage\Model\Sitemap\ItemProvider">
+        <plugin name="nebula_seo_record_landing_pages"
+                type="Nebula\Seo\SitemapRobots\Plugin\Sitemap\RecordLandingPages"/>
+    </type>
+    <type name="Nebula\LandingPage\Model\Hreflang">
+        <plugin name="nebula_seo_shared_hreflang"
+                type="Nebula\Seo\SitemapRobots\Plugin\LandingPage\UseSharedHreflang"/>
+    </type>
+
     <!-- CLI: bin/magento nebula:sitemap:generate, optional store option -->
     <type name="Magento\Framework\Console\CommandListInterface">
         <arguments>
