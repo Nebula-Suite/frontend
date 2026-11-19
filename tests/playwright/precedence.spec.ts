@@ -8,11 +8,13 @@ import { env } from '../support/env';
  * must carry one robots meta and at most one canonical link: exactly one on the page types this
  * module has a canonical provider for, none required on search results. Search results must carry
  * the default NOINDEX,FOLLOW, every other page type must be indexable. The home page, category and
- * product must print JSON-LD; a CMS page prints it only when it has FAQ content. A second
- * canonical or robots tag is what a competing module or a plugin ordering mistake produces.
+ * product must print JSON-LD; a CMS page prints it only for FAQ content (a Nebula Pro component)
+ * and search results never do. A second canonical or robots tag is what a competing module or a
+ * plugin ordering mistake produces.
  *
- * Copy into the Nebula-Admin checkout's tests/playwright/specs/ and run from tests/playwright
- * (it uses that suite's support/env), for example:
+ * Runs in CI through dev/ci-magento-root.sh, which copies it into the Nebula-Admin checkout's
+ * tests/playwright/specs/ and sets PRECEDENCE_PAGES from the seeded catalog. By hand, from that
+ * checkout's tests/playwright (it uses that suite's support/env):
  *   PRECEDENCE_PAGES='home:|cms:about-us|category:women.html|product:joust-duffle-bag.html' \
  *   npx playwright test specs/precedence.spec.ts --project=chromium
  *
