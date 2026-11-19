@@ -12,7 +12,7 @@
                 <!-- Bump to ask every visitor again. -->
                 <policy_version>1</policy_version>
                 <!-- Days a stored choice stays valid. -->
-                <lifetime>365</lifetime>
+                <lifetime>180</lifetime>
             </general>
             <log>
                 <!-- Days a consent log row is kept before the daily cron deletes it. -->

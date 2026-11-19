@@ -19,7 +19,7 @@ unchanged, so a shop keeps its log rows and no visitor is asked again.
 | Admin | Screens require the free Nebula Admin (`nebula/admin`) |
 | Pro | `Nebula_CookieConsentPro` keeps today's split |
 | Consent log | No IP address, a random consent id only |
-| Lifetime | An answer is valid for 180 days, the log is kept for 365 (the code still defaults to 365 for both; an issue changes it) |
+| Lifetime | An answer is valid for 180 days, the log is kept for 365 (both are the defaults) |
 | GDPR data requests | Not here; a separate Nebula Suite module later |
 | Visibility | Private. A legal review of the default texts and categories comes before the repository goes public |
 

@@ -245,7 +245,7 @@ describe('readConfig', () => {
 
     it('falls back on bad numbers', () => {
         island({ enabled: true, policyVersion: 0, lifetimeDays: 'x', websiteId: -1 });
-        expect(readConfig()).toMatchObject({ policyVersion: 1, lifetimeDays: 365, websiteId: 1, coreCookieLifetime: 31_536_000 });
+        expect(readConfig()).toMatchObject({ policyVersion: 1, lifetimeDays: 180, websiteId: 1, coreCookieLifetime: 31_536_000 });
     });
 });
 

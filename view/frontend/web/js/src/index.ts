@@ -71,7 +71,7 @@ export function readConfig(root: ParentNode = document): ConsentConfig | null {
         enabled: true,
         privacyUrl: typeof r.privacyUrl === 'string' ? r.privacyUrl : '',
         policyVersion: int(r.policyVersion, 1),
-        lifetimeDays: int(r.lifetimeDays, 365),
+        lifetimeDays: int(r.lifetimeDays, 180),
         websiteId: int(r.websiteId, 1),
         coreCookieLifetime: int(r.coreCookieLifetime, 31_536_000),
     };
