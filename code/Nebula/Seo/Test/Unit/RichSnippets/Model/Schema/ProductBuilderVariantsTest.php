@@ -14,6 +14,7 @@ use Magento\Framework\Stdlib\DateTime\TimezoneInterface;
 use Magento\Store\Model\Store;
 use Magento\Store\Model\StoreManagerInterface;
 use Nebula\Seo\RichSnippets\Model\Config;
+use Nebula\Seo\RichSnippets\Model\DisplayPrice;
 use Nebula\Seo\RichSnippets\Model\GuestPrice;
 use Nebula\Seo\RichSnippets\Model\ProductRelations;
 use Nebula\Seo\RichSnippets\Model\ProductReviews;
@@ -301,6 +302,9 @@ class ProductBuilderVariantsTest extends TestCase
         $guestPrice->method('getMany')->willReturnCallback(
             static fn (array $ids): array => array_intersect_key($prices, array_flip($ids))
         );
+        $displayPrice = $this->createStub(DisplayPrice::class);
+        $displayPrice->method('amount')->willReturnCallback(static fn (Product $product, float $price): float => $price);
+        $displayPrice->method('currency')->willReturn('EUR');
         $timezone = $this->createStub(TimezoneInterface::class);
         $timezone->method('date')->willReturn(new \DateTime('2026-10-27'));
 
@@ -314,6 +318,7 @@ class ProductBuilderVariantsTest extends TestCase
             storeManager: $storeManager,
             images: new ProductImages($storeManager),
             guestPrice: $guestPrice,
+            displayPrice: $displayPrice,
             timezone: $timezone,
             relations: $relations,
             reviews: $reviews

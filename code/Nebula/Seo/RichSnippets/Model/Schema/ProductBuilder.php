@@ -14,6 +14,7 @@ use Magento\Framework\Stdlib\DateTime\TimezoneInterface;
 use Magento\Store\Model\Store;
 use Magento\Store\Model\StoreManagerInterface;
 use Nebula\Seo\RichSnippets\Model\Config;
+use Nebula\Seo\RichSnippets\Model\DisplayPrice;
 use Nebula\Seo\RichSnippets\Model\GuestPrice;
 use Nebula\Seo\RichSnippets\Model\ProductReviews;
 use Nebula\Seo\RichSnippets\Model\ProductRelations;
@@ -50,6 +51,7 @@ class ProductBuilder implements SchemaBuilderInterface
         private readonly ProductImages $images,
         private readonly StoreManagerInterface $storeManager,
         private readonly GuestPrice $guestPrice,
+        private readonly DisplayPrice $displayPrice,
         private readonly TimezoneInterface $timezone,
         private readonly ProductLinks $links,
         private readonly ProductRelations $relations,
@@ -305,8 +307,6 @@ class ProductBuilder implements SchemaBuilderInterface
         if (!$this->offerAllowed() || $price === null || $price <= 0) {
             return null;
         }
-        /** @var Store $store */
-        $store = $this->storeManager->getStore();
 
         $validUntil = $this->timezone->date()
             ->modify('+' . $this->config->getPriceValidDays() . ' days')
@@ -314,8 +314,8 @@ class ProductBuilder implements SchemaBuilderInterface
         $offer = [
             '@type' => 'Offer',
             'url' => $url,
-            'price' => number_format($price, 2, '.', ''),
-            'priceCurrency' => (string) $store->getBaseCurrencyCode(),
+            'price' => number_format($this->displayPrice->amount($product, $price), 2, '.', ''),
+            'priceCurrency' => $this->displayPrice->currency(),
             'priceValidUntil' => $validUntil,
             'itemCondition' => 'https://schema.org/' . $this->config->getCondition(),
         ];

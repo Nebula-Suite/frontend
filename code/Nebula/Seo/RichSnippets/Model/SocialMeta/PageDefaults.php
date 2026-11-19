@@ -20,6 +20,7 @@ use Magento\Store\Model\ScopeInterface;
 use Magento\Store\Model\Store;
 use Magento\Store\Model\StoreManagerInterface;
 use Nebula\Seo\RichSnippets\Model\Config;
+use Nebula\Seo\RichSnippets\Model\DisplayPrice;
 use Nebula\Seo\RichSnippets\Model\GuestPrice;
 use Nebula\Seo\RichSnippets\Model\LogoUrl;
 use Nebula\Seo\RichSnippets\Model\Schema\ProductBuilder;
@@ -50,6 +51,7 @@ class PageDefaults
         private readonly Config $config,
         private readonly ProductBuilder $productBuilder,
         private readonly GuestPrice $guestPrice,
+        private readonly DisplayPrice $displayPrice,
         private readonly StoreManagerInterface $storeManager
     ) {
     }
@@ -135,8 +137,8 @@ class PageDefaults
         }
 
         return [
-            'product:price:amount' => number_format($price, 2, '.', ''),
-            'product:price:currency' => (string) $store->getBaseCurrencyCode(),
+            'product:price:amount' => number_format($this->displayPrice->amount($product, $price), 2, '.', ''),
+            'product:price:currency' => $this->displayPrice->currency(),
         ];
     }
 
