@@ -33,6 +33,29 @@ foreach ($sitemaps as $sitemap) {
 ?>
 <pre id="<?= $escaper->escapeHtmlAttr($previewId) ?>"><?= /* @noEscape */ $file ?></pre>
 </div>
+<?php if ($block->getBots() !== []) : ?>
+<table>
+    <caption><?= $escaper->escapeHtml(__('AI crawlers (saved settings)')) ?></caption>
+    <thead>
+        <tr>
+            <th scope="col"><?= $escaper->escapeHtml(__('Crawler')) ?></th>
+            <th scope="col"><?= $escaper->escapeHtml(__('Vendor')) ?></th>
+            <th scope="col"><?= $escaper->escapeHtml(__('Purpose')) ?></th>
+            <th scope="col"><?= $escaper->escapeHtml(__('Result')) ?></th>
+        </tr>
+    </thead>
+    <tbody>
+    <?php foreach ($block->getBots() as $bot) : ?>
+        <tr>
+            <th scope="row"><?= $escaper->escapeHtml($bot['token']) ?></th>
+            <td><?= $escaper->escapeHtml($bot['vendor']) ?></td>
+            <td><?= $escaper->escapeHtml($bot['purpose']) ?></td>
+            <td><?= $escaper->escapeHtml($bot['result'] === 'allow' ? __('Allowed') : __('Blocked')) ?></td>
+        </tr>
+    <?php endforeach; ?>
+    </tbody>
+</table>
+<?php endif; ?>
 <?php foreach ($sitemaps as $sitemap) : ?>
     <?php if ($sitemap['problem'] !== null) : ?>
         <p class="nebula-text-warning" role="status">
@@ -41,7 +64,7 @@ foreach ($sitemaps as $sitemap) {
     <?php endif; ?>
 <?php endforeach; ?>
 <?php if ($block->getSegments() !== []) : ?>
-<p><?= $escaper->escapeHtml(__('A preset you switch shows here at once; filter parameter changes show after Save.')) ?></p>
+<p><?= $escaper->escapeHtml(__('The training switch shows in the file at once; per crawler settings, the table and filter parameter changes show after Save.')) ?></p>
 <?= /* @noEscape */ $secureRenderer->renderTag('script', [], <<<JS
 (() => {
     const preview = document.getElementById('{$previewId}');

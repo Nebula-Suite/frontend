@@ -54,7 +54,8 @@ Stores > Configuration > Nebula > Sitemap & Robots (`nebula_sitemap_robots/*`, A
 | `robots_meta/category` | store | empty | Robots meta on category pages; empty keeps the store default |
 | `robots_meta/cms_page` | store | empty | Robots meta on CMS pages and the home page; empty keeps the store default |
 | `search/noindex` | store | `1` | NOINDEX,FOLLOW on search results pages; applies with the master switch off too |
-| `robots_txt/block_ai_crawlers` | website | `0` | Adds a group that disallows the whole shop for AI crawlers |
+| `robots_txt/block_ai_training` | website | `0` | Adds a group per AI training crawler (and the `__usage_ai-training` opt-out token) that disallows the whole shop. Search and user fetch crawlers stay allowed |
+| `robots_txt/ai_bot_<token>` | website | `follow` | Per crawler override: `follow` (the purpose default), `allow` or `disallow`. 18 crawlers, field id is the lower case token with underscores, such as `ai_bot_oai_searchbot` |
 | `robots_txt/disallow_private` | website | `0` | Adds a `User-agent: *` group that disallows checkout, account, search and filter URLs |
 | `robots_txt/filter_params` | website | `price,cat,product_list_order,product_list_dir,product_list_mode,product_list_limit` | Query parameters the private preset disallows, one `Disallow: /*?*<param>=` line each |
 
@@ -315,10 +316,18 @@ Configuration > Catalog > XML Sitemap > Search Engine Submission Settings allows
 keeps both and adds presets after the custom instructions. The Nebula > Sitemap & Robots >
 robots.txt group sets them per website.
 
-- **AI crawlers:** one group with a `User-agent:` line per crawler in `Presets::AI_USER_AGENTS`
-  (GPTBot, ChatGPT-User, OAI-SearchBot, ClaudeBot, anthropic-ai, Google-Extended, CCBot,
-  PerplexityBot, Applebot-Extended, Bytespider, meta-externalagent) and `Disallow: /`. Search
-  engine crawlers are not in it. Off by default: turning it on is the shop owner's call.
+- **AI crawlers:** the registry in `Model\RobotsTxt\AiCrawlers` lists 18 crawlers by purpose:
+  search (OAI-SearchBot, Claude-SearchBot, PerplexityBot, meta-webindexer, Amzn-SearchBot),
+  user fetch (ChatGPT-User, Claude-User, Perplexity-User, meta-externalfetcher, Amzn-User) and
+  training (GPTBot, ClaudeBot, CCBot, Google-Extended, Applebot-Extended, meta-externalagent,
+  Amazonbot, Bytespider). Training is allowed by default. The `block_ai_training` switch adds one
+  `Disallow: /` group per training crawler plus the shared `__usage_ai-training` group, so search
+  and user fetch crawlers are never blocked by it. Each crawler can also be set to Allow or
+  Disallow on its own. A Disallow on a search or user bot, or on a training bot while the switch is
+  off, gets its own group. An Allow on a training bot gets its own `Allow: /` group, which replaces
+  the `User-agent: *` rules for that bot. Some user fetch bots ignore robots.txt (marked in the
+  admin table). The old `block_ai_crawlers` value is migrated to `block_ai_training` by
+  `Setup\Patch\Data\SplitAiCrawlerPreset`.
 - **Checkout, account, search and filter URLs:** a `User-agent: *` group with `/checkout/`,
   `/customer/`, `/catalogsearch/`, `/search/` and one line per filter parameter. Crawlers merge
   groups for the same user agent (RFC 9309), so this adds to the custom instructions' own

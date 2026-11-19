@@ -12,6 +12,7 @@ use Magento\Store\Model\ScopeInterface;
 use Nebula\Core\Api\V1\AdminThemeStateInterface;
 use Nebula\Core\Block\Config\Form\Field;
 use Nebula\Seo\SitemapRobots\Model\Config;
+use Nebula\Seo\SitemapRobots\Model\RobotsTxt\AiCrawlers;
 use Nebula\Seo\SitemapRobots\Model\RobotsTxt\Presets;
 use Nebula\Seo\SitemapRobots\Model\RobotsTxt\SitemapLinks;
 use Nebula\Seo\SitemapRobots\Model\RobotsTxt\UrlCheck;
@@ -36,6 +37,7 @@ class RobotsPreview extends Field
         private readonly ScopeConfigInterface $scopeConfig,
         private readonly Config $config,
         private readonly Presets $presets,
+        private readonly AiCrawlers $aiCrawlers,
         private readonly SitemapLinks $sitemapLinks,
         private readonly UrlCheck $urlCheck,
         array $data = [],
@@ -101,6 +103,29 @@ class RobotsPreview extends Field
     public function getSegments(): array
     {
         return $this->isEnabled() ? $this->presets->segments($this->getWebsiteId()) : [];
+    }
+
+    /**
+     * What each AI crawler gets from the saved settings, for the per bot table.
+     *
+     * @return list<array{token: string, vendor: string, purpose: string, result: string}>
+     */
+    public function getBots(): array
+    {
+        if (!$this->isEnabled()) {
+            return [];
+        }
+        $results = $this->presets->aiBotResults($this->getWebsiteId());
+
+        return array_map(
+            static fn (array $bot): array => [
+                'token' => $bot['token'],
+                'vendor' => $bot['vendor'],
+                'purpose' => $bot['purpose'],
+                'result' => $results[$bot['token']],
+            ],
+            $this->aiCrawlers->all()
+        );
     }
 
     /**

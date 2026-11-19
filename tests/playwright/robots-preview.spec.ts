@@ -64,13 +64,13 @@ for (const site of sites()) {
 
     test(`website ${site.websiteId}: a preset toggle shows in the preview before Save`, async ({ page }) => {
         await page.goto(adminUrl(`admin/system_config/edit/section/nebula_sitemap_robots/website/${site.websiteId}/`));
-        const toggle = page.locator('#nebula_sitemap_robots_robots_txt_block_ai_crawlers');
+        const toggle = page.locator('#nebula_sitemap_robots_robots_txt_block_ai_training');
         test.skip(
             (await page.locator('[data-nebula-robots-preset]').count()) === 0,
             'Sitemap & Robots is off for this website, so there are no presets to toggle',
         );
 
-        const inherit = page.locator('#nebula_sitemap_robots_robots_txt_block_ai_crawlers_inherit');
+        const inherit = page.locator('#nebula_sitemap_robots_robots_txt_block_ai_training_inherit');
         // The Nebula admin theme hides the native controls, so set them as the page's own script sees them.
         if (await inherit.evaluate((box: HTMLInputElement) => box.checked)) {
             await inherit.evaluate((box: HTMLInputElement) => box.click());

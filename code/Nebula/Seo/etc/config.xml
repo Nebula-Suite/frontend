@@ -93,7 +93,25 @@
                 <cms_page/>
             </robots_meta>
             <robots_txt>
-                <block_ai_crawlers>0</block_ai_crawlers>
+                <block_ai_training>0</block_ai_training>
+                <ai_bot_oai_searchbot>follow</ai_bot_oai_searchbot>
+                <ai_bot_claude_searchbot>follow</ai_bot_claude_searchbot>
+                <ai_bot_perplexitybot>follow</ai_bot_perplexitybot>
+                <ai_bot_meta_webindexer>follow</ai_bot_meta_webindexer>
+                <ai_bot_amzn_searchbot>follow</ai_bot_amzn_searchbot>
+                <ai_bot_chatgpt_user>follow</ai_bot_chatgpt_user>
+                <ai_bot_claude_user>follow</ai_bot_claude_user>
+                <ai_bot_perplexity_user>follow</ai_bot_perplexity_user>
+                <ai_bot_meta_externalfetcher>follow</ai_bot_meta_externalfetcher>
+                <ai_bot_amzn_user>follow</ai_bot_amzn_user>
+                <ai_bot_gptbot>follow</ai_bot_gptbot>
+                <ai_bot_claudebot>follow</ai_bot_claudebot>
+                <ai_bot_ccbot>follow</ai_bot_ccbot>
+                <ai_bot_google_extended>follow</ai_bot_google_extended>
+                <ai_bot_applebot_extended>follow</ai_bot_applebot_extended>
+                <ai_bot_meta_externalagent>follow</ai_bot_meta_externalagent>
+                <ai_bot_amazonbot>follow</ai_bot_amazonbot>
+                <ai_bot_bytespider>follow</ai_bot_bytespider>
                 <disallow_private>0</disallow_private>
                 <filter_params>price,cat,product_list_order,product_list_dir,product_list_mode,product_list_limit</filter_params>
             </robots_txt>

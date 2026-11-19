@@ -107,19 +107,127 @@
                 showInWebsite="1" showInStore="0">
                 <label>robots.txt</label>
                 <comment>Presets added after the custom instructions in Content > Design > Configuration > Search Engine Robots. They apply per website while Sitemap &amp; Robots is enabled for the website.</comment>
-                <field id="block_ai_crawlers" translate="label comment" type="select" sortOrder="10" showInDefault="1"
+                <field id="block_ai_training" translate="label comment" type="select" sortOrder="10" showInDefault="1"
                     showInWebsite="1" showInStore="0">
-                    <label>Block AI Crawlers</label>
-                    <comment>Disallows the whole shop for GPTBot, ClaudeBot, Google-Extended, CCBot and other AI training and answer crawlers. Search engines are not affected.</comment>
+                    <label>Block AI Training Crawlers</label>
+                    <comment>Disallows the whole shop for GPTBot, ClaudeBot, CCBot, Google-Extended, Applebot-Extended and the other training crawlers, plus the shared __usage_ai-training group. ChatGPT, Claude and Perplexity search and answers can still read the shop. Google AI Overviews and AI Mode follow Googlebot, not Google-Extended, so blocking Google-Extended keeps the shop in AI Overviews.</comment>
                     <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
                 </field>
-                <field id="disallow_private" translate="label comment" type="select" sortOrder="20" showInDefault="1"
+                <field id="ai_bot_oai_searchbot" translate="label comment" type="select" sortOrder="11" showInDefault="1"
+                    showInWebsite="1" showInStore="0">
+                    <label>OAI-SearchBot (OpenAI)</label>
+                    <comment>Answer and search bot. Disallow removes the shop from that vendor's AI search.</comment>
+                    <source_model>Nebula\Seo\SitemapRobots\Model\Config\Source\AiBotPolicy</source_model>
+                </field>
+                <field id="ai_bot_claude_searchbot" translate="label comment" type="select" sortOrder="12" showInDefault="1"
+                    showInWebsite="1" showInStore="0">
+                    <label>Claude-SearchBot (Anthropic)</label>
+                    <comment>Answer and search bot. Disallow removes the shop from that vendor's AI search.</comment>
+                    <source_model>Nebula\Seo\SitemapRobots\Model\Config\Source\AiBotPolicy</source_model>
+                </field>
+                <field id="ai_bot_perplexitybot" translate="label comment" type="select" sortOrder="13" showInDefault="1"
+                    showInWebsite="1" showInStore="0">
+                    <label>PerplexityBot (Perplexity)</label>
+                    <comment>Answer and search bot. Disallow removes the shop from that vendor's AI search.</comment>
+                    <source_model>Nebula\Seo\SitemapRobots\Model\Config\Source\AiBotPolicy</source_model>
+                </field>
+                <field id="ai_bot_meta_webindexer" translate="label comment" type="select" sortOrder="14" showInDefault="1"
+                    showInWebsite="1" showInStore="0">
+                    <label>meta-webindexer (Meta)</label>
+                    <comment>Answer and search bot. Disallow removes the shop from that vendor's AI search.</comment>
+                    <source_model>Nebula\Seo\SitemapRobots\Model\Config\Source\AiBotPolicy</source_model>
+                </field>
+                <field id="ai_bot_amzn_searchbot" translate="label comment" type="select" sortOrder="15" showInDefault="1"
+                    showInWebsite="1" showInStore="0">
+                    <label>Amzn-SearchBot (Amazon)</label>
+                    <comment>Answer and search bot. Disallow removes the shop from that vendor's AI search.</comment>
+                    <source_model>Nebula\Seo\SitemapRobots\Model\Config\Source\AiBotPolicy</source_model>
+                </field>
+                <field id="ai_bot_chatgpt_user" translate="label comment" type="select" sortOrder="16" showInDefault="1"
+                    showInWebsite="1" showInStore="0">
+                    <label>ChatGPT-User (OpenAI)</label>
+                    <comment>Fetches a page when a visitor asks an assistant. The vendor may ignore robots.txt for it.</comment>
+                    <source_model>Nebula\Seo\SitemapRobots\Model\Config\Source\AiBotPolicy</source_model>
+                </field>
+                <field id="ai_bot_claude_user" translate="label comment" type="select" sortOrder="17" showInDefault="1"
+                    showInWebsite="1" showInStore="0">
+                    <label>Claude-User (Anthropic)</label>
+                    <comment>Fetches a page when a visitor asks an assistant. The vendor may ignore robots.txt for it.</comment>
+                    <source_model>Nebula\Seo\SitemapRobots\Model\Config\Source\AiBotPolicy</source_model>
+                </field>
+                <field id="ai_bot_perplexity_user" translate="label comment" type="select" sortOrder="18" showInDefault="1"
+                    showInWebsite="1" showInStore="0">
+                    <label>Perplexity-User (Perplexity)</label>
+                    <comment>Fetches a page when a visitor asks an assistant. The vendor may ignore robots.txt for it.</comment>
+                    <source_model>Nebula\Seo\SitemapRobots\Model\Config\Source\AiBotPolicy</source_model>
+                </field>
+                <field id="ai_bot_meta_externalfetcher" translate="label comment" type="select" sortOrder="19" showInDefault="1"
+                    showInWebsite="1" showInStore="0">
+                    <label>meta-externalfetcher (Meta)</label>
+                    <comment>Fetches a page when a visitor asks an assistant. The vendor may ignore robots.txt for it.</comment>
+                    <source_model>Nebula\Seo\SitemapRobots\Model\Config\Source\AiBotPolicy</source_model>
+                </field>
+                <field id="ai_bot_amzn_user" translate="label comment" type="select" sortOrder="20" showInDefault="1"
+                    showInWebsite="1" showInStore="0">
+                    <label>Amzn-User (Amazon)</label>
+                    <comment>Fetches a page when a visitor asks an assistant. The vendor may ignore robots.txt for it.</comment>
+                    <source_model>Nebula\Seo\SitemapRobots\Model\Config\Source\AiBotPolicy</source_model>
+                </field>
+                <field id="ai_bot_gptbot" translate="label comment" type="select" sortOrder="21" showInDefault="1"
+                    showInWebsite="1" showInStore="0">
+                    <label>GPTBot (OpenAI)</label>
+                    <comment>Training crawler. Follow group uses Block AI Training Crawlers. Allow gives the bot its own group, which replaces the rules for all crawlers for that bot.</comment>
+                    <source_model>Nebula\Seo\SitemapRobots\Model\Config\Source\AiBotPolicy</source_model>
+                </field>
+                <field id="ai_bot_claudebot" translate="label comment" type="select" sortOrder="22" showInDefault="1"
+                    showInWebsite="1" showInStore="0">
+                    <label>ClaudeBot (Anthropic)</label>
+                    <comment>Training crawler. Follow group uses Block AI Training Crawlers. Allow gives the bot its own group, which replaces the rules for all crawlers for that bot.</comment>
+                    <source_model>Nebula\Seo\SitemapRobots\Model\Config\Source\AiBotPolicy</source_model>
+                </field>
+                <field id="ai_bot_ccbot" translate="label comment" type="select" sortOrder="23" showInDefault="1"
+                    showInWebsite="1" showInStore="0">
+                    <label>CCBot (Common Crawl)</label>
+                    <comment>Training crawler. Follow group uses Block AI Training Crawlers. Allow gives the bot its own group, which replaces the rules for all crawlers for that bot.</comment>
+                    <source_model>Nebula\Seo\SitemapRobots\Model\Config\Source\AiBotPolicy</source_model>
+                </field>
+                <field id="ai_bot_google_extended" translate="label comment" type="select" sortOrder="24" showInDefault="1"
+                    showInWebsite="1" showInStore="0">
+                    <label>Google-Extended (Google)</label>
+                    <comment>Training crawler. Follow group uses Block AI Training Crawlers. Allow gives the bot its own group, which replaces the rules for all crawlers for that bot.</comment>
+                    <source_model>Nebula\Seo\SitemapRobots\Model\Config\Source\AiBotPolicy</source_model>
+                </field>
+                <field id="ai_bot_applebot_extended" translate="label comment" type="select" sortOrder="25" showInDefault="1"
+                    showInWebsite="1" showInStore="0">
+                    <label>Applebot-Extended (Apple)</label>
+                    <comment>Training crawler. Follow group uses Block AI Training Crawlers. Allow gives the bot its own group, which replaces the rules for all crawlers for that bot.</comment>
+                    <source_model>Nebula\Seo\SitemapRobots\Model\Config\Source\AiBotPolicy</source_model>
+                </field>
+                <field id="ai_bot_meta_externalagent" translate="label comment" type="select" sortOrder="26" showInDefault="1"
+                    showInWebsite="1" showInStore="0">
+                    <label>meta-externalagent (Meta)</label>
+                    <comment>Training crawler. Follow group uses Block AI Training Crawlers. Allow gives the bot its own group, which replaces the rules for all crawlers for that bot.</comment>
+                    <source_model>Nebula\Seo\SitemapRobots\Model\Config\Source\AiBotPolicy</source_model>
+                </field>
+                <field id="ai_bot_amazonbot" translate="label comment" type="select" sortOrder="27" showInDefault="1"
+                    showInWebsite="1" showInStore="0">
+                    <label>Amazonbot (Amazon)</label>
+                    <comment>Training crawler. Follow group uses Block AI Training Crawlers. Allow gives the bot its own group, which replaces the rules for all crawlers for that bot.</comment>
+                    <source_model>Nebula\Seo\SitemapRobots\Model\Config\Source\AiBotPolicy</source_model>
+                </field>
+                <field id="ai_bot_bytespider" translate="label comment" type="select" sortOrder="28" showInDefault="1"
+                    showInWebsite="1" showInStore="0">
+                    <label>Bytespider (ByteDance)</label>
+                    <comment>Training crawler. Follow group uses Block AI Training Crawlers. Allow gives the bot its own group, which replaces the rules for all crawlers for that bot.</comment>
+                    <source_model>Nebula\Seo\SitemapRobots\Model\Config\Source\AiBotPolicy</source_model>
+                </field>
+                <field id="disallow_private" translate="label comment" type="select" sortOrder="40" showInDefault="1"
                     showInWebsite="1" showInStore="0">
                     <label>Disallow Checkout, Account, Search and Filter URLs</label>
                     <comment>Keeps crawlers out of /checkout/, /customer/, the search results and URLs with the filter parameters below.</comment>
                     <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
                 </field>
-                <field id="filter_params" translate="label comment" type="textarea" sortOrder="30" showInDefault="1"
+                <field id="filter_params" translate="label comment" type="textarea" sortOrder="50" showInDefault="1"
                     showInWebsite="1" showInStore="0">
                     <label>Filter Parameters</label>
                     <comment>Query parameters of layered navigation, sorting and page size, separated by commas or new lines. Each becomes a Disallow: /*?*parameter= line.</comment>
@@ -127,7 +235,7 @@
                         <field id="disallow_private">1</field>
                     </depends>
                 </field>
-                <field id="preview" translate="label" type="label" sortOrder="40" showInDefault="1"
+                <field id="preview" translate="label" type="label" sortOrder="60" showInDefault="1"
                     showInWebsite="1" showInStore="0">
                     <label>Preview</label>
                     <frontend_model>Nebula\Seo\SitemapRobots\Block\Adminhtml\System\Config\RobotsPreview</frontend_model>

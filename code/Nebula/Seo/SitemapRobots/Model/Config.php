@@ -7,6 +7,7 @@ namespace Nebula\Seo\SitemapRobots\Model;
 use Magento\Framework\App\Config\ScopeConfigInterface;
 use Magento\Store\Model\ScopeInterface;
 use Nebula\Seo\SitemapRobots\Api\RobotsMetaResolverInterface;
+use Nebula\Seo\SitemapRobots\Model\Config\Source\AiBotPolicy;
 use Nebula\Seo\SitemapRobots\Model\Config\Source\Scope;
 
 /**
@@ -25,7 +26,8 @@ class Config
         RobotsMetaResolverInterface::ENTITY_CATEGORY => 'nebula_sitemap_robots/robots_meta/category',
         RobotsMetaResolverInterface::ENTITY_CMS_PAGE => 'nebula_sitemap_robots/robots_meta/cms_page',
     ];
-    private const XML_ROBOTS_AI = 'nebula_sitemap_robots/robots_txt/block_ai_crawlers';
+    private const XML_ROBOTS_AI_TRAINING = 'nebula_sitemap_robots/robots_txt/block_ai_training';
+    private const XML_ROBOTS_AI_BOT = 'nebula_sitemap_robots/robots_txt/';
     private const XML_ROBOTS_PRIVATE = 'nebula_sitemap_robots/robots_txt/disallow_private';
     private const XML_ROBOTS_FILTER_PARAMS = 'nebula_sitemap_robots/robots_txt/filter_params';
 
@@ -44,9 +46,25 @@ class Config
         return $this->scopeConfig->isSetFlag(self::XML_ENABLED, ScopeInterface::SCOPE_WEBSITE, $websiteId);
     }
 
-    public function isAiCrawlersBlocked(int $websiteId): bool
+    public function isAiTrainingBlocked(int $websiteId): bool
     {
-        return $this->scopeConfig->isSetFlag(self::XML_ROBOTS_AI, ScopeInterface::SCOPE_WEBSITE, $websiteId);
+        return $this->scopeConfig->isSetFlag(self::XML_ROBOTS_AI_TRAINING, ScopeInterface::SCOPE_WEBSITE, $websiteId);
+    }
+
+    /**
+     * One bot's override: AiBotPolicy::ALLOW, DISALLOW, or FOLLOW for anything else (the default).
+     *
+     * @param string $fieldId AiCrawlers::fieldId() of the bot
+     */
+    public function getAiBotPolicy(string $fieldId, int $websiteId): string
+    {
+        $value = (string) $this->scopeConfig->getValue(
+            self::XML_ROBOTS_AI_BOT . $fieldId,
+            ScopeInterface::SCOPE_WEBSITE,
+            $websiteId
+        );
+
+        return in_array($value, [AiBotPolicy::ALLOW, AiBotPolicy::DISALLOW], true) ? $value : AiBotPolicy::FOLLOW;
     }
 
     public function isPrivateUrlsDisallowed(int $websiteId): bool
