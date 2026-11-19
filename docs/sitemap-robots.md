@@ -308,6 +308,12 @@ A value set on the page itself still wins over the pool: layout XML, Find Pro's 
 category rule, NFT's 404 rule. `Test/Unit/SitemapRobots/Model/Robots/RobotsPoolTest` pins this
 order.
 
+Register a provider in the global `etc/di.xml` of your module, never in an area `etc/frontend/di.xml`.
+Magento does not merge an array argument across areas: a `providers` array in the frontend area
+replaces the whole global list there, so the search, filter, 404 and entity providers stop running
+and a search results page prints INDEX,FOLLOW with no canonical. `RobotsPoolRegistrationTest` guards
+this module; a module that adds providers elsewhere needs the same care.
+
 To add a source, implement `Api\RobotsProviderInterface` and add it to the pool:
 
 ```xml
