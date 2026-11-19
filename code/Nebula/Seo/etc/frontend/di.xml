@@ -64,4 +64,29 @@
         <plugin name="nebula_sitemap_robots_append_presets"
                 type="Nebula\Seo\SitemapRobots\Plugin\Robots\AppendPresets"/>
     </type>
+
+    <!-- One canonical per page (#3): providers propose, the manager writes the winner before the
+         head assets print. A canonical asset added by any other module becomes a candidate, and
+         core's own canonical flags are forced off. Register a provider here to add a page type. -->
+    <type name="Nebula\Seo\Canonical\Model\CanonicalManager">
+        <arguments>
+            <argument name="providers" xsi:type="array">
+                <item name="product" xsi:type="object">Nebula\Seo\Canonical\Model\Provider\ProductProvider</item>
+                <item name="category" xsi:type="object">Nebula\Seo\Canonical\Model\Provider\CategoryProvider</item>
+                <item name="cms" xsi:type="object">Nebula\Seo\Canonical\Model\Provider\CmsPageProvider</item>
+            </argument>
+        </arguments>
+    </type>
+    <type name="Magento\Framework\View\Page\Config\Renderer">
+        <plugin name="nebula_seo_canonical_write" type="Nebula\Seo\Canonical\Plugin\WriteCanonicalAsset"/>
+    </type>
+    <type name="Magento\Framework\View\Page\Config">
+        <plugin name="nebula_seo_canonical_collect" type="Nebula\Seo\Canonical\Plugin\CollectCanonicalAsset"/>
+    </type>
+    <type name="Magento\Catalog\Helper\Product">
+        <plugin name="nebula_seo_canonical_core_off" type="Nebula\Seo\Canonical\Plugin\DisableCoreCanonical"/>
+    </type>
+    <type name="Magento\Catalog\Helper\Category">
+        <plugin name="nebula_seo_canonical_core_off" type="Nebula\Seo\Canonical\Plugin\DisableCoreCanonical"/>
+    </type>
 </config>

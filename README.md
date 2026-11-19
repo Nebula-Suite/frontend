@@ -7,6 +7,7 @@ earlier packages into one Magento module, `Nebula_Seo`:
 | ---- | --- | ------------ | ------- |
 | Rich snippets | `nebula/module-rich-snippets` | Server side schema.org JSON-LD (WebSite, Organization, BreadcrumbList, CollectionPage, Product, FAQPage) and Open Graph | [docs/rich-snippets.md](docs/rich-snippets.md) |
 | Sitemap and robots | `nebula/module-sitemap-robots` | Hreflang alternates in the sitemap, robots per entity, noindex exclusion, robots.txt presets, HTML sitemap | [docs/sitemap-robots.md](docs/sitemap-robots.md) |
+| Canonical | new | One canonical tag per page, whatever modules offer one | [docs/canonical.md](docs/canonical.md) |
 
 It needs the free Nebula admin (`nebula/admin`) and no Nebula Pro package. With Nebula Canonical
 and Hreflang (Pro) installed, its bridge feeds the same hreflang set to the sitemap.
