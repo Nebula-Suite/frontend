@@ -6,7 +6,7 @@ earlier packages into one Magento module, `Nebula_Seo`:
 | Part | Was | What it does | Details |
 | ---- | --- | ------------ | ------- |
 | Rich snippets | `nebula/module-rich-snippets` | Server side schema.org JSON-LD (WebSite, Organization, BreadcrumbList, CollectionPage, Product, FAQPage) and Open Graph | [docs/rich-snippets.md](docs/rich-snippets.md) |
-| Sitemap and robots | `nebula/module-sitemap-robots` | Hreflang alternates in the sitemap, robots per entity, noindex exclusion, robots.txt presets, HTML sitemap | [docs/sitemap-robots.md](docs/sitemap-robots.md) |
+| Sitemap and robots | `nebula/module-sitemap-robots` | Hreflang alternates in the sitemap and head, robots per entity, noindex exclusion (search results by default), robots.txt presets, HTML sitemap | [docs/sitemap-robots.md](docs/sitemap-robots.md) |
 | Canonical | new | One canonical tag per page, whatever modules offer one | [docs/canonical.md](docs/canonical.md) |
 
 Who writes canonical, robots, hreflang, JSON-LD and Open Graph, and which source wins, is on one
