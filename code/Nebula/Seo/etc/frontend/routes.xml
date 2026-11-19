@@ -1,0 +1,11 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:framework:App/etc/routes.xsd">
+    <router id="standard">
+        <!-- Reached only through Controller\Router at the configured URL key; the controller
+             answers 404 to a direct /nebula_sitemap request. -->
+        <route id="nebula_sitemap" frontName="nebula_sitemap">
+            <module name="Nebula_Seo"/>
+        </route>
+    </router>
+</config>

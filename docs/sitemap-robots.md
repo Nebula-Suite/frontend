@@ -1,0 +1,330 @@
+# Nebula Sitemap & Robots
+
+`nebula/module-sitemap-robots` (Magento module `Nebula_SitemapRobots`) extends core Magento_Sitemap
+and Magento_Robots. It does not replace them, so existing sitemap rows, the cron, the file limits
+and the admin Generate button keep working.
+
+It is a standalone Nebula Suite module. It needs Magento and the free Nebula Admin
+(`nebula/admin`) only. It pairs with Nebula Canonical & Hreflang (Nebula Pro) when that is
+installed, and it works the same without it.
+
+## Status
+
+Version 1.0.x-dev has the settings, the hreflang seam with its default provider, hreflang
+alternates in the XML sitemap (#2), and the robots meta seam with a default per page type (#4).
+The roadmap is in the repository issues:
+Version 1.0.x-dev has the settings, the hreflang seam with its default provider, and hreflang
+alternates in the XML sitemap (#2), and robots.txt presets with a preview and a Sitemap URL check
+(#6). The roadmap is in the repository issues:
+
+| Issue | Adds |
+| --- | --- |
+| #2 | Hreflang alternates (`xhtml:link`) and x-default in the XML sitemap (done) |
+| #3 | Robots meta per product, category and CMS page |
+| #4 | Default robots meta per page type (done) |
+| #5 | Leave noindex entities out of the sitemap, and `IndexabilityResolverInterface` for hreflang modules (done) |
+| #6 | robots.txt presets, preview and Sitemap URL check (done) |
+| #7 | CLI generate command and sitemap grid status columns |
+| #8 | HTML sitemap page (done) |
+
+## Install
+
+```bash
+composer require nebula/module-sitemap-robots
+bin/magento setup:upgrade
+```
+
+In a project that works from source clones, clone the repository beside the other Nebula sources
+and add a path repository that matches it, for example `{"type": "path", "url": "nebula-src/*"}`.
+
+## Configuration
+
+Stores > Configuration > Nebula > Sitemap & Robots (`nebula_sitemap_robots/*`, ACL
+`Nebula_Core::config`).
+
+| Path | Scope | Default | Meaning |
+| --- | --- | --- | --- |
+| `general/enabled` | store | `0` | Master switch for every Nebula extension of the sitemap and robots output |
+| `hreflang/scope` | website | `website` | `website` links the store views of one website, `global` links all of them |
+| `hreflang/x_default_store` | website | empty | Store view id used as x-default; empty means the website's default store view |
+| `html_sitemap/enabled` | store | `0` | The HTML sitemap page (also needs `general/enabled`) |
+| `html_sitemap/url_key` | store | `sitemap` | Its path after the store's base URL |
+| `html_sitemap/category_depth` | store | `3` | Category levels listed below the root category; `0` lists none |
+| `robots_meta/product` | store | empty | Robots meta on product pages; empty keeps the store default |
+| `robots_meta/category` | store | empty | Robots meta on category pages; empty keeps the store default |
+| `robots_meta/cms_page` | store | empty | Robots meta on CMS pages and the home page; empty keeps the store default |
+| `robots_txt/block_ai_crawlers` | website | `0` | Adds a group that disallows the whole shop for AI crawlers |
+| `robots_txt/disallow_private` | website | `0` | Adds a `User-agent: *` group that disallows checkout, account, search and filter URLs |
+| `robots_txt/filter_params` | website | `price,cat,product_list_order,product_list_dir,product_list_mode,product_list_limit` | Query parameters the private preset disallows, one `Disallow: /*?*<param>=` line each |
+
+The `hreflang/*` values are read only by the default provider. With Nebula Canonical & Hreflang
+and its bridge installed, that module's own settings decide the alternates.
+
+## The hreflang seam
+
+Everything in this module that needs alternates asks
+`Nebula\SitemapRobots\Api\HreflangAlternatesProviderInterface`:
+
+```php
+public function getAlternates(string $entityType, int $entityId, int $currentStoreId): array;
+// list<array{store_id: int, hreflang_code: string, url: string, is_x_default: bool}>
+```
+
+`$entityType` is `catalog_product`, `catalog_category` or `cms_page` (the `ENTITY_*` constants).
+The result includes the current store (self reference), has one entry per hreflang code and per
+URL, and is empty when the entity has no URL in the current store. The entity types and the entry
+shape are the same as `Nebula\CanonicalHreflang\Model\LanguageGraphProvider::getGraph()`, on
+purpose.
+
+### Default: store locales
+
+`Model\Hreflang\StoreLocaleAlternatesProvider` is the `di.xml` preference.
+
+- **Stores:** every active store view in scope (`hreflang/scope`).
+- **Code:** from the store locale, `general/locale/code`: `nl_NL` becomes `nl-NL`, `zh_Hans_CN`
+  becomes `zh-Hans-CN` (`Model\Hreflang\HreflangCode`, the same rules as Pro's).
+- **URL:** the store's link base URL plus a path (`Model\Hreflang\EntityUrlResolver`). Products
+  and categories use their own url_rewrite request path in that store; a store view without one
+  gets no alternate. CMS pages use their identifier when Magento's CMS router would serve that page
+  for it in that store (`Page::checkIdentifier`), so a page shadowed by another page with the same
+  identifier in a store view is not linked there. The store's home page maps to the base URL.
+- **x-default:** `hreflang/x_default_store`, else the website's default store view.
+- **Collisions:** two store views with one code, or two codes at one URL, keep one entry: the
+  current store first, then the x-default store, then the first one found. The kept entry keeps
+  the x-default flag of a dropped one.
+
+Limits of the default, which Pro handles:
+
+- CMS pages are linked only to themselves, by identifier. Two different pages that translate each
+  other (for example `over-ons` and `about-us`) are not linked. Pro links CMS pages through the
+  Nebula Translate registry.
+- Store views that share one base URL get the same URL, so the collision rule keeps one of them.
+  Pro adds `?___store=` in that case.
+
+### With Nebula Pro: the bridge
+
+When Nebula Canonical & Hreflang is installed, the page head prints its language graph. The
+sitemap must print the same set, so a small bridge module replaces the preference:
+
+```xml
+<!-- etc/module.xml: sequence Nebula_SitemapRobots and Nebula_CanonicalHreflang -->
+<preference for="Nebula\SitemapRobots\Api\HreflangAlternatesProviderInterface"
+            type="Vendor\Bridge\Model\CanonicalHreflangAlternatesProvider"/>
+```
+
+The bridge returns `LanguageGraphProvider::getGraph()`, except that it returns nothing where Pro's
+hreflang mode is off and nothing for a CMS page excluded from hreflang, exactly as Pro's
+`ViewModel\HeadLinks` does.
+
+The bridge isn't part of this package, so this package never requires Nebula Pro. A class that
+depends on Pro would also break `setup:di:compile` on a shop without Pro. For now the bridge lives
+in the De Gouw shop as `Nebula_SitemapRobotsProBridge` (Siteation/degouw, `package-source/Nebula/module-sitemap-robots-pro-bridge`).
+It moves to nebula-pro, beside Canonical & Hreflang, through Siteation/nebula-pro#790.
+
+### Writing your own provider
+
+Implement the interface and set a `preference` in your module's `etc/di.xml`, with your module
+sequenced after `Nebula_SitemapRobots`. Keep the contract above: include the current store, return
+an empty list when the current store has no URL, and mark at most one entry as x-default.
+
+## Hreflang in the XML sitemap
+
+With the master switch on for a store view, its generated sitemap declares the `xhtml` namespace
+on the `urlset`. Every `<url>` for a product, a category, a CMS page or the store root then
+carries its alternates from the seam:
+
+```xml
+<url><loc>https://shop.test/over-ons</loc>…
+  <xhtml:link rel="alternate" hreflang="nl-NL" href="https://shop.test/over-ons"/>
+  <xhtml:link rel="alternate" hreflang="de-DE" href="https://shop.test/de/ueber-uns"/>
+  <xhtml:link rel="alternate" hreflang="x-default" href="https://shop.test/over-ons"/>
+</url>
+```
+
+- **Output rule:** the same as the Canonical & Hreflang head, so the two agree. Fewer than two
+  alternates print nothing. Otherwise the sitemap prints one link per alternate, plus x-default
+  pointing at the entry that carries `is_x_default`.
+- **How the entity is known:** core sitemap items carry only a URL.
+  `Plugin\Sitemap\RecordEntities` records the entity type and id of every URL in
+  `Model\Sitemap\EntityIndex` while core collects its items, from the three sitemap resource
+  models (`Catalog\Product`, `Catalog\Category`, `Cms\Page`). The store root (core's StoreUrl
+  item) stands for the store's CMS home page (`web/default/cms_home_page`).
+- **Where the links are written:** `Model\Sitemap` is a preference for
+  `Magento\Sitemap\Model\Sitemap`. The row and the urlset header are built in protected methods
+  that a plugin can't reach. The class overrides only those two methods and leaves splitting, the
+  index file and robots.txt to core. `Model\Sitemap\HreflangLinks` builds the links.
+- **Off:** with the switch off, the output is byte for byte core's.
+
+Limits:
+
+- Only the standard generation method is covered. The batch method (Stores > Configuration >
+  Catalog > XML Sitemap > Generation Method) uses its own `Batch\Sitemap` and resource classes and
+  prints no alternates.
+- Another module with its own preference for `Magento\Sitemap\Model\Sitemap` conflicts with this
+  one. Only one preference can win.
+- The seam is asked once per `<url>`. With the default provider, that costs one URL lookup per
+  store view in scope.
+
+## Generating from the CLI and the grid
+
+```
+bin/magento nebula:sitemap:generate              # every sitemap record
+bin/magento nebula:sitemap:generate --store=nl   # one store view, by ID or code
+```
+
+The Nebula site map grid shows URLs, Hreflang and Last error next to Last generated, and each
+row has a Generate now action. The numbers come from `nebula_sitemap_robots_status`, written at the
+end of every run, whether it came from the CLI, the admin, the grid or cron.
+
+### Testing
+
+- Unit: `Test/Unit/Model/Sitemap` and `Test/Unit/Plugin/Sitemap`.
+- Agreement: `tests/playwright/sitemap-hreflang.spec.ts` generates the sitemap of two store views
+  through the admin. It then compares the `xhtml:link` set of the home page, a CMS page, a category
+  and a product, plus a sample of every sitemap, with the `<link rel="alternate">` set in the page
+  head. The spec header explains how to run it.
+
+## HTML sitemap page
+
+With `general/enabled` and `html_sitemap/enabled` on for a store view, `<base URL>/<url_key>`
+lists the store's categories and CMS pages. No scripts or inline styles: an `<h1>`, then two `<nav>`
+landmarks, each labelled by its `<h2>`, with nested `<ul>` lists of links. `view/frontend/web/css/module.css` (NFT's module-asset contract) dresses it from
+the theme tokens (`--color-fg`, `--color-muted`, `--color-accent`, `--page-title-*`), so a skin restyles it and the
+module holds no colour, not even a fallback.
+
+- **Categories:** active and shown in the menu, below the store's root category, to
+  `category_depth` levels, in menu order. A hidden category hides its whole branch.
+- **CMS pages:** active pages of the store view, by title, without the home, 404 and no-cookies
+  pages. A page for all store views and one for this store view with the same identifier give one link.
+- **URL:** `Controller\Router` (sortOrder 35, after the standard router, before URL rewrites and
+  CMS) matches the URL key only while the page is on. Then it takes precedence over a CMS page or
+  rewrite with that path; when off, that path works as before. The route itself,
+  `/nebula_sitemap`, answers 404, so the page has one URL.
+- **Cache:** `Block\HtmlSitemap` tags the page with every listed category and page, plus the
+  generic `cat_c` and `cms_p` tags, so the full page cache drops it on a save.
+- **NFT:** a `Nebula\LayoutStrip\Model\StripRules` keptBlocks entry in `etc/di.xml` keeps the
+  block on the NFT storefront. Strings only, so no dependency, and inert on other themes.
+- **Labels:** `i18n/` has en_GB, nl_NL, de_DE and fr_FR.
+
+### Testing
+
+- Unit: `Test/Unit/Model/HtmlSitemap` and `Test/Unit/Controller/RouterTest.php`.
+- Storefront: `tests/playwright/html-sitemap.spec.ts` checks the h1, the landmarks, the nesting, that the
+  page loads no script, the 404 on the direct route, and axe AA contrast for shop mode x OS mode x
+  both stores at 1280 and 390. The spec header explains how to run it.
+
+## Robots meta per page type
+
+Core Magento has one robots value per store view (Content > Design > Configuration > Search
+Engine Robots, `design/search_engine_robots/default_robots`). Default Robots Meta in this
+module's settings gives product pages, category pages and CMS pages each their own value, per
+store view. Empty keeps core's value, so nothing changes until a field is set.
+
+- **The seam:** `Api\RobotsMetaResolverInterface` decides the value for one entity:
+
+  ```php
+  public function resolve(string $entityType, int $entityId, int $storeId): ?string;
+  // 'NOINDEX,FOLLOW' and so on, or null to leave the page as Magento renders it
+  ```
+
+  The entity types are the hreflang seam's `ENTITY_*` constants. The `di.xml` preference is
+  `Model\Robots\PageTypeDefaultResolver`, which returns the page type default. The robots meta
+  per entity (#3) replaces the preference with a resolver that returns the entity's own value and
+  otherwise asks `PageTypeDefaultResolver`. The entity id is in the contract for that reason.
+- **Which entity:** `Observer\RecordRobotsEntity` notes the entity in `Model\Robots\CurrentEntity`
+  on the event the controller dispatches once it has loaded it: `catalog_controller_product_init_after`,
+  `catalog_controller_category_init_after` and `cms_page_render`. One class serves the three page
+  types through virtual types in `etc/frontend/di.xml`, each limited to its own full action name
+  (`catalog_product_view`, `catalog_category_view`, `cms_page_view` and `cms_index_index` for the
+  home page). The CMS no-route page is left out. The observer only records the entity:
+  `PageConfig::setRobots()` calls `build()`, which at that point would generate the layout before
+  the product handles and the CMS page's layout update exist.
+- **Where it is set:** `Plugin\Page\ApplyDefaultRobots`, a `before` plugin on
+  `Magento\Framework\View\Page\Config::getRobots()`, which the head renderer calls after the
+  layout is built. Core's `getRobots()` falls back to the store default only when nothing set
+  robots on the page. The plugin fills that same gap first, and only that gap.
+- **What wins:** anything that sets robots itself keeps its value: a `<meta name="robots">` in
+  layout XML, Find Pro's rule for filtered category pages, NFT's noindex on 404 pages.
+- **Off:** with the master switch off for a store view, the plugin does nothing.
+
+- **Not searchable, by design:** the `nebula_robots` select is read from EAV, never from search.
+  `etc/di.xml` adds it to the `excludedAttributes` of core's `StaticField` field provider, so it
+  adds no `nebula_robots_value` field to the OpenSearch product mapping or to the search
+  suggest fields. A stale index that lacked the field used to throw `No mapping found for field
+  [nebula_robots_value]` from the suggestions. `AddRobotsAttributes` and the
+  `InvalidateSearchIndexForRobots` patch invalidate `catalogsearch_fulltext` once; run
+  `bin/magento indexer:reindex catalogsearch_fulltext` after upgrading.
+
+### Testing
+
+- Unit: `Test/Unit/Model/Robots`, `Test/Unit/Observer` and `Test/Unit/Plugin/Page`.
+- Shop: `tests/playwright/robots-meta-defaults.spec.ts` saves the category default for a store
+  view through the admin and checks that category pages change and the home page, a CMS page and
+  a product don't. It removes the setting again. The spec header explains how to run it.
+
+## robots.txt presets
+
+Core serves `/robots.txt` from Content > Design > Configuration > Search Engine Robots (the custom
+instructions, per website) and adds a `Sitemap:` line per generated sitemap when Stores >
+Configuration > Catalog > XML Sitemap > Search Engine Submission Settings allows it. This module
+keeps both and adds presets after the custom instructions. The Nebula > Sitemap & Robots >
+robots.txt group sets them per website.
+
+- **AI crawlers:** one group with a `User-agent:` line per crawler in `Presets::AI_USER_AGENTS`
+  (GPTBot, ChatGPT-User, OAI-SearchBot, ClaudeBot, anthropic-ai, Google-Extended, CCBot,
+  PerplexityBot, Applebot-Extended, Bytespider, meta-externalagent) and `Disallow: /`. Search
+  engine crawlers are not in it. Off by default: turning it on is the shop owner's call.
+- **Checkout, account, search and filter URLs:** a `User-agent: *` group with `/checkout/`,
+  `/customer/`, `/catalogsearch/`, `/search/` and one line per filter parameter. Crawlers merge
+  groups for the same user agent (RFC 9309), so this adds to the custom instructions' own
+  `User-agent: *` group. Off by default.
+- **How it's served:** `Plugin\Robots\AppendPresets` on `Magento\Robots\Model\Robots::getData()`
+  (frontend area) calls `Model\RobotsTxt\Presets::compose()`. When the master switch is off for
+  the website (website-scope value), the core value is returned unchanged. When it's on, trailing
+  blank lines of the custom instructions are trimmed and each enabled preset follows after one
+  blank line.
+- **Preview:** the Preview field renders the file the website in the scope switcher serves (the
+  default website at default scope). It's built from the same `Presets::segments()` and the same
+  `Sitemap:` rule as core (`Model\RobotsTxt\SitemapLinks`). Every preset is in the markup and the
+  disabled ones are hidden, so switching a preset shows its effect at once, before Save. A change
+  to the filter parameters shows after Save.
+- **Sitemap URL check:** each `Sitemap:` URL is requested once when the section opens
+  (`Model\RobotsTxt\UrlCheck`, 5 s timeout). Anything but a 200, a redirect included, shows a
+  warning under the preview. A sitemap row whose file was never generated, or whose path is under
+  `/pub/` on a shop served from `pub/`, is the usual cause.
+
+Limits:
+
+- The preview reads saved values for the custom instructions and the filter parameters.
+- The check runs from the server, so a shop that can't reach its own URL (DNS, a self-signed
+  certificate) warns although crawlers get the file.
+
+### Testing
+
+- Unit: `Test/Unit/Model/RobotsTxt`, `Test/Unit/Plugin/Robots` and `Test/Unit/Model/ConfigTest`.
+- Preview equals served: `tests/playwright/robots-preview.spec.ts` compares the preview of each
+  website with its `/robots.txt` and checks that a toggle shows before Save. The spec header
+  explains how to run it.
+
+## Development
+
+- Code lives in `code/Nebula/SitemapRobots/`; the root `registration.php` loads it.
+- `dev-tools/` is the tool harness (phpcs and the structural gates), a separate composer project
+  so the package never grows a `vendor/`:
+
+  ```bash
+  composer install --working-dir=dev-tools
+  dev-tools/vendor/bin/phpcs
+  dev-tools/vendor/bin/nebula-gates
+  ```
+
+- Unit tests are in `code/Nebula/SitemapRobots/Test/Unit`. They need a Magento root to resolve
+  Magento classes; run them from an install that has this package as a path repository:
+
+  ```bash
+  vendor/bin/phpunit vendor/nebula/module-sitemap-robots/code/Nebula/SitemapRobots/Test/Unit
+  ```
+
+## License
+
+Proprietary, see `LICENSE`. Security reports: see `SECURITY.md`.

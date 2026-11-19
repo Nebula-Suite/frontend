@@ -1,0 +1,32 @@
+<?php
+
+/**
+ * Copyright © Siteation. All rights reserved.
+ *
+ * One question of a Nebula Content "FAQ", a native details element with the disclosure's classes.
+ * Find in page opens a closed answer; questions sharing a name (set by the list) close each other.
+ *
+ * @var \Magento\Framework\View\Element\Template $block
+ * @var \Magento\Framework\Escaper $escaper
+ */
+declare(strict_types=1);
+
+$node = $block->getData('node') ?? [];
+$data = $node['data'] ?? [];
+
+$question = (string) ($data['question'] ?? '');
+$answer = (string) ($data['answer'] ?? '');
+$group = (string) ($data['_group'] ?? '');
+?>
+<?php $name = $group !== '' ? ' name="' . $escaper->escapeHtmlAttr($group) . '"' : ''; ?>
+<details class="nebula-faq-item nebula-disclosure"<?= /* @noEscape */ $name ?>>
+    <summary class="nebula-disclosure-summary flex w-full cursor-pointer select-none items-center justify-between gap-2 px-4 py-3 text-start font-semibold">
+        <span><?= $escaper->escapeHtml($question) ?></span>
+        <span class="nebula-disclosure-marker nebula-disclosure-marker--chevron" aria-hidden="true"></span>
+    </summary>
+    <?php if ($answer !== '') : ?>
+        <div class="nebula-disclosure-body px-4 py-3">
+            <div class="nebula-disclosure-text"><?= /* @noEscape */ $answer ?></div>
+        </div>
+    <?php endif; ?>
+</details>

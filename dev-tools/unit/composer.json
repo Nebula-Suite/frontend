@@ -1,0 +1,52 @@
+{
+    "name": "nebula/module-seo-unit-harness",
+    "description": "Runs this module's unit tests without a Magento install: the Magento packages they touch, from the public Mage-OS mirror, plus PHPUnit.",
+    "type": "project",
+    "license": "proprietary",
+    "_comment": [
+        "Copied from Nebula-Suite/module-nebula-reviews. Separate from dev-tools/ so the phpcs harness",
+        "stays small, and from the root manifest so the package never grows a vendor/ of its own.",
+        "Bridge tests are not run here: they need nebula/module-reviews, which is private."
+    ],
+    "repositories": [
+        {
+            "type": "composer",
+            "url": "https://mirror.mage-os.org/",
+            "only": ["magento/*"]
+        }
+    ],
+    "require": {
+        "php": "~8.3.0 || ~8.4.0 || ~8.5.0",
+        "magento/framework": "~103.0.9",
+        "magento/module-backend": "*",
+        "magento/module-bundle": "*",
+        "magento/module-catalog": "*",
+        "magento/module-cms": "*",
+        "magento/module-config": "*",
+        "magento/module-configurable-product": "*",
+        "magento/module-customer": "*",
+        "magento/module-directory": "*",
+        "magento/module-eav": "*",
+        "magento/module-grouped-product": "*",
+        "magento/module-review": "*",
+        "magento/module-robots": "*",
+        "magento/module-sitemap": "*",
+        "magento/module-store": "*",
+        "magento/module-theme": "*",
+        "magento/module-url-rewrite": "*",
+        "phpunit/phpunit": "^10.5 || ^11.5"
+    },
+    "autoload": {
+        "psr-4": {
+            "Nebula\\Seo\\": "../../code/Nebula/Seo/",
+            "Nebula\\SitemapRobots\\": "../../code/Nebula/SitemapRobots/"
+        }
+    },
+    "minimum-stability": "stable",
+    "config": {
+        "allow-plugins": false,
+        "audit": {
+            "block-insecure": false
+        }
+    }
+}

@@ -1,0 +1,54 @@
+<?php
+
+declare(strict_types=1);
+
+/** @var \Nebula\Seo\SitemapRobots\Block\Adminhtml\System\Config\RobotsPreview $block */
+/** @var \Magento\Framework\Escaper $escaper */
+/** @var \Magento\Framework\View\Helper\SecureHtmlRenderer $secureRenderer */
+
+$previewId = 'nebula-robots-preview';
+$sitemaps = $block->getSitemaps();
+?>
+<p>
+    <?= $escaper->escapeHtml(__('The /robots.txt of website %1.', $block->getWebsiteName())) ?>
+    <?php if (!$block->isEnabled()) : ?>
+        <?= $escaper->escapeHtml(__('Sitemap & Robots is off for this website, so this is the core file and the presets add nothing.')) ?>
+    <?php endif; ?>
+</p>
+<?php // A focusable scroll region: a long Sitemap URL would otherwise push past the config column. ?>
+<div class="@container overflow-x-auto" role="region" tabindex="0"
+    aria-label="<?= $escaper->escapeHtmlAttr(__('robots.txt preview')) ?>">
+<?php
+// Built as one string: the <pre> holds the served file byte for byte, so no template whitespace
+// may fall between its parts.
+$file = $escaper->escapeHtml($block->getBase());
+foreach ($block->getSegments() as $segment) {
+    $file .= '<span data-nebula-robots-preset="' . $escaper->escapeHtmlAttr($block->getToggleId($segment['preset'])) . '"'
+        . ($segment['enabled'] ? '' : ' hidden') . '>' . $escaper->escapeHtml($segment['text']) . '</span>';
+}
+$file .= "\n";
+foreach ($sitemaps as $sitemap) {
+    $file .= $escaper->escapeHtml('Sitemap: ' . $sitemap['url']) . "\n";
+}
+?>
+<pre id="<?= $escaper->escapeHtmlAttr($previewId) ?>"><?= /* @noEscape */ $file ?></pre>
+</div>
+<?php foreach ($sitemaps as $sitemap) : ?>
+    <?php if ($sitemap['problem'] !== null) : ?>
+        <p class="nebula-text-warning" role="status">
+            <?= $escaper->escapeHtml(__('Sitemap %1: %2. Crawlers that follow this line get an error; generate the sitemap or fix its path in Marketing > Site Map.', $sitemap['url'], $sitemap['problem'])) ?>
+        </p>
+    <?php endif; ?>
+<?php endforeach; ?>
+<?php if ($block->getSegments() !== []) : ?>
+<p><?= $escaper->escapeHtml(__('A preset you switch shows here at once; filter parameter changes show after Save.')) ?></p>
+<?= /* @noEscape */ $secureRenderer->renderTag('script', [], <<<JS
+(() => {
+    const preview = document.getElementById('{$previewId}');
+    preview.querySelectorAll('[data-nebula-robots-preset]').forEach((segment) => {
+        const toggle = document.getElementById(segment.dataset.nebulaRobotsPreset);
+        toggle?.addEventListener('change', () => { segment.hidden = toggle.value !== '1'; });
+    });
+})();
+JS, false) ?>
+<?php endif; ?>

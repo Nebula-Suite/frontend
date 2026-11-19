@@ -1,0 +1,14 @@
+<?xml version="1.0"?>
+<page xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+      layout="admin-1column"
+      xsi:noNamespaceSchemaLocation="urn:magento:framework:View/Layout/etc/page_configuration.xsd">
+    <body>
+        <referenceContainer name="content">
+            <block class="Nebula\Grid\Block\Grid" name="nebula.richsnippets.location.listing">
+                <arguments>
+                    <argument name="grid_id" xsi:type="string">nebula_richsnippets_location_listing</argument>
+                </arguments>
+            </block>
+        </referenceContainer>
+    </body>
+</page>

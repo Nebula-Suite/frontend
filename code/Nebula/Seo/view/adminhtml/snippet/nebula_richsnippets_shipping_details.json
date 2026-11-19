@@ -1,0 +1,4 @@
+{
+  "id": "nebula_richsnippets_shipping_details",
+  "template": "Nebula_Seo::snippet/shipping-details.phtml"
+}

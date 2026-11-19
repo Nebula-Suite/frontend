@@ -1,0 +1,768 @@
+{
+  "id": "nebula_richsnippets",
+  "acl": "Nebula_RichSnippets::config",
+  "dataSource": {
+    "provider": "nebula_richsnippets.form",
+    "config": {
+      "identifierParam": "store"
+    }
+  },
+  "settings": {
+    "title": "Rich Snippets",
+    "singleton": true,
+    "identifierField": "store",
+    "backUrl": "adminhtml/dashboard/index",
+    "saveUrl": "nebula_richsnippets/settings/save",
+    "saveAndContinue": false
+  },
+  "fieldsets": {
+    "general": {
+      "label": "General",
+      "position": 10,
+      "open": true,
+      "fields": {
+        "general_enabled": {
+          "label": "Rich snippets",
+          "type": "select",
+          "position": 10,
+          "options": [
+            {
+              "value": "",
+              "label": "Use the value one level up"
+            },
+            {
+              "value": "1",
+              "label": "Yes"
+            },
+            {
+              "value": "0",
+              "label": "No"
+            }
+          ],
+          "note": "No prints no JSON-LD at all on this scope. Built in default: Yes. Use the value one level up: the Default Values for a store view, the built in default for the Default Values."
+        }
+      }
+    },
+    "website": {
+      "label": "Website (home page)",
+      "position": 20,
+      "open": true,
+      "fields": {
+        "website_enabled": {
+          "label": "WebSite snippet",
+          "type": "select",
+          "position": 10,
+          "options": [
+            {
+              "value": "",
+              "label": "Use the value one level up"
+            },
+            {
+              "value": "1",
+              "label": "Yes"
+            },
+            {
+              "value": "0",
+              "label": "No"
+            }
+          ],
+          "note": "Built in default: Yes. Use the value one level up: the Default Values for a store view, the built in default for the Default Values."
+        },
+        "website_search_action": {
+          "label": "Search action",
+          "type": "select",
+          "position": 20,
+          "options": [
+            {
+              "value": "",
+              "label": "Use the value one level up"
+            },
+            {
+              "value": "1",
+              "label": "Yes"
+            },
+            {
+              "value": "0",
+              "label": "No"
+            }
+          ],
+          "note": "Adds the sitelinks search box target, the catalog search results page. Built in default: Yes. Use the value one level up: the Default Values for a store view, the built in default for the Default Values."
+        }
+      }
+    },
+    "organization": {
+      "label": "Organization (home page)",
+      "position": 30,
+      "open": true,
+      "fields": {
+        "organization_enabled": {
+          "label": "Organization snippet",
+          "type": "select",
+          "position": 10,
+          "options": [
+            {
+              "value": "",
+              "label": "Use the value one level up"
+            },
+            {
+              "value": "1",
+              "label": "Yes"
+            },
+            {
+              "value": "0",
+              "label": "No"
+            }
+          ],
+          "note": "Name, address, phone, e-mail, opening hours and logo come from Stores > Store Information (and Siteation StoreInfo's opening hours and socials, when set). Built in default: Yes. Use the value one level up: the Default Values for a store view, the built in default for the Default Values."
+        },
+        "organization_name": {
+          "label": "Name in structured data",
+          "type": "text",
+          "position": 12,
+          "note": "The name of the WebSite and Organization snippets. Empty: the Store Information name. Use it when the snippet name must differ from the store name, which also names the store in e-mails. Up to 120 characters, HTML is removed."
+        },
+        "organization_description": {
+          "label": "Description in structured data",
+          "type": "textarea",
+          "position": 14,
+          "note": "Printed as the Organization description. Empty: no description. Up to 300 characters, HTML is removed."
+        },
+        "organization_type": {
+          "label": "Schema type",
+          "type": "select",
+          "position": 20,
+          "options": [
+            {
+              "value": "",
+              "label": "Use the value one level up"
+            },
+            {
+              "value": "Organization",
+              "label": "Organization"
+            },
+            {
+              "value": "LocalBusiness",
+              "label": "LocalBusiness"
+            },
+            {
+              "value": "HardwareStore",
+              "label": "HardwareStore"
+            },
+            {
+              "value": "WholesaleStore",
+              "label": "WholesaleStore"
+            },
+            {
+              "value": "Store",
+              "label": "Store"
+            }
+          ],
+          "note": "Opening hours are only printed for the LocalBusiness types. Built in default: WholesaleStore. Use the value one level up: the Default Values for a store view, the built in default for the Default Values."
+        },
+        "organization_socials": {
+          "label": "Include social profiles",
+          "type": "select",
+          "position": 30,
+          "options": [
+            {
+              "value": "",
+              "label": "Use the value one level up"
+            },
+            {
+              "value": "1",
+              "label": "Yes"
+            },
+            {
+              "value": "0",
+              "label": "No"
+            }
+          ],
+          "note": "Lists the Siteation StoreInfo social links as sameAs. Built in default: Yes. Use the value one level up: the Default Values for a store view, the built in default for the Default Values."
+        }
+      }
+    },
+    "contact_points": {
+      "label": "Contact points (Organization)",
+      "position": 35,
+      "open": true,
+      "renderer": "snippet.nebula_richsnippets_contact_points"
+    },
+    "reviews": {
+      "label": "Reviews (product page)",
+      "position": 53,
+      "open": true,
+      "fields": {
+        "reviews_enabled": {
+          "label": "Reviews and rating",
+          "type": "select",
+          "position": 10,
+          "options": [
+            {
+              "value": "",
+              "label": "Use the value one level up"
+            },
+            {
+              "value": "1",
+              "label": "Yes"
+            },
+            {
+              "value": "0",
+              "label": "No"
+            }
+          ],
+          "note": "Adds aggregateRating and the newest five reviews to the Product snippet. Printed only while Magento reviews are enabled for the store view and the product has an approved review with a rating; pending and rejected reviews never count. Built in default: No. Use the value one level up: the Default Values for a store view, the built in default for the Default Values."
+        }
+      }
+    },
+    "return_policies": {
+      "label": "Return policies (product offers)",
+      "position": 37,
+      "open": true,
+      "renderer": "snippet.nebula_richsnippets_return_policies"
+    },
+    "breadcrumbs": {
+      "label": "Breadcrumbs (category and product pages)",
+      "position": 40,
+      "open": true,
+      "fields": {
+        "breadcrumbs_enabled": {
+          "label": "BreadcrumbList snippet",
+          "type": "select",
+          "position": 10,
+          "options": [
+            {
+              "value": "",
+              "label": "Use the value one level up"
+            },
+            {
+              "value": "1",
+              "label": "Yes"
+            },
+            {
+              "value": "0",
+              "label": "No"
+            }
+          ],
+          "note": "The same trail as the breadcrumbs the page shows. Built in default: Yes. Use the value one level up: the Default Values for a store view, the built in default for the Default Values."
+        }
+      }
+    },
+    "social": {
+      "label": "Social sharing (Open Graph and X cards)",
+      "position": 45,
+      "open": true,
+      "fields": {
+        "social_enabled": {
+          "label": "Open Graph and X card tags",
+          "type": "select",
+          "position": 10,
+          "options": [
+            {
+              "value": "",
+              "label": "Use the value one level up"
+            },
+            {
+              "value": "1",
+              "label": "Yes"
+            },
+            {
+              "value": "0",
+              "label": "No"
+            }
+          ],
+          "note": "og: and twitter: tags on the home, CMS, category and product pages, from the page title, meta description, URL and image. Tags another module already prints are kept. Built in default: Yes."
+        }
+      }
+    },
+    "category": {
+      "label": "Category (category page)",
+      "position": 47,
+      "open": true,
+      "fields": {
+        "category_enabled": {
+          "label": "CollectionPage snippet",
+          "type": "select",
+          "position": 10,
+          "options": [
+            {
+              "value": "",
+              "label": "Use the value one level up"
+            },
+            {
+              "value": "1",
+              "label": "Yes"
+            },
+            {
+              "value": "0",
+              "label": "No"
+            }
+          ],
+          "note": "An ItemList of the products the category page lists, in the same order: product URLs and positions only, no prices. Built in default: Yes. Use the value one level up: the Default Values for a store view, the built in default for the Default Values."
+        }
+      }
+    },
+    "product": {
+      "label": "Product (product page)",
+      "position": 50,
+      "open": true,
+      "fields": {
+        "product_enabled": {
+          "label": "Product snippet",
+          "type": "select",
+          "position": 10,
+          "options": [
+            {
+              "value": "",
+              "label": "Use the value one level up"
+            },
+            {
+              "value": "1",
+              "label": "Yes"
+            },
+            {
+              "value": "0",
+              "label": "No"
+            }
+          ],
+          "note": "Built in default: Yes. Use the value one level up: the Default Values for a store view, the built in default for the Default Values."
+        },
+        "product_description_attribute": {
+          "label": "Description attribute",
+          "type": "select",
+          "position": 20,
+          "optionsSource": "nebula.richsnippets.product_attribute",
+          "note": "HTML is stripped and the text is cut at 5000 characters. Built in default: short_description (Short Description). Use the value one level up: the Default Values for a store view, the built in default for the Default Values."
+        },
+        "product_brand_attribute": {
+          "label": "Brand attribute",
+          "type": "select",
+          "position": 30,
+          "optionsSource": "nebula.richsnippets.product_attribute",
+          "note": "Printed only when the product has a value. Built in default: manufacturer (Manufacturer). Use the value one level up: the Default Values for a store view, the built in default for the Default Values."
+        },
+        "product_gtin_attribute": {
+          "label": "GTIN attribute",
+          "type": "select",
+          "position": 40,
+          "optionsSource": "nebula.richsnippets.product_attribute",
+          "note": "Printed only when the product has a value. Built in default: None. Use the value one level up: the Default Values for a store view, the built in default for the Default Values."
+        },
+        "product_mpn_attribute": {
+          "label": "MPN attribute",
+          "type": "select",
+          "position": 41,
+          "optionsSource": "nebula.richsnippets.product_attribute",
+          "note": "Printed only when the product has a value. Built in default: None. Use the value one level up: the Default Values for a store view, the built in default for the Default Values."
+        },
+        "product_model_attribute": {
+          "label": "Model attribute",
+          "type": "select",
+          "position": 42,
+          "optionsSource": "nebula.richsnippets.product_attribute",
+          "note": "Printed only when the product has a value. Built in default: None. Use the value one level up: the Default Values for a store view, the built in default for the Default Values."
+        },
+        "product_color_attribute": {
+          "label": "Colour attribute",
+          "type": "select",
+          "position": 43,
+          "optionsSource": "nebula.richsnippets.product_attribute",
+          "note": "Printed only when the product has a value. Built in default: None. Use the value one level up: the Default Values for a store view, the built in default for the Default Values."
+        },
+        "product_material_attribute": {
+          "label": "Material attribute",
+          "type": "select",
+          "position": 44,
+          "optionsSource": "nebula.richsnippets.product_attribute",
+          "note": "Printed only when the product has a value. Built in default: None. Use the value one level up: the Default Values for a store view, the built in default for the Default Values."
+        },
+        "product_offer_mode": {
+          "label": "Offer mode",
+          "type": "select",
+          "position": 50,
+          "options": [
+            {
+              "value": "",
+              "label": "Use the value one level up"
+            },
+            {
+              "value": "auto",
+              "label": "Auto: only while guests can see prices"
+            },
+            {
+              "value": "always",
+              "label": "Always"
+            },
+            {
+              "value": "never",
+              "label": "Never"
+            }
+          ],
+          "note": "The Offer holds the guest price from the price index, never a logged-in customer's price. Google wants it to match the price on the page, so Auto follows Commerce365 Hide Prices for Guest Users. Built in default: Auto. Use the value one level up: the Default Values for a store view, the built in default for the Default Values."
+        },
+        "product_price_valid_days": {
+          "label": "Price valid for (days)",
+          "type": "number",
+          "position": 60,
+          "note": "priceValidUntil is today plus this many days, 1 to 3650. Built in default: 365. Empty: use the value one level up: the Default Values for a store view, the built in default for the Default Values."
+        },
+        "product_condition": {
+          "label": "Item condition",
+          "type": "select",
+          "position": 70,
+          "options": [
+            {
+              "value": "",
+              "label": "Use the value one level up"
+            },
+            {
+              "value": "NewCondition",
+              "label": "New"
+            },
+            {
+              "value": "UsedCondition",
+              "label": "Used"
+            },
+            {
+              "value": "RefurbishedCondition",
+              "label": "Refurbished"
+            },
+            {
+              "value": "DamagedCondition",
+              "label": "Damaged"
+            }
+          ],
+          "note": "Built in default: New. Use the value one level up: the Default Values for a store view, the built in default for the Default Values."
+        },
+        "product_show_availability": {
+          "label": "Show availability",
+          "type": "select",
+          "position": 80,
+          "options": [
+            {
+              "value": "",
+              "label": "Use the value one level up"
+            },
+            {
+              "value": "1",
+              "label": "Yes"
+            },
+            {
+              "value": "0",
+              "label": "No"
+            }
+          ],
+          "note": "InStock or OutOfStock in the Offer. Without an Offer nothing is printed. Built in default: Yes. Use the value one level up: the Default Values for a store view, the built in default for the Default Values."
+        },
+        "product_width_attribute": {
+          "label": "Width attribute",
+          "type": "select",
+          "position": 90,
+          "optionsSource": "nebula.richsnippets.product_attribute",
+          "note": "Printed as width only when the value starts with a number above 0 (18, 18,5 or 122cm). Built in default: None. Use the value one level up: the Default Values for a store view, the built in default for the Default Values."
+        },
+        "product_width_unit": {
+          "label": "Width unit",
+          "type": "select",
+          "position": 95,
+          "options": [
+            {
+              "value": "",
+              "label": "Use the value one level up"
+            },
+            {
+              "value": "MMT",
+              "label": "Millimetre (MMT)"
+            },
+            {
+              "value": "CMT",
+              "label": "Centimetre (CMT)"
+            },
+            {
+              "value": "MTR",
+              "label": "Metre (MTR)"
+            },
+            {
+              "value": "INH",
+              "label": "Inch (INH)"
+            },
+            {
+              "value": "FOT",
+              "label": "Foot (FOT)"
+            }
+          ],
+          "note": "The UN/CEFACT unit code of the width attribute's values; the value itself is not converted. Built in default: Centimetre. Use the value one level up: the Default Values for a store view, the built in default for the Default Values."
+        },
+        "product_height_attribute": {
+          "label": "Height attribute",
+          "type": "select",
+          "position": 100,
+          "optionsSource": "nebula.richsnippets.product_attribute",
+          "note": "Printed as height only when the value starts with a number above 0 (18, 18,5 or 122cm). Built in default: None. Use the value one level up: the Default Values for a store view, the built in default for the Default Values."
+        },
+        "product_height_unit": {
+          "label": "Height unit",
+          "type": "select",
+          "position": 105,
+          "options": [
+            {
+              "value": "",
+              "label": "Use the value one level up"
+            },
+            {
+              "value": "MMT",
+              "label": "Millimetre (MMT)"
+            },
+            {
+              "value": "CMT",
+              "label": "Centimetre (CMT)"
+            },
+            {
+              "value": "MTR",
+              "label": "Metre (MTR)"
+            },
+            {
+              "value": "INH",
+              "label": "Inch (INH)"
+            },
+            {
+              "value": "FOT",
+              "label": "Foot (FOT)"
+            }
+          ],
+          "note": "The UN/CEFACT unit code of the height attribute's values; the value itself is not converted. Built in default: Centimetre. Use the value one level up: the Default Values for a store view, the built in default for the Default Values."
+        },
+        "product_depth_attribute": {
+          "label": "Depth attribute",
+          "type": "select",
+          "position": 110,
+          "optionsSource": "nebula.richsnippets.product_attribute",
+          "note": "Printed as depth only when the value starts with a number above 0 (18, 18,5 or 122cm). Built in default: None. Use the value one level up: the Default Values for a store view, the built in default for the Default Values."
+        },
+        "product_depth_unit": {
+          "label": "Depth unit",
+          "type": "select",
+          "position": 115,
+          "options": [
+            {
+              "value": "",
+              "label": "Use the value one level up"
+            },
+            {
+              "value": "MMT",
+              "label": "Millimetre (MMT)"
+            },
+            {
+              "value": "CMT",
+              "label": "Centimetre (CMT)"
+            },
+            {
+              "value": "MTR",
+              "label": "Metre (MTR)"
+            },
+            {
+              "value": "INH",
+              "label": "Inch (INH)"
+            },
+            {
+              "value": "FOT",
+              "label": "Foot (FOT)"
+            }
+          ],
+          "note": "The UN/CEFACT unit code of the depth attribute's values; the value itself is not converted. Built in default: Centimetre. Use the value one level up: the Default Values for a store view, the built in default for the Default Values."
+        },
+        "product_weight_attribute": {
+          "label": "Weight attribute",
+          "type": "select",
+          "position": 120,
+          "optionsSource": "nebula.richsnippets.product_attribute",
+          "note": "Printed as weight only when the value starts with a number above 0 (18, 18,5 or 122cm). Built in default: None. Magento keeps product weight in its own weight unit; check what the attribute holds before mapping it. Use the value one level up: the Default Values for a store view, the built in default for the Default Values."
+        },
+        "product_weight_unit": {
+          "label": "Weight unit",
+          "type": "select",
+          "position": 125,
+          "options": [
+            {
+              "value": "",
+              "label": "Use the value one level up"
+            },
+            {
+              "value": "GRM",
+              "label": "Gram (GRM)"
+            },
+            {
+              "value": "KGM",
+              "label": "Kilogram (KGM)"
+            },
+            {
+              "value": "LBR",
+              "label": "Pound (LBR)"
+            },
+            {
+              "value": "ONZ",
+              "label": "Ounce (ONZ)"
+            }
+          ],
+          "note": "The UN/CEFACT unit code of the weight attribute's values; the value itself is not converted. Built in default: Magento's weight unit (Kilogram or Pound). Use the value one level up: the Default Values for a store view, the built in default for the Default Values."
+        },
+        "product_additional_properties": {
+          "label": "Additional properties",
+          "type": "textarea",
+          "position": 130,
+          "note": "One attribute code per line, printed as additionalProperty with the attribute's label as its name. Add :UNIT for a number with a UN/CEFACT unit code, for example dikte_decimal:MMT. Units: MMT, CMT, MTR, INH, FOT, GRM, KGM, LBR, ONZ, MTK, MTQ, LTR, KMQ, C62. Up to 20 lines; unknown codes and units are dropped. Built in default: none. Empty: use the value one level up."
+        },
+        "product_certification_attribute": {
+          "label": "Certification attribute",
+          "type": "select",
+          "position": 140,
+          "optionsSource": "nebula.richsnippets.product_attribute",
+          "note": "One Certification per value: the value's label is its name, so a multiselect prints one per option. Built in default: None. Use the value one level up: the Default Values for a store view, the built in default for the Default Values."
+        },
+        "product_certification_issuers": {
+          "label": "Certification issuers",
+          "type": "text",
+          "position": 145,
+          "note": "Comma separated, for example FSC, PEFC. A certification whose name contains one of these as a whole word is issued by it (FSC Mix 70% by FSC); the first match wins. Without a match the certification prints without issuer. Up to 200 characters. Empty: use the value one level up."
+        },
+        "product_variants": {
+          "label": "Variants and product items",
+          "type": "select",
+          "position": 155,
+          "options": [
+            {
+              "value": "",
+              "label": "Use the value one level up"
+            },
+            {
+              "value": "1",
+              "label": "Yes"
+            },
+            {
+              "value": "0",
+              "label": "No"
+            }
+          ],
+          "note": "A configurable product prints as a ProductGroup with one Product per variant, each with its own guest price. Grouped and bundle products list their items as isRelatedTo. No: the parent Product only. Built in default: Yes. Use the value one level up: the Default Values for a store view, the built in default for the Default Values."
+        },
+        "product_varies_by": {
+          "label": "Variant attributes",
+          "type": "text",
+          "position": 165,
+          "note": "Which configurable attribute is which schema.org property in variesBy, as attribute code=property pairs separated by commas, such as color=color,dikte=size. Properties: color, size, material, pattern, suggestedAge, suggestedGender. An attribute without a pair is printed as an additional property of the variant. Built in default: color=color,size=size,material=material,pattern=pattern. Empty: use the value one level up."
+        }
+      }
+    },
+    "faq": {
+      "label": "FAQ (CMS pages)",
+      "position": 48,
+      "open": true,
+      "fields": {
+        "faq_enabled": {
+          "label": "FAQPage snippet",
+          "type": "select",
+          "position": 10,
+          "options": [
+            {
+              "value": "",
+              "label": "Use the value one level up"
+            },
+            {
+              "value": "1",
+              "label": "Yes"
+            },
+            {
+              "value": "0",
+              "label": "No"
+            }
+          ],
+          "note": "The questions of the FAQ block editor components on the page. A page without one gets no FAQPage. Built in default: Yes. Use the value one level up: the Default Values for a store view, the built in default for the Default Values."
+        }
+      }
+    },
+    "shipping_details": {
+      "label": "Shipping details (product offers)",
+      "position": 55,
+      "open": true,
+      "renderer": "snippet.nebula_richsnippets_shipping_details"
+    },
+    "relations": {
+      "label": "Product relationships (product page)",
+      "position": 52,
+      "open": true,
+      "fields": {
+        "relations_related": {
+          "label": "Related products",
+          "type": "select",
+          "position": 10,
+          "options": [
+            {
+              "value": "",
+              "label": "Use the value one level up"
+            },
+            {
+              "value": "none",
+              "label": "None"
+            },
+            {
+              "value": "isRelatedTo",
+              "label": "isRelatedTo"
+            },
+            {
+              "value": "isAccessoryOrSparePartFor",
+              "label": "isAccessoryOrSparePartFor"
+            }
+          ],
+          "note": "Up to 10 linked products the visitor can open, in link position order. isAccessoryOrSparePartFor means: this product is an accessory or spare part for the linked products. Built in default: isRelatedTo. Use the value one level up: the Default Values for a store view, the built in default for the Default Values."
+        },
+        "relations_upsell": {
+          "label": "Up-sells",
+          "type": "select",
+          "position": 20,
+          "options": [
+            {
+              "value": "",
+              "label": "Use the value one level up"
+            },
+            {
+              "value": "none",
+              "label": "None"
+            },
+            {
+              "value": "isRelatedTo",
+              "label": "isRelatedTo"
+            },
+            {
+              "value": "isAccessoryOrSparePartFor",
+              "label": "isAccessoryOrSparePartFor"
+            }
+          ],
+          "note": "Built in default: isRelatedTo. Use the value one level up: the Default Values for a store view, the built in default for the Default Values."
+        },
+        "relations_crosssell": {
+          "label": "Cross-sells",
+          "type": "select",
+          "position": 30,
+          "options": [
+            {
+              "value": "",
+              "label": "Use the value one level up"
+            },
+            {
+              "value": "none",
+              "label": "None"
+            },
+            {
+              "value": "isRelatedTo",
+              "label": "isRelatedTo"
+            },
+            {
+              "value": "isAccessoryOrSparePartFor",
+              "label": "isAccessoryOrSparePartFor"
+            }
+          ],
+          "note": "Built in default: None. Use the value one level up: the Default Values for a store view, the built in default for the Default Values."
+        }
+      }
+    }
+  }
+}

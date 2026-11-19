@@ -1,0 +1,32 @@
+{
+  "name": "richsnippets-faq-item",
+  "label": "FAQ question",
+  "icon": "ph-chat-circle-text",
+  "isSystem": true,
+  "isContainer": false,
+  "parents": {"defaultPolicy": "deny", "allow": ["richsnippets-faq"]},
+  "template": "Nebula_Seo::component/faq-item.phtml",
+  "fields": {
+    "content": {
+      "question": {
+        "label": "Question",
+        "type": "text",
+        "translate": true,
+        "required": true,
+        "position": 10,
+        "note": "Always visible. Selecting it opens or closes the answer."
+      },
+      "answer": {
+        "label": "Answer",
+        "type": "wysiwyg",
+        "translate": true,
+        "required": true,
+        "position": 20,
+        "note": "Search engines read this text as the answer, so keep it to the answer itself."
+      }
+    }
+  },
+  "defaults": {
+    "question": "Question"
+  }
+}

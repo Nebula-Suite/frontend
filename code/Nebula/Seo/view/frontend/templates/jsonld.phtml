@@ -1,0 +1,17 @@
+<?php
+
+/**
+ * Copyright © Siteation. All rights reserved.
+ *
+ * One application/ld+json script per schema type. Server side only, no JavaScript.
+ *
+ * @var \Magento\Framework\View\Element\Template $block
+ */
+declare(strict_types=1);
+
+/** @var \Nebula\Seo\RichSnippets\ViewModel\JsonLd $jsonLd */
+$jsonLd = $block->getData('json_ld');
+?>
+<?php foreach ($jsonLd->getDocuments($block->getData('schemas')) as $document) : ?>
+<script type="application/ld+json"><?= /* @noEscape */ $document ?></script>
+<?php endforeach; ?>

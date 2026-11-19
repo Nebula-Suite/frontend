@@ -1,0 +1,117 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Config:etc/system_file.xsd">
+    <system>
+        <section id="nebula_sitemap_robots" translate="label" type="text" sortOrder="45"
+                 showInDefault="1" showInWebsite="1" showInStore="1">
+            <label>Sitemap &amp; Robots</label>
+            <tab>nebula</tab>
+            <resource>Nebula_Core::config</resource>
+            <group id="general" translate="label" type="text" sortOrder="10" showInDefault="1"
+                showInWebsite="1" showInStore="1">
+                <label>General</label>
+                <field id="enabled" translate="label comment" type="select" sortOrder="10" showInDefault="1"
+                    showInWebsite="1" showInStore="1">
+                    <label>Enable Sitemap &amp; Robots</label>
+                    <comment>Adds the Nebula extensions to the core XML sitemap and robots output. When off, core Magento_Sitemap and Magento_Robots work exactly as before.</comment>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                </field>
+            </group>
+            <group id="hreflang" translate="label" type="text" sortOrder="20" showInDefault="1"
+                showInWebsite="1" showInStore="0">
+                <label>Hreflang Alternates</label>
+                <comment>Used when Nebula Canonical &amp; Hreflang is not installed. With it installed, its own settings decide the alternates, so the page head and the sitemap always agree.</comment>
+                <field id="scope" translate="label comment" type="select" sortOrder="10" showInDefault="1"
+                    showInWebsite="1" showInStore="0">
+                    <label>Link Store Views Across</label>
+                    <comment>Which store views count as translations of each other.</comment>
+                    <source_model>Nebula\Seo\SitemapRobots\Model\Config\Source\Scope</source_model>
+                </field>
+                <field id="x_default_store" translate="label comment" type="select" sortOrder="20" showInDefault="1"
+                    showInWebsite="1" showInStore="0">
+                    <label>x-default Store View</label>
+                    <comment>The store view searchers get when no language matches. Empty uses the website's default store view.</comment>
+                    <source_model>Nebula\Seo\SitemapRobots\Model\Config\Source\StoreView</source_model>
+                </field>
+            </group>
+            <group id="robots_meta" translate="label comment" type="text" sortOrder="40" showInDefault="1"
+                showInWebsite="1" showInStore="1">
+                <label>Default Robots Meta</label>
+                <comment>The robots meta tag per page type. Empty keeps the store default from Content &gt; Design &gt; Configuration. Pages that set their own robots value keep it, such as filtered category pages and 404 pages.</comment>
+                <field id="product" translate="label" type="select" sortOrder="10" showInDefault="1"
+                    showInWebsite="1" showInStore="1">
+                    <label>Product Pages</label>
+                    <source_model>Nebula\Seo\SitemapRobots\Model\Config\Source\Robots</source_model>
+                </field>
+                <field id="category" translate="label" type="select" sortOrder="20" showInDefault="1"
+                    showInWebsite="1" showInStore="1">
+                    <label>Category Pages</label>
+                    <source_model>Nebula\Seo\SitemapRobots\Model\Config\Source\Robots</source_model>
+                </field>
+                <field id="cms_page" translate="label" type="select" sortOrder="30" showInDefault="1"
+                    showInWebsite="1" showInStore="1">
+                    <label>CMS Pages</label>
+                    <source_model>Nebula\Seo\SitemapRobots\Model\Config\Source\Robots</source_model>
+                </field>
+            </group>
+            <group id="html_sitemap" translate="label comment" type="text" sortOrder="50" showInDefault="1"
+                showInWebsite="1" showInStore="1">
+                <label>HTML Sitemap</label>
+                <comment>A storefront page that lists the categories and CMS pages of the store view. It needs the master switch above as well.</comment>
+                <field id="enabled" translate="label" type="select" sortOrder="10" showInDefault="1"
+                    showInWebsite="1" showInStore="1">
+                    <label>Enable HTML Sitemap</label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                </field>
+                <field id="url_key" translate="label comment" type="text" sortOrder="20" showInDefault="1"
+                    showInWebsite="1" showInStore="1">
+                    <label>URL Key</label>
+                    <comment>The page path after the store's base URL, for example "sitemap". It takes precedence over a CMS page or URL rewrite with the same path while the page is enabled.</comment>
+                    <validate>required-entry validate-identifier</validate>
+                    <depends>
+                        <field id="enabled">1</field>
+                    </depends>
+                </field>
+                <field id="category_depth" translate="label comment" type="text" sortOrder="30" showInDefault="1"
+                    showInWebsite="1" showInStore="1">
+                    <label>Category Levels</label>
+                    <comment>How many levels below the root category are listed. 0 lists no categories.</comment>
+                    <validate>required-entry validate-digits</validate>
+                    <depends>
+                        <field id="enabled">1</field>
+                    </depends>
+                </field>
+            </group>
+            <group id="robots_txt" translate="label comment" type="text" sortOrder="30" showInDefault="1"
+                showInWebsite="1" showInStore="0">
+                <label>robots.txt</label>
+                <comment>Presets added after the custom instructions in Content > Design > Configuration > Search Engine Robots. They apply per website while Sitemap &amp; Robots is enabled for the website.</comment>
+                <field id="block_ai_crawlers" translate="label comment" type="select" sortOrder="10" showInDefault="1"
+                    showInWebsite="1" showInStore="0">
+                    <label>Block AI Crawlers</label>
+                    <comment>Disallows the whole shop for GPTBot, ClaudeBot, Google-Extended, CCBot and other AI training and answer crawlers. Search engines are not affected.</comment>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                </field>
+                <field id="disallow_private" translate="label comment" type="select" sortOrder="20" showInDefault="1"
+                    showInWebsite="1" showInStore="0">
+                    <label>Disallow Checkout, Account, Search and Filter URLs</label>
+                    <comment>Keeps crawlers out of /checkout/, /customer/, the search results and URLs with the filter parameters below.</comment>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                </field>
+                <field id="filter_params" translate="label comment" type="textarea" sortOrder="30" showInDefault="1"
+                    showInWebsite="1" showInStore="0">
+                    <label>Filter Parameters</label>
+                    <comment>Query parameters of layered navigation, sorting and page size, separated by commas or new lines. Each becomes a Disallow: /*?*parameter= line.</comment>
+                    <depends>
+                        <field id="disallow_private">1</field>
+                    </depends>
+                </field>
+                <field id="preview" translate="label" type="label" sortOrder="40" showInDefault="1"
+                    showInWebsite="1" showInStore="0">
+                    <label>Preview</label>
+                    <frontend_model>Nebula\Seo\SitemapRobots\Block\Adminhtml\System\Config\RobotsPreview</frontend_model>
+                </field>
+            </group>
+        </section>
+    </system>
+</config>

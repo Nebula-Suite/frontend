@@ -1,0 +1,9 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:framework:ObjectManager/etc/config.xsd">
+    <!-- Nebula's CMS page provider returns a fixed field list; this adds the stored robots value. -->
+    <type name="Nebula\Theme\Model\DataProvider\CmsPageProvider">
+        <plugin name="nebula_sitemap_robots_cms_page_form"
+                type="Nebula\Seo\SitemapRobots\Plugin\Cms\AddRobotsToPageForm"/>
+    </type>
+</config>

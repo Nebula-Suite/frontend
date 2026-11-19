@@ -1,0 +1,26 @@
+{
+  "name": "richsnippets-faq",
+  "label": "FAQ",
+  "icon": "ph-question",
+  "category": "structure",
+  "description": "Questions and answers that open and close, marked up as FAQPage for search engines",
+  "sortOrder": 65,
+  "isContainer": true,
+  "parents": {"defaultPolicy": "allow"},
+  "children": {"defaultPolicy": "deny", "allow": ["richsnippets-faq-item"]},
+  "template": "Nebula_Seo::component/faq.phtml",
+  "defaultChildren": ["richsnippets-faq-item"],
+  "fields": {
+    "content": {
+      "allow_many_open": {
+        "label": "Allow several open at once",
+        "type": "toggle",
+        "position": 10,
+        "note": "When off, opening one answer closes the others."
+      }
+    }
+  },
+  "defaults": {
+    "allow_many_open": true
+  }
+}

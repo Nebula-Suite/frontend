@@ -1,0 +1,23 @@
+<?xml version="1.0"?>
+<!--
+  Unit tests without a Magento install: `composer install` in dev-tools/unit (plugins off), then
+  `dev-tools/unit/vendor/bin/phpunit`. CI runs exactly this. From a Magento root with this package as
+  a path repository, Magento's own dev/tests/unit/phpunit.xml.dist runs the same tests.
+-->
+<phpunit xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:noNamespaceSchemaLocation="dev-tools/unit/vendor/phpunit/phpunit/phpunit.xsd"
+         bootstrap="dev-tools/unit/vendor/autoload.php"
+         colors="true"
+         failOnWarning="true"
+         failOnRisky="true"
+         cacheDirectory=".phpunit.cache">
+    <testsuites>
+        <testsuite name="unit">
+            <directory>code/Nebula/Seo/Test/Unit</directory>
+            <!-- These mock generated factories or Nebula_Theme, which exist only in a Magento root. -->
+            <exclude>code/Nebula/Seo/Test/Unit/Controller/IndexTest.php</exclude>
+            <exclude>code/Nebula/Seo/Test/Unit/RichSnippets/Model/Reviews/NativeReviewSourceTest.php</exclude>
+            <exclude>code/Nebula/Seo/Test/Unit/SitemapRobots/Plugin/Cms/AddRobotsToPageFormTest.php</exclude>
+        </testsuite>
+    </testsuites>
+</phpunit>

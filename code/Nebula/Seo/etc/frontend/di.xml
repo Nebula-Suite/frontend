@@ -1,0 +1,67 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:framework:ObjectManager/etc/config.xsd">
+    <!-- Open Graph and Twitter card tags; see Plugin\SocialMetaPlugin. -->
+    <type name="Magento\Framework\View\Page\Config\Renderer">
+        <plugin name="nebula_richsnippets_social_meta" type="Nebula\Seo\RichSnippets\Plugin\SocialMetaPlugin"/>
+    </type>
+    <!-- HTML sitemap URL key. After the standard router (30), so the forwarded request it
+         produces is dispatched there; before URL rewrites (40) and CMS pages (60). -->
+    <type name="Magento\Framework\App\RouterList">
+        <arguments>
+            <argument name="routerList" xsi:type="array">
+                <item name="nebula_html_sitemap" xsi:type="array">
+                    <item name="class" xsi:type="string">Nebula\Seo\Controller\Router</item>
+                    <item name="disable" xsi:type="boolean">false</item>
+                    <item name="sortOrder" xsi:type="string">35</item>
+                </item>
+            </argument>
+        </arguments>
+    </type>
+
+    <!-- Robots meta per page type (#4): the page type default where nothing else set robots. -->
+    <type name="Magento\Framework\View\Page\Config">
+        <plugin name="nebula_sitemap_robots_default_robots"
+                type="Nebula\Seo\SitemapRobots\Plugin\Page\ApplyDefaultRobots"/>
+    </type>
+
+    <!-- One observer per page type. The CMS one covers the home page too, and leaves out the
+         no-route page, which the 404 noindex rules own. -->
+    <virtualType name="Nebula\Seo\SitemapRobots\Observer\RecordRobotsEntity\Product"
+                 type="Nebula\Seo\SitemapRobots\Observer\RecordRobotsEntity">
+        <arguments>
+            <argument name="entityType" xsi:type="const">Nebula\Seo\SitemapRobots\Api\RobotsMetaResolverInterface::ENTITY_PRODUCT</argument>
+            <argument name="eventKey" xsi:type="string">product</argument>
+            <argument name="actions" xsi:type="array">
+                <item name="view" xsi:type="string">catalog_product_view</item>
+            </argument>
+        </arguments>
+    </virtualType>
+    <virtualType name="Nebula\Seo\SitemapRobots\Observer\RecordRobotsEntity\Category"
+                 type="Nebula\Seo\SitemapRobots\Observer\RecordRobotsEntity">
+        <arguments>
+            <argument name="entityType" xsi:type="const">Nebula\Seo\SitemapRobots\Api\RobotsMetaResolverInterface::ENTITY_CATEGORY</argument>
+            <argument name="eventKey" xsi:type="string">category</argument>
+            <argument name="actions" xsi:type="array">
+                <item name="view" xsi:type="string">catalog_category_view</item>
+            </argument>
+        </arguments>
+    </virtualType>
+    <virtualType name="Nebula\Seo\SitemapRobots\Observer\RecordRobotsEntity\CmsPage"
+                 type="Nebula\Seo\SitemapRobots\Observer\RecordRobotsEntity">
+        <arguments>
+            <argument name="entityType" xsi:type="const">Nebula\Seo\SitemapRobots\Api\RobotsMetaResolverInterface::ENTITY_CMS_PAGE</argument>
+            <argument name="eventKey" xsi:type="string">page</argument>
+            <argument name="actions" xsi:type="array">
+                <item name="view" xsi:type="string">cms_page_view</item>
+                <item name="home" xsi:type="string">cms_index_index</item>
+            </argument>
+        </arguments>
+    </virtualType>
+    <!-- robots.txt presets. Presets::compose() returns core's value untouched while the master
+         switch is off for the website. -->
+    <type name="Magento\Robots\Model\Robots">
+        <plugin name="nebula_sitemap_robots_append_presets"
+                type="Nebula\Seo\SitemapRobots\Plugin\Robots\AppendPresets"/>
+    </type>
+</config>

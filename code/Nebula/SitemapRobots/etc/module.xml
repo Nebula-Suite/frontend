@@ -1,0 +1,7 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:framework:Module/etc/module.xsd">
+    <!-- Deprecated shim. It exists as a module so bridges that sequence after Nebula_SitemapRobots
+         load their preference after this default, whatever order they have against Nebula_Seo. -->
+    <module name="Nebula_SitemapRobots"/>
+</config>

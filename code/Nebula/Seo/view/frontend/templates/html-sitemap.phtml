@@ -1,0 +1,49 @@
+<?php
+/**
+ * HTML sitemap: an h1, then categories and CMS pages as nested lists in two labelled <nav> landmarks.
+ * Build order: semantic HTML (h1, nav, nested ul), then view/frontend/web/css/module.css, which reads the
+ * theme tokens only. `container` is the theme's own width class (already in its bundle); the nebula-sitemap classes hook the stylesheet; no colours, scripts or inline styles here.
+ * Tailwind utilities are not used: a module template's utilities compile nowhere on a production install.
+ *
+ * @var \Nebula\Seo\SitemapRobots\Block\HtmlSitemap $block
+ * @var \Magento\Framework\Escaper $escaper
+ */
+
+$categories = $block->getCategories();
+$pages = $block->getPages();
+
+/** @param list<array{name: string, url: string, children: list<mixed>}> $nodes */
+$renderCategories = function (array $nodes) use (&$renderCategories, $escaper): void {
+    ?>
+    <ul class="nebula-sitemap__list">
+        <?php foreach ($nodes as $node) : ?>
+            <li>
+                <a href="<?= $escaper->escapeUrl($node['url']) ?>"><?= $escaper->escapeHtml($node['name']) ?></a>
+                <?php if ($node['children']) : ?>
+                    <?php $renderCategories($node['children']) ?>
+                <?php endif ?>
+            </li>
+        <?php endforeach ?>
+    </ul>
+    <?php
+};
+?>
+<div class="container nebula-sitemap">
+    <h1 class="nebula-sitemap__title"><?= $escaper->escapeHtml(__('Sitemap')) ?></h1>
+<?php if ($categories) : ?>
+    <nav class="nebula-sitemap__section" aria-labelledby="nebula-sitemap-categories">
+        <h2 class="nebula-sitemap__heading" id="nebula-sitemap-categories"><?= $escaper->escapeHtml(__('Categories')) ?></h2>
+        <?php $renderCategories($categories) ?>
+    </nav>
+<?php endif ?>
+<?php if ($pages) : ?>
+    <nav class="nebula-sitemap__section" aria-labelledby="nebula-sitemap-pages">
+        <h2 class="nebula-sitemap__heading" id="nebula-sitemap-pages"><?= $escaper->escapeHtml(__('Pages')) ?></h2>
+        <ul class="nebula-sitemap__list">
+            <?php foreach ($pages as $page) : ?>
+                <li><a href="<?= $escaper->escapeUrl($page['url']) ?>"><?= $escaper->escapeHtml($page['title']) ?></a></li>
+            <?php endforeach ?>
+        </ul>
+    </nav>
+<?php endif ?>
+</div>

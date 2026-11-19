@@ -1,0 +1,24 @@
+<?xml version="1.0"?>
+<!--
+    Category page: BreadcrumbList and CollectionPage with an ItemList of the listed products.
+    In before.body.end because the layout strip removes head.additional on NFT (Google reads
+    JSON-LD in the body too). The block is kept through keptBlocks in etc/di.xml.
+-->
+<page xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+      xsi:noNamespaceSchemaLocation="urn:magento:framework:View/Layout/etc/page_configuration.xsd">
+    <body>
+        <referenceContainer name="before.body.end">
+            <block class="Magento\Framework\View\Element\Template"
+                   name="nebula.richsnippets.category"
+                   template="Nebula_Seo::jsonld.phtml">
+                <arguments>
+                    <argument name="json_ld" xsi:type="object">Nebula\Seo\RichSnippets\ViewModel\JsonLd</argument>
+                    <argument name="schemas" xsi:type="array">
+                        <item name="breadcrumbs" xsi:type="string">breadcrumbs</item>
+                        <item name="category" xsi:type="string">category</item>
+                    </argument>
+                </arguments>
+            </block>
+        </referenceContainer>
+    </body>
+</page>

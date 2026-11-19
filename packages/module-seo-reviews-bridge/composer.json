@@ -1,0 +1,33 @@
+{
+    "name": "nebula/module-seo-reviews-bridge",
+    "description": "Nebula Reviews x Nebula SEO: feeds the review seam of the SEO rich snippets from Nebula Reviews, so the Product JSON-LD reads its reviews through Nebula Reviews. Opt-in; requires both modules. Replaces nebula/module-reviews-rich-snippets-bridge.",
+    "type": "magento2-component",
+    "license": "proprietary",
+    "authors": [
+        {
+            "name": "Siteation",
+            "homepage": "https://siteation.dev"
+        }
+    ],
+    "require": {
+        "php": "~8.3.0 || ~8.4.0 || ~8.5.0",
+        "nebula/module-reviews": "*",
+        "nebula/module-seo": "*"
+    },
+    "replace": {
+        "nebula/module-reviews-rich-snippets-bridge": "self.version"
+    },
+    "autoload": {
+        "psr-4": {
+            "Nebula\\SeoReviewsBridge\\": "code/Nebula/SeoReviewsBridge/"
+        },
+        "files": [
+            "registration.php"
+        ]
+    },
+    "extra": {
+        "branch-alias": {
+            "dev-main": "1.0.x-dev"
+        }
+    }
+}

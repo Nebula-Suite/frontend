@@ -1,0 +1,17 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:framework:Event/etc/events.xsd">
+    <!-- Robots meta per page type: record the entity once the controller has loaded it (see the observer). -->
+    <event name="catalog_controller_product_init_after">
+        <observer name="nebula_sitemap_robots_default_robots"
+                  instance="Nebula\Seo\SitemapRobots\Observer\RecordRobotsEntity\Product"/>
+    </event>
+    <event name="catalog_controller_category_init_after">
+        <observer name="nebula_sitemap_robots_default_robots"
+                  instance="Nebula\Seo\SitemapRobots\Observer\RecordRobotsEntity\Category"/>
+    </event>
+    <event name="cms_page_render">
+        <observer name="nebula_sitemap_robots_default_robots"
+                  instance="Nebula\Seo\SitemapRobots\Observer\RecordRobotsEntity\CmsPage"/>
+    </event>
+</config>

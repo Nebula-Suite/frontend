@@ -1,0 +1,34 @@
+{
+    "name": "nebula/module-seo-dev-harness",
+    "description": "This repository's tool harness: installs nebula/dev-tools and its binaries, isolated from the package's runtime deps.",
+    "type": "project",
+    "license": "proprietary",
+    "_comment": [
+        "This repository's tool harness, copied from Siteation/module-nebula-category-hero (see the",
+        "comment there for why it is a separate composer project and not require-dev, and why the",
+        "path repository url carries a trailing *). Nebula-Suite/nebula-dev-tools is private: CI",
+        "reaches it with the Suite App token, see .github/workflows/ci.yml."
+    ],
+    "repositories": [
+        {
+            "type": "path",
+            "url": "../../nebula-dev-tools*",
+            "options": { "symlink": true }
+        },
+        {
+            "type": "vcs",
+            "url": "https://github.com/Nebula-Suite/nebula-dev-tools.git"
+        }
+    ],
+    "require": {
+        "php": "~8.3.0 || ~8.4.0 || ~8.5.0",
+        "nebula/dev-tools": "@dev"
+    },
+    "minimum-stability": "dev",
+    "prefer-stable": true,
+    "config": {
+        "allow-plugins": {
+            "dealerdirect/phpcodesniffer-composer-installer": true
+        }
+    }
+}

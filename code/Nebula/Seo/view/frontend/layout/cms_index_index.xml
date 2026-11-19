@@ -1,0 +1,28 @@
+<?xml version="1.0"?>
+<!--
+    Home page: WebSite (with the search action), Organization, and FAQPage when the home CMS page
+    uses the FAQ block editor component.
+    In before.body.end because the layout strip removes head.additional on NFT (Google reads
+    JSON-LD in the body too). The block is kept through keptBlocks in etc/di.xml.
+    Block\JsonLd, not a plain Template: its identities tag the cached page with the locations' cache
+    tag, so saving a location purges the home page.
+-->
+<page xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+      xsi:noNamespaceSchemaLocation="urn:magento:framework:View/Layout/etc/page_configuration.xsd">
+    <body>
+        <referenceContainer name="before.body.end">
+            <block class="Nebula\Seo\RichSnippets\Block\JsonLd"
+                   name="nebula.richsnippets.home"
+                   template="Nebula_Seo::jsonld.phtml">
+                <arguments>
+                    <argument name="json_ld" xsi:type="object">Nebula\Seo\RichSnippets\ViewModel\JsonLd</argument>
+                    <argument name="schemas" xsi:type="array">
+                        <item name="website" xsi:type="string">website</item>
+                        <item name="organization" xsi:type="string">organization</item>
+                        <item name="faq" xsi:type="string">faq</item>
+                    </argument>
+                </arguments>
+            </block>
+        </referenceContainer>
+    </body>
+</page>

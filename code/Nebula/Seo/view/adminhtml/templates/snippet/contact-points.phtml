@@ -1,0 +1,128 @@
+<?php
+
+declare(strict_types=1);
+
+/**
+ * Contact point rows on the settings form. Alpine holds the rows because they are added and removed
+ * in place; the component registers as one model and serializes them as a single JSON string under
+ * `organization_contact_points`, which ScopedSettings cleans again on save. No row at all inherits.
+ *
+ * @var \Magento\Framework\View\Element\Template $block
+ * @var \Magento\Framework\Escaper $escaper
+ */
+
+use Nebula\Seo\RichSnippets\Model\ContactPoints;
+use Nebula\Seo\RichSnippets\Model\ScopedSettings;
+
+$record = $block->getData('record');
+$stored = is_array($record) ? (string) ($record[ScopedSettings::CONTACT_POINTS] ?? '') : '';
+$rows = array_map(
+    static fn (array $row): array => [
+        'contact_type' => $row['contact_type'],
+        'telephone' => $row['telephone'],
+        'email' => $row['email'],
+        'area_served' => implode(', ', $row['area_served']),
+        'available_language' => implode(', ', $row['available_language']),
+    ],
+    ContactPoints::rows($stored)
+);
+$config = [
+    'modelKey' => 'section:' . ScopedSettings::CONTACT_POINTS,
+    'name' => ScopedSettings::CONTACT_POINTS,
+    'rows' => $rows,
+    'maxRows' => ContactPoints::MAX_ROWS,
+    'messages' => [
+        'incomplete' => (string) __('Every contact point needs a contact type and a phone number or e-mail address. Remove the rows you do not need.'),
+        'invalid' => (string) __('Check the phone number and e-mail address of the contact points: a value that is not valid would be dropped on save.'),
+    ],
+];
+?>
+<div class="nebula-fieldset__body space-y-3"
+     x-data="{
+        config: <?= $escaper->escapeHtmlAttr((string) json_encode($config, JSON_HEX_APOS | JSON_HEX_QUOT)) ?>,
+        rows: [],
+        error: '',
+        init() {
+            this.rows = this.config.rows.map((row) => ({ ...row }));
+            Alpine.store('nebulaModels')?.register(this.config.modelKey, this);
+        },
+        destroy() {
+            Alpine.store('nebulaModels')?.unregister(this.config.modelKey);
+        },
+        add() {
+            this.rows.push({ contact_type: '', telephone: '', email: '', area_served: '', available_language: '' });
+            this.$nextTick(() => this.$refs.list.lastElementChild?.querySelector('input')?.focus());
+        },
+        remove(index) {
+            this.rows.splice(index, 1);
+        },
+        filled() {
+            return this.rows.filter((row) => Object.values(row).some((value) => String(value).trim() !== ''));
+        },
+        validPhone(value) {
+            return /^\+?[0-9][0-9 ().\/-]{2,29}$/.test(value.trim());
+        },
+        validEmail(value) {
+            return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value.trim()) && value.trim().length <= 254;
+        },
+        validate() {
+            const rows = this.filled();
+            const complete = rows.every((row) => row.contact_type.trim() !== ''
+                && (row.telephone.trim() !== '' || row.email.trim() !== ''));
+            const valid = rows.every((row) => (row.telephone.trim() === '' || this.validPhone(row.telephone))
+                && (row.email.trim() === '' || this.validEmail(row.email)));
+            this.error = !complete ? this.config.messages.incomplete : (valid ? '' : this.config.messages.invalid);
+            return complete && valid;
+        },
+        serialize() {
+            return [{ name: this.config.name, value: JSON.stringify(this.filled()) }];
+        }
+     }">
+    <p class="nebula-form-row__note"><?= $escaper->escapeHtml((string) __(
+        'Printed as contactPoint on the Organization. Areas served: country codes such as NL, BE. Languages: names or codes such as Dutch, English. Separate several with commas. No contact points on a store view: the Default Values apply.'
+    )) ?></p>
+    <ol x-ref="list" class="space-y-3">
+        <template x-for="(row, index) in rows" :key="index">
+            <li>
+                <fieldset class="grid grid-cols-2 gap-3">
+                    <legend class="nebula-stack-label"
+                            x-text="'<?= $escaper->escapeJs((string) __('Contact point')) ?> ' + (index + 1)"></legend>
+                    <label class="nebula-stack-label">
+                        <?= $escaper->escapeHtml((string) __('Contact type')) ?>
+                        <input type="text" class="nebula-control" x-model="row.contact_type" maxlength="60"
+                               placeholder="<?= $escaper->escapeHtmlAttr((string) __('customer service')) ?>">
+                    </label>
+                    <label class="nebula-stack-label">
+                        <?= $escaper->escapeHtml((string) __('Phone')) ?>
+                        <input type="tel" class="nebula-control" x-model="row.telephone" maxlength="30"
+                               placeholder="+31 ...">
+                    </label>
+                    <label class="nebula-stack-label">
+                        <?= $escaper->escapeHtml((string) __('E-mail')) ?>
+                        <input type="email" class="nebula-control" x-model="row.email" maxlength="254">
+                    </label>
+                    <label class="nebula-stack-label">
+                        <?= $escaper->escapeHtml((string) __('Areas served')) ?>
+                        <input type="text" class="nebula-control" x-model="row.area_served" placeholder="NL, BE">
+                    </label>
+                    <label class="nebula-stack-label">
+                        <?= $escaper->escapeHtml((string) __('Languages')) ?>
+                        <input type="text" class="nebula-control" x-model="row.available_language"
+                               placeholder="<?= $escaper->escapeHtmlAttr((string) __('Dutch, English')) ?>">
+                    </label>
+                    <div class="flex items-end">
+                        <button type="button" class="nebula-btn nebula-btn--ghost nebula-btn--xs" @click="remove(index)"
+                                :aria-label="'<?= $escaper->escapeJs((string) __('Remove contact point')) ?> ' + (index + 1)">
+                            <?= $escaper->escapeHtml((string) __('Remove')) ?>
+                        </button>
+                    </div>
+                </fieldset>
+            </li>
+        </template>
+    </ol>
+    <p class="nebula-field-error-msg" role="alert" x-show="error" x-text="error"></p>
+    <button type="button" class="nebula-btn nebula-btn--soft nebula-btn--xs" @click="add()"
+            x-show="rows.length < config.maxRows">
+        <?= $escaper->escapeHtml((string) __('Add contact point')) ?>
+    </button>
+</div>

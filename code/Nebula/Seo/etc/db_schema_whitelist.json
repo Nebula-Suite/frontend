@@ -1,0 +1,61 @@
+{
+    "nebula_richsnippets_location": {
+        "column": {
+            "location_id": true,
+            "is_active": true,
+            "name": true,
+            "business_type": true,
+            "street": true,
+            "postcode": true,
+            "city": true,
+            "region": true,
+            "country_id": true,
+            "telephone": true,
+            "email": true,
+            "latitude": true,
+            "longitude": true,
+            "opening_hours": true,
+            "sort_order": true,
+            "created_at": true,
+            "updated_at": true
+        },
+        "index": {
+            "NEBULA_RICHSNIPPETS_LOCATION_IS_ACTIVE_SORT_ORDER": true
+        },
+        "constraint": {
+            "PRIMARY": true
+        }
+    },
+    "nebula_richsnippets_location_store": {
+        "column": {
+            "location_id": true,
+            "store_id": true
+        },
+        "index": {
+            "NEBULA_RICHSNIPPETS_LOCATION_STORE_STORE_ID": true
+        },
+        "constraint": {
+            "PRIMARY": true,
+            "NEBULA_RICHSNIPPETS_LOCATION_STORE_LOCATION_ID": true,
+            "NEBULA_RICHSNIPPETS_LOCATION_STORE_STORE_ID_STORE_STORE_ID": true
+        }
+    },
+    "nebula_sitemap_robots_status": {
+        "column": {
+            "sitemap_id": true,
+            "url_count": true,
+            "hreflang_enabled": true,
+            "generated_at": true,
+            "last_error": true
+        },
+        "constraint": {
+            "PRIMARY": true,
+            "NEBULA_SITEMAP_ROBOTS_STATUS_SITEMAP_ID_SITEMAP_SITEMAP_ID": true
+        }
+    },
+    "cms_page": {
+        "column": {
+            "nebula_robots": true
+        }
+    }
+}

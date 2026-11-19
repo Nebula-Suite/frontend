@@ -1,0 +1,26 @@
+<?xml version="1.0"?>
+<!--
+    Nebula_Menu flattens Marketing (it removes the SEO & Search group and lists URL Rewrites and
+    Site Map straight under Marketing), so this sits next to those.
+-->
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Backend:etc/menu.xsd">
+    <menu>
+        <add id="Nebula_RichSnippets::settings"
+             title="Rich Snippets"
+             translate="title"
+             module="Nebula_Seo"
+             sortOrder="105"
+             parent="Magento_Backend::marketing"
+             action="nebula_richsnippets/settings/edit"
+             resource="Nebula_RichSnippets::config"/>
+        <add id="Nebula_RichSnippets::locations"
+             title="Rich Snippet Locations"
+             translate="title"
+             module="Nebula_Seo"
+             sortOrder="106"
+             parent="Magento_Backend::marketing"
+             action="nebula_richsnippets/location/index"
+             resource="Nebula_RichSnippets::locations"/>
+    </menu>
+</config>

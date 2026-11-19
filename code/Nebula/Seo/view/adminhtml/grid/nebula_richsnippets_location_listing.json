@@ -1,0 +1,141 @@
+{
+  "id": "nebula_richsnippets_location_listing",
+  "acl": "Nebula_RichSnippets::locations",
+  "dataSource": {
+    "provider": "grid.collection",
+    "config": {
+      "collection": "nebula_richsnippets.location_collection"
+    }
+  },
+  "settings": {
+    "pageSize": 20,
+    "pageSizes": [
+      20,
+      50,
+      100
+    ],
+    "defaultSort": {
+      "field": "sort_order",
+      "direction": "asc"
+    },
+    "rowUrl": true,
+    "addButton": {
+      "label": "Add Location",
+      "url": "nebula_richsnippets/location/new"
+    },
+    "massActionIdField": "location_id",
+    "massActions": [
+      {
+        "id": "enable",
+        "label": "Enable",
+        "url": "nebula_richsnippets/location/massEnable"
+      },
+      {
+        "id": "disable",
+        "label": "Disable",
+        "url": "nebula_richsnippets/location/massDisable",
+        "confirm": "Disable the selected locations? They are no longer listed in the Organization."
+      },
+      {
+        "id": "delete",
+        "label": "Delete",
+        "url": "nebula_richsnippets/location/massDelete",
+        "confirm": "Delete the selected locations? This cannot be undone."
+      }
+    ]
+  },
+  "columns": {
+    "location_id": {
+      "label": "ID",
+      "type": "text",
+      "sortable": true,
+      "filter": "range",
+      "position": 10
+    },
+    "name": {
+      "label": "Name",
+      "type": "text",
+      "sortable": true,
+      "filter": "text",
+      "searchable": true,
+      "position": 20
+    },
+    "city": {
+      "label": "City",
+      "type": "text",
+      "sortable": true,
+      "filter": "text",
+      "searchable": true,
+      "position": 30
+    },
+    "country_id": {
+      "label": "Country",
+      "type": "select",
+      "sortable": true,
+      "filter": "select",
+      "filterOptionsSource": "magento.directory.country",
+      "position": 40
+    },
+    "is_active": {
+      "label": "Status",
+      "type": "badge",
+      "sortable": true,
+      "filter": "select",
+      "options": {
+        "1": {
+          "label": "Active",
+          "class": "success"
+        },
+        "0": {
+          "label": "Inactive",
+          "class": "neutral"
+        }
+      },
+      "position": 50
+    },
+    "stores": {
+      "label": "Store Views",
+      "type": "text",
+      "sortable": false,
+      "filter": false,
+      "position": 60,
+      "hideBelow": "lg"
+    },
+    "sort_order": {
+      "label": "Sort Order",
+      "type": "text",
+      "sortable": true,
+      "filter": false,
+      "position": 70,
+      "hideBelow": "xl"
+    },
+    "updated_at": {
+      "label": "Updated",
+      "type": "date",
+      "format": "M j, Y H:i",
+      "sortable": true,
+      "filter": "date",
+      "hiddenByDefault": true,
+      "position": 80
+    },
+    "actions": {
+      "label": "Action",
+      "type": "actions",
+      "position": 999,
+      "actions": [
+        {
+          "id": "edit",
+          "label": "Edit",
+          "url": "nebula_richsnippets/location/edit/location_id/{{location_id}}"
+        },
+        {
+          "id": "delete",
+          "label": "Delete",
+          "url": "nebula_richsnippets/location/delete/location_id/{{location_id}}",
+          "method": "post",
+          "confirm": "Delete this location? This cannot be undone."
+        }
+      ]
+    }
+  }
+}

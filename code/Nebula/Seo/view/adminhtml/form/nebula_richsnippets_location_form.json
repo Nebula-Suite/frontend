@@ -1,0 +1,310 @@
+{
+  "id": "nebula_richsnippets_location_form",
+  "acl": "Nebula_RichSnippets::locations",
+  "dataSource": {
+    "provider": "nebula_richsnippets.location_form",
+    "config": {
+      "identifierParam": "location_id"
+    }
+  },
+  "settings": {
+    "title": "Location",
+    "titleField": "name",
+    "identifierField": "location_id",
+    "backUrl": "nebula_richsnippets/location/index",
+    "saveUrl": "nebula_richsnippets/location/save",
+    "deleteUrl": "nebula_richsnippets/location/delete",
+    "deleteNameField": "name"
+  },
+  "fieldsets": {
+    "general": {
+      "label": "Location",
+      "position": 10,
+      "open": true,
+      "fields": {
+        "location_id": {
+          "label": "ID",
+          "type": "hidden",
+          "position": 5
+        },
+        "is_active": {
+          "label": "Active",
+          "type": "toggle",
+          "position": 10,
+          "default": "1",
+          "note": "Only active locations are listed in the Organization on the home page."
+        },
+        "name": {
+          "label": "Name",
+          "type": "text",
+          "position": 20,
+          "required": true,
+          "validation": {
+            "maxLength": 128
+          },
+          "note": "The location's own name, for example the shop and its town."
+        },
+        "business_type": {
+          "label": "Business type",
+          "type": "select",
+          "position": 30,
+          "optionsSource": "nebula.richsnippets.location_type",
+          "note": "The schema.org type of this location. LocalBusiness fits any physical location."
+        },
+        "store_ids": {
+          "label": "Store views",
+          "type": "multiselect",
+          "position": 40,
+          "optionsSource": "nebula.store.view",
+          "required": true,
+          "default": "0",
+          "note": "The store views whose home page lists this location."
+        },
+        "sort_order": {
+          "label": "Sort order",
+          "type": "number",
+          "position": 50,
+          "default": "0",
+          "validation": {
+            "pattern": "^-?[0-9]{1,9}$"
+          },
+          "note": "Lower comes first."
+        }
+      }
+    },
+    "address": {
+      "label": "Address and contact",
+      "position": 20,
+      "open": true,
+      "columns": 2,
+      "fields": {
+        "street": {
+          "label": "Street and number",
+          "type": "text",
+          "position": 10,
+          "required": true,
+          "validation": {
+            "maxLength": 255
+          }
+        },
+        "postcode": {
+          "label": "Postcode",
+          "type": "text",
+          "position": 20,
+          "validation": {
+            "maxLength": 16
+          }
+        },
+        "city": {
+          "label": "City",
+          "type": "text",
+          "position": 30,
+          "required": true,
+          "validation": {
+            "maxLength": 128
+          }
+        },
+        "region": {
+          "label": "Region",
+          "type": "text",
+          "position": 40,
+          "validation": {
+            "maxLength": 128
+          }
+        },
+        "country_id": {
+          "label": "Country",
+          "type": "select",
+          "position": 50,
+          "required": true,
+          "optionsSource": "nebula.richsnippets.country"
+        },
+        "telephone": {
+          "label": "Phone",
+          "type": "text",
+          "position": 60,
+          "placeholder": "+31 10 123 45 67",
+          "validation": {
+            "pattern": "^\\+?[0-9][0-9 ().\\/-]{2,29}$"
+          },
+          "note": "Digits, spaces and + ( ) . / - only, up to 30 characters."
+        },
+        "email": {
+          "label": "E-mail",
+          "type": "email",
+          "position": 70,
+          "validation": {
+            "email": true,
+            "maxLength": 254
+          }
+        }
+      }
+    },
+    "geo": {
+      "label": "Geo coordinates",
+      "position": 30,
+      "open": true,
+      "columns": 2,
+      "fields": {
+        "latitude": {
+          "label": "Latitude",
+          "type": "text",
+          "position": 10,
+          "placeholder": "52.0907374",
+          "validation": {
+            "number": true,
+            "min": -90,
+            "max": 90
+          },
+          "note": "Decimal degrees, -90 to 90, up to 7 decimals. Fill in both or neither."
+        },
+        "longitude": {
+          "label": "Longitude",
+          "type": "text",
+          "position": 20,
+          "placeholder": "5.1214201",
+          "validation": {
+            "number": true,
+            "min": -180,
+            "max": 180
+          },
+          "note": "Decimal degrees, -180 to 180, up to 7 decimals."
+        }
+      }
+    },
+    "hours": {
+      "label": "Opening hours",
+      "position": 40,
+      "open": true,
+      "columns": 2,
+      "fields": {
+        "hours_mo_opens": {
+          "label": "Monday opens",
+          "type": "text",
+          "position": 10,
+          "placeholder": "08:00",
+          "validation": {
+            "pattern": "^([01][0-9]|2[0-3]):[0-5][0-9]$"
+          }
+        },
+        "hours_mo_closes": {
+          "label": "Monday closes",
+          "type": "text",
+          "position": 15,
+          "placeholder": "17:00",
+          "validation": {
+            "pattern": "^([01][0-9]|2[0-3]):[0-5][0-9]$"
+          }
+        },
+        "hours_tu_opens": {
+          "label": "Tuesday opens",
+          "type": "text",
+          "position": 20,
+          "placeholder": "08:00",
+          "validation": {
+            "pattern": "^([01][0-9]|2[0-3]):[0-5][0-9]$"
+          }
+        },
+        "hours_tu_closes": {
+          "label": "Tuesday closes",
+          "type": "text",
+          "position": 25,
+          "placeholder": "17:00",
+          "validation": {
+            "pattern": "^([01][0-9]|2[0-3]):[0-5][0-9]$"
+          }
+        },
+        "hours_we_opens": {
+          "label": "Wednesday opens",
+          "type": "text",
+          "position": 30,
+          "placeholder": "08:00",
+          "validation": {
+            "pattern": "^([01][0-9]|2[0-3]):[0-5][0-9]$"
+          }
+        },
+        "hours_we_closes": {
+          "label": "Wednesday closes",
+          "type": "text",
+          "position": 35,
+          "placeholder": "17:00",
+          "validation": {
+            "pattern": "^([01][0-9]|2[0-3]):[0-5][0-9]$"
+          }
+        },
+        "hours_th_opens": {
+          "label": "Thursday opens",
+          "type": "text",
+          "position": 40,
+          "placeholder": "08:00",
+          "validation": {
+            "pattern": "^([01][0-9]|2[0-3]):[0-5][0-9]$"
+          }
+        },
+        "hours_th_closes": {
+          "label": "Thursday closes",
+          "type": "text",
+          "position": 45,
+          "placeholder": "17:00",
+          "validation": {
+            "pattern": "^([01][0-9]|2[0-3]):[0-5][0-9]$"
+          }
+        },
+        "hours_fr_opens": {
+          "label": "Friday opens",
+          "type": "text",
+          "position": 50,
+          "placeholder": "08:00",
+          "validation": {
+            "pattern": "^([01][0-9]|2[0-3]):[0-5][0-9]$"
+          }
+        },
+        "hours_fr_closes": {
+          "label": "Friday closes",
+          "type": "text",
+          "position": 55,
+          "placeholder": "17:00",
+          "validation": {
+            "pattern": "^([01][0-9]|2[0-3]):[0-5][0-9]$"
+          }
+        },
+        "hours_sa_opens": {
+          "label": "Saturday opens",
+          "type": "text",
+          "position": 60,
+          "placeholder": "08:00",
+          "validation": {
+            "pattern": "^([01][0-9]|2[0-3]):[0-5][0-9]$"
+          }
+        },
+        "hours_sa_closes": {
+          "label": "Saturday closes",
+          "type": "text",
+          "position": 65,
+          "placeholder": "17:00",
+          "validation": {
+            "pattern": "^([01][0-9]|2[0-3]):[0-5][0-9]$"
+          }
+        },
+        "hours_su_opens": {
+          "label": "Sunday opens",
+          "type": "text",
+          "position": 70,
+          "placeholder": "08:00",
+          "validation": {
+            "pattern": "^([01][0-9]|2[0-3]):[0-5][0-9]$"
+          }
+        },
+        "hours_su_closes": {
+          "label": "Sunday closes",
+          "type": "text",
+          "position": 75,
+          "placeholder": "17:00",
+          "validation": {
+            "pattern": "^([01][0-9]|2[0-3]):[0-5][0-9]$"
+          }
+        }
+      }
+    }
+  }
+}
