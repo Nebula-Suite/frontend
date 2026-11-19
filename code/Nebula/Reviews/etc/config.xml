@@ -20,6 +20,12 @@
                 <template>nebula_reviews_request_template</template>
                 <identity>general</identity>
             </request>
+            <gcr>
+                <enabled>0</enabled>
+                <language/>
+                <position>CENTER_DIALOG</position>
+                <delivery_days>5</delivery_days>
+            </gcr>
         </nebula_reviews>
     </default>
 </config>
