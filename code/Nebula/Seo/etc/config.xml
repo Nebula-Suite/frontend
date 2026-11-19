@@ -76,6 +76,9 @@
                 <scope>website</scope>
                 <x_default_store/>
             </hreflang>
+            <search>
+                <noindex>1</noindex>
+            </search>
             <html_sitemap>
                 <enabled>0</enabled>
                 <url_key>sitemap</url_key>

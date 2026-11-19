@@ -4,18 +4,20 @@ declare(strict_types=1);
 
 namespace Nebula\Seo\Test\Unit\SitemapRobots\Plugin\Page;
 
+use Magento\Framework\App\Request\Http as HttpRequest;
 use Magento\Framework\View\Page\Config as PageConfig;
 use Magento\Store\Api\Data\StoreInterface;
 use Magento\Store\Model\StoreManagerInterface;
 use Nebula\Seo\SitemapRobots\Api\RobotsMetaResolverInterface as Resolver;
-use Nebula\Seo\SitemapRobots\Model\Config;
 use Nebula\Seo\SitemapRobots\Model\Robots\CurrentEntity;
+use Nebula\Seo\SitemapRobots\Model\Robots\RobotsContext;
+use Nebula\Seo\SitemapRobots\Model\Robots\RobotsPool;
 use Nebula\Seo\SitemapRobots\Plugin\Page\ApplyDefaultRobots;
 use PHPUnit\Framework\TestCase;
 
 class ApplyDefaultRobotsTest extends TestCase
 {
-    /** @var list<array{0: string, 1: int, 2: int}> */
+    /** @var list<RobotsContext> */
     private array $asked = [];
 
     /** @var list<string> */
@@ -24,15 +26,13 @@ class ApplyDefaultRobotsTest extends TestCase
     /**
      * @param array{0: string, 1: int}|null $entity What the observer recorded.
      * @param string|null $existing The robots value already on the page.
+     * @param array<string, mixed> $query
      */
-    private function apply(?array $entity, ?string $existing = null, bool $enabled = true, ?string $robots = 'NOINDEX,FOLLOW'): void
+    private function apply(?array $entity, ?string $existing = null, ?string $robots = 'NOINDEX,FOLLOW', string $action = 'catalog_category_view', array $query = []): void
     {
-        $config = $this->createStub(Config::class);
-        $config->method('isEnabled')->willReturnCallback(static fn (?int $storeId) => $enabled && $storeId === 2);
-
-        $resolver = $this->createStub(Resolver::class);
-        $resolver->method('resolve')->willReturnCallback(function (string $type, int $id, int $storeId) use ($robots) {
-            $this->asked[] = [$type, $id, $storeId];
+        $pool = $this->createStub(RobotsPool::class);
+        $pool->method('resolveContext')->willReturnCallback(function (RobotsContext $context) use ($robots) {
+            $this->asked[] = $context;
 
             return $robots;
         });
@@ -41,6 +41,10 @@ class ApplyDefaultRobotsTest extends TestCase
         if ($entity !== null) {
             $current->set(...$entity);
         }
+
+        $request = $this->createStub(HttpRequest::class);
+        $request->method('getFullActionName')->willReturn($action);
+        $request->method('getQueryValue')->willReturn($query);
 
         $store = $this->createStub(StoreInterface::class);
         $store->method('getId')->willReturn('2');
@@ -53,14 +57,27 @@ class ApplyDefaultRobotsTest extends TestCase
             $this->set[] = $value;
         });
 
-        (new ApplyDefaultRobots($config, $resolver, $current, $storeManager))->beforeGetRobots($pageConfig);
+        (new ApplyDefaultRobots($pool, $current, $request, $storeManager))->beforeGetRobots($pageConfig);
     }
 
-    public function testFillsTheGapWithTheResolvedValue(): void
+    public function testFillsTheGapWithThePoolValueForTheEntity(): void
     {
         $this->apply([Resolver::ENTITY_CATEGORY, 7]);
 
-        $this->assertSame([[Resolver::ENTITY_CATEGORY, 7, 2]], $this->asked);
+        $this->assertCount(1, $this->asked);
+        $this->assertSame([2, Resolver::ENTITY_CATEGORY, 7, 'catalog_category_view'], [
+            $this->asked[0]->storeId, $this->asked[0]->entityType, $this->asked[0]->entityId, $this->asked[0]->fullActionName,
+        ]);
+        $this->assertSame(['NOINDEX,FOLLOW'], $this->set);
+    }
+
+    public function testPagesWithoutAnEntityPassActionAndQuery(): void
+    {
+        $this->apply(null, null, 'NOINDEX,FOLLOW', 'catalogsearch_result_index', ['q' => 'shirt']);
+
+        $this->assertFalse($this->asked[0]->hasEntity());
+        $this->assertSame('catalogsearch_result_index', $this->asked[0]->fullActionName);
+        $this->assertSame(['q' => 'shirt'], $this->asked[0]->params);
         $this->assertSame(['NOINDEX,FOLLOW'], $this->set);
     }
 
@@ -72,14 +89,11 @@ class ApplyDefaultRobotsTest extends TestCase
         $this->assertSame([], $this->set);
     }
 
-    public function testLeavesOtherPagesDisabledStoresAndEmptyDefaultsAlone(): void
+    public function testNoValueLeavesThePageAlone(): void
     {
-        $this->apply(null);
-        $this->apply([Resolver::ENTITY_PRODUCT, 3], null, false);
-        $this->assertSame([], $this->asked);
+        $this->apply([Resolver::ENTITY_PRODUCT, 3], null, null);
 
-        $this->apply([Resolver::ENTITY_PRODUCT, 3], null, true, null);
-        $this->assertSame([[Resolver::ENTITY_PRODUCT, 3, 2]], $this->asked);
+        $this->assertCount(1, $this->asked);
         $this->assertSame([], $this->set);
     }
 }

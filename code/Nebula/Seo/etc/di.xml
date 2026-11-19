@@ -94,10 +94,72 @@
     <preference for="Nebula\Seo\SitemapRobots\Api\HreflangAlternatesProviderInterface"
                 type="Nebula\SitemapRobots\Api\HreflangAlternatesProviderInterface"/>
 
-    <!-- The robots meta seam: the entity's own value (#3), falling back to the page type default.
-         A module that replaces this preference can wrap EntityRobotsResolver the same way. -->
+    <!-- The robots pool: every robots source is a provider. Overrides run in sortOrder and the
+         first value wins; restricts can only add NOINDEX or NOFOLLOW. Add a provider here rather
+         than replacing the preference. docs/sitemap-robots.md lists the precedence. -->
     <preference for="Nebula\Seo\SitemapRobots\Api\RobotsMetaResolverInterface"
-                type="Nebula\Seo\SitemapRobots\Model\Robots\EntityRobotsResolver"/>
+                type="Nebula\Seo\SitemapRobots\Model\Robots\RobotsPool"/>
+    <type name="Nebula\Seo\SitemapRobots\Model\Robots\RobotsPool">
+        <arguments>
+            <argument name="providers" xsi:type="array">
+                <item name="entity" xsi:type="array">
+                    <item name="provider" xsi:type="object">Nebula\Seo\SitemapRobots\Model\Robots\Provider\EntityProvider</item>
+                    <item name="mode" xsi:type="string">override</item>
+                    <item name="sortOrder" xsi:type="number">20</item>
+                </item>
+                <item name="store_default" xsi:type="array">
+                    <item name="provider" xsi:type="object">Nebula\Seo\SitemapRobots\Model\Robots\Provider\StoreDefaultProvider</item>
+                    <item name="mode" xsi:type="string">override</item>
+                    <item name="sortOrder" xsi:type="number">1000</item>
+                </item>
+                <item name="not_found" xsi:type="array">
+                    <item name="provider" xsi:type="object">Nebula\Seo\SitemapRobots\Model\Robots\Provider\NotFound</item>
+                    <item name="mode" xsi:type="string">restrict</item>
+                    <item name="sortOrder" xsi:type="number">10</item>
+                </item>
+                <item name="search" xsi:type="array">
+                    <item name="provider" xsi:type="object">Nebula\Seo\SitemapRobots\Model\Robots\Provider\SearchResults</item>
+                    <item name="mode" xsi:type="string">restrict</item>
+                    <item name="sortOrder" xsi:type="number">20</item>
+                </item>
+                <item name="filter" xsi:type="array">
+                    <item name="provider" xsi:type="object">Nebula\Seo\SitemapRobots\Model\Robots\Provider\FilterQuery</item>
+                    <item name="mode" xsi:type="string">restrict</item>
+                    <item name="sortOrder" xsi:type="number">30</item>
+                </item>
+            </argument>
+        </arguments>
+    </type>
+    <virtualType name="Nebula\Seo\SitemapRobots\Model\Robots\Provider\NotFound"
+                 type="Nebula\Seo\SitemapRobots\Model\Robots\Provider\ActionProvider">
+        <arguments>
+            <argument name="actions" xsi:type="array">
+                <item name="cms_noroute" xsi:type="string">cms_noroute_index</item>
+            </argument>
+            <argument name="robots" xsi:type="string">NOINDEX</argument>
+        </arguments>
+    </virtualType>
+    <virtualType name="Nebula\Seo\SitemapRobots\Model\Robots\Provider\SearchResults"
+                 type="Nebula\Seo\SitemapRobots\Model\Robots\Provider\ActionProvider">
+        <arguments>
+            <argument name="actions" xsi:type="array">
+                <item name="quick" xsi:type="string">catalogsearch_result_index</item>
+                <item name="advanced" xsi:type="string">catalogsearch_advanced_result</item>
+            </argument>
+            <argument name="robots" xsi:type="string">NOINDEX,FOLLOW</argument>
+            <argument name="configFlag" xsi:type="string">nebula_sitemap_robots/search/noindex</argument>
+        </arguments>
+    </virtualType>
+    <virtualType name="Nebula\Seo\SitemapRobots\Model\Robots\Provider\FilterQuery"
+                 type="Nebula\Seo\SitemapRobots\Model\Robots\Provider\QueryParamProvider">
+        <arguments>
+            <argument name="params" xsi:type="array">
+                <item name="price" xsi:type="string">price</item>
+                <item name="cat" xsi:type="string">cat</item>
+            </argument>
+            <argument name="robots" xsi:type="string">NOINDEX,FOLLOW</argument>
+        </arguments>
+    </virtualType>
     <type name="Nebula\Seo\SitemapRobots\Model\Robots\EntityRobotsResolver">
         <arguments>
             <argument name="fallback" xsi:type="object">Nebula\Seo\SitemapRobots\Model\Robots\PageTypeDefaultResolver</argument>

@@ -10,3 +10,8 @@
   `nebula/module-reviews-rich-snippets-bridge`.
 - Deprecated `Nebula_SitemapRobots` shim keeps `Nebula\SitemapRobots\Api\HreflangAlternatesProviderInterface`
   for the Nebula Pro sitemap bridge.
+- Search results pages are now NOINDEX,FOLLOW by default. Turn off under Stores > Config > Nebula >
+  Sitemap & Robots > Search Results if you rely on indexed search pages (#4). Search, 404 and
+  filter rules apply even with the Sitemap & Robots master switch off. One robots pool decides every page's robots
+  value and the sitemap's NOINDEX exclusion, with a documented precedence; the CMS 404 page and
+  layered navigation URLs with a `price` or `cat` parameter are NOINDEX too. Add a robots source through `Api\RobotsProviderInterface`.

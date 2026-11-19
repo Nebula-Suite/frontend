@@ -53,6 +53,7 @@ Stores > Configuration > Nebula > Sitemap & Robots (`nebula_sitemap_robots/*`, A
 | `robots_meta/product` | store | empty | Robots meta on product pages; empty keeps the store default |
 | `robots_meta/category` | store | empty | Robots meta on category pages; empty keeps the store default |
 | `robots_meta/cms_page` | store | empty | Robots meta on CMS pages and the home page; empty keeps the store default |
+| `search/noindex` | store | `1` | NOINDEX,FOLLOW on search results pages; applies with the master switch off too |
 | `robots_txt/block_ai_crawlers` | website | `0` | Adds a group that disallows the whole shop for AI crawlers |
 | `robots_txt/disallow_private` | website | `0` | Adds a `User-agent: *` group that disallows checkout, account, search and filter URLs |
 | `robots_txt/filter_params` | website | `price,cat,product_list_order,product_list_dir,product_list_mode,product_list_limit` | Query parameters the private preset disallows, one `Disallow: /*?*<param>=` line each |
@@ -228,9 +229,9 @@ store view. Empty keeps core's value, so nothing changes until a field is set.
   ```
 
   The entity types are the hreflang seam's `ENTITY_*` constants. The `di.xml` preference is
-  `Model\Robots\PageTypeDefaultResolver`, which returns the page type default. The robots meta
-  per entity (#3) replaces the preference with a resolver that returns the entity's own value and
-  otherwise asks `PageTypeDefaultResolver`. The entity id is in the contract for that reason.
+  `Model\Robots\RobotsPool` (see Robots precedence below). Its entity provider asks
+  `Model\Robots\EntityRobotsResolver`, which returns the entity's own `nebula_robots` value and
+  otherwise the page type default from `Model\Robots\PageTypeDefaultResolver`.
 - **Which entity:** `Observer\RecordRobotsEntity` notes the entity in `Model\Robots\CurrentEntity`
   on the event the controller dispatches once it has loaded it: `catalog_controller_product_init_after`,
   `catalog_controller_category_init_after` and `cms_page_render`. One class serves the three page
@@ -245,7 +246,51 @@ store view. Empty keeps core's value, so nothing changes until a field is set.
   robots on the page. The plugin fills that same gap first, and only that gap.
 - **What wins:** anything that sets robots itself keeps its value: a `<meta name="robots">` in
   layout XML, Find Pro's rule for filtered category pages, NFT's noindex on 404 pages.
-- **Off:** with the master switch off for a store view, the plugin does nothing.
+- **Off:** with the master switch off for a store view, the entity provider has no value. The
+  search, 404 and filter rules below still apply.
+
+## Robots precedence
+
+Every robots source is a provider in one pool, `Model\Robots\RobotsPool`, registered in
+`etc/di.xml`. `Plugin\Page\ApplyDefaultRobots` asks the pool for the page (store, entity, full
+action name, query parameters) and the XML sitemap asks it for each entity, so a NOINDEX product
+is also left out of the sitemap.
+
+Override providers run in `sortOrder`; the first one with a value wins:
+
+| sortOrder | Provider | Value |
+|---|---|---|
+| 10 | Landing page record (reserved, registered by the landing page module) | its own robots value |
+| 20 | `entity` | the entity's `nebula_robots`, else the page type default (master switch on) |
+| 1000 | `store_default` | core's Design > Search Engine Robots default |
+
+Restrict providers then tighten that value. They add NOINDEX or NOFOLLOW and never remove one:
+
+| sortOrder | Provider | Adds | When |
+|---|---|---|---|
+| 10 | `not_found` | NOINDEX | the CMS 404 page (`cms_noroute_index`) |
+| 20 | `search` | NOINDEX,FOLLOW | quick and advanced search results, unless Search Results > Noindex Search Results is No for the store view (default Yes) |
+| 30 | `filter` | NOINDEX,FOLLOW | any URL with a non empty `price` or `cat` parameter (Free's layered navigation puts each filter in its own query parameter, so other attribute filters such as `brand` are not covered) |
+
+A value set on the page itself still wins over the pool: layout XML, Find Pro's filtered
+category rule, NFT's 404 rule. `Test/Unit/SitemapRobots/Model/Robots/RobotsPoolTest` pins this
+order.
+
+To add a source, implement `Api\RobotsProviderInterface` and add it to the pool:
+
+```xml
+<type name="Nebula\Seo\SitemapRobots\Model\Robots\RobotsPool">
+    <arguments>
+        <argument name="providers" xsi:type="array">
+            <item name="landing_page" xsi:type="array">
+                <item name="provider" xsi:type="object">Vendor\Module\Model\LandingPageRobots</item>
+                <item name="mode" xsi:type="string">override</item>
+                <item name="sortOrder" xsi:type="number">10</item>
+            </item>
+        </argument>
+    </arguments>
+</type>
+```
 
 - **Not searchable, by design:** the `nebula_robots` select is read from EAV, never from search.
   `etc/di.xml` adds it to the `excludedAttributes` of core's `StaticField` field provider, so it

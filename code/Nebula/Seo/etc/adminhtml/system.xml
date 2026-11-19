@@ -54,6 +54,16 @@
                     <source_model>Nebula\Seo\SitemapRobots\Model\Config\Source\Robots</source_model>
                 </field>
             </group>
+            <group id="search" translate="label" type="text" sortOrder="45" showInDefault="1"
+                showInWebsite="1" showInStore="1">
+                <label>Search Results</label>
+                <field id="noindex" translate="label comment" type="select" sortOrder="10" showInDefault="1"
+                    showInWebsite="1" showInStore="1">
+                    <label>Noindex Search Results</label>
+                    <comment>Search results pages print NOINDEX,FOLLOW, so crawlers follow the product links without indexing the result pages. Works with the master switch off too.</comment>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                </field>
+            </group>
             <group id="html_sitemap" translate="label comment" type="text" sortOrder="50" showInDefault="1"
                 showInWebsite="1" showInStore="1">
                 <label>HTML Sitemap</label>
