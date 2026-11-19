@@ -10,6 +10,8 @@
   training bots only. ChatGPT, Claude and Perplexity search can still read your shop. Use the per
   bot grid to block a search bot. Shops that had the old preset on are migrated to training blocked,
   search allowed. The bot list lives in `Model\RobotsTxt\AiCrawlers`; `anthropic-ai` is dropped.
+- The batch sitemap generation method prints the same hreflang alternates and NOINDEX exclusions
+  as the standard method (#24). Its products are recorded from the stream, not read into memory.
 - `nebula/module-seo-reviews-bridge` (`Nebula_SeoReviewsBridge`) replaces
   `nebula/module-reviews-rich-snippets-bridge`.
 - Deprecated `Nebula_SitemapRobots` shim keeps `Nebula\SitemapRobots\Api\HreflangAlternatesProviderInterface`

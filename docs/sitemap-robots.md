@@ -152,21 +152,26 @@ carries its alternates from the seam:
 - **How the entity is known:** core sitemap items carry only a URL.
   `Plugin\Sitemap\RecordEntities` records the entity type and id of every URL in
   `Model\Sitemap\EntityIndex` while core collects its items, from the three sitemap resource
-  models (`Catalog\Product`, `Catalog\Category`, `Cms\Page`). The store root (core's StoreUrl
+  models (`Catalog\Product`, `Catalog\Category`, `Cms\Page`). The batch method streams its
+  products from `Catalog\Batch\Product`; `Plugin\Sitemap\RecordBatchProducts` wraps that stream
+  and keeps only the product being written in the index. The store root (core's StoreUrl
   item) stands for the store's CMS home page (`web/default/cms_home_page`).
 - **Where the links are written:** `Model\Sitemap` is a preference for
   `Magento\Sitemap\Model\Sitemap`. The row and the urlset header are built in protected methods
   that a plugin can't reach. The class overrides only those two methods and leaves splitting, the
   index file and robots.txt to core. `Model\Sitemap\HreflangLinks` builds the links.
+- **Both generation methods:** core's batch class (Stores > Configuration > Catalog > XML Sitemap >
+  Generation Method, run by the cron observer) extends the standard one by name, so the
+  preference above misses it. `Model\Batch\Sitemap` is a preference for
+  `Magento\Sitemap\Model\Batch\Sitemap`. Both classes use the trait `Model\Sitemap\HreflangRows`,
+  so the admin button, the cron in either method and `nebula:sitemap:generate` print the same
+  alternates.
 - **Off:** with the switch off, the output is byte for byte core's.
 
 Limits:
 
-- Only the standard generation method is covered. The batch method (Stores > Configuration >
-  Catalog > XML Sitemap > Generation Method) uses its own `Batch\Sitemap` and resource classes and
-  prints no alternates.
-- Another module with its own preference for `Magento\Sitemap\Model\Sitemap` conflicts with this
-  one. Only one preference can win.
+- Another module with its own preference for `Magento\Sitemap\Model\Sitemap` or
+  `Magento\Sitemap\Model\Batch\Sitemap` conflicts with this one. Only one preference can win.
 - The seam is asked once per `<url>`. With the default provider, that costs one URL lookup per
   store view in scope.
 

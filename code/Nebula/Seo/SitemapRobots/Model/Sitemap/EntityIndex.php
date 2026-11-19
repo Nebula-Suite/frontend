@@ -26,6 +26,11 @@ class EntityIndex
         $this->entries[$storeId][$url] = [$entityType, $entityId];
     }
 
+    public function remove(int $storeId, string $url): void
+    {
+        unset($this->entries[$storeId][$url]);
+    }
+
     /**
      * @return array{string, int}|null [entity type, entity id]
      */

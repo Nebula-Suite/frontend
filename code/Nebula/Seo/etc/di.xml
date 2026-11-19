@@ -176,6 +176,7 @@
     <!-- Hreflang alternates in the XML sitemap. The row and the urlset header are protected
          methods, so this is a preference; the master switch keeps core output when off. -->
     <preference for="Magento\Sitemap\Model\Sitemap" type="Nebula\Seo\SitemapRobots\Model\Sitemap"/>
+    <preference for="Magento\Sitemap\Model\Batch\Sitemap" type="Nebula\Seo\SitemapRobots\Model\Batch\Sitemap"/>
     <type name="Nebula\Seo\SitemapRobots\Model\Sitemap\EntityIndex" shared="true"/>
     <type name="Magento\Sitemap\Model\ResourceModel\Catalog\Product">
         <plugin name="nebula_sitemap_robots_record_entities"
@@ -188,6 +189,10 @@
     <type name="Magento\Sitemap\Model\ResourceModel\Cms\Page">
         <plugin name="nebula_sitemap_robots_record_entities"
                 type="Nebula\Seo\SitemapRobots\Plugin\Sitemap\RecordEntities"/>
+    </type>
+    <type name="Magento\Sitemap\Model\ResourceModel\Catalog\Batch\Product">
+        <plugin name="nebula_sitemap_robots_record_entities"
+                type="Nebula\Seo\SitemapRobots\Plugin\Sitemap\RecordBatchProducts"/>
     </type>
 
     <!-- CLI: bin/magento nebula:sitemap:generate, optional store option -->

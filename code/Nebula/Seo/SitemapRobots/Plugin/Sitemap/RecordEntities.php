@@ -16,8 +16,8 @@ use Nebula\Seo\SitemapRobots\Model\Sitemap\EntityIndex;
 /**
  * Records the entity behind every product, category and CMS page URL the core sitemap collects, and
  * drops the ones whose effective robots is NOINDEX (#5).
- * Declared on the three standard sitemap resource models; the batch generation method has its
- * own resource and sitemap classes and is not covered (README).
+ * Declared on the three standard sitemap resource models. The batch generation method reuses the
+ * category and CMS page ones; its product resource streams and has RecordBatchProducts.
  */
 class RecordEntities
 {
