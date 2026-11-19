@@ -46,7 +46,8 @@
   Nebula SEO, with a link to Nebula Canonical & Hreflang where that is installed (#18). The fields stay.
 - The page head prints hreflang alternates for products, categories and CMS pages (#23), from
   the same provider as the sitemap, plus x-default. Only on a URL that is its own canonical by
-  default: a later page (`p` above 1) or a filtered listing carries none. Turn that off under
+  default: a later page (`p` above 1), a filtered listing or a sorted or resized listing (`product_list_order`,
+  `product_list_dir`, `product_list_mode`, `product_list_limit`) carries none (#32). Turn that off under
   Stores > Config > Nebula > Sitemap & Robots > Hreflang Alternates > Only on Self Canonical URLs.
   Nothing prints while Nebula Canonical & Hreflang has its hreflang mode enabled, so the head never
   carries two sets. Store codes that are not valid BCP 47 are skipped.

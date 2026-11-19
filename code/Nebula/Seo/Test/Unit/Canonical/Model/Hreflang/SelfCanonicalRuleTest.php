@@ -22,6 +22,11 @@ class SelfCanonicalRuleTest extends TestCase
             'second page' => [['p' => '2'], false],
             'filtered' => [['color' => '49'], false],
             'category filter' => [['cat' => '12'], false],
+            'sorted' => [['product_list_order' => 'name'], false],
+            'sort direction' => [['product_list_dir' => 'desc'], false],
+            'page size' => [['product_list_limit' => '24'], false],
+            'list mode' => [['product_list_mode' => 'list'], false],
+            'empty sort' => [['product_list_order' => ''], true],
             'empty filter' => [['color' => ''], true],
             'unwatched param' => [['utm_source' => 'mail'], true],
         ];
