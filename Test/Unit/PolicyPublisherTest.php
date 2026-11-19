@@ -30,6 +30,7 @@ class PolicyPublisherTest extends TestCase
     protected function setUp(): void
     {
         $this->history = $this->createMock(PolicyVersion::class);
+        $this->history->method('atomic')->willReturnCallback(static fn (callable $work) => $work());
         $this->writer = $this->createMock(WriterInterface::class);
         $this->cacheTypeList = $this->createMock(TypeListInterface::class);
     }
@@ -119,5 +120,15 @@ class PolicyPublisherTest extends TestCase
         $this->history->expects(self::once())->method('addVersion')->with(2);
 
         self::assertSame([2 => 2], $this->publisher([1 => false, 2 => true])->publishChanged());
+    }
+
+    public function testFailedPointerSaveIsNotSwallowedAndFlushesNothing(): void
+    {
+        $this->history->method('getLatest')->willReturn(null);
+        $this->writer->method('save')->willThrowException(new \RuntimeException('db gone'));
+        $this->cacheTypeList->expects(self::never())->method('cleanType');
+
+        $this->expectException(\RuntimeException::class);
+        $this->publisher([1 => true])->publishChanged();
     }
 }

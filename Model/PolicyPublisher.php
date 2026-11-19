@@ -91,8 +91,10 @@ class PolicyPublisher
         }
 
         $version = max($this->config->getPolicyVersion($storeId), $latest['policy_version'] ?? 0) + 1;
-        $this->history->addVersion($storeId, $version, $hash, (string) $content['notice'], $json);
-        $this->configWriter->save(Config::XML_PATH_POLICY_VERSION, (string) $version, ScopeInterface::SCOPE_STORES, $storeId);
+        $this->history->atomic(function () use ($storeId, $version, $hash, $content, $json): void {
+            $this->history->addVersion($storeId, $version, $hash, (string) $content['notice'], $json);
+            $this->configWriter->save(Config::XML_PATH_POLICY_VERSION, (string) $version, ScopeInterface::SCOPE_STORES, $storeId);
+        });
 
         return $version;
     }

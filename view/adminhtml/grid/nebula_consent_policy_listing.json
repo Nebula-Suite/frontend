@@ -19,6 +19,7 @@
         "label": "Publish Changed Texts",
         "url": "nebula_consent/policy/publish",
         "variant": "primary",
+        "acl": "Nebula_CookieConsent::policy_publish",
         "confirm": "Every store view whose banner texts changed since its last published version gets a new policy version, and its visitors are asked for consent again. Continue?"
       }
     ]

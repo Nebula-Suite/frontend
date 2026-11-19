@@ -58,4 +58,25 @@ class PolicyHistoryTest extends TestCase
         self::assertSame(Index::ADMIN_RESOURCE, $grid['acl']);
         self::assertSame('nebula_consent/policy/publish', $grid['settings']['buttons'][0]['url']);
     }
+
+    public function testPublishButtonIsGatedOnTheDeclaredPublishResource(): void
+    {
+        $grid = json_decode(
+            (string) file_get_contents(self::ROOT . '/view/adminhtml/grid/nebula_consent_policy_listing.json'),
+            true,
+            512,
+            JSON_THROW_ON_ERROR
+        );
+        $buttons = array_values(array_filter(
+            $grid['settings']['buttons'],
+            static fn (array $button): bool => $button['url'] === 'nebula_consent/policy/publish'
+        ));
+        self::assertCount(1, $buttons);
+        self::assertSame(Publish::ADMIN_RESOURCE, $buttons[0]['acl'] ?? null);
+        self::assertSame('Nebula_CookieConsent::policy_publish', Publish::ADMIN_RESOURCE);
+
+        $acl = simplexml_load_file(self::ROOT . '/etc/acl.xml');
+        self::assertNotFalse($acl);
+        self::assertCount(1, $acl->xpath(sprintf('//resource[@id="%s"]', $buttons[0]['acl'])) ?: []);
+    }
 }

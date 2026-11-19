@@ -52,4 +52,24 @@ class PolicyVersion extends AbstractDb
             'content' => $content,
         ]);
     }
+
+    /**
+     * Runs the callback in one transaction on the connection that Magento's config writer shares,
+     * so a history row and the version pointer are saved together or not at all.
+     *
+     * @param callable(): void $work
+     * @throws \Throwable the callback's failure, after the rollback
+     */
+    public function atomic(callable $work): void
+    {
+        $connection = $this->getConnection();
+        $connection->beginTransaction();
+        try {
+            $work();
+            $connection->commit();
+        } catch (\Throwable $e) {
+            $connection->rollBack();
+            throw $e;
+        }
+    }
 }
