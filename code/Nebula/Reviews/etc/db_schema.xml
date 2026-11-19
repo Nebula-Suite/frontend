@@ -9,6 +9,10 @@
         <column xsi:type="int" name="order_id" unsigned="true" nullable="true" comment="Order that verified it"/>
         <column xsi:type="text" name="shop_reply" nullable="true" comment="Public reply by the shop"/>
         <column xsi:type="timestamp" name="shop_reply_at" nullable="true" comment="Reply saved at"/>
+        <column xsi:type="int" name="company_id" unsigned="true" nullable="true"
+                comment="Nebula B2B company of the author at submit"/>
+        <column xsi:type="varchar" name="company_name" length="255" nullable="true"
+                comment="Company name at submit, never rewritten"/>
         <constraint xsi:type="primary" referenceId="PRIMARY">
             <column name="review_id"/>
         </constraint>
@@ -17,6 +21,9 @@
                     referenceColumn="review_id" onDelete="CASCADE"/>
         <index referenceId="NEBULA_REVIEW_IS_VERIFIED" indexType="btree">
             <column name="is_verified"/>
+        </index>
+        <index referenceId="NEBULA_REVIEW_COMPANY_ID" indexType="btree">
+            <column name="company_id"/>
         </index>
     </table>
     <table name="nebula_review_request" resource="default" engine="innodb"

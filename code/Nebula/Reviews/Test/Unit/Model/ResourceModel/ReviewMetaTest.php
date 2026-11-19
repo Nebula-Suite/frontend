@@ -54,17 +54,36 @@ class ReviewMetaTest extends TestCase
         self::assertSame(['is_verified', 'order_id'], $this->writes[0][2]);
     }
 
+    public function testCompanySaveLeavesFlagAndReplyAlone(): void
+    {
+        $this->meta()->saveCompany(12, 3, 'Acme BV');
+
+        self::assertSame(['review_id' => 12, 'company_id' => 3, 'company_name' => 'Acme BV'], $this->writes[0][1]);
+        self::assertSame(['company_id', 'company_name'], $this->writes[0][2]);
+    }
+
     public function testReadsReplyAndFlagPerReview(): void
     {
         $this->rows = [
-            ['review_id' => '12', 'is_verified' => '1', 'shop_reply' => 'Thanks', 'shop_reply_at' => '2026-11-03 10:00:00'],
-            ['review_id' => '13', 'is_verified' => '0', 'shop_reply' => null, 'shop_reply_at' => null],
+            [
+                'review_id' => '12',
+                'is_verified' => '1',
+                'shop_reply' => 'Thanks',
+                'shop_reply_at' => '2026-11-03 10:00:00',
+                'company_name' => 'Acme BV',
+            ],
+            ['review_id' => '13', 'is_verified' => '0', 'shop_reply' => null, 'shop_reply_at' => null, 'company_name' => null],
         ];
 
         self::assertSame(
             [
-                12 => ['is_verified' => true, 'shop_reply' => 'Thanks', 'shop_reply_at' => '2026-11-03 10:00:00'],
-                13 => ['is_verified' => false, 'shop_reply' => null, 'shop_reply_at' => null],
+                12 => [
+                    'is_verified' => true,
+                    'shop_reply' => 'Thanks',
+                    'shop_reply_at' => '2026-11-03 10:00:00',
+                    'company_name' => 'Acme BV',
+                ],
+                13 => ['is_verified' => false, 'shop_reply' => null, 'shop_reply_at' => null, 'company_name' => null],
             ],
             $this->meta()->getByReviewIds([12, 13])
         );

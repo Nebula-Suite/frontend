@@ -42,6 +42,16 @@
         "0": {"label": "Not verified", "class": "neutral"}
       },
       "position": 36
+    },
+    "company_name": {
+      "label": "Company",
+      "hideBelow": "lg",
+      "type": "text",
+      "sortable": false,
+      "filter": "text",
+      "index": "company_name",
+      "filter_index": "nr.company_name",
+      "position": 37
     }
   }
 }

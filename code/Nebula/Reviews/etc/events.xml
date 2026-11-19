@@ -7,6 +7,7 @@
     </event>
     <event name="review_save_after">
         <observer name="nebula_reviews_verified_buyer" instance="Nebula\Reviews\Observer\FlagVerifiedBuyer"/>
+        <observer name="nebula_reviews_save_company" instance="Nebula\Reviews\Observer\SaveCompany"/>
     </event>
     <!-- Every area: shipments come from the admin, the REST API and ERP imports. -->
     <event name="sales_order_shipment_save_after">

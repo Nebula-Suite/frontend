@@ -8,14 +8,16 @@ declare(strict_types=1);
 
 namespace Nebula\Reviews\ViewModel;
 
+use Magento\Framework\DataObject;
 use Magento\Framework\View\Design\ThemeInterface;
 use Magento\Framework\View\DesignInterface;
 use Magento\Framework\View\Element\Block\ArgumentInterface;
+use Nebula\Reviews\Model\AuthorName;
 use Nebula\Reviews\Model\ResourceModel\ReviewMeta;
 
 /**
- * Verified buyer flags for the product page review list. The template calls load() once with the
- * reviews on the page, so the flags cost one query however many reviews there are. The list template
+ * Verified buyer flags and author lines for the product page review list. The template calls load()
+ * once with the reviews on the page, so they cost one query however many reviews there are. The list template
  * is a copy of NFT's, so it only renders on the themes named in $themeCodes.
  */
 class VerifiedBadge implements ArgumentInterface
@@ -23,14 +25,19 @@ class VerifiedBadge implements ArgumentInterface
     /** @var array<int, bool> */
     private array $verified = [];
 
+    /** @var array<int, string|null> */
+    private array $companies = [];
+
     /**
      * @param ReviewMeta $reviewMeta
      * @param DesignInterface $design
+     * @param AuthorName $authorName
      * @param array<string, bool> $themeCodes themes (and their children) the badge list is built for
      */
     public function __construct(
         private readonly ReviewMeta $reviewMeta,
         private readonly DesignInterface $design,
+        private readonly AuthorName $authorName,
         private readonly array $themeCodes = []
     ) {
     }
@@ -70,11 +77,24 @@ class VerifiedBadge implements ArgumentInterface
         $meta = $this->reviewMeta->getByReviewIds($ids);
         foreach ($ids as $id) {
             $this->verified[$id] = $meta[$id]['is_verified'] ?? false;
+            $this->companies[$id] = $meta[$id]['company_name'] ?? null;
         }
     }
 
     public function isVerified(int $reviewId): bool
     {
         return $this->verified[$reviewId] ?? false;
+    }
+
+    /**
+     * @param DataObject $review a review passed to load()
+     * @return string the nickname, or "Name at Company"
+     */
+    public function author(DataObject $review): string
+    {
+        return $this->authorName->format(
+            (string) $review->getData('nickname'),
+            $this->companies[(int) $review->getId()] ?? null
+        );
     }
 }

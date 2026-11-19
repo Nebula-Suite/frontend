@@ -14,7 +14,8 @@ owner decisions: Nebula-Suite/module-nebula-rich-snippets#36; phase 1: Nebula-Su
 | Verified badge | In the NFT product page review list, a shop colour pill marks verified reviews. Only themes with the NFT theme in their parent chain get it (`ViewModel\VerifiedBadge::isSupportedTheme()`); any other theme keeps its own review list. `etc/di.xml` also tells Nebula Layout Strip to leave this module's `catalog_product_view.xml` alone, which is inert without that package. |
 | Shop reply | `Observer\SaveShopReply` (adminhtml only) stores `shop_reply` from the admin review form in `nebula_review`. |
 | Moderation in Nebula Admin | Overlays on Nebula Admin's `review_product` grid and `review_product_edit` form (`view/adminhtml`, needs `Nebula_Theme`). The grid gets Rating (1 to 5 stars, from the average vote) and Verified columns with filters, and Approve and Reject mass actions that post to Magento's own `review/product/massUpdateStatus`, so the `Magento_Review::reviews_all` resource gates them. `Plugin\Admin\ModerationColumns` joins `nebula_review` and the vote average from `addStoreData()` and answers the two filters. The edit form gets a Shop Reply field (`Plugin\Admin\ShopReplyFormData` loads it, `Observer\SaveShopReply` saves it). Status filter and the status update mass action are Nebula Admin's own. |
-| Review data for other modules | `Api\ProductReviewsInterface::getApproved()` returns a product's approved reviews with the author display name and `verified`. The author is the nickname in this release; phase 3 makes it "Name at Company" behind the same interface. Other modules read reviews through this interface, never through `nebula_review`. |
+| Review data for other modules | `Api\ProductReviewsInterface::getApproved()` returns a product's approved reviews with the author display name and `verified`. The author is the nickname, or "Name at Company" for a review by a B2B company member. Other modules read reviews through this interface, never through `nebula_review`. |
+| Name at Company (B2B) | With Nebula B2B Core installed, `Model\CompanyReviewRule` looks up the active company of the customer writing a new product review. If that company already has a review for the product (or its parent), in any status (stored on a review, or written by anyone who is a member now), the review is refused with a message naming the company. The storefront form checks it before posting (`Plugin\Storefront\CompanyReviewMessage`, since Magento's controller hides save errors behind a generic message); `Observer\CompanyRule` on `review_save_before` (frontend and graphql areas, after the parent rule) is the backstop, and GraphQL shows its message. Otherwise `Observer\SaveCompany` stores `company_id` and `company_name` in `nebula_review` once, at submit, so a later rename of the company never rewrites old reviews. The author then reads "Name at Company" (`Model\AuthorName`, the "at" phrase translated per store view) in the NFT review list, `Api\ProductReviewsInterface` (and so the JSON-LD `author`) and a Company column with filter on the admin review grid. Admin edits and imports are never refused. Without B2B Core every author is the nickname. |
 | Review request email | A shipment queues one `nebula_review_request` row per order (`Observer\QueueReviewRequest` on `sales_order_shipment_save_after`), due at the first shipment's creation time plus **Days After First Shipment** (default 7). Later shipments change nothing. Cron `nebula_reviews_send_requests` (every 15 minutes, 100 per run) mails one email per recipient with one link per product, a variant linked to its parent. Statuses: pending, sent, skipped (with the reason), failed (with the error). `ResourceModel\RequestQueue::resend()` puts rows back as pending, due now. |
 | Request skip rules | No email while **Customers Agreed to Review Request Emails** is No; none for canceled, fully refunded or guest orders (only signed in customers may review); products the buyer already reviewed, in any status, are left out, and with Nebula B2B Core installed so are products anyone at the buyer's company reviewed. No products left means skipped. |
 | Request queue grid | **Marketing > User Content > Review Requests** (`nebula_reviews/request/index`), a Nebula Admin grid over `nebula_review_request` with the order number, status, store view, due and sent dates, recipients and reason, each filterable. **Send Again** puts the selected rows back as pending, due now, so the next cron run sends them; opted out addresses still get nothing. Resource `Nebula_Reviews::requests`. Needs nebula/admin (`Nebula_Grid`): without it the menu entry is hidden and the page answers 404. |
@@ -26,12 +27,11 @@ owner decisions: Nebula-Suite/module-nebula-rich-snippets#36; phase 1: Nebula-Su
 | No seller rating in product data | The Google seller rating is about the shop, not the product. It is never added to Product JSON-LD, and neither this module nor the bridge reads it. |
 | Rich snippets (opt-in bridge) | The separate package `nebula/module-reviews-rich-snippets-bridge` in `packages/` feeds the Product JSON-LD reviews of nebula/module-rich-snippets through `Api\ProductReviewsInterface`. See below. |
 
-Core tables are never changed. A review without a `nebula_review` row is unverified and has no reply.
+Core tables are never changed. A review without a `nebula_review` row is unverified, has no reply and no company.
 
 ## Not in this release (phase 1, still open)
 
 - Shop reply in the NFT review list. It is stored and saved from the admin review form, but the storefront list does not show it yet.
-- "Name at Company" as the author, and one review per company and product (phase 3: the company comes from the Nebula B2B company account module and is stored at submit time).
 
 ## Install
 
@@ -45,7 +45,7 @@ Snippets or Nebula Pro, and it installs, upgrades and compiles without them.
 
 Nebula Rich Snippets (`nebula/module-rich-snippets`) prints Product reviews in the JSON-LD through
 its `ReviewSourceInterface`. To have it read reviews through Nebula Reviews (and so print the author
-display name, "Name at Company" once phase 3 lands), install the bridge as well:
+display name, "Name at Company" for B2B authors), install the bridge as well:
 
 ```
 composer require nebula/module-reviews-rich-snippets-bridge:@dev

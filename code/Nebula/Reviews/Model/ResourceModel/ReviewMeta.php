@@ -9,10 +9,11 @@ declare(strict_types=1);
 namespace Nebula\Reviews\Model\ResourceModel;
 
 use Magento\Framework\App\ResourceConnection;
+use Magento\Review\Model\Review;
 
 /**
  * Reads and writes the nebula_review row that sits next to a Magento review. Core tables are never
- * changed; a review without a row is unverified and has no reply.
+ * changed; a review without a row is unverified, has no reply and no company.
  */
 class ReviewMeta
 {
@@ -47,8 +48,52 @@ class ReviewMeta
     }
 
     /**
+     * Stores the author's company as it was at submit; later renames of the company leave it alone.
+     *
+     * @param int $reviewId
+     * @param int $companyId
+     * @param string $companyName
+     * @return void
+     */
+    public function saveCompany(int $reviewId, int $companyId, string $companyName): void
+    {
+        $this->connection()->insertOnDuplicate(
+            $this->table(),
+            ['review_id' => $reviewId, 'company_id' => $companyId, 'company_name' => $companyName],
+            ['company_id', 'company_name']
+        );
+    }
+
+    /**
+     * Whether any product review, in any status, is stored for this company and product.
+     *
+     * @param int $companyId
+     * @param int $productId
+     * @return bool
+     */
+    public function companyReviewed(int $companyId, int $productId): bool
+    {
+        $connection = $this->connection();
+        $select = $connection->select()
+            ->from(['nr' => $this->table()], ['review_id'])
+            ->join(['r' => $this->resource->getTableName('review')], 'r.review_id = nr.review_id', [])
+            ->join(['e' => $this->resource->getTableName('review_entity')], 'e.entity_id = r.entity_id', [])
+            ->where('e.entity_code = ?', Review::ENTITY_PRODUCT_CODE)
+            ->where('nr.company_id = ?', $companyId)
+            ->where('r.entity_pk_value = ?', $productId)
+            ->limit(1);
+
+        return $connection->fetchOne($select) !== false;
+    }
+
+    /**
      * @param list<int> $reviewIds
-     * @return array<int, array{is_verified: bool, shop_reply: string|null, shop_reply_at: string|null}>
+     * @return array<int, array{
+     *     is_verified: bool,
+     *     shop_reply: string|null,
+     *     shop_reply_at: string|null,
+     *     company_name: string|null
+     * }>
      */
     public function getByReviewIds(array $reviewIds): array
     {
@@ -56,7 +101,7 @@ class ReviewMeta
             return [];
         }
         $select = $this->connection()->select()
-            ->from($this->table(), ['review_id', 'is_verified', 'shop_reply', 'shop_reply_at'])
+            ->from($this->table(), ['review_id', 'is_verified', 'shop_reply', 'shop_reply_at', 'company_name'])
             ->where('review_id IN (?)', $reviewIds);
         $rows = [];
         foreach ($this->connection()->fetchAll($select) as $row) {
@@ -64,6 +109,7 @@ class ReviewMeta
                 'is_verified' => (bool) $row['is_verified'],
                 'shop_reply' => $row['shop_reply'] === null ? null : (string) $row['shop_reply'],
                 'shop_reply_at' => $row['shop_reply_at'] === null ? null : (string) $row['shop_reply_at'],
+                'company_name' => $row['company_name'] === null ? null : (string) $row['company_name'],
             ];
         }
 

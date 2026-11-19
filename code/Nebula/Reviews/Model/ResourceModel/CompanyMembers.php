@@ -18,6 +18,7 @@ use Magento\Framework\App\ResourceConnection;
 class CompanyMembers
 {
     private const USER_TABLE = 'nebula_b2b_company_user';
+    private const COMPANY_TABLE = 'nebula_b2b_company';
 
     private ?bool $available = null;
 
@@ -47,6 +48,26 @@ class CompanyMembers
         );
 
         return $companyId === false ? null : (int) $companyId;
+    }
+
+    /**
+     * @param int $companyId
+     * @return string|null the company's name, or null when it has none or B2B Core is absent
+     */
+    public function companyName(int $companyId): ?string
+    {
+        if (!$this->isAvailable()) {
+            return null;
+        }
+        $connection = $this->resource->getConnection();
+        $name = $connection->fetchOne(
+            $connection->select()
+                ->from($this->resource->getTableName(self::COMPANY_TABLE), ['name'])
+                ->where('entity_id = ?', $companyId)
+        );
+        $name = $name === false ? '' : trim((string) $name);
+
+        return $name === '' ? null : $name;
     }
 
     /**

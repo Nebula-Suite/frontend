@@ -1,8 +1,8 @@
 <?php
 /**
  * NFT's product page review list (Magento_Review::product/view/list.phtml in
- * nebula/magento2-theme-frontend-nft) plus the verified buyer badge after the author. Keep the
- * rest in step with NFT's template; NFT has no per-review hook to add the badge from outside.
+ * nebula/magento2-theme-frontend-nft) plus "Name at Company" and the verified buyer badge after the
+ * author. Keep the rest in step with NFT's template; NFT has no per-review hook to add them from outside.
  *
  * @var \Magento\Review\Block\Product\View\ListView $block
  * @var \Magento\Framework\Escaper $escaper
@@ -44,7 +44,7 @@ $partial = $block->getLayout()->createBlock(\Nebula\NftCore\Block\Partial::class
                     <?php endif; ?>
                     <div class="review-list-detail"><?= /* @noEscape */ nl2br($escaper->escapeHtml($review->getDetail())) ?></div>
                     <p class="review-list-meta">
-                        <?= $escaper->escapeHtml(__('Review by %1', $review->getNickname())) ?>
+                        <?= $escaper->escapeHtml(__('Review by %1', $verifiedBadge->author($review))) ?>
                         <?php if ($verifiedBadge->isVerified((int) $review->getId())) : ?>
                             <span class="nebula-review-verified"><?= $escaper->escapeHtml(__('Verified buyer')) ?></span>
                         <?php endif; ?>

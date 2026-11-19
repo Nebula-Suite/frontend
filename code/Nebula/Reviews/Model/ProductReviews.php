@@ -14,14 +14,15 @@ use Nebula\Reviews\Api\ProductReviewsInterface;
 use Nebula\Reviews\Model\ResourceModel\ReviewMeta;
 
 /**
- * Approved reviews from Magento's own tables, with the verified flag from `nebula_review`. The author
- * is the review's nickname; "Name at Company" is phase 3 (Nebula-Suite/module-nebula-rich-snippets#36).
+ * Approved reviews from Magento's own tables, with the verified flag and the author's company from
+ * `nebula_review`. The author is the nickname, or "Name at Company" for a B2B company member.
  */
 class ProductReviews implements ProductReviewsInterface
 {
     public function __construct(
         private readonly CollectionFactory $reviewCollectionFactory,
-        private readonly ReviewMeta $reviewMeta
+        private readonly ReviewMeta $reviewMeta,
+        private readonly AuthorName $authorName
     ) {
     }
 
@@ -58,7 +59,10 @@ class ProductReviews implements ProductReviewsInterface
             }
             $percents = array_filter($percents, static fn (float $percent): bool => $percent > 0);
             $reviews[] = [
-                'author' => trim((string) $review->getData('nickname')),
+                'author' => $this->authorName->format(
+                    (string) $review->getData('nickname'),
+                    $meta[$id]['company_name'] ?? null
+                ),
                 'date' => substr((string) $review->getData('created_at'), 0, 10),
                 'title' => (string) $review->getData('title'),
                 'body' => (string) $review->getData('detail'),

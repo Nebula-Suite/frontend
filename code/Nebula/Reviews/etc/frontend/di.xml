@@ -1,0 +1,13 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:framework:ObjectManager/etc/config.xsd">
+    <type name="Magento\Review\Controller\Product\Post">
+        <plugin name="nebula_reviews_company_review_message"
+                type="Nebula\Reviews\Plugin\Storefront\CompanyReviewMessage"/>
+    </type>
+    <type name="Nebula\Reviews\Plugin\Storefront\CompanyReviewMessage">
+        <arguments>
+            <argument name="customerSession" xsi:type="object">Magento\Customer\Model\Session\Proxy</argument>
+        </arguments>
+    </type>
+</config>

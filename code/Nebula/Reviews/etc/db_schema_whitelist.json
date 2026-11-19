@@ -5,10 +5,13 @@
             "is_verified": true,
             "order_id": true,
             "shop_reply": true,
-            "shop_reply_at": true
+            "shop_reply_at": true,
+            "company_id": true,
+            "company_name": true
         },
         "index": {
-            "NEBULA_REVIEW_IS_VERIFIED": true
+            "NEBULA_REVIEW_IS_VERIFIED": true,
+            "NEBULA_REVIEW_COMPANY_ID": true
         },
         "constraint": {
             "PRIMARY": true,

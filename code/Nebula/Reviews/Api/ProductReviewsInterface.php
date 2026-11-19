@@ -10,8 +10,7 @@ namespace Nebula\Reviews\Api;
 
 /**
  * A product's approved reviews with this module's data: the author display name and the verified
- * buyer flag. Phase 1 prints the nickname as the author; phase 3 turns it into "Name at Company"
- * behind this same interface, so consumers do not change.
+ * buyer flag. The author is the nickname, or "Name at Company" when a B2B company member wrote it.
  *
  * The seam other modules read, so none of them has to know this module's tables. The rich snippets
  * bridge (packages/module-nebula-reviews-rich-snippets-bridge) feeds it into the Product JSON-LD.

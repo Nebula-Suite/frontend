@@ -11,6 +11,7 @@ namespace Nebula\Reviews\Test\Unit\ViewModel;
 use Magento\Framework\DataObject;
 use Magento\Framework\View\Design\ThemeInterface;
 use Magento\Framework\View\DesignInterface;
+use Nebula\Reviews\Model\AuthorName;
 use Nebula\Reviews\Model\ResourceModel\ReviewMeta;
 use Nebula\Reviews\ViewModel\VerifiedBadge;
 use PHPUnit\Framework\TestCase;
@@ -28,7 +29,7 @@ class VerifiedBadgeTest extends TestCase
                 7 => ['is_verified' => false, 'shop_reply' => 'Thanks', 'shop_reply_at' => '2026-11-04 10:00:00'],
             ]);
 
-        $badge = new VerifiedBadge($meta, $this->createStub(DesignInterface::class));
+        $badge = new VerifiedBadge($meta, $this->createStub(DesignInterface::class), new AuthorName());
         $badge->load([$this->review(4), $this->review(7), $this->review(9)]);
 
         self::assertTrue($badge->isVerified(4));
@@ -36,12 +37,30 @@ class VerifiedBadgeTest extends TestCase
         self::assertFalse($badge->isVerified(9), 'A review without a nebula_review row is unverified.');
     }
 
+    public function testAuthorAddsTheStoredCompany(): void
+    {
+        $meta = $this->createStub(ReviewMeta::class);
+        $meta->method('getByReviewIds')->willReturn([
+            4 => ['is_verified' => true, 'shop_reply' => null, 'shop_reply_at' => null, 'company_name' => 'Acme BV'],
+            7 => ['is_verified' => false, 'shop_reply' => null, 'shop_reply_at' => null, 'company_name' => null],
+        ]);
+        $badge = new VerifiedBadge($meta, $this->createStub(DesignInterface::class), new AuthorName());
+        $reviews = [
+            new DataObject(['id' => 4, 'nickname' => 'Anna']),
+            new DataObject(['id' => 7, 'nickname' => 'Bram']),
+        ];
+        $badge->load($reviews);
+
+        self::assertSame('Anna at Acme BV', $badge->author($reviews[0]));
+        self::assertSame('Bram', $badge->author($reviews[1]));
+    }
+
     public function testUnloadedReviewIsUnverified(): void
     {
         $meta = $this->createMock(ReviewMeta::class);
         $meta->expects(self::never())->method('getByReviewIds');
 
-        $badge = new VerifiedBadge($meta, $this->createStub(DesignInterface::class));
+        $badge = new VerifiedBadge($meta, $this->createStub(DesignInterface::class), new AuthorName());
         $badge->load([]);
 
         self::assertFalse($badge->isVerified(4));
@@ -57,7 +76,7 @@ class VerifiedBadgeTest extends TestCase
                 ['is_verified' => true, 'shop_reply' => null, 'shop_reply_at' => null]
             ));
 
-        $badge = new VerifiedBadge($meta, $this->createStub(DesignInterface::class));
+        $badge = new VerifiedBadge($meta, $this->createStub(DesignInterface::class), new AuthorName());
         $badge->load([$this->review(4)]);
         $badge->load([$this->review(4), $this->review(5)]);
 
@@ -92,7 +111,7 @@ class VerifiedBadgeTest extends TestCase
         $design = $this->createStub(DesignInterface::class);
         $design->method('getDesignTheme')->willReturn($theme);
 
-        return new VerifiedBadge($this->createStub(ReviewMeta::class), $design, ['Nebula/Nft' => true]);
+        return new VerifiedBadge($this->createStub(ReviewMeta::class), $design, new AuthorName(), ['Nebula/Nft' => true]);
     }
 
     private function review(int $id): DataObject

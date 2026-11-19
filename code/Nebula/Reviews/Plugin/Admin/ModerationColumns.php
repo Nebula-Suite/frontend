@@ -13,7 +13,7 @@ use Magento\Framework\DB\Select;
 use Magento\Review\Model\ResourceModel\Review\Product\Collection;
 
 /**
- * Gives the Nebula Admin review grid its verified and rating columns. The stock collection only filters
+ * Gives the Nebula Admin review grid its verified, rating and company columns. The stock collection only filters
  * on a fixed list of fields, so the joined columns need a filter of their own here. The grid calls
  * addStoreData() on every load, which makes it the one public seam to join from.
  */
@@ -26,6 +26,7 @@ class ModerationColumns
     private const FILTERS = [
         'nr.is_verified' => 'IFNULL(nr.is_verified, 0)',
         'nrv.stars' => 'nrv.stars',
+        'nr.company_name' => 'nr.company_name',
     ];
 
     public function __construct(
@@ -56,7 +57,10 @@ class ModerationColumns
         $select->joinLeft(
             [self::META_ALIAS => $this->resource->getTableName('nebula_review')],
             'nr.review_id = rt.review_id',
-            ['is_verified' => new \Zend_Db_Expr('IFNULL(nr.is_verified, 0)')]
+            [
+                'is_verified' => new \Zend_Db_Expr('IFNULL(nr.is_verified, 0)'),
+                'company_name' => 'nr.company_name',
+            ]
         )->joinLeft(
             [self::RATING_ALIAS => $votes],
             'nrv.review_id = rt.review_id',
