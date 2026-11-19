@@ -57,3 +57,8 @@
   of the whole shop; it is now the configured one, or the website's default store view. With Nebula
   Canonical & Hreflang installed, landing pages keep these alternates until its language graph
   covers landing pages.
+- `MageOS_Seo` on Mage-OS 4 yields to Nebula SEO per store view (#40). Where Nebula Sitemap &
+  Robots is on, or Pro hreflang is active, the head prints one set of alternates and the sitemap
+  carries Nebula's alternates and x-default. Side effect: MageOS rebuild-on-change skips the
+  sitemaps of store views where Nebula is on, because Nebula's sitemap serves them. Core cron
+  generation is unaffected. Store views with Nebula off keep MageOS_Seo as configured.

@@ -200,6 +200,13 @@
                 type="Nebula\Seo\SitemapRobots\Plugin\Sitemap\RecordBatchProducts"/>
     </type>
 
+    <!-- Mage-OS: MageOS_Seo yields head hreflang and sitemap generation where Nebula's are on (#40).
+         Inert on Magento, where the type does not exist. -->
+    <type name="MageOS\Seo\Model\Config">
+        <plugin name="nebula_seo_yield_mageos_hreflang"
+                type="Nebula\Seo\SitemapRobots\Plugin\MageOs\YieldToNebulaHreflang"/>
+    </type>
+
     <!-- Landing pages (#25): head and sitemap alternates come from one provider. Not the seam's
          preference, because Pro's language graph has no landing pages yet; a bridge whose
          graph has them overrides both landingPageProvider arguments. -->
