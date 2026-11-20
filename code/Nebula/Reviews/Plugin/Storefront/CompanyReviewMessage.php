@@ -14,6 +14,7 @@ use Magento\Framework\Controller\Result\RedirectFactory;
 use Magento\Framework\Controller\ResultInterface;
 use Magento\Framework\Exception\LocalizedException;
 use Magento\Framework\Message\ManagerInterface;
+use Magento\Framework\Message\MessageInterface;
 use Magento\Review\Controller\Product\Post;
 use Nebula\Reviews\Model\CompanyReviewRule;
 use Nebula\Reviews\Model\ParentProduct;
@@ -22,7 +23,7 @@ use Nebula\Reviews\Model\ParentProduct;
  * Checks one review per company and product before the review form posts. Magento's controller
  * turns any save exception into "We can't post your review right now", so without this the
  * backstop in Observer\CompanyRule would refuse the review without saying why. A parallel submit
- * that only the unique key catches gets the same message afterwards, replacing the generic one.
+ * that only the unique key catches gets the same message afterwards, replacing the generic one only.
  */
 class CompanyReviewMessage
 {
@@ -65,10 +66,30 @@ class CompanyReviewMessage
         $result = $proceed();
         $raced = $this->rule->takeRacedMessage();
         if ($raced !== null) {
-            $this->messageManager->getMessages(true);
-            $this->messageManager->addErrorMessage($raced);
+            $this->replaceGenericError($raced);
         }
 
         return $result;
+    }
+
+    /**
+     * Swaps Magento's generic post error for the raced message. getMessages(true) clears every
+     * non sticky message, so the others are added back.
+     *
+     * @param string $raced
+     * @return void
+     */
+    private function replaceGenericError(string $raced): void
+    {
+        $generic = (string) __('We can\'t post your review right now.');
+        foreach ($this->messageManager->getMessages(true)->getItems() as $message) {
+            $isGenericError = $message->getType() === MessageInterface::TYPE_ERROR
+                && $message->getText() === $generic;
+            if ($message->getIsSticky() || $isGenericError) {
+                continue;
+            }
+            $this->messageManager->addMessage($message);
+        }
+        $this->messageManager->addErrorMessage($raced);
     }
 }

@@ -13,7 +13,9 @@ use Magento\Framework\App\RequestInterface;
 use Magento\Framework\Controller\Result\Redirect;
 use Magento\Framework\Controller\Result\RedirectFactory;
 use Magento\Framework\GraphQl\Exception\GraphQlInputException;
+use Magento\Framework\Message\Collection;
 use Magento\Framework\Message\ManagerInterface;
+use Magento\Framework\Message\MessageInterface;
 use Magento\Review\Controller\Product\Post;
 use Nebula\Reviews\Model\CompanyReviewRule;
 use Nebula\Reviews\Model\ParentProduct;
@@ -67,11 +69,27 @@ class CompanyReviewMessageTest extends TestCase
         $rule = $this->createStub(CompanyReviewRule::class);
         $rule->method('companyFor')->willReturn(['id' => 3, 'name' => 'Acme BV']);
         $rule->method('takeRacedMessage')->willReturn('Acme BV already reviewed this product.');
+        $generic = $this->message(MessageInterface::TYPE_ERROR, 'We can\'t post your review right now.');
+        $other = $this->message(MessageInterface::TYPE_NOTICE, 'Something else on the page.');
+        $sticky = $this->message(MessageInterface::TYPE_ERROR, 'Sticky.', true);
+        $collection = $this->createStub(Collection::class);
+        $collection->method('getItems')->willReturn([$generic, $other, $sticky]);
         $messages = $this->createMock(ManagerInterface::class);
-        $messages->expects(self::once())->method('getMessages')->with(true);
+        $messages->expects(self::once())->method('getMessages')->with(true)->willReturn($collection);
+        $messages->expects(self::once())->method('addMessage')->with($other);
         $messages->expects(self::once())->method('addErrorMessage')->with('Acme BV already reviewed this product.');
 
         $this->plugin(5, $rule, $messages)->aroundExecute($this->post(17), static fn () => 'posted');
+    }
+
+    private function message(string $type, string $text, bool $sticky = false): MessageInterface
+    {
+        $message = $this->createStub(MessageInterface::class);
+        $message->method('getType')->willReturn($type);
+        $message->method('getText')->willReturn($text);
+        $message->method('getIsSticky')->willReturn($sticky);
+
+        return $message;
     }
 
     public function testVariantIsCheckedOnItsParent(): void

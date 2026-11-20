@@ -4,6 +4,7 @@
 
 ### Fixed
 
+- Dropped the plain index `nebula_review.NEBULA_REVIEW_COMPANY_ID`, which the unique key on `company_id` and `company_product_id` already covers. When a parallel review submit is refused, only Magento's generic "We can't post your review right now" message is replaced now; other pending messages stay. Nebula-Suite/module-nebula-reviews#21.
 - One review per company and product is now also enforced by the database: new nullable column `nebula_review.company_product_id` with a unique key on `company_id` and `company_product_id`, so two members submitting the same product at once cannot both save. The loser gets the same "already reviewed" message on the storefront and in GraphQL. A company id is now stored even when the company has no name. Existing reviews keep `company_product_id` NULL (no backfill), so the upgrade cannot fail on old duplicates. Nebula-Suite/module-nebula-reviews#20.
 
 ### Added

@@ -28,9 +28,6 @@
         <index referenceId="NEBULA_REVIEW_IS_VERIFIED" indexType="btree">
             <column name="is_verified"/>
         </index>
-        <index referenceId="NEBULA_REVIEW_COMPANY_ID" indexType="btree">
-            <column name="company_id"/>
-        </index>
     </table>
     <table name="nebula_review_request" resource="default" engine="innodb"
            comment="Nebula Reviews: review request email queue, one row per order">
