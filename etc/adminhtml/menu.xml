@@ -1,7 +1,9 @@
 <?xml version="1.0"?>
 <!--
-    Customers > Consent Log and Consent Policy History, Stores > Cookie Consent Texts, Cookies and Unknown Cookies. The screens are Nebula grid and form, so the entry only shows where
-    Nebula_Grid runs; without it the controller answers 404 as well.
+    Customers > Consent Log and Consent Policy History need Nebula_Grid (dependsOnModule). The three Stores entries sit under Magento's
+    Stores > Settings, which exists everywhere. Nebula_Menu removes that container and builds its own, so Plugin/MenuParent moves the
+    entries there while Nebula_Menu is present. Plugin/MenuItemRequiredModules hides them while the module that draws their screen
+    (Nebula_Form, Nebula_Grid) is missing (arguments in etc/adminhtml/di.xml).
 -->
 <config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
         xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Backend:etc/menu.xsd">
@@ -14,12 +16,12 @@
              resource="Nebula_CookieConsent::policy" dependsOnModule="Nebula_Grid"/>
         <add id="Nebula_CookieConsent::banner_texts" title="Cookie Consent Texts" translate="title" module="Nebula_CookieConsent"
              sortOrder="81" parent="Magento_Backend::stores_settings" action="nebula_cookieconsent/bannertexts/edit"
-             resource="Nebula_CookieConsent::config" dependsOnModule="Nebula_Form"/>
+             resource="Nebula_CookieConsent::config"/>
         <add id="Nebula_CookieConsent::cookie_list" title="Cookie Consent Cookies" translate="title" module="Nebula_CookieConsent"
              sortOrder="82" parent="Magento_Backend::stores_settings" action="nebula_cookieconsent/cookielist/edit"
-             resource="Nebula_CookieConsent::config" dependsOnModule="Nebula_Form"/>
+             resource="Nebula_CookieConsent::config"/>
         <add id="Nebula_CookieConsent::unknown_cookies" title="Unknown Cookies" translate="title" module="Nebula_CookieConsent"
              sortOrder="83" parent="Magento_Backend::stores_settings" action="nebula_cookieconsent/unknowncookie/index"
-             resource="Nebula_CookieConsent::config" dependsOnModule="Nebula_Grid"/>
+             resource="Nebula_CookieConsent::config"/>
     </menu>
 </config>

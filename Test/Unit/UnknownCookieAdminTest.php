@@ -41,7 +41,8 @@ class UnknownCookieAdminTest extends TestCase
         $entry = $menu->xpath('//add[@id="Nebula_CookieConsent::unknown_cookies"]')[0] ?? null;
         self::assertNotNull($entry);
         self::assertSame($resource, (string) $entry['resource']);
-        self::assertSame('Nebula_Grid', (string) $entry['dependsOnModule']);
+        self::assertSame('Magento_Backend::stores_settings', (string) $entry['parent']);
+        self::assertSame('', (string) $entry['dependsOnModule']);
     }
 
     public function testGridAliasesAreRegistered(): void
