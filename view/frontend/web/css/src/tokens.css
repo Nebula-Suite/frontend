@@ -29,6 +29,7 @@
     --checkout-fg:            var(--color-fg, #111827);
     --checkout-muted:         var(--color-muted, #4b5563);
     --checkout-border:        var(--color-border, #e5e7eb);
+    --checkout-control-border: var(--color-control-border, #6b7280);
 
     /* brand / interactive */
     --checkout-primary:       var(--color-primary, #111827);
