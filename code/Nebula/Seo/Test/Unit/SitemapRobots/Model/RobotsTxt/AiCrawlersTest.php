@@ -41,6 +41,38 @@ class AiCrawlersTest extends TestCase
         self::assertNotContains('anthropic-ai', array_column($crawlers->all(), 'token'));
     }
 
+    public function testAnthropicAndAmazonBotsPointAtTheVendorPublishedLists(): void
+    {
+        $urls = [];
+        foreach ((new AiCrawlers())->all() as $bot) {
+            $urls[$bot['token']] = $bot['ipListUrl'];
+        }
+
+        self::assertSame('https://claude.com/crawling/bots.json', $urls['ClaudeBot']);
+        self::assertSame($urls['ClaudeBot'], $urls['Claude-SearchBot']);
+        self::assertSame($urls['ClaudeBot'], $urls['Claude-User']);
+        self::assertSame('https://developer.amazon.com/amazonbot/ip-addresses/', $urls['Amazonbot']);
+        self::assertSame('https://developer.amazon.com/amazonbot/searchbot-ip-addresses/', $urls['Amzn-SearchBot']);
+        self::assertSame('https://developer.amazon.com/amazonbot/live-ip-addresses/', $urls['Amzn-User']);
+    }
+
+    public function testBotsWithoutAListSayNoPublishedList(): void
+    {
+        $withoutList = [];
+        foreach ((new AiCrawlers())->all() as $bot) {
+            if ($bot['ipListUrl'] === null) {
+                self::assertSame(AiCrawlers::NO_PUBLISHED_LIST, $bot['ipListNote'], $bot['token']);
+                $withoutList[] = $bot['token'];
+            } else {
+                self::assertNull($bot['ipListNote'], $bot['token']);
+            }
+        }
+
+        foreach (['meta-webindexer', 'meta-externalfetcher', 'meta-externalagent', 'Bytespider'] as $token) {
+            self::assertContains($token, $withoutList);
+        }
+    }
+
     public function testFieldIdIsASafeConfigKey(): void
     {
         self::assertSame('ai_bot_oai_searchbot', AiCrawlers::fieldId('OAI-SearchBot'));
