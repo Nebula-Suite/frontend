@@ -14,8 +14,7 @@ use Magento\Framework\Stdlib\DateTime\TimezoneInterface;
 use Magento\Store\Model\Store;
 use Magento\Store\Model\StoreManagerInterface;
 use Nebula\Seo\RichSnippets\Model\Config;
-use Nebula\Seo\RichSnippets\Model\DisplayPrice;
-use Nebula\Seo\RichSnippets\Model\GuestPrice;
+use Nebula\Seo\RichSnippets\Model\ProductFacts;
 use Nebula\Seo\RichSnippets\Model\ProductReviews;
 use Nebula\Seo\RichSnippets\Model\ProductRelations;
 
@@ -43,15 +42,12 @@ use Nebula\Seo\RichSnippets\Model\ProductRelations;
  */
 class ProductBuilder implements SchemaBuilderInterface
 {
-    private const DESCRIPTION_MAX_LENGTH = 5000;
-
     public function __construct(
         private readonly Config $config,
         private readonly CatalogHelper $catalogHelper,
         private readonly ProductImages $images,
         private readonly StoreManagerInterface $storeManager,
-        private readonly GuestPrice $guestPrice,
-        private readonly DisplayPrice $displayPrice,
+        private readonly ProductFacts $facts,
         private readonly TimezoneInterface $timezone,
         private readonly ProductLinks $links,
         private readonly ProductRelations $relations,
@@ -72,28 +68,30 @@ class ProductBuilder implements SchemaBuilderInterface
             return null;
         }
 
+        /** @var Store $store */
+        $store = $this->storeManager->getStore();
         $url = (string) $product->getProductUrl();
         $node = [
             '@type' => 'Product',
             '@id' => $url . '#product',
-            'name' => self::text((string) $product->getName()),
+            'name' => ProductFacts::text((string) $product->getName()),
             'sku' => (string) $product->getSku(),
             'url' => $url,
         ];
 
-        $description = $this->attributeText($product, $this->config->getDescriptionAttribute());
+        $description = $this->facts->description($product, $store);
         if ($description !== '') {
-            $node['description'] = mb_substr($description, 0, self::DESCRIPTION_MAX_LENGTH);
+            $node['description'] = $description;
         }
         $image = $this->images->forProduct($product);
         if ($image !== null) {
             $node['image'] = $image;
         }
-        $brand = $this->attributeText($product, $this->config->getBrandAttribute());
+        $brand = $this->facts->brand($product, $store);
         if ($brand !== '') {
             $node['brand'] = ['@type' => 'Brand', 'name' => $brand];
         }
-        $gtin = $this->attributeText($product, $this->config->getGtinAttribute());
+        $gtin = $this->facts->gtin($product, $store);
         if ($gtin !== '') {
             $node['gtin'] = $gtin;
         }
@@ -108,7 +106,7 @@ class ProductBuilder implements SchemaBuilderInterface
         }
         $node += $this->measures->build($product);
         foreach ($this->textProperties() as $property => $code) {
-            $value = $this->attributeText($product, $code);
+            $value = $this->facts->attributeText($product, $code);
             if ($value !== '') {
                 $node[$property] = $value;
             }
@@ -167,6 +165,8 @@ class ProductBuilder implements SchemaBuilderInterface
      */
     private function productGroup(array $node, Product $product, array $variants): ?array
     {
+        /** @var Store $store */
+        $store = $this->storeManager->getStore();
         $prices = $this->guestPrices($variants['products']);
         $offers = [];
         foreach ($variants['products'] as $index => $variant) {
@@ -201,7 +201,7 @@ class ProductBuilder implements SchemaBuilderInterface
             $child = [
                 '@type' => 'Product',
                 '@id' => $url . '#variant-' . rawurlencode($sku),
-                'name' => self::text((string) $variant->getName()),
+                'name' => ProductFacts::text((string) $variant->getName()),
                 'sku' => $sku,
                 'url' => $url,
             ];
@@ -209,12 +209,12 @@ class ProductBuilder implements SchemaBuilderInterface
             if ($image !== null || isset($node['image'])) {
                 $child['image'] = $image ?? $node['image'];
             }
-            $gtin = $this->attributeText($variant, $this->config->getGtinAttribute());
+            $gtin = $this->facts->gtin($variant, $store);
             if ($gtin !== '') {
                 $child['gtin'] = $gtin;
             }
             foreach ($variants['attributes'] as $attribute) {
-                $value = $this->attributeText($variant, $attribute['code']);
+                $value = $this->facts->attributeText($variant, $attribute['code']);
                 if ($value === '') {
                     continue;
                 }
@@ -252,7 +252,7 @@ class ProductBuilder implements SchemaBuilderInterface
             $url = $item->isVisibleInSiteVisibility() ? (string) $item->getProductUrl() : $parentUrl;
             $node = [
                 '@type' => 'Product',
-                'name' => self::text((string) $item->getName()),
+                'name' => ProductFacts::text((string) $item->getName()),
                 'sku' => (string) $item->getSku(),
                 'url' => $url,
             ];
@@ -283,9 +283,8 @@ class ProductBuilder implements SchemaBuilderInterface
         }
         /** @var Store $store */
         $store = $this->storeManager->getStore();
-        $ids = array_map(static fn (Product $product): int => (int) $product->getId(), $products);
 
-        return $this->guestPrice->getMany($ids, (int) $store->getWebsiteId());
+        return $this->facts->guestPrices($products, $store);
     }
 
     private function guestPrice(Product $product): ?float
@@ -296,7 +295,7 @@ class ProductBuilder implements SchemaBuilderInterface
         /** @var Store $store */
         $store = $this->storeManager->getStore();
 
-        return $this->guestPrice->get((int) $product->getId(), (int) $store->getWebsiteId());
+        return $this->facts->guestPrice($product, $store);
     }
 
     /**
@@ -311,16 +310,19 @@ class ProductBuilder implements SchemaBuilderInterface
         $validUntil = $this->timezone->date()
             ->modify('+' . $this->config->getPriceValidDays() . ' days')
             ->format('Y-m-d');
+        /** @var Store $store */
+        $store = $this->storeManager->getStore();
+        $shown = $this->facts->shownPrice($product, $price, $store);
         $offer = [
             '@type' => 'Offer',
             'url' => $url,
-            'price' => number_format($this->displayPrice->amount($product, $price), 2, '.', ''),
-            'priceCurrency' => $this->displayPrice->currency(),
+            'price' => $shown['amount'],
+            'priceCurrency' => $shown['currency'],
             'priceValidUntil' => $validUntil,
             'itemCondition' => 'https://schema.org/' . $this->config->getCondition(),
         ];
         if ($this->config->showAvailability()) {
-            $offer['availability'] = $product->isSalable()
+            $offer['availability'] = $this->facts->isInStock($product)
                 ? 'https://schema.org/InStock'
                 : 'https://schema.org/OutOfStock';
         }
@@ -364,29 +366,6 @@ class ProductBuilder implements SchemaBuilderInterface
     }
 
     /**
-     * The attribute's store value as plain text: option labels for select attributes, tags stripped.
-     */
-    private function attributeText(Product $product, ?string $code): string
-    {
-        if ($code === null) {
-            return '';
-        }
-        $attribute = $product->getResource()->getAttribute($code);
-        if (!$attribute) {
-            return '';
-        }
-
-        $value = in_array($attribute->getFrontendInput(), ['select', 'multiselect', 'boolean'], true)
-            ? $product->getAttributeText($code)
-            : $product->getData($code);
-        if (is_array($value)) {
-            $value = implode(', ', array_filter($value, 'is_scalar'));
-        }
-
-        return is_scalar($value) || $value instanceof \Stringable ? self::text((string) $value) : '';
-    }
-
-    /**
      * Whether the node has one of the properties Google's product snippet rules require: an Offer,
      * a review or an aggregateRating. Without one the Rich Results Test reports an invalid item (#41).
      *
@@ -395,12 +374,5 @@ class ProductBuilder implements SchemaBuilderInterface
     private static function hasSnippetProperty(array $node): bool
     {
         return isset($node['offers']) || isset($node['review']) || isset($node['aggregateRating']);
-    }
-
-    private static function text(string $value): string
-    {
-        $text = html_entity_decode(strip_tags($value), ENT_QUOTES | ENT_HTML5, 'UTF-8');
-
-        return trim((string) preg_replace('/\s+/u', ' ', $text));
     }
 }

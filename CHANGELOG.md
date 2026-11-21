@@ -2,6 +2,11 @@
 
 ## 1.0.0 (unreleased)
 
+- `Model\ProductFacts` gives the Product JSON-LD facts for a given product and store view: mapped
+  description, brand, gtin and mpn text, and the guest price as the page shows it (#53). The JSON-LD
+  builder uses it with unchanged output, so a product feed can print the same values.
+  `DisplayPrice::amount()` and `currency()` and the mapped attribute getters on `Config` take an
+  optional store.
 - One package, `nebula/module-seo`, with one module, `Nebula_Seo`, made from
   `nebula/module-rich-snippets` and `nebula/module-sitemap-robots` (#1). No change in what a shop
   prints. Code moved to `Nebula\Seo\RichSnippets` and `Nebula\Seo\SitemapRobots`, templates to

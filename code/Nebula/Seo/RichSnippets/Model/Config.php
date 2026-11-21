@@ -183,19 +183,19 @@ class Config
         return $this->isEnabled() && $this->flag('product/enabled');
     }
 
-    public function getDescriptionAttribute(): ?string
+    public function getDescriptionAttribute(?int $storeId = null): ?string
     {
-        return $this->attribute('product/description_attribute');
+        return $this->attribute('product/description_attribute', $storeId);
     }
 
-    public function getBrandAttribute(): ?string
+    public function getBrandAttribute(?int $storeId = null): ?string
     {
-        return $this->attribute('product/brand_attribute');
+        return $this->attribute('product/brand_attribute', $storeId);
     }
 
-    public function getGtinAttribute(): ?string
+    public function getGtinAttribute(?int $storeId = null): ?string
     {
-        return $this->attribute('product/gtin_attribute');
+        return $this->attribute('product/gtin_attribute', $storeId);
     }
 
     /**
@@ -259,9 +259,9 @@ class Config
         return AdditionalProperties::rows($this->value('product/additional_properties'));
     }
 
-    public function getMpnAttribute(): ?string
+    public function getMpnAttribute(?int $storeId = null): ?string
     {
-        return $this->attribute('product/mpn_attribute');
+        return $this->attribute('product/mpn_attribute', $storeId);
     }
 
     public function getModelAttribute(): ?string
@@ -356,14 +356,14 @@ class Config
         return $this->scopeConfig->isSetFlag(self::SECTION . '/' . $path, ScopeInterface::SCOPE_STORE);
     }
 
-    private function value(string $path): string
+    private function value(string $path, ?int $storeId = null): string
     {
-        return trim((string) $this->scopeConfig->getValue(self::SECTION . '/' . $path, ScopeInterface::SCOPE_STORE));
+        return trim((string) $this->scopeConfig->getValue(self::SECTION . '/' . $path, ScopeInterface::SCOPE_STORE, $storeId));
     }
 
-    private function attribute(string $path): ?string
+    private function attribute(string $path, ?int $storeId = null): ?string
     {
-        $code = $this->value($path);
+        $code = $this->value($path, $storeId);
 
         return $code === '' || $code === self::ATTRIBUTE_NONE ? null : $code;
     }

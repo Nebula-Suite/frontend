@@ -16,6 +16,7 @@ use Magento\Store\Model\StoreManagerInterface;
 use Nebula\Seo\RichSnippets\Model\Config;
 use Nebula\Seo\RichSnippets\Model\DisplayPrice;
 use Nebula\Seo\RichSnippets\Model\GuestPrice;
+use Nebula\Seo\RichSnippets\Model\ProductFacts;
 use Nebula\Seo\RichSnippets\Model\ProductRelations;
 use Nebula\Seo\RichSnippets\Model\ProductReviews;
 use Nebula\Seo\RichSnippets\Model\Schema\ProductBuilder;
@@ -382,6 +383,11 @@ class ProductBuilderVariantsTest extends TestCase
      */
     private function newBuilder(mixed ...$named): ProductBuilder
     {
+        $named['facts'] ??= new ProductFacts(
+            $named['config'] ?? $this->createStub(Config::class),
+            $named['guestPrice'] ?? $this->createStub(GuestPrice::class),
+            $named['displayPrice'] ?? $this->createStub(DisplayPrice::class)
+        );
         $args = [];
         foreach ((new \ReflectionClass(ProductBuilder::class))->getConstructor()->getParameters() as $param) {
             $args[$param->getName()] = $named[$param->getName()]

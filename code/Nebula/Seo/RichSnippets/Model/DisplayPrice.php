@@ -39,11 +39,13 @@ class DisplayPrice
     /**
      * @param Product $product carries the tax class
      * @param float $basePrice guest index price in base currency
+     * @param Store|null $store the store view to price for, the current one when null
+     * @return float
      */
-    public function amount(Product $product, float $basePrice): float
+    public function amount(Product $product, float $basePrice, ?Store $store = null): float
     {
         /** @var Store $store */
-        $store = $this->storeManager->getStore();
+        $store ??= $this->storeManager->getStore();
         $includingTax = $this->taxConfig->getPriceDisplayType($store) !== TaxConfig::DISPLAY_TYPE_EXCLUDING_TAX;
         $guestTaxClass = (int) $this->groupRepository->getById(GroupInterface::NOT_LOGGED_IN_ID)->getTaxClassId();
 
@@ -64,11 +66,14 @@ class DisplayPrice
 
     /**
      * The currency code the page shows prices in.
+     *
+     * @param Store|null $store the store view, the current one when null
+     * @return string
      */
-    public function currency(): string
+    public function currency(?Store $store = null): string
     {
         /** @var Store $store */
-        $store = $this->storeManager->getStore();
+        $store ??= $this->storeManager->getStore();
 
         return (string) $store->getCurrentCurrencyCode();
     }
