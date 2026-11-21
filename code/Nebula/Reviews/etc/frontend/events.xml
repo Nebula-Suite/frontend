@@ -7,4 +7,8 @@
         <!-- After the global ParentRule, so the product is the parent. -->
         <observer name="nebula_reviews_company_rule" instance="Nebula\Reviews\Observer\CompanyRule"/>
     </event>
+    <!-- After the global observers, so a review the company rule refuses never gets photos. -->
+    <event name="review_save_after">
+        <observer name="nebula_reviews_save_photos" instance="Nebula\Reviews\Observer\SavePhotos"/>
+    </event>
 </config>

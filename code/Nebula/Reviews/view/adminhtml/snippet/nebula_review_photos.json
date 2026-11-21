@@ -1,0 +1,4 @@
+{
+  "id": "nebula_review_photos",
+  "template": "Nebula_Reviews::snippet/nebula_review_photos.phtml"
+}

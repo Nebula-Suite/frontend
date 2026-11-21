@@ -9,6 +9,13 @@
         <observer name="nebula_reviews_verified_buyer" instance="Nebula\Reviews\Observer\FlagVerifiedBuyer"/>
         <observer name="nebula_reviews_save_company" instance="Nebula\Reviews\Observer\SaveCompany"/>
     </event>
+    <!-- Every area: admin deletes, mass deletes and API deletes all remove the photo files. -->
+    <event name="review_delete_before">
+        <observer name="nebula_reviews_photo_files" instance="Nebula\Reviews\Observer\DeletePhotoFiles"/>
+    </event>
+    <event name="review_delete_after">
+        <observer name="nebula_reviews_photo_files" instance="Nebula\Reviews\Observer\DeletePhotoFiles"/>
+    </event>
     <!-- Every area: shipments come from the admin, the REST API and ERP imports. -->
     <event name="sales_order_shipment_save_after">
         <observer name="nebula_reviews_queue_request" instance="Nebula\Reviews\Observer\QueueReviewRequest"/>

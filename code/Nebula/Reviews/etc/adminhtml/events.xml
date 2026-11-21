@@ -4,5 +4,6 @@
     <!-- Admin only: a frontend post carrying shop_reply must never write it. -->
     <event name="review_save_after">
         <observer name="nebula_reviews_shop_reply" instance="Nebula\Reviews\Observer\SaveShopReply"/>
+        <observer name="nebula_reviews_photo_moderation" instance="Nebula\Reviews\Observer\SavePhotoModeration"/>
     </event>
 </config>

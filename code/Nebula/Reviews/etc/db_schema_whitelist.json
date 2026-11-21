@@ -49,5 +49,25 @@
         "constraint": {
             "PRIMARY": true
         }
+    },
+    "nebula_review_photo": {
+        "column": {
+            "photo_id": true,
+            "review_id": true,
+            "token": true,
+            "width": true,
+            "height": true,
+            "position": true,
+            "is_rejected": true,
+            "created_at": true
+        },
+        "index": {
+            "NEBULA_REVIEW_PHOTO_REVIEW_ID": true
+        },
+        "constraint": {
+            "PRIMARY": true,
+            "NEBULA_REVIEW_PHOTO_TOKEN": true,
+            "NEBULA_REVIEW_PHOTO_REVIEW_ID_REVIEW_REVIEW_ID": true
+        }
     }
 }

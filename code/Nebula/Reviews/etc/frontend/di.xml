@@ -4,6 +4,8 @@
     <type name="Magento\Review\Controller\Product\Post">
         <plugin name="nebula_reviews_company_review_message"
                 type="Nebula\Reviews\Plugin\Storefront\CompanyReviewMessage"/>
+        <plugin name="nebula_reviews_photo_upload_check"
+                type="Nebula\Reviews\Plugin\Storefront\PhotoUploadCheck"/>
     </type>
     <type name="Nebula\Reviews\Plugin\Storefront\CompanyReviewMessage">
         <arguments>

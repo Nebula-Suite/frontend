@@ -12,6 +12,13 @@
           "position": 10
         }
       }
+    },
+    "photos": {
+      "label": "Photos",
+      "position": 16,
+      "open": true,
+      "renderer": "snippet.nebula_review_photos",
+      "fields": {}
     }
   }
 }

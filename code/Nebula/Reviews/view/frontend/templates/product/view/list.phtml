@@ -2,12 +2,13 @@
 /**
  * NFT's product page review list (Magento_Review::product/view/list.phtml in
  * nebula/magento2-theme-frontend-nft) plus "Name at Company", the verified buyer badge after the
- * author and the shop reply under the review. Keep the rest in step with NFT's template; NFT has no
+ * author, the approved photos with a native dialog viewer and the shop reply under the review. Keep the rest in step with NFT's template; NFT has no
  * per-review hook to add them from outside.
  *
  * @var \Magento\Review\Block\Product\View\ListView $block
  * @var \Magento\Framework\Escaper $escaper
  * @var \Nebula\Reviews\ViewModel\VerifiedBadge $verifiedBadge
+ * @var \Nebula\Reviews\ViewModel\ReviewPhotos|null $reviewPhotos
  */
 $verifiedBadge = $block->getData('nebula_verified_badge');
 $verifiedBadge = $verifiedBadge instanceof \Nebula\Reviews\ViewModel\VerifiedBadge ? $verifiedBadge : null;
@@ -17,6 +18,9 @@ if ($verifiedBadge === null || !$verifiedBadge->isSupportedTheme()) {
 }
 $items = $block->getReviewsCollection()->getItems();
 $verifiedBadge->load($items);
+$reviewPhotos = $block->getData('nebula_review_photos');
+$reviewPhotos = $reviewPhotos instanceof \Nebula\Reviews\ViewModel\ReviewPhotos ? $reviewPhotos : null;
+$reviewPhotos?->load($items);
 $format = $block->getDateFormat() ?: \IntlDateFormatter::SHORT;
 $partial = $block->getLayout()->createBlock(\Nebula\NftCore\Block\Partial::class);
 ?>
@@ -44,6 +48,26 @@ $partial = $block->getLayout()->createBlock(\Nebula\NftCore\Block\Partial::class
                         </div>
                     <?php endif; ?>
                     <div class="review-list-detail"><?= /* @noEscape */ nl2br($escaper->escapeHtml($review->getDetail())) ?></div>
+                    <?php $photos = $reviewPhotos ? $reviewPhotos->getPhotos((int) $review->getId()) : []; ?>
+                    <?php if ($photos !== []) : ?>
+                        <?php $author = $verifiedBadge->author($review); ?>
+                        <ul role="list" class="nebula-review-photos" data-nebula-review-photos
+                            aria-label="<?= $escaper->escapeHtmlAttr(__('Photos by %1', $author)) ?>">
+                            <?php foreach ($photos as $index => $photo) : ?>
+                                <?php $photoLabel = __('Photo %1 of %2 by %3', $index + 1, count($photos), $author); ?>
+                                <li>
+                                    <a href="<?= $escaper->escapeUrl($photo['full']) ?>" class="nebula-review-photo"
+                                       data-nebula-review-photo
+                                       data-label="<?= $escaper->escapeHtmlAttr($photoLabel) ?>"
+                                       data-width="<?= (int) $photo['width'] ?>" data-height="<?= (int) $photo['height'] ?>">
+                                        <img src="<?= $escaper->escapeUrl($photo['thumb']) ?>"
+                                             width="<?= (int) $photo['thumbWidth'] ?>" height="<?= (int) $photo['thumbHeight'] ?>"
+                                             alt="<?= $escaper->escapeHtmlAttr($photoLabel) ?>" loading="lazy" decoding="async">
+                                    </a>
+                                </li>
+                            <?php endforeach; ?>
+                        </ul>
+                    <?php endif; ?>
                     <p class="review-list-meta">
                         <?= $escaper->escapeHtml(__('Review by %1', $verifiedBadge->author($review))) ?>
                         <?php if ($verifiedBadge->isVerified((int) $review->getId())) : ?>
@@ -63,6 +87,22 @@ $partial = $block->getLayout()->createBlock(\Nebula\NftCore\Block\Partial::class
         </ol>
         <?php if ($block->getChildHtml('toolbar')) : ?>
             <div class="review-list-toolbar"><?= $block->getChildHtml('toolbar') ?></div>
+        <?php endif; ?>
+        <?php if ($reviewPhotos?->hasAny()) : ?>
+            <dialog class="nebula-review-viewer" data-nebula-review-viewer closedby="any"
+                    aria-labelledby="nebula-review-viewer-title">
+                <div class="nebula-review-viewer-bar">
+                    <p id="nebula-review-viewer-title" class="nebula-review-viewer-title" data-title></p>
+                    <button type="button" class="nebula-review-viewer-close" data-close
+                            aria-label="<?= $escaper->escapeHtmlAttr(__('Close')) ?>">&times;</button>
+                </div>
+                <img class="nebula-review-viewer-image" data-image alt="">
+                <div class="nebula-review-viewer-nav" data-nav>
+                    <button type="button" class="btn --secondary --sm" data-prev><?= $escaper->escapeHtml(__('Previous photo')) ?></button>
+                    <button type="button" class="btn --secondary --sm" data-next><?= $escaper->escapeHtml(__('Next photo')) ?></button>
+                </div>
+            </dialog>
+            <script src="<?= $escaper->escapeUrl($block->getViewFileUrl('Nebula_Reviews::js/review-photos.js')) ?>" defer></script>
         <?php endif; ?>
     <?php else : ?>
         <p class="review-list-empty"><?= $escaper->escapeHtml(__('No reviews yet.')) ?></p>

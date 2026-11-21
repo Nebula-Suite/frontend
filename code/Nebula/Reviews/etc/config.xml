@@ -26,6 +26,12 @@
                 <position>CENTER_DIALOG</position>
                 <delivery_days>5</delivery_days>
             </gcr>
+            <photos>
+                <enabled>0</enabled>
+                <max_count>3</max_count>
+                <max_size_mb>5</max_size_mb>
+                <privacy_text/>
+            </photos>
         </nebula_reviews>
     </default>
 </config>

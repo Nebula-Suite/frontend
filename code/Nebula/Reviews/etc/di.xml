@@ -41,4 +41,11 @@
             </argument>
         </arguments>
     </type>
+    <type name="Nebula\Component\Model\SnippetViewModelRegistry">
+        <arguments>
+            <argument name="viewModels" xsi:type="array">
+                <item name="nebula_review_photos" xsi:type="string">Nebula\Reviews\ViewModel\Admin\ReviewPhotos</item>
+            </argument>
+        </arguments>
+    </type>
 </config>

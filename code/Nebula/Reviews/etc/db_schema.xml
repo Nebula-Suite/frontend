@@ -63,4 +63,29 @@
             <column name="email"/>
         </constraint>
     </table>
+    <table name="nebula_review_photo" resource="default" engine="innodb"
+           comment="Nebula Reviews: photos a customer added to a review, stored under var/">
+        <column xsi:type="int" name="photo_id" unsigned="true" nullable="false" identity="true" comment="Photo ID"/>
+        <column xsi:type="bigint" name="review_id" unsigned="true" nullable="false" comment="Review ID"/>
+        <column xsi:type="varchar" name="token" length="32" nullable="false"
+                comment="Random file name and URL key, never derived from the upload"/>
+        <column xsi:type="smallint" name="width" unsigned="true" nullable="false" comment="Stored width in px"/>
+        <column xsi:type="smallint" name="height" unsigned="true" nullable="false" comment="Stored height in px"/>
+        <column xsi:type="smallint" name="position" unsigned="true" nullable="false" default="0" comment="Order on the review"/>
+        <column xsi:type="smallint" name="is_rejected" unsigned="true" nullable="false" default="0"
+                comment="Hidden by the shop, also on an approved review"/>
+        <column xsi:type="timestamp" name="created_at" nullable="false" default="CURRENT_TIMESTAMP" comment="Uploaded at"/>
+        <constraint xsi:type="primary" referenceId="PRIMARY">
+            <column name="photo_id"/>
+        </constraint>
+        <constraint xsi:type="unique" referenceId="NEBULA_REVIEW_PHOTO_TOKEN">
+            <column name="token"/>
+        </constraint>
+        <constraint xsi:type="foreign" referenceId="NEBULA_REVIEW_PHOTO_REVIEW_ID_REVIEW_REVIEW_ID"
+                    table="nebula_review_photo" column="review_id" referenceTable="review"
+                    referenceColumn="review_id" onDelete="CASCADE"/>
+        <index referenceId="NEBULA_REVIEW_PHOTO_REVIEW_ID" indexType="btree">
+            <column name="review_id"/>
+        </index>
+    </table>
 </schema>
