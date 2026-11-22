@@ -124,6 +124,10 @@ class ProductFacts
     /**
      * The attribute's store value as plain text: option labels for select attributes, tags stripped.
      *
+     * Magento_Review clears `short_description` on the shared product while it renders the product page
+     * (Review\Block\Product\View::_toHtml), before the JSON-LD block. A cleared value falls back to the
+     * value as loaded.
+     *
      * @param Product $product
      * @param string|null $code attribute code, null for an unmapped property
      * @return string
@@ -140,7 +144,7 @@ class ProductFacts
 
         $value = in_array($attribute->getFrontendInput(), ['select', 'multiselect', 'boolean'], true)
             ? $product->getAttributeText($code)
-            : $product->getData($code);
+            : ($product->getData($code) ?? $product->getOrigData($code));
         if (is_array($value)) {
             $value = implode(', ', array_filter($value, 'is_scalar'));
         }

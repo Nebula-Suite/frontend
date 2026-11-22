@@ -72,6 +72,19 @@ class ProductFactsTest extends TestCase
         self::assertSame(['amount' => '24.20', 'currency' => 'USD'], $facts->shownPrice($product, 20.0, $store));
     }
 
+    public function testDescriptionSurvivesTheReviewBlockClearingIt(): void
+    {
+        $store = $this->store(1, 1);
+        $product = $this->product(self::ATTRIBUTES, ['description']);
+        $facts = $this->facts($this->config(), $this->guestPrice(10.0), $this->displayPrice());
+
+        $node = $this->builder($facts, $product, $store)->build();
+
+        self::assertNull($product->getData('description'));
+        self::assertSame('Solid & oiled oak', $facts->description($product, $store));
+        self::assertSame('Solid & oiled oak', $node['description']);
+    }
+
     public function testDescriptionIsCutToTheSchemaLimit(): void
     {
         $product = $this->product(['description' => ['textarea', str_repeat('a', ProductFacts::DESCRIPTION_MAX_LENGTH + 10)]]);
@@ -142,8 +155,10 @@ class ProductFactsTest extends TestCase
 
     /**
      * @param array<string, array{string, string}> $attributes code => [frontend input, value]
+     * @param list<string> $cleared codes whose current value is cleared in memory, as Magento_Review does
+     *     to short_description on the product page, while the loaded value stays in the original data
      */
-    private function product(array $attributes = self::ATTRIBUTES): Product
+    private function product(array $attributes = self::ATTRIBUTES, array $cleared = []): Product
     {
         $resource = $this->createStub(ProductResource::class);
         $resource->method('getAttribute')->willReturnCallback(function (string $code) use ($attributes) {
@@ -164,7 +179,10 @@ class ProductFactsTest extends TestCase
         $product->method('getProductUrl')->willReturn('https://example.test/oak-table.html');
         $product->method('isSalable')->willReturn(true);
         $product->method('getResource')->willReturn($resource);
-        $product->method('getData')->willReturnCallback(static fn (string $code) => $values[$code] ?? null);
+        $product->method('getData')->willReturnCallback(
+            static fn (string $code) => in_array($code, $cleared, true) ? null : ($values[$code] ?? null)
+        );
+        $product->method('getOrigData')->willReturnCallback(static fn (string $code) => $values[$code] ?? null);
         $product->method('getAttributeText')->willReturnCallback(static fn (string $code) => $values[$code] ?? false);
 
         return $product;

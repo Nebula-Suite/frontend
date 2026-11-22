@@ -2,6 +2,9 @@
 
 ## 1.0.0 (unreleased)
 
+- The Product JSON-LD prints `description` on product pages again (#57). Magento_Review clears
+  `short_description` on the shared product while it renders the page, before the JSON-LD block, so
+  the mapped attribute read empty. `ProductFacts::attributeText()` falls back to the loaded value.
 - `Model\ProductFacts` gives the Product JSON-LD facts for a given product and store view: mapped
   description, brand, gtin and mpn text, and the guest price as the page shows it (#53). The JSON-LD
   builder uses it with unchanged output, so a product feed can print the same values.
