@@ -19,6 +19,7 @@ BASE="http://127.0.0.1:${PORT}"
 SPECS=(precedence sitemap-hreflang robots-meta-defaults)
 UNIT=(
   Controller/IndexTest.php
+  RichSnippets/Model/DataProvider/SettingsFormProviderTest.php
   RichSnippets/Model/Reviews/NativeReviewSourceTest.php
   SitemapRobots/Plugin/Cms/AddRobotsToPageFormTest.php
   Setup/Patch/Data/RenameRobotsSourceModelTest.php

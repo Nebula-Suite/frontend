@@ -2,6 +2,9 @@
 
 ## 1.0.0 (unreleased)
 
+- The Rich Snippets settings form warns when approved product reviews have no star vote, with their count (#59).
+  Such reviews are left out of the Product JSON-LD, and a shop without an active rating for the store
+  view never collects a vote, so it printed no review markup and gave no hint why.
 - The Product JSON-LD prints `description` on product pages again (#57). Magento_Review clears
   `short_description` on the shared product while it renders the page, before the JSON-LD block, so
   the mapped attribute read empty. `ProductFacts::attributeText()` falls back to the loaded value.

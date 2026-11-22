@@ -16,6 +16,7 @@
             <directory>code/Nebula/Seo/Test/Unit</directory>
             <!-- These mock generated factories, Nebula_Theme or Nebula_LandingPage, which exist only in a Magento root. -->
             <exclude>code/Nebula/Seo/Test/Unit/Controller/IndexTest.php</exclude>
+            <exclude>code/Nebula/Seo/Test/Unit/RichSnippets/Model/DataProvider/SettingsFormProviderTest.php</exclude>
             <exclude>code/Nebula/Seo/Test/Unit/RichSnippets/Model/Reviews/NativeReviewSourceTest.php</exclude>
             <exclude>code/Nebula/Seo/Test/Unit/SitemapRobots/Plugin/Cms/AddRobotsToPageFormTest.php</exclude>
             <exclude>code/Nebula/Seo/Test/Unit/Setup/Patch/Data/RenameRobotsSourceModelTest.php</exclude>

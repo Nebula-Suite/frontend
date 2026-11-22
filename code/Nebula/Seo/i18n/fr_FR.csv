@@ -278,3 +278,4 @@
 "Open the canonical settings","Ouvrir les paramètres canonical"
 "Only on Self Canonical URLs","Uniquement sur les URL auto-canoniques"
 "Print hreflang in the page head only when the URL is its own canonical, so a later page or a filtered listing carries none.","Afficher hreflang dans l'en-tête de page uniquement lorsque l'URL est sa propre URL canonique, afin qu'une page suivante ou une liste filtrée n'en ait aucun."
+"Approved product reviews without a star rating (%1) are left out of the Product snippet. Magento only stores a rating when the review form shows one, so activate a rating for this store view (Stores > Rating) to include them.","Les avis produit approuvés sans note en étoiles (%1) sont exclus de l'extrait Produit. Magento n'enregistre une note que si le formulaire d'avis en affiche une : activez une note pour cette vue de boutique (Boutiques > Note) pour les inclure."
