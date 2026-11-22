@@ -8,5 +8,4 @@
     <rule ref="dev-tools/vendor/nebula/dev-tools/phpcs/nebula.xml"/>
 
     <file>code/Nebula</file>
-    <file>packages/module-nebula-reviews-rich-snippets-bridge/code/Nebula</file>
 </ruleset>

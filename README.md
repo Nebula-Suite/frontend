@@ -1,7 +1,7 @@
 # Nebula Reviews
 
 Product reviews for Nebula NFT storefronts, built on Magento's own `review` tables so NFT, Nebula
-Admin and the rich snippets module keep working. Standalone: no Nebula Pro dependency. Plan and
+Admin and the SEO module (rich snippets) keep working. Standalone: no Nebula Pro dependency. Plan and
 owner decisions: Nebula-Suite/module-nebula-rich-snippets#36; phase 1: Nebula-Suite/module-nebula-reviews#1.
 
 ## What it adds
@@ -28,7 +28,7 @@ owner decisions: Nebula-Suite/module-nebula-rich-snippets#36; phase 1: Nebula-Su
 | Review photos | Off by default. **Stores > Configuration > Catalog > Reviews > Review Photos**, per store view: on or off, photos per review (default 3, at most 10), largest photo in MB (default 5, at most 20) and the text under the field (empty keeps the built in text on approval, consent and removed location data). The NFT review form then posts as multipart with a `nebula_review_photos[]` file field; `js/review-photo-field.js` checks count and size in the browser so the customer keeps what they typed. On the server `Plugin\Storefront\PhotoUploadCheck` refuses the whole post with one message per bad file before Magento saves the review, and a review without photos posts as before. `Model\Photo\Validator` judges the content, never the name or the browser's type: JPEG, PNG or WebP by `getimagesize()`, at least 200 pixels per side, at most 40 megapixels. `Observer\SavePhotos` on `review_save_after` (frontend only) then has `Model\Photo\Processor` (GD) turn each photo upright from its EXIF orientation and write it again as a JPEG of at most 1600 pixels plus a 480 pixel thumbnail, which drops all EXIF, GPS and other metadata. Files are stored in `var/nebula_reviews/photos/<ab>/<token>-{full,thumb}.jpg` under a random 32 character token, rows in `nebula_review_photo` (deleted with the review). |
 | Photos on the product page | `nebula_reviews/photo/view/photo/<token>/size/{thumb,full}` serves a photo only while its review is Approved, visible in the store view and the photo is not rejected; anything else is an empty 404, so a pending or rejected photo cannot be fetched by URL. The NFT review list shows the thumbnails as links (they open without JavaScript), and `js/review-photos.js` opens them in one native `<dialog>` with previous and next buttons, arrow keys, Escape and backdrop to close, and focus back on the thumbnail. |
 | Photo moderation | The admin review form (Nebula Admin) gets a Photos card with every photo of the review, pending and rejected ones included, through `nebula_reviews/photo/preview` (resource `Magento_Review::reviews_all`). **Reject this photo** hides one photo and keeps the review; untick it to show it again. `Observer\SavePhotoModeration` saves the ticks; a mass status update leaves them alone. Deleting a review deletes its files (`Observer\DeletePhotoFiles`). |
-| Rich snippets (opt-in bridge) | The separate package `nebula/module-reviews-rich-snippets-bridge` in `packages/` feeds the Product JSON-LD reviews of nebula/module-rich-snippets through `Api\ProductReviewsInterface`. See below. |
+| Rich snippets (opt-in bridge) | `nebula/module-seo-reviews-bridge`, shipped by nebula/module-seo, feeds the Product JSON-LD reviews through `Api\ProductReviewsInterface`. See below. |
 
 Photos live in `var/` of the server that took the upload. A shop on several web servers needs `var/nebula_reviews` on shared storage, or uploads and views land on different disks. PHP's own `upload_max_filesize` and `post_max_size` must be at least the photo limit times the photo count; a file over them reads as too large.
 
@@ -44,34 +44,29 @@ Snippets or Nebula Pro, and it installs, upgrades and compiles without them.
 
 ### Rich snippets bridge
 
-Nebula Rich Snippets (`nebula/module-rich-snippets`) prints Product reviews in the JSON-LD through
-its `ReviewSourceInterface`. To have it read reviews through Nebula Reviews (and so print the author
-display name, "Name at Company" for B2B authors), install the bridge as well:
+Nebula SEO (`nebula/module-seo`) prints Product reviews in the JSON-LD through its
+`Nebula\Seo\RichSnippets\Api\ReviewSourceInterface`. To have it read reviews through Nebula Reviews
+(and so print the author display name, "Name at Company" for B2B authors), install the bridge that
+nebula/module-seo ships:
 
 ```
-composer require nebula/module-reviews-rich-snippets-bridge:@dev
+composer require nebula/module-seo-reviews-bridge
 bin/magento setup:upgrade
 ```
 
-With a path repository, add a second path entry for
-`packages/module-nebula-reviews-rich-snippets-bridge` in this repository.
-
-Why a bridge and not a soft dependency: the class that answers the rich snippets seam has to
-implement that module's interface. Inside this module that class would break `setup:di:compile` on
-every shop without rich snippets. A soft `<sequence>` does not help. The bridge requires both
-packages, so it only ever lands where both are installed. This is the same shape as
-`nebula/module-sitemap-robots-pro-bridge`. Each module keeps its own seam: Rich Snippets owns
-`ReviewSourceInterface`, Reviews owns `ProductReviewsInterface`, and the bridge is about 40 lines
-that join them.
+The bridge lives in the module-seo repository, not here, because the class that answers that
+interface has to implement it, and inside this module it would break `setup:di:compile` on every shop
+without SEO. The old `nebula/module-reviews-rich-snippets-bridge` is gone (it targeted the archived
+`nebula/module-rich-snippets`); remove it with `composer remove` on a shop that still has it.
 
 Rich Snippets' review shape has no verified field, and neither does Schema.org `Review`, so the
 bridge does not pass the verified flag on. The flag is for the storefront review list.
 
 ## Test
 
-- Unit, no Magento install needed (what CI runs): `composer install -d dev-tools/unit --no-plugins --no-scripts`, then `dev-tools/unit/vendor/bin/phpunit`. The harness pulls only the Magento packages the tests touch from the public Mage-OS mirror. From a Magento root: `vendor/bin/phpunit -c dev/tests/unit/phpunit.xml.dist <path>/code/Nebula/Reviews/Test/Unit`. The bridge has its own tests under `packages/module-nebula-reviews-rich-snippets-bridge/code/Nebula/ReviewsRichSnippetsBridge/Test/Unit`; they need rich snippets installed.
+- Unit, no Magento install needed (what CI runs): `composer install -d dev-tools/unit --no-plugins --no-scripts`, then `dev-tools/unit/vendor/bin/phpunit`. The harness pulls only the Magento packages the tests touch from the public Mage-OS mirror. From a Magento root: `vendor/bin/phpunit -c dev/tests/unit/phpunit.xml.dist <path>/code/Nebula/Reviews/Test/Unit`.
 - Manual: as a logged-in customer with a completed order for a variant, post a review on the parent page; the review is stored on the parent, `nebula_review.is_verified` is 1. As a guest, the form shows a sign in link, also with `allow_guest` set to 1 in the admin, and a GraphQL `createProductReview` without a customer token is refused.
 
 ## Extend
 
-The parent rule and the order lookup are plain services (`Model\ParentProduct`, `Model\VerifiedBuyer`); prefer your own in `di.xml` to change which orders count. To change what other modules see, prefer your own `Api\ProductReviewsInterface`. To feed another consumer, such as a feed or an API, write a small bridge that reads that interface, like the rich snippets one.
+The parent rule and the order lookup are plain services (`Model\ParentProduct`, `Model\VerifiedBuyer`); prefer your own in `di.xml` to change which orders count. To change what other modules see, prefer your own `Api\ProductReviewsInterface`. To feed another consumer, such as a feed or an API, write a small bridge that reads that interface, like the SEO one in nebula/module-seo.

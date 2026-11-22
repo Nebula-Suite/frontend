@@ -7,7 +7,7 @@
         "Separate from dev-tools/ so the phpcs harness stays small, and from the root manifest so the",
         "package never grows a vendor/ of its own. The mirror needs no credentials. Plugins and scripts",
         "stay off: nothing here is a Magento install, only the classes the tests mock and extend.",
-        "Bridge tests are not run here: they need nebula/module-rich-snippets, which is private."
+        "Bridge tests live with the bridge, in nebula/module-seo."
     ],
     "repositories": [
         {

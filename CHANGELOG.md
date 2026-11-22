@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+### Removed
+
+- The opt-in package `nebula/module-reviews-rich-snippets-bridge` (`packages/`). It targeted the archived `nebula/module-rich-snippets` and could not install on a current shop. `nebula/module-seo` ships the replacement, `nebula/module-seo-reviews-bridge`, which feeds the Product JSON-LD reviews, including the "Name at Company" author, through `Api\ProductReviewsInterface`. On a shop that had the old bridge: `composer remove nebula/module-reviews-rich-snippets-bridge`, then `composer require nebula/module-seo-reviews-bridge`. Nebula-Suite/module-nebula-reviews#25.
+
 ### Fixed
 
 - Dropped the plain index `nebula_review.NEBULA_REVIEW_COMPANY_ID`, which the unique key on `company_id` and `company_product_id` already covers. When a parallel review submit is refused, only Magento's generic "We can't post your review right now" message is replaced now; other pending messages stay. Nebula-Suite/module-nebula-reviews#21.
@@ -20,7 +24,6 @@
 - Login required, enforced in code whatever `catalog/review/allow_guest` says: the review helper always answers "no guests" (form, controller, GraphQL), and a review without a customer is refused on save in the frontend and graphql areas.
 - Shop reply storage, saved from the admin review form (`shop_reply`, adminhtml only).
 - `Api\ProductReviewsInterface`: approved reviews with the author display name (the nickname, or "Name at Company" for a B2B author) and `verified`, the seam for other modules.
-- Opt-in package `nebula/module-reviews-rich-snippets-bridge` (`packages/`): nebula/module-rich-snippets reads its Product JSON-LD reviews through Nebula Reviews. Nebula Reviews itself does not depend on rich snippets.
 - Shop reply shown under the review in the NFT product page list, labelled "Reply from <store name>" (the store information name, else the store view name). Nebula-Suite/module-nebula-reviews#18.
 - Verified buyer badge in the NFT product page review list (shop colour pill, AA contrast in light and dark). Themes other than NFT keep their own list. Skins restyle it through `--nebula-review-verified-*`.
 - A review's star votes follow the review to the parent, so a variant review counts in the parent's rating summary.
