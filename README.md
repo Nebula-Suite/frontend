@@ -42,3 +42,7 @@ Stores → Configuration → **Siteation → Checkout (Native) → Marketing**:
 - **Framework-agnostic** — works on Luma, Hyvä, Nebula or any theme (no Hyvä runtime).
 - On a `Nebula_LayoutStrip` theme (e.g. NFT), this module's checkout layout is
   excluded from the strip via `etc/di.xml` so its blocks survive (inert on other themes).
+
+## License
+
+Free and open source under the dual [OSL 3.0](https://opensource.org/license/osl-3-0) and [AFL 3.0](https://opensource.org/license/afl-3-0) licenses. Copyright (c) 2026 Siteation. See [LICENSE](LICENSE).
