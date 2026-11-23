@@ -11,7 +11,7 @@ Versions move in **lockstep** across every package in the NFT stack.
 
 First release. Bridges the Siteation StoreInfo modules into the Siteation checkout's marketing zones.
 
-It is **framework-agnostic** — no Hyvä runtime, no theme dependency. It renders in the checkout's own `.c-*`
+It is **framework-agnostic**, no Hyvä runtime, no theme dependency. It renders in the checkout's own `.c-*`
 classes and `--checkout-*` tokens, so it follows the active checkout skin with no template override, on
 Luma, Hyvä, Nebula or any other theme.
 
@@ -22,7 +22,7 @@ Luma, Hyvä, Nebula or any other theme.
   `siteation/magento2-icons-payment`), in `default`, `flat` or `mono` styling.
 - `Block\Usps` + `footer-usps.phtml` → the `checkout.footer` zone: the merchant's StoreInfo USP rows, at a
   configurable location.
-- Configuration under `nebula_checkout/marketing/*` — show toggles, icon style and USP location, with
+- Configuration under `nebula_checkout/marketing/*`, show toggles, icon style and USP location, with
   `Source\IconStyle` and `Source\UspLocation`.
 - `etc/di.xml` excludes the checkout layout from `Nebula_LayoutStrip`, and is inert on themes the strip
   does not apply to.

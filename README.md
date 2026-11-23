@@ -1,8 +1,8 @@
-# Siteation — Checkout ⇢ StoreInfo bridge
+# Siteation: Checkout ⇢ StoreInfo bridge
 ![Nebula Theme](https://img.shields.io/badge/Nebula-Theme-0E6B68) ![Standalone](https://img.shields.io/badge/Edition-Standalone-74817F)
 
 Renders the Siteation **StoreInfo** content into the [Siteation
-checkout](https://github.com/Nebula-Suite/magento2-checkout)'s marketing zones — with **no
+checkout](https://github.com/Nebula-Suite/magento2-checkout)'s marketing zones, with **no
 Hyvä dependency**:
 
 - **Payment / trust badges** above the pay button (`checkout.trust` zone): a
@@ -39,7 +39,7 @@ Stores → Configuration → **Siteation → Checkout (Native) → Marketing**:
 
 ## Notes
 
-- **Framework-agnostic** — works on Luma, Hyvä, Nebula or any theme (no Hyvä runtime).
+- **Framework-agnostic**: works on Luma, Hyvä, Nebula or any theme (no Hyvä runtime).
 - On a `Nebula_LayoutStrip` theme (e.g. NFT), this module's checkout layout is
   excluded from the strip via `etc/di.xml` so its blocks survive (inert on other themes).
 
