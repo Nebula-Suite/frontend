@@ -1,32 +1,6 @@
-Proprietary License
+Copyright (c) 2026 Qoliber and Siteation.
 
-Copyright (c) 2026 Qoliber. All rights reserved.
+This package is free and open source under the dual OSL 3.0 and AFL 3.0 licenses.
 
-This software and its source code (the "Software") are the proprietary and confidential
-property of Qoliber. The Software is part of the Nebula Suite and is licensed, not sold.
-
-1. Grant. Subject to a valid commercial license or subscription purchased from Qoliber, you
-   are granted a non exclusive, non transferable right to install and use the Software on
-   Magento installations you own or operate, for the term of that license.
-
-2. Restrictions. You may not copy, distribute, sublicense, sell, rent, lease, or otherwise make
-   the Software available to any third party. You may not modify the Software except as needed
-   for your own use, and you may not remove or alter any copyright or proprietary notices. You
-   may not reverse engineer the Software except to the extent that applicable law expressly
-   permits despite this limitation.
-
-3. Ownership. Qoliber retains all right, title, and interest in and to the Software, including
-   all intellectual property rights. No rights are granted other than those expressly stated
-   in this license.
-
-4. No warranty. The Software is provided "as is", without warranty of any kind, express or
-   implied, including but not limited to the warranties of merchantability, fitness for a
-   particular purpose, and non infringement.
-
-5. Limitation of liability. In no event shall Qoliber be liable for any claim, damages, or
-   other liability arising from or in connection with the Software or its use.
-
-6. Termination. This license terminates automatically if you breach its terms. Upon
-   termination you must stop using the Software and remove all copies.
-
-For licensing inquiries, contact Qoliber at https://qoliber.com.
+Open Software License (OSL 3.0): https://opensource.org/license/osl-3-0
+Academic Free License (AFL 3.0): https://opensource.org/license/afl-3-0

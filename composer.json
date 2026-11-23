@@ -2,9 +2,7 @@
     "name": "nebula/magento2-cookie-consent",
     "description": "Cookie consent for the Nebula NFT storefront: categories, a consent log and script gating. Off by default.",
     "type": "magento2-module",
-    "license": [
-        "proprietary"
-    ],
+    "license": ["OSL-3.0", "AFL-3.0"],
     "keywords": [
         "magento2",
         "magento2-module",

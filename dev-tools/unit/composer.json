@@ -2,7 +2,7 @@
     "name": "nebula/module-cookie-consent-unit-harness",
     "description": "Runs this module's PHPUnit tests and PHPStan without a Magento install: the Magento packages they touch, from the public Mage-OS mirror.",
     "type": "project",
-    "license": "proprietary",
+    "license": ["OSL-3.0", "AFL-3.0"],
     "_comment": [
         "A separate composer project so the package never grows a vendor/ of its own. The mirror needs no",
         "credentials. Plugins and scripts stay off: nothing here is a Magento install, only the classes",
