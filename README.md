@@ -1,5 +1,5 @@
 # Siteation: Checkout ⇢ StoreInfo bridge
-![Nebula Theme](https://img.shields.io/badge/Nebula-Theme-0E6B68) ![Standalone](https://img.shields.io/badge/Edition-Standalone-74817F)
+![Nebula Theme](https://img.shields.io/badge/Nebula-Theme-0E6B68) ![Free](https://img.shields.io/badge/Edition-Free-1C6B45)
 
 Renders the Siteation **StoreInfo** content into the [Siteation
 checkout](https://github.com/Nebula-Suite/magento2-checkout)'s marketing zones, with **no
