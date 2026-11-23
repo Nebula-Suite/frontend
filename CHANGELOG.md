@@ -40,12 +40,12 @@ Versions move in **lockstep** across every package in the NFT stack.
 First release. Reusable strict-CSP tooling for Magento 2: an FPC-safe inline-script hashing view model and a
 strict-CSP template auditor.
 
-This package requires **no other Siteation package** — it is usable on any Magento 2 project pursuing a
+This package requires **no other Siteation package**, it is usable on any Magento 2 project pursuing a
 strict Content Security Policy.
 
 ### Added
 
-- **`ViewModel/InlineScript` — an FPC-safe inline `<script>` wrapper.** `begin()` opens an output buffer;
+- **`ViewModel/InlineScript`, an FPC-safe inline `<script>` wrapper.** `begin()` opens an output buffer;
   `end()` captures the tag, registers its **sha256 content hash** with Magento's `DynamicCollector`, and
   re-emits the tag with its attributes preserved. Template authors write a normal, syntax-highlighted
   `<script>` block instead of passing JavaScript to `$secureRenderer->renderTag()` as a PHP string.
@@ -56,7 +56,7 @@ strict Content Security Policy.
   inline `<style>`, which is why styles were FPC-safe and scripts were not.) Taking the hash path for
   scripts makes the allowance content-derived and deterministic, so it survives full-page cache and Varnish.
 
-- **`bin/magento nebula:nft:csp-audit` — a static CSP-compatibility auditor** for Alpine and Magento
+- **`bin/magento nebula:nft:csp-audit`, a static CSP-compatibility auditor** for Alpine and Magento
   `.phtml`. It reports only what genuinely breaks under the `@alpinejs/csp` build or an inline-free policy,
   across eight categories, each with a fix hint: `x-data` with arguments or an inline object; `x-html`; any
   Alpine expression on `<iframe>` or `<script>`; an inline `<script>` not routed through the wrapper; native
@@ -64,7 +64,7 @@ strict Content Security Policy.
   dynamic `style=""` attributes). Options: an optional path argument, `--strict` (non-zero exit, for CI) and
   `--by-file`.
 
-  It deliberately does **not** flag compound expressions — `@alpinejs/csp` 3.15 supports the full expression
+  It deliberately does **not** flag compound expressions. `@alpinejs/csp` 3.15 supports the full expression
   grammar, including ternaries, operators, method calls with arguments, and member and bracket access.
 
 - Repository hygiene files (README, CHANGELOG, `.editorconfig`, `.gitignore`, LICENSE, SECURITY.md).
