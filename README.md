@@ -1,5 +1,5 @@
 # Nebula Layout Strip
-![Nebula Theme](https://img.shields.io/badge/Nebula-Theme-0E6B68) ![Standalone](https://img.shields.io/badge/Edition-Standalone-74817F)
+![Nebula Theme](https://img.shields.io/badge/Nebula-Theme-0E6B68) ![Free](https://img.shields.io/badge/Edition-Free-1C6B45)
 
 On a Nebula storefront theme, the layout XML that Magento modules ship for the frontend contributes
 structure only. The theme then declares every block itself. On any other theme, and in the admin, nothing
