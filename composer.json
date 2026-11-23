@@ -2,9 +2,7 @@
     "name": "nebula/magento2-csp-utilities",
     "description": "Reusable Content-Security-Policy tooling for Magento 2: an FPC-safe inline-script view model and a strict-CSP template auditor CLI.",
     "type": "magento2-module",
-    "license": [
-        "proprietary"
-    ],
+    "license": ["OSL-3.0", "AFL-3.0"],
     "config": {
         "sort-packages": true
     },
