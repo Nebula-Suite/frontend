@@ -342,3 +342,7 @@ their structure, so `parent-dropped` and `lost-swap` skip them. Each finding nam
 Without a Magento install, `php dev/check-layout-strip.php` in the monorepo runs the same checks over its
 packages and the modules the dev harness installs. Rules for modules the harness lacks are listed in that
 script as optional. Theme lineages come from the `theme.xml` parents of the themes in the repo.
+
+## License
+
+Free and open source under the dual [OSL 3.0](https://opensource.org/license/osl-3-0) and [AFL 3.0](https://opensource.org/license/afl-3-0) licenses. Copyright (c) 2026 Siteation. See [LICENSE](LICENSE).

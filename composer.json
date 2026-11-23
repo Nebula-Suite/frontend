@@ -1,8 +1,6 @@
 {
   "name": "nebula/magento2-layout-strip",
-  "license": [
-    "proprietary"
-  ],
+  "license": ["OSL-3.0", "AFL-3.0"],
   "type": "magento2-module",
   "description": "Strips markup from module frontend layout XML on Nebula storefront themes, so the theme composes every block itself. Other themes and areas are untouched.",
   "keywords": [
