@@ -12,8 +12,8 @@ Versions move in **lockstep** across every package in the NFT stack.
 First release. A standalone, theme-agnostic native Alpine checkout for Magento 2: a single-page flow
 (Delivery → Payment) over Magento's own service contracts, through same-origin JSON controllers.
 
-**It has zero `siteation/*` dependencies.** It requires only Magento, installs on any theme — NFT, stock,
-Luma-family, or a third-party Hyvä theme — and a CI job enforces that mechanically by installing the package
+**It has zero `siteation/*` dependencies.** It requires only Magento, installs on any theme, NFT, stock,
+Luma-family, or a third-party Hyvä theme, and a CI job enforces that mechanically by installing the package
 alone, with no path repositories and no sibling packages present.
 
 
@@ -31,26 +31,26 @@ alone, with no path repositories and no sibling packages present.
 - **A CSS-framework-agnostic skin model.** Semantic `.c-*` classes over a `--checkout-*` token contract;
   `tokens.css` and the structural `checkout.css` always load, and a skin is a thin override layered on top.
   Ships `default` and an alternate **Fylgja** skin (pill buttons, softer shapes, oklch hue/chroma re-theming
-  knobs) — swapping skins changes the look with zero markup change. Built with cssnano; no Tailwind, no
+  knobs), swapping skins changes the look with zero markup change. Built with cssnano; no Tailwind, no
   Lightning CSS.
 - **Backend skin selector.** A `Checkout Skin` dropdown (`nebula_checkout/general/skin`) listing every
   skin registered in `SkinPool` via `di.xml`. The selected skin's CSS loads through `pageConfig`, which is
-  immune to the base-layout reset. Installing a skin add-on makes it appear automatically — no CLI, no
+  immune to the base-layout reset. Installing a skin add-on makes it appear automatically, no CLI, no
   template or layout override.
 - **Checkout-owned top bar.** With the storefront header gone, the checkout renders its own minimal bar: a
   store logo linking home (configurable, falling back to the theme logo then the store name) and a
   "Continue shopping" link (`nebula_checkout/general/show_back_link`).
-- **Order-success page.** `Block\Success` and `success/native.phtml` render a designed overview — items,
-  totals, delivery method, order number, email — in the checkout's own classes and active skin. Set
+- **Order-success page.** `Block\Success` and `success/native.phtml` render a designed overview, items,
+  totals, delivery method, order number, email, in the checkout's own classes and active skin. Set
   `nebula_checkout/success/active` to **No** to delegate back to the store theme's default success page.
 - **Order-status timeline** on the success page (Order placed → Processing → Shipped → Delivered), driven by
   Magento order state and status and showing native shipment tracks. Two extension seams for carrier and
   tracking modules: merge statuses or new steps into `Model\Timeline\StepPool` through `di.xml`, or inject
   per-step UI into the `checkout.success.timeline.<code>` layout containers.
-- **Marketing zones** — four skin-agnostic layout containers for merchant content: `checkout.banner` (under
+- **Marketing zones**: four skin-agnostic layout containers for merchant content: `checkout.banner` (under
   the top bar), `checkout.trust` (above the pay button), `checkout.aside.extra` (below the order summary)
   and `checkout.footer`. Each stacks any layout-injected blocks plus a store-configured **CMS block slot**.
-  An empty zone renders nothing at all — no stray wrapper.
+  An empty zone renders nothing at all, no stray wrapper.
 - **Built-in marketing blocks**, all opt-in and self-guarding (they render nothing without content):
   - a **merchant notification banner** with type (info / warning / success) and an optional show-between
     date window in store timezone;
@@ -63,10 +63,10 @@ alone, with no path repositories and no sibling packages present.
 - **Selectable marketing style presets.** A `MarketingStylePool` (mirroring `SkinPool`) and a
   `Marketing Style` dropdown. The core registers `minimal`; skin add-ons register richer presets. The
   checkout root receives a `c-mkt-style--<code>` class that preset CSS targets, so a preset is chosen
-  **independently of the skin** — the default skin with the `cards` preset is a valid combination.
+  **independently of the skin**, the default skin with the `cards` preset is a valid combination.
 - **Extension points** so add-ons can inject UI without a template override: `checkout.express` (above the
   email field), `checkout.payment.extra` and `checkout.summary.extra`, plus
-  `Api/V1/CheckoutRedirectResolverInterface` — the public seam for payment providers that need a dynamic
+  `Api/V1/CheckoutRedirectResolverInterface`, the public seam for payment providers that need a dynamic
   post-order redirect target. A Mollie resolver ships built in and suppresses itself when Mollie is absent.
 - **Per-store rollout toggle** (`nebula_checkout/general/active`), falling back to the stock checkout
   when off, plus `Plugin/DisableKnockoutCheckout` and a self-contained layout that strips the stock
@@ -87,7 +87,7 @@ alone, with no path repositories and no sibling packages present.
   step (contact, address, method) collapses to a checked summary with an Edit affordance once complete, and
   Payment reveals below it; focus moves to the active step's heading. Also adopted: an express-pay slot
   above the email field, a collapsed order summary on mobile that taps to expand (always open on desktop),
-  and `type="tel"` / `inputmode="tel"` phone fields. Postcode stays a text field — unlike a US-only numeric
+  and `type="tel"` / `inputmode="tel"` phone fields. Postcode stays a text field, unlike a US-only numeric
   ZIP, it has to accept international formats.
 
 ### Fixed
@@ -129,11 +129,11 @@ alone, with no path repositories and no sibling packages present.
   now requires `magento/module-downloadable` for those titles.
 - **The focused shell is unconditional.** The checkout strips the site header and footer for *every* skin,
   not only those flagged `focused`. The `default` and `fylgja` skins previously rendered the storefront
-  header, whose Alpine components are not registered on checkout — roughly 52 "Undefined variable" page
+  header, whose Alpine components are not registered on checkout, roughly 52 "Undefined variable" page
   errors per load. The per-skin `focused` flag is now reserved for optional focused-only extras.
 - **The order summary showed the parent (grey) image for a selected configurable variant.** The template
   rendered the quote item's product directly, bypassing Magento's item resolver and therefore the
-  `checkout/cart/configurable_product_image` setting entirely — so no configuration change could fix it.
+  `checkout/cart/configurable_product_image` setting entirely, so no configuration change could fix it.
   `ViewModel\ProductImage::itemUrl()` now prefers the `simple_product` option child.
 - **A cart holding only virtual or downloadable products could not check out.** Such a cart has no
   shipping rates, and Continue waited for one. Now, as in Luma, it skips delivery: the first step

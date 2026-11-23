@@ -1,8 +1,8 @@
-# Checkout theme(s) — TODO / roadmap
+# Checkout theme(s): TODO / roadmap
 
 Feature + polish backlog for the standalone checkout skins (`default`, `fylgja`, and the commercial
 `shopify` add-on). Captured 2026-07-16 from user direction. Newest/most-actionable first; tick when shipped.
-These are UX/chrome features for the checkout experience — separate from the payment-surface work in
+These are UX/chrome features for the checkout experience, separate from the payment-surface work in
 [`5b-payment-surfaces.md`](5b-payment-surfaces.md).
 
 ## Chrome / distraction-free checkout
@@ -10,7 +10,7 @@ These are UX/chrome features for the checkout experience — separate from the p
 - [x] **A checkout must NEVER render the storefront header or footer.** They distract from the buying
       process. ~~Today the **non-focused skins (`default`, `fylgja`) still render the site header + footer**;
       only the "focused" skins (e.g. `shopify`) hide them.~~ **Done 2026-07-16:** header/footer suppression
-      is now the default for **all** checkout skins — `Observer\FocusedCheckoutShell` strips
+      is now the default for **all** checkout skins. `Observer\FocusedCheckoutShell` strips
       `header.container`/`footer-container`/`page.top` unconditionally on the checkout handle (no longer
       gated on the per-skin `focused` flag, and no longer needs `SkinPool`/`Config`). The checkout owns its
       own minimal chrome (logo + back link + summary), nothing else.
@@ -36,7 +36,7 @@ These are UX/chrome features for the checkout experience — separate from the p
       (`checkout.banner`/`checkout.trust`/`checkout.aside.extra`/`checkout.footer`) wired via `getChildHtml()`
       in `onepage.phtml`, each with a config-driven **CMS slot** (`nebula_checkout/marketing/*_cms_block`,
       `ViewModel\Marketing`) + base `.c-mkt-*` styling. Verified rendering on default+fylgja, 0 pageerrors.
-      **Phase 2 done:** `magento2-checkout-storeinfo` bridge — payment/trust badges (Z3) + USP strip (Z4)
+      **Phase 2 done:** `magento2-checkout-storeinfo` bridge, payment/trust badges (Z3) + USP strip (Z4)
       from the StoreInfo modules + agnostic `magento2-icons-payment`. **Phase 3 done:** built-in guarantee +
       testimonial blocks (Z2, config-driven). **Phase 4 done:** `MarketingStylePool` + selectable
       `minimal`/`badges`/`cards` presets (`badges`/`cards` ship in the Shopify skin, skin-independent).
@@ -52,13 +52,13 @@ These are UX/chrome features for the checkout experience — separate from the p
 
 ## Success page
 
-- [x] **A classy order success page.** **Done 2026-07-16:** the checkout module owns the success page —
+- [x] **A classy order success page.** **Done 2026-07-16:** the checkout module owns the success page.
       `Block\Success` + `success/native.phtml` render a designed overview (items, totals, delivery, order #,
       email) in the checkout's `.c-*`/token style. Config `nebula_checkout/success/active` toggles native
       (default) vs the theme's default page. Module layout excluded from the reset via `di.xml`; the theme's
       `checkout_onepage_success.xml` override was removed (template kept for theme-mode). Verified E2E on both
       modes with real orders, 0 pageerrors.
-      - **Order status timeline — Done 2026-07-16:** generic + extensible `Block\Success\Timeline` driven by
+      - **Order status timeline, Done 2026-07-16:** generic + extensible `Block\Success\Timeline` driven by
         the Magento order state/status (placed → processing → shipped → delivered), shows native shipment
         tracks. Extension seams for carrier modules (PostNL/Sendcloud): merge statuses/steps into
         `Model\Timeline\StepPool` (di.xml) + inject per-step tracking UI via `checkout.success.timeline.<code>`
