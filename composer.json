@@ -2,9 +2,7 @@
     "name": "nebula/magento2-checkout",
     "description": "Standalone, theme-agnostic Alpine checkout for Magento 2 (extracted from the Nebula NFT stack). Native single-page checkout over Magento service contracts; CSS-framework-agnostic UI (semantic classes + design tokens, Tailwind or Fylgja skin).",
     "type": "magento2-module",
-    "license": [
-        "proprietary"
-    ],
+    "license": ["OSL-3.0", "AFL-3.0"],
     "config": {
         "sort-packages": true
     },

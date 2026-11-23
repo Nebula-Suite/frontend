@@ -141,3 +141,7 @@ shared nft-core view models.
 - End-to-end: guest + logged-in (NL) order placement on **NFT and a stock/Luma theme**, coupon
   apply/remove, reCAPTCHA v3 enforced, CSP enforce with no violations, and `composer require` with **no**
   `npm build` yields a working checkout.
+
+## License
+
+Free and open source under the dual [OSL 3.0](https://opensource.org/license/osl-3-0) and [AFL 3.0](https://opensource.org/license/afl-3-0) licenses. Copyright (c) 2026 Siteation. See [LICENSE](LICENSE).
