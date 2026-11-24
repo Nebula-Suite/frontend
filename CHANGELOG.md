@@ -9,6 +9,12 @@ Versions move in **lockstep** across every package in the NFT stack.
 
 ## [Unreleased]
 
+## [1.2.0]
+
+No changes in this package. The version moves in lockstep with the stack.
+
+## [1.0.0]
+
 First release. A standalone, theme-agnostic native Alpine checkout for Magento 2: a single-page flow
 (Delivery → Payment) over Magento's own service contracts, through same-origin JSON controllers.
 
