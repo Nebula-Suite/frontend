@@ -9,6 +9,12 @@ Versions move in **lockstep** across every package in the NFT stack.
 
 ## [Unreleased]
 
+## [1.2.0]
+
+No changes in this package. The version moves in lockstep with the stack.
+
+## [1.0.0]
+
 First release. Bridges the Siteation StoreInfo modules into the Siteation checkout's marketing zones.
 
 It is **framework-agnostic**, no Hyvä runtime, no theme dependency. It renders in the checkout's own `.c-*`
