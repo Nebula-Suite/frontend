@@ -9,6 +9,12 @@ Versions move in **lockstep** across every package in the NFT stack.
 
 ## [Unreleased]
 
+## [1.2.0]
+
+No changes in this package. The version moves in lockstep with the stack.
+
+## [1.0.0]
+
 ### Fixed
 
 - **Inline style and script hashes survive a full page cache hit.** `DynamicCollector` is per request
