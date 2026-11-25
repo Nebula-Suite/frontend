@@ -2,7 +2,10 @@
     "name": "nebula/module-reviews",
     "description": "Nebula Reviews: product reviews on Magento's own review tables for Nebula NFT storefronts. Reviews on a variant are stored on the parent, verified buyer flag, login required, shop reply. Standalone, no Nebula Pro dependency.",
     "type": "magento2-component",
-    "license": "proprietary",
+    "license": [
+        "OSL-3.0",
+        "AFL-3.0"
+    ],
     "authors": [
         {
             "name": "Siteation",

@@ -2,7 +2,10 @@
     "name": "nebula/module-reviews-dev-harness",
     "description": "This repository's tool harness: installs nebula/dev-tools and its binaries, isolated from the package's runtime deps.",
     "type": "project",
-    "license": "proprietary",
+    "license": [
+        "OSL-3.0",
+        "AFL-3.0"
+    ],
     "_comment": [
         "A separate composer project, not require-dev in the root manifest, for the same reason as",
         "the module-nebula-rich-snippets harness: the package is installed into a Magento root and",

@@ -70,3 +70,7 @@ bridge does not pass the verified flag on. The flag is for the storefront review
 ## Extend
 
 The parent rule and the order lookup are plain services (`Model\ParentProduct`, `Model\VerifiedBuyer`); prefer your own in `di.xml` to change which orders count. To change what other modules see, prefer your own `Api\ProductReviewsInterface`. To feed another consumer, such as a feed or an API, write a small bridge that reads that interface, like the SEO one in nebula/module-seo.
+
+## License
+
+Nebula Reviews is free and open source under the dual [OSL 3.0](https://opensource.org/license/osl-3-0) and [AFL 3.0](https://opensource.org/license/afl-3-0) licenses (see [LICENSE.md](LICENSE.md)). Composer's `license` field is `["OSL-3.0", "AFL-3.0"]`.
