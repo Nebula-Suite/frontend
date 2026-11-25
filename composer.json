@@ -2,7 +2,10 @@
     "name": "nebula/module-seo",
     "description": "Nebula SEO: server side schema.org JSON-LD, Open Graph, sitemap hreflang, robots per entity and robots.txt presets for Nebula NFT storefronts, on core Magento_Sitemap and Magento_Robots. Standalone, no Nebula Pro dependency. Replaces nebula/module-rich-snippets and nebula/module-sitemap-robots.",
     "type": "magento2-component",
-    "license": "proprietary",
+    "license": [
+        "OSL-3.0",
+        "AFL-3.0"
+    ],
     "authors": [
         {
             "name": "Qoliber",

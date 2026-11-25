@@ -1,7 +1,5 @@
 <?php
-/**
- * Copyright © Siteation. All rights reserved.
- */
+
 declare(strict_types=1);
 
 namespace Nebula\Seo\Test\Unit\RichSnippets\Model;

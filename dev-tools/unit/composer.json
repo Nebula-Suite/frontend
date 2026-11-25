@@ -2,7 +2,10 @@
     "name": "nebula/module-seo-unit-harness",
     "description": "Runs this module's unit tests without a Magento install: the Magento packages they touch, from the public Mage-OS mirror, plus PHPUnit.",
     "type": "project",
-    "license": "proprietary",
+    "license": [
+        "OSL-3.0",
+        "AFL-3.0"
+    ],
     "_comment": [
         "Copied from Nebula-Suite/module-nebula-reviews. Separate from dev-tools/ so the phpcs harness",
         "stays small, and from the root manifest so the package never grows a vendor/ of its own.",

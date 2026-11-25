@@ -2,7 +2,10 @@
     "name": "nebula/module-seo-dev-harness",
     "description": "This repository's tool harness: installs nebula/dev-tools and its binaries, isolated from the package's runtime deps.",
     "type": "project",
-    "license": "proprietary",
+    "license": [
+        "OSL-3.0",
+        "AFL-3.0"
+    ],
     "_comment": [
         "This repository's tool harness, copied from Siteation/module-nebula-category-hero (see the",
         "comment there for why it is a separate composer project and not require-dev, and why the",

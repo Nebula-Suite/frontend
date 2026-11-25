@@ -430,4 +430,4 @@ See the [README](../README.md#development). Unit tests for this part are in
 
 ## License
 
-Proprietary, see `LICENSE`. Security reports: see `SECURITY.md`.
+Free and open source under OSL 3.0 and AFL 3.0, see [LICENSE.md](../LICENSE.md). Security reports: see `SECURITY.md`.

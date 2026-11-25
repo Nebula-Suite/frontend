@@ -88,3 +88,7 @@ dev-tools/unit/vendor/bin/phpunit                 # unit tests without a Magento
 
 The tests excluded in `phpunit.xml.dist` need a Magento root; run them there with this package as a
 path repository.
+
+## License
+
+Nebula SEO is free and open source under the dual [OSL 3.0](https://opensource.org/license/osl-3-0) and [AFL 3.0](https://opensource.org/license/afl-3-0) licenses (see [LICENSE.md](LICENSE.md)). Composer's `license` field is `["OSL-3.0", "AFL-3.0"]`.

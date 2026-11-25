@@ -591,4 +591,4 @@ The old `Siteation\StoreInfo` view models are replaced by `Api\StoreDetailsInter
 same config paths.
 
 ## License
-Proprietary, see `LICENSE`.
+Free and open source under OSL 3.0 and AFL 3.0, see [LICENSE.md](../LICENSE.md).
