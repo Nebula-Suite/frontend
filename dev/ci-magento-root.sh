@@ -34,6 +34,17 @@ trap cleanup EXIT
 cd "$SHOP"
 magento() { php -d memory_limit=-1 bin/magento --no-interaction "$@"; }
 
+# nebula/sample no longer requires nebula/module-seo, so the shop has it only when this step adds it
+# from the path repository ci-install.sh registered for this checkout.
+echo "::group::Install nebula/module-seo"
+composer require --no-plugins nebula/module-seo:1.0.0 --no-interaction --no-progress --ignore-platform-reqs
+if [ ! -f vendor/nebula/module-seo/registration.php ]; then
+  echo "::error::vendor/nebula/module-seo is missing after composer require; the SEO tests would find nothing to run"
+  exit 1
+fi
+magento setup:upgrade
+echo "::endgroup::"
+
 # The sample's composer require installs the shop's locked require-dev, PHPUnit 12 included. Its
 # Allure extension reads a config path relative to dev/tests/unit, hence the cd.
 echo "::group::phpunit (Magento root)"
