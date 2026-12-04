@@ -44,7 +44,7 @@ class ConsentViewModelTest extends TestCase
             static fn (string $route) => 'https://shop.test/' . $route . '/'
         );
 
-        return new Consent(new Config($scopeConfig), $storeManager, $escaper, $urlBuilder, new Payload());
+        return new Consent(new Config($scopeConfig), $storeManager, $escaper, $urlBuilder, new Payload(), new KnownCookies());
     }
 
     public function testReadsStoredSettings(): void

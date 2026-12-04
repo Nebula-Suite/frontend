@@ -24,7 +24,7 @@ class Consent implements ArgumentInterface
         private readonly Escaper $escaper,
         private readonly UrlInterface $urlBuilder,
         private readonly Payload $payload,
-        private readonly KnownCookies $knownCookies = new KnownCookies()
+        private readonly KnownCookies $knownCookies
     ) {
     }
 

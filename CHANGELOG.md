@@ -20,6 +20,7 @@ Versions move in **lockstep** across every package in the NFT stack. See
 
 ### Changed
 
+- `ViewModel\Consent` takes `KnownCookies` as a required constructor argument (DI injects it) instead of a `new KnownCookies()` default, which broke `setup:di:compile`. Run `setup:di:compile` on installs that compile. Closes #39.
 - Policy history: the Publish button shows only for roles with `Nebula_CookieConsent::policy_publish`, the history row and the policy version setting are saved in one transaction (a failure leaves neither), and the labels of the log and history grids are translated in seven locales (Dutch reviewed, the others draft pending the legal review). Closes #35.
 
 - The consent lifetime defaults to 180 days (was 365). The lifetime is checked against the answer's age on every page, so visitors whose answer is 181 to 365 days old are asked again once; the log retention stays 365 days. Nebula-Suite/module-nebula-cookie-consent#6.
