@@ -268,6 +268,40 @@ feature; the admin comment says so.
 
 - Unit: `Test/Unit/LlmsTxt` (builder output, NOINDEX filter, router paths, controller headers).
 
+## Agent manifest (ard.json)
+
+With `ard/enabled` on for a store view, `<base URL>/.well-known/ard.json` serves an
+[Agentic Resource Discovery](https://github.com/ards-project/ard-spec) manifest (spec v0.91).
+Lighthouse 13.7 checks it as "ARD manifest is valid" under Agentic Browsing, next to the llms.txt
+audit. Off, the path answers 404 as before. Like llms.txt it ships off by default: no search
+engine or AI vendor states that it reads the file. The legacy `/.well-known/ai-catalog.json` is not
+served (Lighthouse scores it lower) and robots.txt gets no `Agentmap:` line, since Lighthouse reads
+the well known path when no other signal exists.
+
+- **One entry** per store view, with the artifact inline as `data` (no `url`).
+- **identifier:** `urn:air:<host>:<store code>:storefront`. The lowercased host of the base URL is
+  the publisher; the store code is percent encoded.
+- **displayName:** the store name (`RichSnippets\Model\StoreIdentity`), else the host.
+- **type:** `application/vnd.nebula.storefront+json`. ARD accepts an `application/*` extension
+  type without registration (an info note in Lighthouse, not a warning).
+- **description:** `llms_txt/summary`, else the Organization description. Left out when empty.
+- **representativeQueries:** `ard/queries`, one per line, at most five. Fewer than two are topped
+  up with "What does <store> sell?", "<category> at <store>" for up to three top categories, and
+  "Where can I shop at <store> online?" when there are no categories. Lighthouse warns outside
+  two to five.
+- **data:** `name`, `url` (base URL), `locale`, `currency` (default display currency), the
+  indexable top categories (`name`, `url`), the XML sitemaps, and `llmsTxt` while llms.txt is on.
+- **URL:** `Ard\Controller\Router` (sortOrder 37) matches `.well-known/ard.json` only while it is
+  on. The standard route (`/nebula_sitemap/ard`) answers 404. A web server rule that denies dot
+  directories would block the path before Magento; the demo vhost and Valet pass it through.
+- **Response:** a raw `application/json` result with the same cache headers as llms.txt and the
+  `nebula_ard` tag. `Ard\Observer\CleanCache` clears it after a category save or delete.
+
+### Testing
+
+- Unit: `Test/Unit/Ard` (entry terms against the ARD identifier grammar, query top up and cap,
+  NOINDEX filter, router paths, controller headers).
+
 ## Robots meta per page type
 
 Core Magento has one robots value per store view (Content > Design > Configuration > Search

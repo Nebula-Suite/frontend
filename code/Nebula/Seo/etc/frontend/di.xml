@@ -21,6 +21,12 @@
                     <item name="disable" xsi:type="boolean">false</item>
                     <item name="sortOrder" xsi:type="string">36</item>
                 </item>
+                <!-- /.well-known/ard.json; matches nothing while ard.json is off for the store view. -->
+                <item name="nebula_ard" xsi:type="array">
+                    <item name="class" xsi:type="string">Nebula\Seo\Ard\Controller\Router</item>
+                    <item name="disable" xsi:type="boolean">false</item>
+                    <item name="sortOrder" xsi:type="string">37</item>
+                </item>
             </argument>
         </arguments>
     </type>

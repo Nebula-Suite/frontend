@@ -1,12 +1,14 @@
 <?xml version="1.0"?>
 <config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
         xsi:noNamespaceSchemaLocation="urn:magento:framework:Event/etc/events.xsd">
-    <!-- llms.txt lists categories and CMS pages: any change to one clears the cached file. -->
+    <!-- llms.txt lists categories and CMS pages, ard.json categories: a change clears the cached file. -->
     <event name="catalog_category_save_after">
         <observer name="nebula_llms_txt_clean_cache" instance="Nebula\Seo\LlmsTxt\Observer\CleanCache"/>
+        <observer name="nebula_ard_clean_cache" instance="Nebula\Seo\Ard\Observer\CleanCache"/>
     </event>
     <event name="catalog_category_delete_after">
         <observer name="nebula_llms_txt_clean_cache" instance="Nebula\Seo\LlmsTxt\Observer\CleanCache"/>
+        <observer name="nebula_ard_clean_cache" instance="Nebula\Seo\Ard\Observer\CleanCache"/>
     </event>
     <event name="cms_page_save_after">
         <observer name="nebula_llms_txt_clean_cache" instance="Nebula\Seo\LlmsTxt\Observer\CleanCache"/>

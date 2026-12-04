@@ -93,6 +93,10 @@
                 <summary/>
                 <pages/>
             </llms_txt>
+            <ard>
+                <enabled>0</enabled>
+                <queries/>
+            </ard>
             <robots_meta>
                 <product/>
                 <category/>

@@ -138,6 +138,25 @@
                     </depends>
                 </field>
             </group>
+            <group id="ard" translate="label comment" type="text" sortOrder="61" showInDefault="1"
+                showInWebsite="1" showInStore="1">
+                <label>AI: Agent Manifest (ard.json)</label>
+                <comment>Serves /.well-known/ard.json, an Agentic Resource Discovery manifest that describes the store view to AI agents: name, summary, URL, locale, currency, top categories, XML sitemaps and llms.txt. Lighthouse checks it under Agentic Browsing. No search engine or AI vendor states that it reads it, so it does not help rankings.</comment>
+                <field id="enabled" translate="label comment" type="select" sortOrder="10" showInDefault="1"
+                    showInWebsite="1" showInStore="1">
+                    <label>Enable ard.json</label>
+                    <comment>Off, /.well-known/ard.json answers 404 as before. Works with the master switch off too. The summary comes from the llms.txt settings.</comment>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                </field>
+                <field id="queries" translate="label comment" type="textarea" sortOrder="20" showInDefault="1"
+                    showInWebsite="1" showInStore="1">
+                    <label>Sample Questions</label>
+                    <comment>Two to five questions shoppers ask that this shop answers, one per line. Fewer than two are topped up from the store name and top categories.</comment>
+                    <depends>
+                        <field id="enabled">1</field>
+                    </depends>
+                </field>
+            </group>
             <group id="robots_txt" translate="label comment" type="text" sortOrder="30" showInDefault="1"
                 showInWebsite="1" showInStore="0">
                 <label>robots.txt</label>

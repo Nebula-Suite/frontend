@@ -25,6 +25,8 @@ class Config
     private const XML_LLMS_TXT_ENABLED = 'nebula_sitemap_robots/llms_txt/enabled';
     private const XML_LLMS_TXT_SUMMARY = 'nebula_sitemap_robots/llms_txt/summary';
     private const XML_LLMS_TXT_PAGES = 'nebula_sitemap_robots/llms_txt/pages';
+    private const XML_ARD_ENABLED = 'nebula_sitemap_robots/ard/enabled';
+    private const XML_ARD_QUERIES = 'nebula_sitemap_robots/ard/queries';
     private const XML_ROBOTS_DEFAULT = [
         RobotsMetaResolverInterface::ENTITY_PRODUCT => 'nebula_sitemap_robots/robots_meta/product',
         RobotsMetaResolverInterface::ENTITY_CATEGORY => 'nebula_sitemap_robots/robots_meta/category',
@@ -202,6 +204,29 @@ class Config
         }
 
         return array_values(array_unique($identifiers));
+    }
+
+    /**
+     * ard.json has its own switch only, so it works with the master switch off.
+     */
+    public function isArdEnabled(?int $storeId = null): bool
+    {
+        return $this->scopeConfig->isSetFlag(self::XML_ARD_ENABLED, ScopeInterface::SCOPE_STORE, $storeId);
+    }
+
+    /**
+     * The configured sample questions, one per line, empty lines dropped.
+     *
+     * @return list<string>
+     */
+    public function getArdQueries(?int $storeId = null): array
+    {
+        $value = (string) $this->scopeConfig->getValue(self::XML_ARD_QUERIES, ScopeInterface::SCOPE_STORE, $storeId);
+
+        return array_values(array_filter(
+            array_map('trim', preg_split('/\R/', $value) ?: []),
+            static fn (string $line): bool => $line !== ''
+        ));
     }
 
     /**

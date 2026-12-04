@@ -2,6 +2,11 @@
 
 ## 1.0.0 (unreleased)
 
+- `/.well-known/ard.json` serves an Agentic Resource Discovery manifest per store view (#63), so
+  the Lighthouse Agentic Browsing audit "ARD manifest is valid" passes. One entry describes the
+  store inline: name, summary, URL, locale, currency, indexable top categories, XML sitemaps and
+  llms.txt, with two to five sample questions. Off by default (`nebula_sitemap_robots/ard/enabled`),
+  like llms.txt.
 - The Rich Snippets settings form warns when approved product reviews have no star vote, with their count (#59).
   Such reviews are left out of the Product JSON-LD, and a shop without an active rating for the store
   view never collects a vote, so it printed no review markup and gave no hint why.
