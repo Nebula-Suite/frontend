@@ -81,4 +81,4 @@ First release.
 - `/robots.txt` survives the strip: `robotsData` (`Magento_Robots`) and `sitemapRobotsLinks`
   (`Magento_Sitemap`) are kept in `robots_index_index.xml`.
 
-[Unreleased]: https://github.com/Siteation/nebula-frontend/commits/main
+[Unreleased]: https://github.com/Nebula-Suite/nebula-frontend/commits/main
