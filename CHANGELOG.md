@@ -54,4 +54,4 @@ Luma, Hyvä, Nebula or any other theme.
 - The hardcoded `"version": "1.0.0"` in `composer.json`. Under lockstep versioning the git tag is the only
   source of version truth, and a declared version would have pinned this package while its siblings moved.
 
-[Unreleased]: https://github.com/Siteation/nebula-frontend/commits/main
+[Unreleased]: https://github.com/Nebula-Suite/nebula-frontend/commits/main
