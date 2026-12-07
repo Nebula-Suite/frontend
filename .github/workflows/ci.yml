@@ -261,10 +261,11 @@ jobs:
       - name: Upload Playwright traces
         if: failure()
         uses: actions/upload-artifact@v4
+        continue-on-error: true
         with:
           name: magento-root-traces
           path: ${{ env.WORK }}/shop/var/seo-playwright/test-results/
-          retention-days: 7
+          retention-days: 3
 
       - name: Drop the disposable shop
         if: always()
