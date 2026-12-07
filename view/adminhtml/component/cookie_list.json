@@ -2,7 +2,7 @@
   "name": "cookie-list",
   "label": "Cookie List",
   "icon": "fa-solid fa-cookie-bite",
-  "category": "content",
+  "category": "store",
   "sortOrder": 90,
   "isContainer": false,
   "parents": {"defaultPolicy": "allow"},

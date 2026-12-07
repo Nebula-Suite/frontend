@@ -35,6 +35,15 @@ class CookieListComponentTest extends TestCase
         self::assertSame(['h2', 'h3', 'h4'], array_column($fields['heading_tag']['options'], 'value'));
     }
 
+    /** Mirrors the category enum of the Nebula Admin component schema, which nebula:lint enforces. */
+    public function testCategoryIsAPaletteCategory(): void
+    {
+        self::assertContains(
+            $this->definition()['category'],
+            ['structure', 'copy', 'media', 'catalog', 'store']
+        );
+    }
+
     public function testComponentIsALeaf(): void
     {
         $definition = $this->definition();
