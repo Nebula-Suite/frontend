@@ -89,6 +89,10 @@ dev-tools/unit/vendor/bin/phpunit                 # unit tests without a Magento
 The tests excluded in `phpunit.xml.dist` need a Magento root; run them there with this package as a
 path repository.
 
+## Third-party software
+
+Nebula SEO, including `packages/module-seo-reviews-bridge`, ships no third-party code, fonts, icons or images. At runtime it needs only Magento and Nebula packages (see `composer.json`). The Composer projects under `dev-tools/` are development tools and none of their code ships.
+
 ## License
 
 Nebula SEO is free and open source under the dual [OSL 3.0](https://opensource.org/license/osl-3-0) and [AFL 3.0](https://opensource.org/license/afl-3-0) licenses (see [LICENSE.md](LICENSE.md)). Composer's `license` field is `["OSL-3.0", "AFL-3.0"]`.
