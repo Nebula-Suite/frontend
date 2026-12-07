@@ -145,3 +145,7 @@ shared nft-core view models.
 ## License
 
 Free and open source under the dual [OSL 3.0](https://opensource.org/license/osl-3-0) and [AFL 3.0](https://opensource.org/license/afl-3-0) licenses. Copyright (c) 2026 Siteation. See [LICENSE](LICENSE).
+
+## Source
+
+This repository is a read only mirror, generated from [`packages/magento2-checkout`](https://github.com/Nebula-Suite/nebula-frontend/tree/main/packages/magento2-checkout). Open changes and issues there.
