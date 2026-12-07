@@ -153,4 +153,4 @@ alone, with no path repositories and no sibling packages present.
 `mollie/magento2` (the built-in post-order redirect resolver), and
 `nebula/magento2-layout-strip` (only on layout strip themes such as NFT).
 
-[Unreleased]: https://github.com/Siteation/nebula-frontend/commits/main
+[Unreleased]: https://github.com/Nebula-Suite/nebula-frontend/commits/main

@@ -12,7 +12,7 @@ web/
     checkout.js        ← compiled, self-contained bundle (committed prebuilt; see build below)
     (src/)             ← TS sources ported from the theme (component + config + recaptcha utils)
   css/
-    tokens.css         ← design-token contract (present) — load first
+    tokens.css         ← design-token contract (present), load first
     checkout.css       ← default skin, POC-built with Tailwind @apply (TODO)
     checkout.fylgja.css← alternate skin on Fylgja, drop-in (TODO)
 ```
@@ -44,11 +44,11 @@ semantic classes using those tokens; swapping the skin needs zero markup change.
 css/
   src/
     tokens.css          ← the token contract (authored)
-    checkout.css        ← default skin — hand-authored modern CSS (authored)
+    checkout.css        ← default skin, hand-authored modern CSS (authored)
     checkout.fylgja.css ← Fylgja skin scaffold, co-maintained (authored, WIP)
-  tokens.css            ← built (cssnano-minified, committed) — loaded by layout
-  checkout.css          ← built (cssnano-minified, committed) — loaded by layout
-  package.json · postcss.config.js · .browserslistrc
+  tokens.css            ← built (cssnano-minified, committed), loaded by layout
+  checkout.css          ← built (cssnano-minified, committed), loaded by layout
+  package.json, postcss.config.js, .browserslistrc
 ```
 
 ### Build: minimal (bundle + cssnano, NO transpile)
