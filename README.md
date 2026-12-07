@@ -288,6 +288,10 @@ the categories and your cookie policy before you go live.
 
 See `docs/guide.md` for settings, Consent Mode and the CSP hosts.
 
+## Third-party software
+
+This module ships no third-party code, fonts, icons or images. At runtime it needs only Magento and Nebula packages (see `composer.json`). The committed storefront script `view/frontend/web/js/module.js` is built from this repository's own TypeScript; its npm `devDependencies` (esbuild, TypeScript, Vite, Vitest, jsdom) are build and test tools, and none of their code ends up in that file. The Composer projects under `dev-tools/` are development tools as well.
+
 ## License
 
 Free and open source under the dual [OSL 3.0](https://opensource.org/license/osl-3-0) and [AFL 3.0](https://opensource.org/license/afl-3-0) licenses. Copyright (c) 2026 Qoliber and Siteation. See [LICENSE](LICENSE).
