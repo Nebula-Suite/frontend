@@ -9,7 +9,7 @@ script gating and a consent log without IP addresses.
 ## Standalone module
 
 This repository is a standalone Nebula Suite module. It was extracted with its git history from
-`packages/magento2-cookie-consent` in Siteation/nebula-frontend. The Magento module name
+`packages/magento2-cookie-consent` in Nebula-Suite/nebula-frontend. The Magento module name
 (`Nebula_CookieConsent`), the `nebula_consent_log` table and the `nebula_consent` cookie are
 unchanged, so a shop keeps its log rows and no visitor is asked again.
 

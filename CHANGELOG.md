@@ -25,7 +25,7 @@ Versions move in **lockstep** across every package in the NFT stack. See
 
 - The consent lifetime defaults to 180 days (was 365). The lifetime is checked against the answer's age on every page, so visitors whose answer is 181 to 365 days old are asked again once; the log retention stays 365 days. Nebula-Suite/module-nebula-cookie-consent#6.
 - The preferences dialog is the native `<dialog>` again, with no Alpine in the module templates: `banner.ts` calls `showModal()`, closes on the close button, a backdrop click and a saved choice, and leaves Escape to the browser. The `nebula-consent-open` event and the `x-htmldialog` and `nftDialog` attributes are gone. The package still requires `nebula/magento2-theme-frontend-nft`, which loads `module.js`.
-- The config and tags payloads sit in two `<script type="application/json">` blocks (`data-nebula-consent-config`, `data-nebula-consent-tags`) inside the consent root instead of `data-config` / `data-tags` attributes. About a third smaller, readable in devtools, no CSP hash needed. Encoded with `JSON_HEX_TAG|JSON_HEX_AMP`. The script still reads the attributes for one release, for themes that override `consent.phtml`. Siteation/nebula-frontend#1082.
+- The config and tags payloads sit in two `<script type="application/json">` blocks (`data-nebula-consent-config`, `data-nebula-consent-tags`) inside the consent root instead of `data-config` / `data-tags` attributes. About a third smaller, readable in devtools, no CSP hash needed. Encoded with `JSON_HEX_TAG|JSON_HEX_AMP`. The script still reads the attributes for one release, for themes that override `consent.phtml`.
 
 ### Added
 
@@ -33,26 +33,25 @@ Versions move in **lockstep** across every package in the NFT stack. See
 - A `cookie-list` Nebula CMS block editor component (`view/adminhtml/component/cookie_list.json`) for the privacy page: every declared cookie per category, with an optional heading. It reads `ViewModel\Consent::getCookies()`, so a shipped fallback list (cc#17) shows too. Closes #16.
 - Banner layouts per store view: bar (full width), box (centred card) and corner (compact card), with a position (top or bottom edge, or a start or end side). Set under **Stores > Configuration > Nebula > Cookie Consent > Banner** (`nebula_cookie_consent/banner/layout`, `banner/position`; defaults bar and bottom, so nothing changes on update). The layout is `data-layout` and `data-position` on the banner and plain CSS in `module.css`, with colours from the theme tokens only (light and dark come from the skin) and no colour pickers. No script change.
 - Declined cookies are removed: the first-party cookies of a declined category (declared `cookies/list`, else the shipped known cookies) are expired after a save and on every page view (`src/cleanup.ts`). The config island carries the names as `cookies`. Third-party cookies are out of reach. Nebula-Suite/module-nebula-cookie-consent#19.
-- Consent log audit fields: `Api\Log\AuditFieldInterface`, registered in the `auditFields` argument of `Model\Log\Payload`, lets another module add a column and one optional body key. Fields that name personal data or overwrite a core column are refused, and undeclared keys still answer 400. The island's `logKeys` tells the script which keys to send, and `nebula-consent-change` now carries `source` (`accept_all`, `reject_all`, `custom`). Free registers none. Part of Siteation/nebula-pro#570.
-- A `mode` object in the `data-tags` island (`advanced`, `urlPassthrough`, `denied`) that the Pro edition fills: advanced Consent Mode (tags load denied before consent), `url_passthrough`, and `ad_user_data` / `ad_personalization` held at denied. Free never sets it, so basic mode is unchanged. Part of Siteation/nebula-pro#571.
-- Texts and cookie list per store view (`Siteation/nebula-pro#568`): `Config::getText()` reads `nebula_cookie_consent/texts/*` (`notice`, `dialog_intro`, `<category>_title`, `<category>_description`) and `Config::getCookieList()` reads the JSON in `nebula_cookie_consent/cookies/list`. The view model exposes them and falls back to the translated defaults. The dialog lists declared cookies per category.
+- Consent log audit fields: `Api\Log\AuditFieldInterface`, registered in the `auditFields` argument of `Model\Log\Payload`, lets another module add a column and one optional body key. Fields that name personal data or overwrite a core column are refused, and undeclared keys still answer 400. The island's `logKeys` tells the script which keys to send, and `nebula-consent-change` now carries `source` (`accept_all`, `reject_all`, `custom`). Free registers none.
+- A `mode` object in the `data-tags` island (`advanced`, `urlPassthrough`, `denied`) that the Pro edition fills: advanced Consent Mode (tags load denied before consent), `url_passthrough`, and `ad_user_data` / `ad_personalization` held at denied. Free never sets it, so basic mode is unchanged.
+- Texts and cookie list per store view: `Config::getText()` reads `nebula_cookie_consent/texts/*` (`notice`, `dialog_intro`, `<category>_title`, `<category>_description`) and `Config::getCookieList()` reads the JSON in `nebula_cookie_consent/cookies/list`. The view model exposes them and falls back to the translated defaults. The dialog lists declared cookies per category.
 - Banner, preferences dialog and re-open button (F3): Accept all, Reject all and Customize at equal
   prominence, a native `<dialog>` with `role=switch` toggles, plain token CSS in `module.css`,
   strings in seven locales (de, en, es, fr, it, nl, pl). The markup is static per store view,
-  so full page cache is safe. Siteation/nebula-frontend#949.
+  so full page cache is safe.
 - Consent log: table `nebula_consent_log` (random consent id, granted categories, schema and
   policy version, store view, time; no IP or other visitor identifier), a same-origin JSON record
   endpoint with a rate limit, a daily retention cron with configurable days, and a read-only
-  Nebula grid under Customers > Consent Log with its own ACL resource. Siteation/nebula-frontend#953.
+  Nebula grid under Customers > Consent Log with its own ACL resource.
 - Package skeleton for `nebula/magento2-cookie-consent` (off by default): system config
   (enable, privacy URL, policy version, lifetime), a view model feeding a data island, and a
-  probe block that survives the layout strip. Siteation/nebula-frontend#947.
+  probe block that survives the layout strip.
 - Consent state script (`view/frontend/web/js/module.js`, built from TypeScript and committed):
   the `nebula_consent` cookie (schema and policy version, timestamp, consent id, categories),
   the `consent-mode` localStorage mirror with the seven Google signals, Magento's
   `user_allowed_save_cookie` merged per website id, and a re-prompt when the policy version
   changes or the lifetime runs out. Corrupt or old storage falls back to denied.
-  Siteation/nebula-frontend#948.
 - Consent Mode v2 (basic): `gtag('consent','default')` with all seven signals denied, `wait_for_update`
   500 and `ads_data_redaction` goes first, a stored choice is applied with `update` before any tag, and
   every save sends `update` (`ad_user_data` and `ad_personalization` follow Marketing), the Microsoft
@@ -60,10 +59,9 @@ Versions move in **lockstep** across every package in the NFT stack. See
   New optional setting "Denied-by-default Regions". Magento_GoogleGtag's Analytics and Ads tags are
   silenced server-side while the module is enabled and loaded by the script after consent instead
   (Analytics on Statistics, Ads on Marketing), purchase and conversion events included. The advanced
-  switch and `url_passthrough` stay in Pro. Siteation/nebula-frontend#950.
+  switch and `url_passthrough` stay in Pro.
 - Script gating registry (decision 6): any module registers a script by category, `src` (https URL
   or `Vendor_Module::path`) and allowed attributes through `Model\GatedScripts` in its own
   `di.xml`. Rendered as inert `<script type="text/plain">` before `</body>`, activated once by the
   consent script when its category is granted, also on a later grant without a reload. Hosts go
   in the registering module's `etc/csp_whitelist.xml`; inline bodies are refused.
-  Siteation/nebula-frontend#951.
