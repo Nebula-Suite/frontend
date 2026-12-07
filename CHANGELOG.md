@@ -81,4 +81,4 @@ strict Content Security Policy.
   either a standalone `vendor/` or a host Magento application root.
 - CI resolves dependencies from the **public Mage-OS mirror**, so no Marketplace credentials are needed.
 
-[Unreleased]: https://github.com/Siteation/nebula-frontend/commits/main
+[Unreleased]: https://github.com/Nebula-Suite/nebula-frontend/commits/main
