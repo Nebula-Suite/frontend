@@ -19,6 +19,13 @@ npm run test:ui               # interactive UI mode
 - **`NFT_BASE_URL`**: target store (default `https://shop.test`).
 - Self-signed certs are handled via `ignoreHTTPSErrors` + `--ignore-certificate-errors`.
 
+## bfcache
+
+`bfcache.spec.ts` opens each panel, leaves, goes Back and expects it closed and reopenable. It
+needs a full Chrome for Testing in `CHROME` (the bundled headless shell never uses the
+back/forward cache) and a store with products matching `bag`. `NFT_BFCACHE_CATEGORY` names a
+category with filters for the phone drawer case; the MSRP case skips on a store without MSRP prices.
+
 ## Layout
 
 - `fixtures.ts`: extends `page` with a `securitypolicyviolation` collector (installed

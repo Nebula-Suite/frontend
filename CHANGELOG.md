@@ -29,10 +29,9 @@ Versions move in **lockstep** across every package in the NFT stack.
 
 ### Fixed
 
+- **The MSRP popup opens again after Back.** A dialog driven by `x-htmldialog` (MSRP price popup, shipment tracking, order cancellation) kept its Alpine `open` flag true when the back/forward cache restore closed it, so the next click did nothing. The restore now closes these dialogs through their own cancel handler.
 - **Desktop search results close after Back.** When the browser restores a page from its back/forward cache, the header search closes its results and drops a pending request, so a shopper no longer returns to a stale open list.
-
 - **Child themes with their own apple-touch-icon no longer get a 500 on every page (Nebula-Suite/nebula-frontend#148).** NFT added its 180px touch icon as a layout head asset, and a child link with the same `rel` and `sizes` landed in the same asset group, which Magento tried to merge as `png` and threw. The default now renders from `Magento_Theme::partials/touch-icon.phtml` and is left out when the head already declares an `apple-touch-icon`. A child theme can also ship its own `Magento_Theme/web/apple-touch-icon.png` instead. A `<remove src="Magento_Theme::apple-touch-icon.png"/>` workaround is no longer needed and matches nothing now.
-
 - **Sharp product page images on Retina screens.** Bundle option cards serve a 280/560 px srcset (`sizes="auto, 17rem"`) instead of a 75 px thumbnail, and gallery thumbnails (`product_page_image_small`) go from 90 to 192 px, so both stay sharp at device pixel ratio 2. New view.xml ids `bundle_option_card` and `bundle_option_card_large`. A child theme that overrides `product_page_image_small` keeps its own size.
 
 - The demo store notice (Stores > Configuration > General > Design > HTML Head > Display Demo Store Notice) shows again. The layout reset had stripped `global_notices` and the theme never re-added it. It renders as a slim bar above the header on the skin's brand colours.

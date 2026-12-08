@@ -146,6 +146,18 @@ describe('a restore', () => {
             .toBe('NewSessionKey123');
     });
 
+    it('closes an x-htmldialog through its cancel handler so the Alpine open flag resets', async () => {
+        await boot();
+        const state = { open: true };
+        const dialog = document.querySelector<HTMLDialogElement>('#panel')!;
+        dialog.addEventListener('cancel', () => {
+            state.open = false;
+        });
+        pageshow(true);
+        expect(state.open).toBe(false);
+        expect(dialog.hasAttribute('open')).toBe(false);
+    });
+
     it('closes open dialogs and header disclosures, and leaves content disclosures alone', async () => {
         await boot();
         const dialog = document.querySelector<HTMLDialogElement>('#panel')!;

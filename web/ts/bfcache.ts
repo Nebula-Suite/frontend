@@ -18,12 +18,30 @@ import { globals } from './util/globals';
 import type { CustomerDataStore } from './store/customer-data';
 
 /**
+ * Close one open dialog.
+ *
+ * Dialogs driven by `x-htmldialog` only reset their Alpine `open` flag on `cancel`, which
+ * `close()` never fires. A flag left true makes the next `open = true` a no-op, so the dialog
+ * could not be reopened. A synthetic `cancel` runs the component's own close; the direct close
+ * covers a dialog nothing listens on.
+ *
+ * @param {HTMLDialogElement} dialog
+ * @returns {void}
+ */
+function closeDialog(dialog: HTMLDialogElement): void {
+    dialog.dispatchEvent(new Event('cancel', { cancelable: true }));
+    if (dialog.open) {
+        dialog.close();
+    }
+}
+
+/**
  * Close what the visitor had open when they left the page.
  *
  * @returns {void}
  */
 function closePanels(): void {
-    document.querySelectorAll<HTMLDialogElement>('dialog[open]').forEach((dialog) => dialog.close());
+    document.querySelectorAll<HTMLDialogElement>('dialog[open]').forEach(closeDialog);
     document.querySelectorAll<HTMLElement>('[popover]').forEach((el) => {
         try {
             el.hidePopover();
