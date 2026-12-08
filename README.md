@@ -23,8 +23,8 @@ See the full rationale in `docs/checkout-comparison/` (repo root) and the plan a
 
 ## Why a separate module
 
-The checkout today is split: backend in `nebula/magento2-nft-core`, UI (templates, TS, esbuild entry,
-Tailwind classes, layout override) inside `nebula/magento2-theme-frontend-nft`. That couples the whole
+The checkout today is split: backend in `nebula/magento2-storefront-core`, UI (templates, TS, esbuild entry,
+Tailwind classes, layout override) inside `nebula/magento2-theme-storefront`. That couples the whole
 feature to the theme. This module reunites the feature and makes it installable on any theme.
 
 ## Design decisions (baked into the scaffold)
@@ -50,7 +50,7 @@ feature to the theme. This module reunites the feature and makes it installable 
 
 ### PHP: MOVE from `nft-core` (checkout-specific, already theme-independent → low risk)
 
-| Source (`magento2-nft-core/`) | Destination (`Nebula\Checkout\`) |
+| Source (`magento2-storefront-core/`) | Destination (`Nebula\Checkout\`) |
 |---|---|
 | `Block/Checkout.php` | `Block/Checkout.php` |
 | `Controller/Checkout/EstimateShipping.php` | `Controller/Checkout/EstimateShipping.php` |
@@ -82,7 +82,7 @@ them; the two are independent.
 > move, or switch to `nebula_checkout/general/gateway_redirect_map` with a data patch. Decide at move time.
 
 ### Frontend: MOVE from the theme
-| Source (`magento2-theme-frontend-nft/`) | Destination |
+| Source (`magento2-theme-storefront/`) | Destination |
 |---|---|
 | `Magento_Checkout/layout/checkout_index_index.xml` | `view/frontend/layout/checkout_index_index.xml` (+ strip KO itself; drop layout strip assumption) |
 | `Magento_Checkout/templates/onepage.phtml` | `view/frontend/templates/onepage.phtml` (rewrite to semantic classes) |
