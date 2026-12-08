@@ -42,7 +42,7 @@ dropped with its parent; keep the parent too.
 ## Theme matching
 
 A theme qualifies when its code, or an ancestor's, is listed in the `themeCodes` argument of
-`Nebula\LayoutStrip\Model\StorefrontThemeMatcher`. The default is `Nebula/Nft`, so its children qualify too.
+`Nebula\LayoutStrip\Model\StorefrontThemeMatcher`. The default is `Nebula/Storefront`, so its children qualify too.
 
 ## Price rendering
 
@@ -216,7 +216,7 @@ The rules apply from the root ancestor down: global rules, then the parent theme
 child entry replaces the parent's entry with the same key, so a child switches a parent rule off by setting
 it to `false` (or `strip` for a mode), and keeps everything else the parent declares. A theme that is neither
 `Shop/Skin` nor its child never sees these rules. Scoped rules do not make a theme qualify; it still needs
-`Nebula/Nft` as an ancestor (see Theme matching).
+`Nebula/Storefront` as an ancestor (see Theme matching).
 
 ## Generated files
 
@@ -281,7 +281,7 @@ Without `--json` it prints a table per theme. With `--json` it prints this shape
     "version": 2,
     "ruleSchemaVersion": 1,
     "themes": {
-        "Nebula/Nft": {
+        "Nebula/Storefront": {
             "Magento_Catalog": {
                 "catalog_product_prices.xml": {
                     "status": "excluded",

@@ -49,10 +49,10 @@ class GeneratedFileStoreTest extends TestCase
             return '<layout/>';
         };
 
-        $path = $store->obtain('Nebula/Nft', 'Magento_Theme', 'abc', 'default.xml', $generate);
-        $again = $store->obtain('Nebula/Nft', 'Magento_Theme', 'abc', 'default.xml', $generate);
+        $path = $store->obtain('Nebula/Storefront', 'Magento_Theme', 'abc', 'default.xml', $generate);
+        $again = $store->obtain('Nebula/Storefront', 'Magento_Theme', 'abc', 'default.xml', $generate);
 
-        self::assertSame($this->tmp . '/out/Nebula_Nft/Magento_Theme/abc/default.xml', $path);
+        self::assertSame($this->tmp . '/out/Nebula_Storefront/Magento_Theme/abc/default.xml', $path);
         self::assertSame($path, $again);
         self::assertSame(1, $calls);
         self::assertSame('<layout/>', file_get_contents($path));
@@ -62,8 +62,8 @@ class GeneratedFileStoreTest extends TestCase
     public function testClearRemovesEverything(): void
     {
         $store = $this->store($this->tmp . '/out');
-        $store->obtain('Nebula/Nft', 'Magento_Theme', 'a', 'default.xml', static fn (): string => '<layout/>');
-        $store->obtain('Nebula/Nft', 'Magento_Cms', 'b', 'cms_index_index.xml', static fn (): string => '<layout/>');
+        $store->obtain('Nebula/Storefront', 'Magento_Theme', 'a', 'default.xml', static fn (): string => '<layout/>');
+        $store->obtain('Nebula/Storefront', 'Magento_Cms', 'b', 'cms_index_index.xml', static fn (): string => '<layout/>');
 
         self::assertSame(2, $store->clear());
         self::assertDirectoryDoesNotExist($this->tmp . '/out');
@@ -73,16 +73,16 @@ class GeneratedFileStoreTest extends TestCase
     {
         $build = static fn (): string => '<layout/>';
         $old = $this->store($this->tmp . '/out');
-        $old->obtain('Nebula/Nft', 'Magento_Theme', 'old', 'default.xml', $build);
-        $old->obtain('Nebula/Nft', 'Magento_Cms', 'gone', 'cms_index_index.xml', $build);
+        $old->obtain('Nebula/Storefront', 'Magento_Theme', 'old', 'default.xml', $build);
+        $old->obtain('Nebula/Storefront', 'Magento_Cms', 'gone', 'cms_index_index.xml', $build);
         $old->obtain('Nebula/Child', 'Magento_Theme', 'child', 'default.xml', $build);
 
         $store = $this->store($this->tmp . '/out');
-        $store->obtain('Nebula/Nft', 'Magento_Theme', 'new', 'default.xml', $build);
+        $store->obtain('Nebula/Storefront', 'Magento_Theme', 'new', 'default.xml', $build);
 
         self::assertSame(3, $store->prune());
         self::assertSame(
-            [$this->tmp . '/out/Nebula_Nft/Magento_Theme/new/default.xml'],
+            [$this->tmp . '/out/Nebula_Storefront/Magento_Theme/new/default.xml'],
             self::files($this->tmp . '/out')
         );
     }
@@ -91,17 +91,17 @@ class GeneratedFileStoreTest extends TestCase
     {
         $build = static fn (): string => '<layout/>';
         $old = $this->store($this->tmp . '/out');
-        $old->obtain('Nebula/Nft', 'Magento_Theme', 'old', 'default.xml', $build);
+        $old->obtain('Nebula/Storefront', 'Magento_Theme', 'old', 'default.xml', $build);
         $old->obtain('Nebula/Child', 'Magento_Theme', 'child', 'default.xml', $build);
 
         $store = $this->store($this->tmp . '/out');
-        $store->obtain('Nebula/Nft', 'Magento_Theme', 'new', 'default.xml', $build);
+        $store->obtain('Nebula/Storefront', 'Magento_Theme', 'new', 'default.xml', $build);
 
-        self::assertSame(1, $store->prune('Nebula/Nft'));
+        self::assertSame(1, $store->prune('Nebula/Storefront'));
         self::assertSame(
             [
                 $this->tmp . '/out/Nebula_Child/Magento_Theme/child/default.xml',
-                $this->tmp . '/out/Nebula_Nft/Magento_Theme/new/default.xml',
+                $this->tmp . '/out/Nebula_Storefront/Magento_Theme/new/default.xml',
             ],
             self::files($this->tmp . '/out')
         );

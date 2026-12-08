@@ -22,20 +22,20 @@ class SurvivalReportTest extends TestCase
     public function testJsonShapeIsStableAndSorted(): void
     {
         $report = new SurvivalReport();
-        $report->addStripped('Nebula/Nft', 'Magento_Catalog', 'default.xml', self::SOURCE, self::GENERATED, [
+        $report->addStripped('Nebula/Storefront', 'Magento_Catalog', 'default.xml', self::SOURCE, self::GENERATED, [
             'alpha' => true,
             'product.price.render.default' => true,
             'gone.block' => true,
         ]);
-        $report->addExcluded('Nebula/Nft', 'Magento_Catalog', 'catalog_product_prices.xml');
-        $report->addMissing('Nebula/Nft', 'Magento_Robots', 'robots_index_index.xml', ['robotsData' => true]);
+        $report->addExcluded('Nebula/Storefront', 'Magento_Catalog', 'catalog_product_prices.xml');
+        $report->addMissing('Nebula/Storefront', 'Magento_Robots', 'robots_index_index.xml', ['robotsData' => true]);
 
         $expected = <<<'JSON'
         {
             "version": 2,
             "ruleSchemaVersion": 1,
             "themes": {
-                "Nebula/Nft": {
+                "Nebula/Storefront": {
                     "Magento_Catalog": {
                         "catalog_product_prices.xml": {
                             "status": "excluded",

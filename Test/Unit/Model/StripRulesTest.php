@@ -166,10 +166,10 @@ class StripRulesTest extends TestCase
         );
 
         self::assertSame(['one' => true], $rules->getKeptBlocks('Magento_A', 'a.xml'));
-        self::assertSame(['one' => true], $rules->getKeptBlocks('Magento_A', 'a.xml', ['Nebula/Nft']));
+        self::assertSame(['one' => true], $rules->getKeptBlocks('Magento_A', 'a.xml', ['Nebula/Storefront']));
         self::assertSame(
             ['one' => true, 'two' => true],
-            $rules->getKeptBlocks('Magento_A', 'a.xml', ['Nebula/Nft', 'Shop/Skin'])
+            $rules->getKeptBlocks('Magento_A', 'a.xml', ['Nebula/Storefront', 'Shop/Skin'])
         );
     }
 

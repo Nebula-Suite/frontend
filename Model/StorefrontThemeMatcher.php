@@ -12,7 +12,7 @@ use Magento\Framework\View\Design\ThemeInterface;
 class StorefrontThemeMatcher
 {
     /**
-     * @param array<string, bool|string> $themeCodes Theme code => enabled, for example `Nebula/Nft` => true
+     * @param array<string, bool|string> $themeCodes Theme code => enabled, for example `Nebula/Storefront` => true
      */
     public function __construct(
         private readonly array $themeCodes = []

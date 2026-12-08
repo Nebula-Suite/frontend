@@ -43,7 +43,7 @@ class Build extends Command
     {
         $this->setName('nebula:layout-strip:build')
             ->setDescription('Generate stripped module layout files for qualifying storefront themes')
-            ->addArgument(self::ARGUMENT_THEME, InputArgument::OPTIONAL, 'Theme code, for example Nebula/Nft')
+            ->addArgument(self::ARGUMENT_THEME, InputArgument::OPTIONAL, 'Theme code, for example Nebula/Storefront')
             ->addOption(
                 self::OPTION_PRUNE,
                 null,

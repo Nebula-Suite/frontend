@@ -21,7 +21,7 @@
     <type name="Nebula\LayoutStrip\Model\StorefrontThemeMatcher">
         <arguments>
             <argument name="themeCodes" xsi:type="array">
-                <item name="Nebula/Nft" xsi:type="boolean">true</item>
+                <item name="Nebula/Storefront" xsi:type="boolean">true</item>
             </argument>
         </arguments>
     </type>

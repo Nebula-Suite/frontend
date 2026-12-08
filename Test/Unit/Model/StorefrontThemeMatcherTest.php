@@ -12,31 +12,31 @@ class StorefrontThemeMatcherTest extends TestCase
 {
     public function testMatchesListedThemeDirectly(): void
     {
-        $matcher = new StorefrontThemeMatcher(['Nebula/Nft' => true]);
+        $matcher = new StorefrontThemeMatcher(['Nebula/Storefront' => true]);
 
-        self::assertTrue($matcher->matches($this->theme('Nebula/Nft')));
+        self::assertTrue($matcher->matches($this->theme('Nebula/Storefront')));
     }
 
     public function testMatchesThroughParentChain(): void
     {
-        $matcher = new StorefrontThemeMatcher(['Nebula/Nft' => true]);
-        $grandchild = $this->theme('Shop/Custom', $this->theme('Nebula/NftChild', $this->theme('Nebula/Nft')));
+        $matcher = new StorefrontThemeMatcher(['Nebula/Storefront' => true]);
+        $grandchild = $this->theme('Shop/Custom', $this->theme('Nebula/StorefrontChild', $this->theme('Nebula/Storefront')));
 
         self::assertTrue($matcher->matches($grandchild));
     }
 
     public function testDoesNotMatchUnrelatedChain(): void
     {
-        $matcher = new StorefrontThemeMatcher(['Nebula/Nft' => true]);
+        $matcher = new StorefrontThemeMatcher(['Nebula/Storefront' => true]);
 
         self::assertFalse($matcher->matches($this->theme('Magento/luma', $this->theme('Magento/blank'))));
     }
 
     public function testDisabledEntriesAreIgnored(): void
     {
-        $matcher = new StorefrontThemeMatcher(['Nebula/Nft' => false, 'Shop/Other' => 'false', 'Shop/On' => 'true']);
+        $matcher = new StorefrontThemeMatcher(['Nebula/Storefront' => false, 'Shop/Other' => 'false', 'Shop/On' => 'true']);
 
-        self::assertFalse($matcher->matches($this->theme('Nebula/Nft')));
+        self::assertFalse($matcher->matches($this->theme('Nebula/Storefront')));
         self::assertFalse($matcher->matches($this->theme('Shop/Other')));
         self::assertTrue($matcher->matches($this->theme('Shop/On')));
         self::assertSame(['Shop/On' => true], $matcher->getThemeCodes());

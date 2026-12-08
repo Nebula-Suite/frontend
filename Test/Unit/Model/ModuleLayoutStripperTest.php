@@ -75,20 +75,20 @@ class ModuleLayoutStripperTest extends TestCase
 
     public function testAdminhtmlPassesThrough(): void
     {
-        $result = $this->stripper()->getFiles($this->theme('Nebula/Nft', 'adminhtml'), '*.xml');
+        $result = $this->stripper()->getFiles($this->theme('Nebula/Storefront', 'adminhtml'), '*.xml');
 
         self::assertSame($this->files, $result);
     }
 
     public function testQualifyingThemeGetsStrippedCopiesWithSameIdentity(): void
     {
-        $result = $this->stripper()->getFiles($this->theme('Nebula/Nft'), '*.xml');
+        $result = $this->stripper()->getFiles($this->theme('Nebula/Storefront'), '*.xml');
 
         self::assertCount(2, $result);
         foreach ($result as $i => $file) {
             self::assertNotSame($this->files[$i]->getFilename(), $file->getFilename());
             self::assertSame($this->files[$i]->getFileIdentifier(), $file->getFileIdentifier());
-            self::assertStringStartsWith($this->tmp . '/generated/Nebula_Nft/', $file->getFilename());
+            self::assertStringStartsWith($this->tmp . '/generated/Nebula_Storefront/', $file->getFilename());
         }
         $stripped = (string) file_get_contents($result[0]->getFilename());
         self::assertStringNotContainsString('<block', $stripped);
@@ -100,7 +100,7 @@ class ModuleLayoutStripperTest extends TestCase
 
     public function testChildThemeQualifiesThroughParent(): void
     {
-        $theme = $this->theme('Shop/Child', 'frontend', $this->theme('Nebula/Nft'));
+        $theme = $this->theme('Shop/Child', 'frontend', $this->theme('Nebula/Storefront'));
 
         $result = $this->stripper()->getFiles($theme, '*.xml');
 
@@ -111,7 +111,7 @@ class ModuleLayoutStripperTest extends TestCase
     {
         $rules = new StripRules(['Magento_Theme' => ['default.xml' => true]]);
 
-        $result = $this->stripper($rules)->getFiles($this->theme('Nebula/Nft'), '*.xml');
+        $result = $this->stripper($rules)->getFiles($this->theme('Nebula/Storefront'), '*.xml');
 
         self::assertSame($this->files[0], $result[0]);
         self::assertNotSame($this->files[1], $result[1]);
@@ -121,7 +121,7 @@ class ModuleLayoutStripperTest extends TestCase
     {
         file_put_contents($this->tmp . '/src/frontend/foo_email_bar.xml', self::DEFAULT_XML);
         $this->files = [new File($this->tmp . '/src/frontend/foo_email_bar.xml', 'Vendor_Module')];
-        $theme = $this->theme('Nebula/Nft');
+        $theme = $this->theme('Nebula/Storefront');
 
         $stripped = $this->stripper()->getFiles($theme, '*.xml');
         $result = $this->stripper(new StripRules([], [], [], ['*_email_*.xml' => true]))->getFiles($theme, '*.xml');
@@ -134,7 +134,7 @@ class ModuleLayoutStripperTest extends TestCase
     {
         $rules = new StripRules(moduleModes: ['Magento_Theme' => 'pass']);
 
-        $result = $this->stripper($rules)->getFiles($this->theme('Nebula/Nft'), '*.xml');
+        $result = $this->stripper($rules)->getFiles($this->theme('Nebula/Storefront'), '*.xml');
 
         self::assertSame($this->files[0], $result[0]);
         self::assertNotSame($this->files[1], $result[1]);
@@ -144,7 +144,7 @@ class ModuleLayoutStripperTest extends TestCase
     {
         $rules = new StripRules(moduleModes: ['Magento_Theme' => 'assetsOnly']);
 
-        $result = $this->stripper($rules)->getFiles($this->theme('Nebula/Nft'), '*.xml');
+        $result = $this->stripper($rules)->getFiles($this->theme('Nebula/Storefront'), '*.xml');
 
         $output = (string) file_get_contents($result[0]->getFilename());
         self::assertNotSame($this->files[0]->getFilename(), $result[0]->getFilename());
@@ -159,9 +159,9 @@ class ModuleLayoutStripperTest extends TestCase
         $rules = new StripRules(themeRules: [
             'Shop/Skin' => ['keptBlocks' => ['Magento_Theme' => ['default.xml' => ['logo' => true]]]],
         ]);
-        $skin = $this->theme('Shop/Skin', 'frontend', $this->theme('Nebula/Nft'));
+        $skin = $this->theme('Shop/Skin', 'frontend', $this->theme('Nebula/Storefront'));
 
-        $plain = $this->stripper($rules)->getFiles($this->theme('Nebula/Nft'), '*.xml');
+        $plain = $this->stripper($rules)->getFiles($this->theme('Nebula/Storefront'), '*.xml');
         $kept = $this->stripper($rules)->getFiles($skin, '*.xml');
 
         self::assertStringNotContainsString('name="logo"', (string) file_get_contents($plain[0]->getFilename()));
@@ -174,7 +174,7 @@ class ModuleLayoutStripperTest extends TestCase
             'Shop/Parent' => ['keptBlocks' => ['Magento_Theme' => ['default.xml' => ['logo' => true]]]],
             'Shop/Child' => ['keptBlocks' => ['Magento_Theme' => ['default.xml' => ['logo' => false]]]],
         ]);
-        $nft = $this->theme('Nebula/Nft');
+        $nft = $this->theme('Nebula/Storefront');
         $parent = $this->theme('Shop/Parent', 'frontend', $nft);
         $child = $this->theme('Shop/Child', 'frontend', $parent);
 
@@ -187,7 +187,7 @@ class ModuleLayoutStripperTest extends TestCase
 
     public function testGeneratedHashIncludesTheThemeCode(): void
     {
-        $nft = $this->theme('Nebula/Nft');
+        $nft = $this->theme('Nebula/Storefront');
         $one = $this->stripper()->getFiles($this->theme('Shop/One', 'frontend', $nft), '*.xml');
         $two = $this->stripper()->getFiles($this->theme('Shop/Two', 'frontend', $nft), '*.xml');
 
@@ -198,7 +198,7 @@ class ModuleLayoutStripperTest extends TestCase
     {
         $rules = new StripRules([], ['Magento_Theme' => ['default.xml' => ['logo' => true]]]);
 
-        $result = $this->stripper($rules)->getFiles($this->theme('Nebula/Nft'), '*.xml');
+        $result = $this->stripper($rules)->getFiles($this->theme('Nebula/Storefront'), '*.xml');
 
         self::assertStringContainsString('name="logo"', (string) file_get_contents($result[0]->getFilename()));
     }
@@ -207,7 +207,7 @@ class ModuleLayoutStripperTest extends TestCase
     {
         $rules = new StripRules(keptBlocksAnywhere: ['logo' => true, 'minicart' => true]);
 
-        $result = $this->stripper($rules)->getFiles($this->theme('Nebula/Nft'), '*.xml');
+        $result = $this->stripper($rules)->getFiles($this->theme('Nebula/Storefront'), '*.xml');
 
         $default = (string) file_get_contents($result[0]->getFilename());
         self::assertStringContainsString('name="logo"', $default);
@@ -223,8 +223,8 @@ class ModuleLayoutStripperTest extends TestCase
         );
         $opted = new StripRules(keptShellAttributes: ['Magento_Theme' => ['default.xml' => ['logo' => true]]]);
 
-        $default = $this->stripper()->getFiles($this->theme('Nebula/Nft'), '*.xml');
-        $optedIn = $this->stripper($opted)->getFiles($this->theme('Nebula/Nft'), '*.xml');
+        $default = $this->stripper()->getFiles($this->theme('Nebula/Storefront'), '*.xml');
+        $optedIn = $this->stripper($opted)->getFiles($this->theme('Nebula/Storefront'), '*.xml');
 
         self::assertStringNotContainsString('referenceBlock', (string) file_get_contents($default[0]->getFilename()));
         self::assertStringContainsString(
@@ -235,7 +235,7 @@ class ModuleLayoutStripperTest extends TestCase
 
     public function testExistingGeneratedFileIsNotRewritten(): void
     {
-        $theme = $this->theme('Nebula/Nft');
+        $theme = $this->theme('Nebula/Storefront');
         $first = $this->stripper()->getFiles($theme, '*.xml')[0]->getFilename();
         file_put_contents($first, 'marker');
 
@@ -247,7 +247,7 @@ class ModuleLayoutStripperTest extends TestCase
 
     public function testEditedSourceRegenerates(): void
     {
-        $theme = $this->theme('Nebula/Nft');
+        $theme = $this->theme('Nebula/Storefront');
         $first = $this->stripper()->getFiles($theme, '*.xml')[0]->getFilename();
         file_put_contents(
             $this->tmp . '/src/frontend/default.xml',
@@ -271,7 +271,7 @@ class ModuleLayoutStripperTest extends TestCase
                 $logged[] = $message;
             });
         $stripper = $this->stripper(null, $logger);
-        $theme = $this->theme('Nebula/Nft');
+        $theme = $this->theme('Nebula/Storefront');
 
         $first = $stripper->getFiles($theme, '*.xml');
         $second = $stripper->getFiles($theme, '*.xml');
@@ -279,9 +279,9 @@ class ModuleLayoutStripperTest extends TestCase
         self::assertSame($this->files[0], $first[0]);
         self::assertSame($this->files[0], $second[0]);
         self::assertSame(self::DEFAULT_XML, file_get_contents($first[0]->getFilename()));
-        self::assertStringContainsString('Nebula/Nft/Magento_Theme/default.xml', $logged[0]);
+        self::assertStringContainsString('Nebula/Storefront/Magento_Theme/default.xml', $logged[0]);
         self::assertSame(
-            ['Nebula/Nft/Magento_Theme/default.xml', 'Nebula/Nft/Magento_Catalog/declaring.xml'],
+            ['Nebula/Storefront/Magento_Theme/default.xml', 'Nebula/Storefront/Magento_Catalog/declaring.xml'],
             array_keys($stripper->getFallbacks())
         );
     }
@@ -306,7 +306,7 @@ class ModuleLayoutStripperTest extends TestCase
         return new ModuleLayoutStripper(
             $subject,
             $pageLayouts,
-            new StorefrontThemeMatcher(['Nebula/Nft' => true]),
+            new StorefrontThemeMatcher(['Nebula/Storefront' => true]),
             $rules ?? new StripRules(),
             new LayoutXmlStripper(),
             $this->store(),
