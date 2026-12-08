@@ -6,7 +6,7 @@
 # Regenerate after editing template class lists, then rebuild the theme CSS.
 # 
 # inputs-scope: theme-only
-# inputs-sha256: bf4fda4ef7a545e317271fb5a377f941d7810b188f458e53b2f2fa8ab127a27b
+# inputs-sha256: fbc0cec7d040e636960d298c95165938d9c1339697331cd9609c7fb053524901
 # 
 -hint
 -lightbox
