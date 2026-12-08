@@ -28,8 +28,8 @@
         "magento/module-cron": "^100.4",
         "magento/module-customer": "^103.0",
         "magento/module-store": "^101.1",
-        "nebula/magento2-nft-core": "^1.0",
-        "nebula/magento2-theme-frontend-nft": "^1.0"
+        "nebula/magento2-storefront-core": "^1.0",
+        "nebula/magento2-theme-storefront": "^1.0"
     },
     "suggest": {
         "nebula/admin": "Draws the consent log grid (Customers > Consent Log). Without it the log is still written and purged."

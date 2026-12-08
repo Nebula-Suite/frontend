@@ -25,8 +25,8 @@ unchanged, so a shop keeps its log rows and no visitor is asked again.
 
 ## Status
 
-Version 1.0.x-dev is the extracted package. It requires `nebula/magento2-nft-core` and
-`nebula/magento2-theme-frontend-nft`. The preferences dialog is a native `<dialog>`. The roadmap is in the repository issues.
+Version 1.0.x-dev is the extracted package. It requires `nebula/magento2-storefront-core` and
+`nebula/magento2-theme-storefront`. The preferences dialog is a native `<dialog>`. The roadmap is in the repository issues.
 
 ## Install
 
@@ -174,7 +174,7 @@ button, a click on the backdrop (also `closedby="any"` on the element), a saved 
 browser handles through the `cancel` and `close` events. Focus returns to the element that opened it. No
 Alpine directive appears in the module templates and `module.js` does not use Alpine. `module.js` is only
 linked by the NFT theme, so a Luma or Hyvä storefront never loaded the banner and is unaffected. The package
-still requires `nebula/magento2-theme-frontend-nft`, which loads `module.js`.
+still requires `nebula/magento2-theme-storefront`, which loads `module.js`.
 
 ### Texts and cookie list
 
