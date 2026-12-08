@@ -6,6 +6,8 @@
  * Renders the "Display Demo Store Notice" setting (design/head/demonotice) as a slim bar above the
  * header. Empty when the flag is off. The core noscript and local storage notices are not
  * rendered: they depend on RequireJS and jQuery, which this theme does not load.
+ * A second sentence names the store (general/store_information/name) as a fictional company, left
+ * out when the name is empty.
  *
  * @var \Magento\Theme\Block\Html\Notices $block
  * @var \Magento\Framework\Escaper $escaper
@@ -13,7 +15,13 @@
 if (!$block->displayDemoNotice()) {
     return;
 }
+/** @var \Nebula\NftCore\ViewModel\ThemeConfig|null $themeConfig */
+$themeConfig = $block->getThemeConfig();
+$storeName = $themeConfig ? $themeConfig->storeName() : '';
 ?>
 <div class="c-demo-notice" role="note">
-    <p><?= $escaper->escapeHtml(__('This is a demo store. No orders will be fulfilled.')) ?></p>
+    <p><?= $escaper->escapeHtml(__('This is a demo store. No orders will be fulfilled.')) ?>
+        <?php if ($storeName !== '') : ?>
+            <?= $escaper->escapeHtml(__('%1 is a fictional company used as sample content.', $storeName)) ?>
+        <?php endif ?></p>
 </div>
