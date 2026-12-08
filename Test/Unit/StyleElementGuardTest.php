@@ -40,17 +40,17 @@ final class StyleElementGuardTest extends TestCase
     /** @var list<array{path: string, kind: string, reason: string}> */
     private const ALLOWED = [
         [
-            'path' => 'packages/magento2-theme-frontend-nft/Magento_Theme/templates/partials/theme-head.phtml',
+            'path' => 'packages/magento2-theme-storefront/Magento_Theme/templates/partials/theme-head.phtml',
             'kind' => self::RENDER_TAG,
             'reason' => 'Root variables (ThemeHead::rootVarsCss): merchant skin and brand colours are runtime config.',
         ],
         [
-            'path' => 'packages/magento2-nft-pro/Model/Cms/AuthoredCssProvider.php',
+            'path' => 'packages/magento2-storefront-pro/Model/Cms/AuthoredCssProvider.php',
             'kind' => self::RENDER_TAG,
             'reason' => 'Authored CMS CSS (data-nft-cms-jit): the class set is the content, compiled per tree.',
         ],
         [
-            'path' => 'packages/magento2-theme-frontend-nft/Magento_Theme/templates/root.phtml',
+            'path' => 'packages/magento2-theme-storefront/Magento_Theme/templates/root.phtml',
             'kind' => self::LITERAL,
             'reason' => '[x-cloak] rule: byte constant, hashed in csp_whitelist.xml, inline to hide before CSS loads.',
         ],
