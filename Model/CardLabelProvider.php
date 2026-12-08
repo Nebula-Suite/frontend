@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace Nebula\ProductLabelStorefront\Model;
 
-use Nebula\NftCore\Model\Card\CardLabelProviderInterface;
+use Nebula\StorefrontCore\Model\Card\CardLabelProviderInterface;
 use Nebula\ProductLabel\Api\V1\Data\LabelInterface;
 use Nebula\ProductLabel\Model\Storefront\LabelResolver;
 

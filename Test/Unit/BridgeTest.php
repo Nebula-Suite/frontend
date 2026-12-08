@@ -19,7 +19,7 @@ class BridgeTest extends TestCase
         $di = simplexml_load_file(self::MODULE . '/etc/di.xml');
         self::assertNotFalse($di);
 
-        $items = $di->xpath('//type[@name="Nebula\NftCore\Model\Card\CardLabels"]/arguments/argument[@name="providers"]/item');
+        $items = $di->xpath('//type[@name="Nebula\StorefrontCore\Model\Card\CardLabels"]/arguments/argument[@name="providers"]/item');
         self::assertIsArray($items);
         self::assertSame('Nebula\ProductLabelStorefront\Model\CardLabelProvider', trim((string) ($items[0] ?? '')));
         self::assertFileExists(self::MODULE . '/Model/CardLabelProvider.php');
@@ -32,16 +32,16 @@ class BridgeTest extends TestCase
 
         $sequence = array_map('strval', $module->xpath('//sequence/module/@name') ?: []);
         self::assertContains('Nebula_ProductLabel', $sequence);
-        self::assertContains('Nebula_NftCore', $sequence);
+        self::assertContains('Nebula_StorefrontCore', $sequence);
     }
 
-    public function testNoClassOfTheLabelModuleNamesNftCore(): void
+    public function testNoClassOfTheLabelModuleNamesStorefrontCore(): void
     {
         $files = new \RecursiveIteratorIterator(new \RecursiveDirectoryIterator(self::MODULE . '/../ProductLabel', \FilesystemIterator::SKIP_DOTS));
         $offenders = [];
         foreach ($files as $file) {
             if ($file->getExtension() === 'php' && !str_contains($file->getPathname(), '/Test/')
-                && str_contains((string) file_get_contents($file->getPathname()), 'Nebula\\NftCore')
+                && str_contains((string) file_get_contents($file->getPathname()), 'Nebula\\StorefrontCore')
             ) {
                 $offenders[] = $file->getFilename();
             }
@@ -49,6 +49,6 @@ class BridgeTest extends TestCase
         $di = (string) file_get_contents(self::MODULE . '/../ProductLabel/etc/di.xml');
 
         self::assertSame([], $offenders);
-        self::assertStringNotContainsString('Nebula\NftCore', $di);
+        self::assertStringNotContainsString('Nebula\StorefrontCore', $di);
     }
 }

@@ -10,7 +10,7 @@
     <module name="Nebula_ProductLabelStorefront">
         <sequence>
             <module name="Nebula_ProductLabel"/>
-            <module name="Nebula_NftCore"/>
+            <module name="Nebula_StorefrontCore"/>
         </sequence>
     </module>
 </config>
