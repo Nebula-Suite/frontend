@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Nebula\Checkout\Setup\Patch\Data;
 
+use Magento\Framework\DB\Sql\Expression;
 use Magento\Framework\Setup\ModuleDataSetupInterface;
 use Magento\Framework\Setup\Patch\DataPatchInterface;
 
@@ -17,9 +18,9 @@ use Magento\Framework\Setup\Patch\DataPatchInterface;
  * checkout-only store would never run a migration that lived in nft-core. Each
  * module migrates the section it owns.
  *
- * Idempotent: upsert onto the new path preserving scope and scope_id, then delete
- * the old rows. Works on core_config_data directly rather than through
- * ScopeConfig, which would read a cache written before the rename.
+ * Idempotent: copy onto the new path preserving scope and scope_id, keeping a value
+ * already stored there, then delete the old rows. Works on core_config_data directly
+ * rather than through ScopeConfig, which would read a cache written before the rename.
  */
 class MigrateConfigSectionToNebula implements DataPatchInterface
 {
@@ -53,7 +54,7 @@ class MigrateConfigSectionToNebula implements DataPatchInterface
                     'path' => $newPath,
                     'value' => $row['value'],
                 ],
-                []
+                ['value' => new Expression('`value`')]
             );
         }
 

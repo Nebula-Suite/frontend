@@ -9,6 +9,10 @@ Versions move in **lockstep** across every package in the NFT stack.
 
 ## [Unreleased]
 
+### Fixed
+
+- The config section migration no longer overwrites a value already stored under the new path.
+
 ## [1.2.0]
 
 No changes in this package. The version moves in lockstep with the stack.
