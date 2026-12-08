@@ -1,0 +1,26 @@
+{
+    "name": "nebula/magento2-storefront-stack",
+    "description": "Metapackage that installs the NFT storefront theme stack.",
+    "type": "metapackage",
+    "license": [
+        "OSL-3.0",
+        "AFL-3.0"
+    ],
+    "require": {
+        "nebula/magento2-layout-strip": "^1.0",
+        "nebula/magento2-storefront-core": "^1.0",
+        "nebula/magento2-checkout": "^1.0",
+        "nebula/magento2-theme-storefront": "^1.0",
+        "siteation/magento2-storeinfo": "^4.0",
+        "siteation/magento2-storeinfo-menus": "^2.0",
+        "siteation/magento2-storeinfo-usps": "^2.1"
+    },
+    "extra": {
+        "branch-alias": {
+            "dev-main": "1.2.x-dev"
+        }
+    },
+    "replace": {
+        "nebula/magento2-nft-stack": "self.version"
+    }
+}
