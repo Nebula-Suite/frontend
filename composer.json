@@ -1,0 +1,33 @@
+{
+    "name": "nebula/magento2-theme-storefront",
+    "description": "No-Legacy Magento 2 frontend theme (NFT). No parent, no RequireJS, no KnockoutJS, no jQuery, no LESS.",
+    "config": {
+        "sort-packages": true
+    },
+    "require": {
+        "php": "~8.3.0 || ~8.4.0 || ~8.5.0",
+        "magento/framework": "~103.0.9",
+        "nebula/magento2-storefront-core": "^1.0"
+    },
+    "suggest": {
+        "siteation/magento2-storeinfo-menus": "Fills the link columns and legal row of the columns and mega footers. Without it, or until its menus are configured in the admin, the columns footer shows placeholder text."
+    },
+    "type": "magento2-theme",
+    "license": [
+        "OSL-3.0",
+        "AFL-3.0"
+    ],
+    "autoload": {
+        "files": [
+            "registration.php"
+        ]
+    },
+    "extra": {
+        "branch-alias": {
+            "dev-main": "1.2.x-dev"
+        }
+    },
+    "replace": {
+        "nebula/magento2-theme-frontend-nft": "self.version"
+    }
+}
