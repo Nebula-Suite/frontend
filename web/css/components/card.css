@@ -121,7 +121,12 @@
     container: card-media / inline-size;
 }
 @container card-media (max-width: 15rem) {
-    .card-labels:is([data-position$="start"], [data-position$="end"]) {
+    .nft-card-media:has(.card-labels[data-position="top-end"]) .card-labels[data-position="top-start"],
+    .nft-card-media:has(.card-labels[data-position="top-start"]) .card-labels[data-position="top-end"],
+    .nft-card-media:has(.card-labels[data-position="middle-end"]) .card-labels[data-position="middle-start"],
+    .nft-card-media:has(.card-labels[data-position="middle-start"]) .card-labels[data-position="middle-end"],
+    .nft-card-media:has(.card-labels[data-position="bottom-end"]) .card-labels[data-position="bottom-start"],
+    .nft-card-media:has(.card-labels[data-position="bottom-start"]) .card-labels[data-position="bottom-end"] {
         max-inline-size: calc(50% - 1.5 * var(--card-badge-inset, 0.75rem));
     }
     .nft-card-media:has(.card-labels[data-position="top-start"], .card-labels[data-position="top-end"]) .card-labels[data-position="top-center"],
