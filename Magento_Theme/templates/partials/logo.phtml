@@ -8,7 +8,7 @@
  * only placement/sizing classes. See proposals/07-logo.md.
  *
  * Data keys:
- *  - logo:       Nebula\NftCore\ViewModel\Logo (required; renders nothing without it)
+ *  - logo:       Nebula\StorefrontCore\ViewModel\Logo (required; renders nothing without it)
  *  - context:    'header' | 'footer' (default 'header'); drives eager/lazy + source
  *  - link:       bool, wrap in <a href="home"> (default true)
  *  - monochrome: bool, render the image single-tone via .nft-logo-mono (default false)
@@ -22,7 +22,7 @@
  * @var \Magento\Framework\Escaper $escaper
  */
 
-use Nebula\NftCore\ViewModel\Logo;
+use Nebula\StorefrontCore\ViewModel\Logo;
 
 /** @var Logo|null $logo */
 $logo = $block->getData('logo');

@@ -15,7 +15,7 @@
             <block class="Magento\Wishlist\Block\Customer\Wishlist" name="customer.wishlist"
                    template="Magento_Wishlist::view.phtml" cacheable="false">
                 <arguments>
-                    <argument name="product_image" xsi:type="object">Nebula\NftCore\ViewModel\ProductImage</argument>
+                    <argument name="product_image" xsi:type="object">Nebula\StorefrontCore\ViewModel\ProductImage</argument>
                 </arguments>
                 <!-- Required: Wishlist::_prepareLayout() calls getChildBlock('wishlist_item_pager')
                      ->setUseContainer(); without this child the page fatals. -->

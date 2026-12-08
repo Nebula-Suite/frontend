@@ -14,7 +14,7 @@
  */
 $option = $block->getOption();
 // On the options block where this theme declares it, else on product.info, where view.phtml reads it.
-/** @var \Nebula\NftCore\ViewModel\BundleData|null $bundleData */
+/** @var \Nebula\StorefrontCore\ViewModel\BundleData|null $bundleData */
 $bundleData = ($block->getParentBlock() ? $block->getParentBlock()->getData('bundle_data') : null)
     ?: ($block->getLayout()->getBlock('product.info') ? $block->getLayout()->getBlock('product.info')->getData('bundle_data') : null);
 if (!$bundleData || !$option->getSelections()) {
@@ -28,7 +28,7 @@ $kind = match ((string) $option->getType()) {
 [$qty, $canChangeQty] = $block->getDefaultValues();
 $cards = $bundleData->cards($block);
 $chosen = array_values(array_filter($cards, static fn (array $c): bool => $c['selected']))[0] ?? $cards[0];
-$partial = $block->getLayout()->createBlock(\Nebula\NftCore\Block\Partial::class);
+$partial = $block->getLayout()->createBlock(\Nebula\StorefrontCore\Block\Partial::class);
 ?>
 <?= /* @noEscape */ $partial->render('Magento_Bundle::catalog/product/view/type/bundle/option/cards.phtml', [
     'optionId' => (int) $option->getId(),

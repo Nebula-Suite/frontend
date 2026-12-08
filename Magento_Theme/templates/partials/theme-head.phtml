@@ -19,11 +19,11 @@
  *     nonce cannot survive edge caching). If you edit this script, regenerate the
  *     hash — see the comment in csp_whitelist.xml.
  *
- * @var \Nebula\NftCore\Block\ThemeHead $block
+ * @var \Nebula\StorefrontCore\Block\ThemeHead $block
  * @var \Magento\Framework\Escaper $escaper
  * @var \Magento\Framework\View\Helper\SecureHtmlRenderer $secureRenderer
  */
-/** @var \Nebula\NftCore\ViewModel\ThemeConfig|null $themeConfig */
+/** @var \Nebula\StorefrontCore\ViewModel\ThemeConfig|null $themeConfig */
 $themeConfig = $block->getThemeConfig();
 if (!$themeConfig) {
     return;

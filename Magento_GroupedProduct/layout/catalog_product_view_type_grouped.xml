@@ -14,7 +14,7 @@
     <body>
         <referenceBlock name="product.info">
             <arguments>
-                <argument name="product_image" xsi:type="object">Nebula\NftCore\ViewModel\ProductImage</argument>
+                <argument name="product_image" xsi:type="object">Nebula\StorefrontCore\ViewModel\ProductImage</argument>
             </arguments>
             <block class="Magento\GroupedProduct\Block\Product\View\Type\Grouped"
                    name="product.info.grouped" as="product_type_options"

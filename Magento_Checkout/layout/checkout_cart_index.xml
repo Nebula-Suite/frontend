@@ -25,14 +25,14 @@
                 <container name="nft.cart.header" as="cart_header" label="Cart Header">
                     <block class="Magento\Framework\View\Element\Template" name="nft.cart.eyebrow" template="Magento_Checkout::cart/eyebrow.phtml">
                         <arguments>
-                            <argument name="cart_config" xsi:type="object">Nebula\NftCore\ViewModel\CartConfig</argument>
+                            <argument name="cart_config" xsi:type="object">Nebula\StorefrontCore\ViewModel\CartConfig</argument>
                         </arguments>
                     </block>
                 </container>
                 <container name="nft.cart.empty" as="cart_empty" label="Empty Cart">
                     <block class="Magento\Framework\View\Element\Template" name="nft.cart.empty.default" template="Magento_Checkout::cart/empty.phtml">
                         <arguments>
-                            <argument name="cart_config" xsi:type="object">Nebula\NftCore\ViewModel\CartConfig</argument>
+                            <argument name="cart_config" xsi:type="object">Nebula\StorefrontCore\ViewModel\CartConfig</argument>
                         </arguments>
                     </block>
                 </container>
@@ -40,13 +40,13 @@
                      before it renders; empty by default, Nebula Pro product labels fill it. -->
                 <container name="nft.cart.item.labels" label="Cart Item Labels"/>
                 <arguments>
-                    <argument name="price" xsi:type="object">Nebula\NftCore\ViewModel\Price</argument>
-                    <argument name="product_image" xsi:type="object">Nebula\NftCore\ViewModel\ProductImage</argument>
-                    <argument name="shipping_estimator" xsi:type="object">Nebula\NftCore\ViewModel\ShippingEstimator</argument>
-                    <argument name="cart_config" xsi:type="object">Nebula\NftCore\ViewModel\CartConfig</argument>
-                    <argument name="qty_view_model" xsi:type="object">Nebula\NftCore\ViewModel\Qty</argument>
-                    <argument name="icons" xsi:type="object">Nebula\NftCore\ViewModel\Icons</argument>
-                    <argument name="line_display" xsi:type="object">Nebula\NftCore\ViewModel\LineDisplay</argument>
+                    <argument name="price" xsi:type="object">Nebula\StorefrontCore\ViewModel\Price</argument>
+                    <argument name="product_image" xsi:type="object">Nebula\StorefrontCore\ViewModel\ProductImage</argument>
+                    <argument name="shipping_estimator" xsi:type="object">Nebula\StorefrontCore\ViewModel\ShippingEstimator</argument>
+                    <argument name="cart_config" xsi:type="object">Nebula\StorefrontCore\ViewModel\CartConfig</argument>
+                    <argument name="qty_view_model" xsi:type="object">Nebula\StorefrontCore\ViewModel\Qty</argument>
+                    <argument name="icons" xsi:type="object">Nebula\StorefrontCore\ViewModel\Icons</argument>
+                    <argument name="line_display" xsi:type="object">Nebula\StorefrontCore\ViewModel\LineDisplay</argument>
                 </arguments>
             </block>
             <!-- Cross-sell below the cart, through the same card as the category grid. A sibling
@@ -58,14 +58,14 @@
                     <argument name="heading" xsi:type="string" translate="true">More Choices</argument>
                     <argument name="load_catalog_script" xsi:type="boolean">true</argument>
                 </arguments>
-                <block class="Nebula\NftCore\Block\Product\ListItem" name="nft.crosssell.item" as="nft_product_list_item"
+                <block class="Nebula\StorefrontCore\Block\Product\ListItem" name="nft.crosssell.item" as="nft_product_list_item"
                        template="Magento_Catalog::product/list/card.phtml">
                     <arguments>
-                        <argument name="catalog_config" xsi:type="object">Nebula\NftCore\ViewModel\CatalogConfig</argument>
-                        <argument name="listing_swatches" xsi:type="object">Nebula\NftCore\ViewModel\ListingSwatches</argument>
-                        <argument name="swatch_data" xsi:type="object">Nebula\NftCore\ViewModel\SwatchData</argument>
+                        <argument name="catalog_config" xsi:type="object">Nebula\StorefrontCore\ViewModel\CatalogConfig</argument>
+                        <argument name="listing_swatches" xsi:type="object">Nebula\StorefrontCore\ViewModel\ListingSwatches</argument>
+                        <argument name="swatch_data" xsi:type="object">Nebula\StorefrontCore\ViewModel\SwatchData</argument>
                     </arguments>
-                    <block class="Nebula\NftCore\Block\Product\Listing\ConfigurableCard" name="nft.crosssell.item.configurable" as="nft_card_configurable">
+                    <block class="Nebula\StorefrontCore\Block\Product\Listing\ConfigurableCard" name="nft.crosssell.item.configurable" as="nft_card_configurable">
                         <arguments>
                             <argument name="configurable_view_model" xsi:type="object">Magento\Swatches\ViewModel\Product\Renderer\Configurable</argument>
                         </arguments>

@@ -10,11 +10,11 @@
  * @var \Magento\Wishlist\Block\Customer\Sharing $block
  * @var \Magento\Framework\Escaper $escaper
  */
-$partial = $block->getLayout()->createBlock(\Nebula\NftCore\Block\Partial::class);
+$partial = $block->getLayout()->createBlock(\Nebula\StorefrontCore\Block\Partial::class);
 
-/** @var \Nebula\NftCore\ViewModel\ReCaptcha|null $recaptcha */
+/** @var \Nebula\StorefrontCore\ViewModel\ReCaptcha|null $recaptcha */
 $recaptcha = $block->getData('recaptcha');
-$rcFormId = \Nebula\NftCore\ViewModel\ReCaptcha::FORM_WISHLIST;
+$rcFormId = \Nebula\StorefrontCore\ViewModel\ReCaptcha::FORM_WISHLIST;
 $rcOn = $recaptcha && $recaptcha->isV3($rcFormId);
 $rcAttr = $rcOn
     ? ' data-nft-recaptcha data-recaptcha-sitekey="' . $escaper->escapeHtmlAttr($recaptcha->getSiteKey($rcFormId))

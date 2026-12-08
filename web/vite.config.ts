@@ -5,14 +5,14 @@ import { cssAsciiEscape } from '../tools/css-ascii-escape.mjs';
 
 /*
  * One entry per bundle, emitted only by the templates that use it. Content-hashed output plus
- * the manifest let PHP (Nebula\NftCore\ViewModel\Assets\ViteManifest) resolve an entry to its
+ * the manifest let PHP (Nebula\StorefrontCore\ViewModel\Assets\ViteManifest) resolve an entry to its
  * hashed URL, so a rebuilt bundle is a new URL. The stylesheet is imported by core.ts and
  * extracted to that entry's manifest `css`.
  */
 export default defineConfig({
     // alpineCspFence: drop when @alpinejs/csp ships alpinejs/alpine#4935 (see the tool).
     plugins: [alpineCspFence(), tailwindcss(), cssAsciiEscape()],
-    // Dev server for HMR (enabled per-store via `bin/magento nebula:nft:vite-hmr
+    // Dev server for HMR (enabled per-store via `bin/magento nebula:storefront:vite-hmr
     // --enable`). cors lets the Magento origin load modules cross-origin; origin
     // makes Vite emit absolute URLs for its own assets.
     server: {

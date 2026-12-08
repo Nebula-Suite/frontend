@@ -20,27 +20,27 @@
         <referenceContainer name="columns.top">
             <block class="Magento\Catalog\Block\Category\View" name="category.banner" template="Magento_Catalog::category/banner.phtml" before="page.main.title">
                 <arguments>
-                    <argument name="banner" xsi:type="object">Nebula\NftCore\ViewModel\CategoryBanner</argument>
+                    <argument name="banner" xsi:type="object">Nebula\StorefrontCore\ViewModel\CategoryBanner</argument>
                 </arguments>
             </block>
             <block class="Magento\Theme\Block\Html\Title" name="page.main.title" template="Magento_Theme::html/title.phtml">
                 <arguments>
                     <argument name="id" xsi:type="string">page-title-heading</argument>
-                    <argument name="category_banner" xsi:type="object">Nebula\NftCore\ViewModel\CategoryBanner</argument>
+                    <argument name="category_banner" xsi:type="object">Nebula\StorefrontCore\ViewModel\CategoryBanner</argument>
                 </arguments>
             </block>
             <container name="category.view.container" htmlTag="div" htmlClass="category-view" after="page.main.title">
-                <block class="Nebula\NftCore\Block\Category\Description" name="category.description" template="Magento_Catalog::category/description.phtml">
+                <block class="Nebula\StorefrontCore\Block\Category\Description" name="category.description" template="Magento_Catalog::category/description.phtml">
                     <arguments>
-                        <argument name="banner" xsi:type="object">Nebula\NftCore\ViewModel\CategoryBanner</argument>
+                        <argument name="banner" xsi:type="object">Nebula\StorefrontCore\ViewModel\CategoryBanner</argument>
                     </arguments>
                 </block>
             </container>
         </referenceContainer>
         <referenceContainer name="columns.top">
-            <block class="Nebula\NftCore\Block\Category\Subcategories" name="nft.category.subcategories" template="Nebula_NftCore::category/subcategories.phtml" after="category.view.container">
+            <block class="Nebula\StorefrontCore\Block\Category\Subcategories" name="nft.category.subcategories" template="Nebula_StorefrontCore::category/subcategories.phtml" after="category.view.container">
                 <arguments>
-                    <argument name="subcategory_nav" xsi:type="object">Nebula\NftCore\ViewModel\SubcategoryNav</argument>
+                    <argument name="subcategory_nav" xsi:type="object">Nebula\StorefrontCore\ViewModel\SubcategoryNav</argument>
                 </arguments>
             </block>
         </referenceContainer>
@@ -49,14 +49,14 @@
             <block class="Magento\Catalog\Block\Category\View" name="category.products" template="Magento_Catalog::category/products.phtml">
                 <block class="Magento\Catalog\Block\Product\ListProduct" name="category.products.list" as="product_list" template="Magento_Catalog::product/list.phtml">
                     <!-- One cacheable card per product (block_html, keyed per product/group/store/position). The list template delegates each card to this block. -->
-                    <block class="Nebula\NftCore\Block\Product\ListItem" name="nft.product.list.item" as="nft_product_list_item" template="Magento_Catalog::product/list/card.phtml">
+                    <block class="Nebula\StorefrontCore\Block\Product\ListItem" name="nft.product.list.item" as="nft_product_list_item" template="Magento_Catalog::product/list/card.phtml">
                         <arguments>
-                            <argument name="catalog_config" xsi:type="object">Nebula\NftCore\ViewModel\CatalogConfig</argument>
-                            <argument name="listing_swatches" xsi:type="object">Nebula\NftCore\ViewModel\ListingSwatches</argument>
-                            <argument name="swatch_data" xsi:type="object">Nebula\NftCore\ViewModel\SwatchData</argument>
+                            <argument name="catalog_config" xsi:type="object">Nebula\StorefrontCore\ViewModel\CatalogConfig</argument>
+                            <argument name="listing_swatches" xsi:type="object">Nebula\StorefrontCore\ViewModel\ListingSwatches</argument>
+                            <argument name="swatch_data" xsi:type="object">Nebula\StorefrontCore\ViewModel\SwatchData</argument>
                         </arguments>
                         <!-- Per-product configurable data (image-stripped jsonConfig + jsonSwatchConfig) for interactive card swatches. Resets allow_products each call so it is correct inside the product loop; the variant images load lazily via the nft/product/media callback. -->
-                        <block class="Nebula\NftCore\Block\Product\Listing\ConfigurableCard" name="nft.card.configurable" as="nft_card_configurable">
+                        <block class="Nebula\StorefrontCore\Block\Product\Listing\ConfigurableCard" name="nft.card.configurable" as="nft_card_configurable">
                             <arguments>
                                 <argument name="configurable_view_model" xsi:type="object">Magento\Swatches\ViewModel\Product\Renderer\Configurable</argument>
                             </arguments>
@@ -70,12 +70,12 @@
                     </action>
                 </block>
             </block>
-            <block class="Magento\Framework\View\Element\Template" name="nft.category.bottom" template="Nebula_NftCore::category/bottom-block.phtml" after="category.products">
+            <block class="Magento\Framework\View\Element\Template" name="nft.category.bottom" template="Nebula_StorefrontCore::category/bottom-block.phtml" after="category.products">
                 <arguments>
-                    <argument name="category_bottom" xsi:type="object">Nebula\NftCore\ViewModel\CategoryBottom</argument>
+                    <argument name="category_bottom" xsi:type="object">Nebula\StorefrontCore\ViewModel\CategoryBottom</argument>
                 </arguments>
                 <!-- The template sets block_id from the view model. -->
-                <block class="Nebula\NftCore\Block\Category\BottomBlock" name="nft.category.bottom.cms" as="bottom_cms_block"/>
+                <block class="Nebula\StorefrontCore\Block\Category\BottomBlock" name="nft.category.bottom.cms" as="bottom_cms_block"/>
             </block>
         </referenceContainer>
     </body>

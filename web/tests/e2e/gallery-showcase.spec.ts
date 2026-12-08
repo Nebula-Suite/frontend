@@ -9,7 +9,7 @@ import { test, expect, readNftState } from './fixtures';
  * the keyboard, and the full-size photo loads on mouse hover only.
  *
  * Needs a product with photos and 360 frames, and the store's
- * `nebula_nft/components/gallery_variant` set to `showcase`. Seed one first:
+ * `nebula_storefront/components/gallery_variant` set to `showcase`. Seed one first:
  *
  *   php <nebula-frontend>/dev/seed-gallery-test-data.php <shop root>
  */

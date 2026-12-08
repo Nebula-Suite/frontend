@@ -20,9 +20,9 @@
         <referenceContainer name="content">
             <block class="Magento\Multishipping\Block\Checkout\Addresses" name="checkout_addresses" template="Magento_Multishipping::checkout/addresses.phtml" cacheable="false">
                 <arguments>
-                    <argument name="price" xsi:type="object">Nebula\NftCore\ViewModel\Price</argument>
-                    <argument name="product_image" xsi:type="object">Nebula\NftCore\ViewModel\ProductImage</argument>
-                    <argument name="qty_view_model" xsi:type="object">Nebula\NftCore\ViewModel\Qty</argument>
+                    <argument name="price" xsi:type="object">Nebula\StorefrontCore\ViewModel\Price</argument>
+                    <argument name="product_image" xsi:type="object">Nebula\StorefrontCore\ViewModel\ProductImage</argument>
+                    <argument name="qty_view_model" xsi:type="object">Nebula\StorefrontCore\ViewModel\Qty</argument>
                 </arguments>
             </block>
         </referenceContainer>

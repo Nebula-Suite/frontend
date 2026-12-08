@@ -1,16 +1,16 @@
 <?xml version="1.0"?>
-<!-- Generated from an nft-layout JSON definition by nebula:nft-layout:generate. Do not edit by hand. -->
+<!-- Generated from an nft-layout JSON definition by nebula:storefront-layout:generate. Do not edit by hand. -->
 <page xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:View/Layout/etc/page_configuration.xsd">
   <body>
     <referenceContainer name="content">
       <block name="nft.home.hero" class="Magento\Framework\View\Element\Template" template="Magento_Theme::home/hero.phtml">
         <arguments>
-          <argument name="navigation" xsi:type="object">Nebula\NftCore\ViewModel\Navigation</argument>
+          <argument name="navigation" xsi:type="object">Nebula\StorefrontCore\ViewModel\Navigation</argument>
         </arguments>
       </block>
       <block name="nft.home.features" class="Magento\Framework\View\Element\Template" template="Magento_Theme::home/features.phtml">
         <arguments>
-          <argument name="icons" xsi:type="object">Nebula\NftCore\ViewModel\Icons</argument>
+          <argument name="icons" xsi:type="object">Nebula\StorefrontCore\ViewModel\Icons</argument>
         </arguments>
         <block name="nft.home.features.cms" class="Magento\Cms\Block\Block" as="cms">
           <arguments>
@@ -20,8 +20,8 @@
       </block>
       <block name="nft.home.promo" class="Magento\Framework\View\Element\Template" template="Magento_Theme::home/promo.phtml">
         <arguments>
-          <argument name="icons" xsi:type="object">Nebula\NftCore\ViewModel\Icons</argument>
-          <argument name="create_account" xsi:type="object">Nebula\NftCore\ViewModel\CreateAccountLink</argument>
+          <argument name="icons" xsi:type="object">Nebula\StorefrontCore\ViewModel\Icons</argument>
+          <argument name="create_account" xsi:type="object">Nebula\StorefrontCore\ViewModel\CreateAccountLink</argument>
         </arguments>
         <block name="nft.home.promo.cms" class="Magento\Cms\Block\Block" as="cms">
           <arguments>

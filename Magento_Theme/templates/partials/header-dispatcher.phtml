@@ -10,13 +10,13 @@
  * @var \Magento\Framework\View\Element\Template $block
  * @var \Magento\Framework\Escaper $escaper
  */
-/** @var \Nebula\NftCore\ViewModel\ThemeConfig|null $themeConfig */
+/** @var \Nebula\StorefrontCore\ViewModel\ThemeConfig|null $themeConfig */
 $themeConfig = $block->getThemeConfig();
 $variant = $themeConfig ? $themeConfig->headerVariant() : 'classic';
 $template = $themeConfig
     ? $themeConfig->variantTemplate('header', $variant)
     : "Magento_Theme::variants/header/{$variant}.phtml";
-$partial = $block->getLayout()->createBlock(\Nebula\NftCore\Block\Partial::class);
+$partial = $block->getLayout()->createBlock(\Nebula\StorefrontCore\Block\Partial::class);
 ?>
 <?php /* First focusable element on the page (issue #177). Authored .c-skip-link,
          hidden until keyboard focus; #maincontent is the page shell's <main>. */ ?>

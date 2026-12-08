@@ -17,7 +17,7 @@
                    template="Magento_Theme::html/notices.phtml"
                    after="nft.top.anchor">
                 <arguments>
-                    <argument name="theme_config" xsi:type="object">Nebula\NftCore\ViewModel\ThemeConfig</argument>
+                    <argument name="theme_config" xsi:type="object">Nebula\StorefrontCore\ViewModel\ThemeConfig</argument>
                 </arguments>
             </block>
         </referenceContainer>
@@ -26,16 +26,16 @@
                    name="nft.header"
                    template="Magento_Theme::partials/header-dispatcher.phtml">
                 <arguments>
-                    <argument name="theme_config" xsi:type="object">Nebula\NftCore\ViewModel\ThemeConfig</argument>
-                    <argument name="icons" xsi:type="object">Nebula\NftCore\ViewModel\Icons</argument>
-                    <argument name="logo" xsi:type="object">Nebula\NftCore\ViewModel\Logo</argument>
-                    <argument name="recaptcha" xsi:type="object">Nebula\NftCore\ViewModel\ReCaptcha</argument>
+                    <argument name="theme_config" xsi:type="object">Nebula\StorefrontCore\ViewModel\ThemeConfig</argument>
+                    <argument name="icons" xsi:type="object">Nebula\StorefrontCore\ViewModel\Icons</argument>
+                    <argument name="logo" xsi:type="object">Nebula\StorefrontCore\ViewModel\Logo</argument>
+                    <argument name="recaptcha" xsi:type="object">Nebula\StorefrontCore\ViewModel\ReCaptcha</argument>
                     <!--
                         Account menu "Create Account" link, the same view model as the sign in page.
                         A module overrides it with `create_account_visible` or `create_account_route`
                         on this block, and keeps `nft.header` for its file in StripRules keptBlocks.
                     -->
-                    <argument name="create_account" xsi:type="object">Nebula\NftCore\ViewModel\CreateAccountLink</argument>
+                    <argument name="create_account" xsi:type="object">Nebula\StorefrontCore\ViewModel\CreateAccountLink</argument>
                 </arguments>
                 <!--
                     Header icons from a module, rendered in sort order between the account menu and the
@@ -48,11 +48,11 @@
                        as="navigation"
                        template="Magento_Theme::partials/menu-dispatcher.phtml">
                     <arguments>
-                        <argument name="navigation" xsi:type="object">Nebula\NftCore\ViewModel\Navigation</argument>
-                        <argument name="menu_link" xsi:type="object">Nebula\NftCore\ViewModel\MenuLink</argument>
-                        <argument name="menu_entry" xsi:type="object">Nebula\NftCore\ViewModel\MenuEntry</argument>
-                        <argument name="icons" xsi:type="object">Nebula\NftCore\ViewModel\Icons</argument>
-                        <argument name="theme_config" xsi:type="object">Nebula\NftCore\ViewModel\ThemeConfig</argument>
+                        <argument name="navigation" xsi:type="object">Nebula\StorefrontCore\ViewModel\Navigation</argument>
+                        <argument name="menu_link" xsi:type="object">Nebula\StorefrontCore\ViewModel\MenuLink</argument>
+                        <argument name="menu_entry" xsi:type="object">Nebula\StorefrontCore\ViewModel\MenuEntry</argument>
+                        <argument name="icons" xsi:type="object">Nebula\StorefrontCore\ViewModel\Icons</argument>
+                        <argument name="theme_config" xsi:type="object">Nebula\StorefrontCore\ViewModel\ThemeConfig</argument>
                     </arguments>
                     <!--
                         Mobile menu slots, top to bottom: heading and bottom scroll with the list, the
@@ -65,7 +65,7 @@
                                name="nft.menu.mobile.heading.text"
                                template="Magento_Theme::partials/menu-mobile-heading.phtml">
                             <arguments>
-                                <argument name="mobile_menu" xsi:type="object">Nebula\NftCore\ViewModel\MobileMenu</argument>
+                                <argument name="mobile_menu" xsi:type="object">Nebula\StorefrontCore\ViewModel\MobileMenu</argument>
                             </arguments>
                         </block>
                     </container>
@@ -75,7 +75,7 @@
                                name="nft.menu.mobile.footer.cta"
                                template="Magento_Theme::partials/menu-mobile-footer.phtml">
                             <arguments>
-                                <argument name="mobile_menu" xsi:type="object">Nebula\NftCore\ViewModel\MobileMenu</argument>
+                                <argument name="mobile_menu" xsi:type="object">Nebula\StorefrontCore\ViewModel\MobileMenu</argument>
                             </arguments>
                         </block>
                     </container>
@@ -101,7 +101,7 @@
                        ifconfig="newsletter/general/active"
                        after="-">
                     <arguments>
-                        <argument name="newsletter_band" xsi:type="object">Nebula\NftCore\ViewModel\NewsletterBand</argument>
+                        <argument name="newsletter_band" xsi:type="object">Nebula\StorefrontCore\ViewModel\NewsletterBand</argument>
                     </arguments>
                 </block>
             </container>
@@ -114,13 +114,13 @@
                    name="nft.footer"
                    template="Magento_Theme::partials/footer-dispatcher.phtml">
                 <arguments>
-                    <argument name="theme_config" xsi:type="object">Nebula\NftCore\ViewModel\ThemeConfig</argument>
-                    <argument name="icons" xsi:type="object">Nebula\NftCore\ViewModel\Icons</argument>
-                    <argument name="logo" xsi:type="object">Nebula\NftCore\ViewModel\Logo</argument>
-                    <argument name="footer_menus" xsi:type="object">Nebula\NftCore\ViewModel\FooterMenus</argument>
-                    <argument name="footer_usps" xsi:type="object">Nebula\NftCore\ViewModel\FooterUsps</argument>
-                    <argument name="footer_socials" xsi:type="object">Nebula\NftCore\ViewModel\FooterSocials</argument>
-                    <argument name="newsletter_band" xsi:type="object">Nebula\NftCore\ViewModel\NewsletterBand</argument>
+                    <argument name="theme_config" xsi:type="object">Nebula\StorefrontCore\ViewModel\ThemeConfig</argument>
+                    <argument name="icons" xsi:type="object">Nebula\StorefrontCore\ViewModel\Icons</argument>
+                    <argument name="logo" xsi:type="object">Nebula\StorefrontCore\ViewModel\Logo</argument>
+                    <argument name="footer_menus" xsi:type="object">Nebula\StorefrontCore\ViewModel\FooterMenus</argument>
+                    <argument name="footer_usps" xsi:type="object">Nebula\StorefrontCore\ViewModel\FooterUsps</argument>
+                    <argument name="footer_socials" xsi:type="object">Nebula\StorefrontCore\ViewModel\FooterSocials</argument>
+                    <argument name="newsletter_band" xsi:type="object">Nebula\StorefrontCore\ViewModel\NewsletterBand</argument>
                 </arguments>
             </block>
         </referenceContainer>

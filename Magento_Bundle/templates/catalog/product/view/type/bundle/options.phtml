@@ -24,10 +24,10 @@ if (!$product->isSaleable()) {
 $stripSelection = $product->getConfigureMode() ? true : false;
 $options = $block->decorateArray($block->getOptions($stripSelection));
 $steps = (bool) $block->getData('steps');
-/** @var \Nebula\NftCore\ViewModel\BundleData|null $bundleData */
+/** @var \Nebula\StorefrontCore\ViewModel\BundleData|null $bundleData */
 $bundleData = $block->getData('bundle_data')
     ?: ($block->getLayout()->getBlock('product.info') ? $block->getLayout()->getBlock('product.info')->getData('bundle_data') : null);
-/** @var \Nebula\NftCore\ViewModel\Icons|null $icons */
+/** @var \Nebula\StorefrontCore\ViewModel\Icons|null $icons */
 $icons = $block->getData('icons');
 $flow = [];
 if ($steps && $bundleData) {
@@ -44,13 +44,13 @@ if ($steps && $bundleData) {
         ];
     }
 }
-$partial = $block->getLayout()->createBlock(\Nebula\NftCore\Block\Partial::class);
+$partial = $block->getLayout()->createBlock(\Nebula\StorefrontCore\Block\Partial::class);
 ?>
 <?php if (count($options)) : ?>
     <div class="bundle">
         <div class="bundle-options">
             <?php if ($flow) : ?>
-                <?= /* @noEscape */ $partial->render('Nebula_NftCore::ui/step-flow.phtml', [
+                <?= /* @noEscape */ $partial->render('Nebula_StorefrontCore::ui/step-flow.phtml', [
                     'steps' => $flow,
                     'id' => 'bundle-steps',
                     'label' => __('Choose your set'),
@@ -68,7 +68,7 @@ $partial = $block->getLayout()->createBlock(\Nebula\NftCore\Block\Partial::class
             <?php endif; ?>
         </div>
         <?php if (!$block->getData('without_summary')) : ?>
-            <?= /* @noEscape */ $block->getLayout()->createBlock(\Nebula\NftCore\Block\Partial::class)
+            <?= /* @noEscape */ $block->getLayout()->createBlock(\Nebula\StorefrontCore\Block\Partial::class)
                 ->render('Magento_Catalog::partials/selection-summary.phtml', ['titleId' => 'bundle-summary-title']) ?>
         <?php endif; ?>
     </div>

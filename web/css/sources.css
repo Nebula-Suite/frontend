@@ -12,7 +12,7 @@
 @source "./cms-safelist.txt";
 
 /*
- * Template classes harvested by `bin/magento nebula:nft-tailwind:sources`, so classes in
+ * Template classes harvested by `bin/magento nebula:storefront-tailwind:sources`, so classes in
  * templates outside web/ compile.
  */
 @source "./generated/tailwind-scanned.txt";

@@ -26,7 +26,7 @@
             -->
             <block class="Magento\Customer\Block\Account\Navigation" name="customer_account_navigation" template="Magento_Customer::account/navigation.phtml" cacheable="false">
                 <arguments>
-                    <argument name="theme_config" xsi:type="object">Nebula\NftCore\ViewModel\ThemeConfig</argument>
+                    <argument name="theme_config" xsi:type="object">Nebula\StorefrontCore\ViewModel\ThemeConfig</argument>
                 </arguments>
             </block>
         </referenceContainer>

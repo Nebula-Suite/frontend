@@ -9,7 +9,7 @@ $data = $block->getAdditionalData();
 if (empty($data)) {
     return;
 }
-/** @var \Nebula\NftPro\ViewModel\SpecGroups|null $specGroups */
+/** @var \Nebula\StorefrontPro\ViewModel\SpecGroups|null $specGroups */
 $specGroups = $block->getData('spec_groups');
 $groups = $specGroups && $specGroups->isEnabled() ? $specGroups->groups($block->getProduct(), $data) : [];
 ?>

@@ -11,7 +11,7 @@
  */
 $items = $block->getReviewsCollection()->getItems();
 $format = $block->getDateFormat() ?: \IntlDateFormatter::SHORT;
-$partial = $block->getLayout()->createBlock(\Nebula\NftCore\Block\Partial::class);
+$partial = $block->getLayout()->createBlock(\Nebula\StorefrontCore\Block\Partial::class);
 ?>
 <div id="reviews" class="review-list">
     <h2 class="review-list-title"><?= $escaper->escapeHtml(__('Customer Reviews')) ?></h2>

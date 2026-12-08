@@ -11,7 +11,7 @@
  * @var \Magento\Sales\Block\Widget\Guest\Form $block
  * @var \Magento\Framework\Escaper $escaper
  */
-$partial = $block->getLayout()->createBlock(\Nebula\NftCore\Block\Partial::class);
+$partial = $block->getLayout()->createBlock(\Nebula\StorefrontCore\Block\Partial::class);
 $field = static fn(array $data): string => $partial->render('Magento_Theme::partials/form-field.phtml', $data);
 ?>
 <div class="container px-(--page-gutter) py-12">

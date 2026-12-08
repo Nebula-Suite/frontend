@@ -6,7 +6,7 @@
  * @var \Magento\Framework\Escaper $escaper
  */
 $order = $block->getOrder();
-/** @var \Nebula\NftCore\ViewModel\OrderPages|null $orderPages */
+/** @var \Nebula\StorefrontCore\ViewModel\OrderPages|null $orderPages */
 $orderPages = $block->getData('order_pages');
 $tabs = $orderPages ? $orderPages->tabs($order, 'shipment', (bool) $block->getData('guest')) : [];
 // Pages outside the account shell (guest) have no column to give them width.
@@ -20,7 +20,7 @@ $contained = (bool) $block->getData('page_container');
         <a href="<?= $escaper->escapeUrl($block->getBackUrl()) ?>"
            class="btn --tertiary --sm"><?= $escaper->escapeHtml($block->getBackTitle() ?: __('Back to Order')) ?></a>
     </header>
-    <?= /* @noEscape */ $block->getLayout()->createBlock(\Nebula\NftCore\Block\Partial::class)->render('Magento_Sales::order/tabs.phtml', ['tabs' => $tabs]) ?>
+    <?= /* @noEscape */ $block->getLayout()->createBlock(\Nebula\StorefrontCore\Block\Partial::class)->render('Magento_Sales::order/tabs.phtml', ['tabs' => $tabs]) ?>
     <?= $block->getChildHtml('shipment_items') ?>
 </div>
 <?php if ($contained) :

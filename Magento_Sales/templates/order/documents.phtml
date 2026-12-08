@@ -11,9 +11,9 @@
  * @var \Magento\Framework\Escaper $escaper
  */
 $order = $block->getOrder();
-/** @var \Nebula\NftCore\ViewModel\OrderDocuments $documentsVm */
+/** @var \Nebula\StorefrontCore\ViewModel\OrderDocuments $documentsVm */
 $documentsVm = $block->getData('order_documents');
-/** @var \Nebula\NftCore\ViewModel\OrderPages $orderPages */
+/** @var \Nebula\StorefrontCore\ViewModel\OrderPages $orderPages */
 $orderPages = $block->getData('order_pages');
 if (!$order || !$documentsVm || !$orderPages) {
     return;
@@ -53,7 +53,7 @@ $qtyLabel = match ($type) {
         <?php endif; ?>
     </header>
 
-    <?= /* @noEscape */ $block->getLayout()->createBlock(\Nebula\NftCore\Block\Partial::class)->render('Magento_Sales::order/tabs.phtml', ['tabs' => $tabs]) ?>
+    <?= /* @noEscape */ $block->getLayout()->createBlock(\Nebula\StorefrontCore\Block\Partial::class)->render('Magento_Sales::order/tabs.phtml', ['tabs' => $tabs]) ?>
 
     <?php if (!$documents) : ?>
         <p class="text-sm text-muted"><?= $escaper->escapeHtml(__('There is nothing here for this order yet.')) ?></p>

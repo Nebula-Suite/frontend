@@ -13,9 +13,9 @@
         <referenceContainer name="content">
             <block class="Magento\Customer\Block\Form\Register" name="customer_form_register" template="Magento_Customer::form/register.phtml" cacheable="false">
                 <arguments>
-                    <argument name="recaptcha" xsi:type="object">Nebula\NftCore\ViewModel\ReCaptcha</argument>
+                    <argument name="recaptcha" xsi:type="object">Nebula\StorefrontCore\ViewModel\ReCaptcha</argument>
                     <argument name="assistance" xsi:type="object">Magento\LoginAsCustomerAssistance\ViewModel\ShoppingAssistanceViewModel</argument>
-                    <argument name="split_form" xsi:type="object">Nebula\NftCore\ViewModel\RegisterSplitForm</argument>
+                    <argument name="split_form" xsi:type="object">Nebula\StorefrontCore\ViewModel\RegisterSplitForm</argument>
                 </arguments>
                 <block name="nft.register.story" class="Magento\Cms\Block\Block" as="story">
                     <arguments>

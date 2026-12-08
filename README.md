@@ -29,7 +29,7 @@ The `columns` and `mega` footers read their link columns and legal row from `sit
 
 ## Line display hook
 
-The cart and the order view (account, guest and print) print each line's name, unit price and row total from the item. A module that shows several items as one line (a kit, a configured set) can replace those three values without overriding the templates. Observe `nebula_nft_line_display` in `etc/frontend/events.xml`:
+The cart and the order view (account, guest and print) print each line's name, unit price and row total from the item. A module that shows several items as one line (a kit, a configured set) can replace those three values without overriding the templates. Observe `nebula_storefront_line_display` in `etc/frontend/events.xml`:
 
 ```php
 public function execute(\Magento\Framework\Event\Observer $observer): void

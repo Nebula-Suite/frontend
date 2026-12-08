@@ -23,8 +23,8 @@
                    name="nft.storeinfo.schema"
                    template="Siteation_StoreInfo::schema.phtml">
                 <arguments>
-                    <argument name="optional" xsi:type="object">Nebula\NftCore\ViewModel\OptionalViewModel</argument>
-                    <argument name="schema" xsi:type="object">Nebula\NftCore\ViewModel\StoreInfoSchema</argument>
+                    <argument name="optional" xsi:type="object">Nebula\StorefrontCore\ViewModel\OptionalViewModel</argument>
+                    <argument name="schema" xsi:type="object">Nebula\StorefrontCore\ViewModel\StoreInfoSchema</argument>
                 </arguments>
             </block>
         </referenceContainer>
@@ -34,7 +34,7 @@
                    after="nft.top.anchor"
                    template="Siteation_StoreInfo::notice.phtml">
                 <arguments>
-                    <argument name="optional" xsi:type="object">Nebula\NftCore\ViewModel\OptionalViewModel</argument>
+                    <argument name="optional" xsi:type="object">Nebula\StorefrontCore\ViewModel\OptionalViewModel</argument>
                 </arguments>
             </block>
         </referenceContainer>
@@ -44,9 +44,9 @@
                    after="nft.footer"
                    template="Siteation_StoreInfo::footer-info.phtml">
                 <arguments>
-                    <argument name="theme_config" xsi:type="object">Nebula\NftCore\ViewModel\ThemeConfig</argument>
-                    <argument name="footer_bands" xsi:type="object">Nebula\NftCore\ViewModel\FooterBands</argument>
-                    <argument name="store_details" xsi:type="object">Nebula\NftCore\ViewModel\StoreDetails</argument>
+                    <argument name="theme_config" xsi:type="object">Nebula\StorefrontCore\ViewModel\ThemeConfig</argument>
+                    <argument name="footer_bands" xsi:type="object">Nebula\StorefrontCore\ViewModel\FooterBands</argument>
+                    <argument name="store_details" xsi:type="object">Nebula\StorefrontCore\ViewModel\StoreDetails</argument>
                 </arguments>
             </block>
         </referenceContainer>

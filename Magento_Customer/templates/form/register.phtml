@@ -5,18 +5,18 @@
  * Native POST to customer/account/createpost. Form key synced by form-key.ts.
  * Simple firstname/lastname/email/password fields (no prefix/suffix handling).
  *
- * Split layout (nebula_nft/<page>/layout): the Story Block setting's CMS block sits beside the
+ * Split layout (nebula_storefront/<page>/layout): the Story Block setting's CMS block sits beside the
  * form, as on the contact page; an empty story keeps the single column.
  *
  * @var \Magento\Customer\Block\Form\Register $block
  * @var \Magento\Framework\Escaper $escaper
  */
-$partial = $block->getLayout()->createBlock(\Nebula\NftCore\Block\Partial::class);
+$partial = $block->getLayout()->createBlock(\Nebula\StorefrontCore\Block\Partial::class);
 $field = static fn(array $data): string => $partial->render('Magento_Theme::partials/form-field.phtml', $data);
 
-/** @var \Nebula\NftCore\ViewModel\ReCaptcha|null $recaptcha */
+/** @var \Nebula\StorefrontCore\ViewModel\ReCaptcha|null $recaptcha */
 $recaptcha = $block->getData('recaptcha');
-$rcFormId = \Nebula\NftCore\ViewModel\ReCaptcha::FORM_CUSTOMER_CREATE;
+$rcFormId = \Nebula\StorefrontCore\ViewModel\ReCaptcha::FORM_CUSTOMER_CREATE;
 $rcOn = $recaptcha && $recaptcha->isV3($rcFormId);
 $rcAttr = $rcOn
     ? ' data-nft-recaptcha data-recaptcha-sitekey="' . $escaper->escapeHtmlAttr($recaptcha->getSiteKey($rcFormId))
@@ -26,7 +26,7 @@ $rcAttr = $rcOn
 /** @var \Magento\LoginAsCustomerAssistance\ViewModel\ShoppingAssistanceViewModel|null $assistance */
 $assistance = $block->getData('assistance');
 $lacOn = $assistance && $assistance->isLoginAsCustomerEnabled();
-/** @var \Nebula\NftCore\ViewModel\SplitFormPage|null $splitForm */
+/** @var \Nebula\StorefrontCore\ViewModel\SplitFormPage|null $splitForm */
 $splitForm = $block->getData('split_form');
 $story = $splitForm ? $splitForm->story($block) : '';
 $split = $story !== '';

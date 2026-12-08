@@ -16,13 +16,13 @@ foreach ($block->getFilters() as $filter) {
 }
 $hasActive = count($block->getLayer()->getState()->getFilters()) > 0;
 
-/** @var \Nebula\NftCore\ViewModel\CatalogConfig $catalogConfig */
+/** @var \Nebula\StorefrontCore\ViewModel\CatalogConfig $catalogConfig */
 $catalogConfig = $block->getCatalogConfig();
 // All groups collapsed on load; optionally open the first. An active filter
 // group always opens so the shopper sees what is applied.
 $expandFirst = $catalogConfig && $catalogConfig->expandFirstFilter();
 
-/** @var \Nebula\NftCore\ViewModel\OptionalViewModel|null $optional */
+/** @var \Nebula\StorefrontCore\ViewModel\OptionalViewModel|null $optional */
 $optional = $block->getData('optional');
 /** @var \Nebula\Find\ViewModel\FilterUrls|null $filterUrls */
 $filterUrls = $optional?->get(\Nebula\Find\ViewModel\FilterUrls::class);

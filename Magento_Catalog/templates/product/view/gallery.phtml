@@ -10,16 +10,16 @@
  * Data comes from the GalleryData view model (Option A JSON contract), so this
  * template only emits JSON for the nftGallery component. Slides, thumbnails, the
  * video iframe and the lightbox are partials in product/view/gallery/, so a
- * layout template only arranges them. A layout whose manifest names a `template` (NftPro's
+ * layout template only arranges them. A layout whose manifest names a `template` (StorefrontPro's
  * showcase) renders that instead, with this block.
  *
  * @var \Magento\Catalog\Block\Product\View $block
  * @var \Magento\Framework\Escaper $escaper
- * @var \Nebula\NftCore\ViewModel\GalleryData $galleryData
+ * @var \Nebula\StorefrontCore\ViewModel\GalleryData $galleryData
  */
 $galleryData = $block->getGalleryData();
 $product = $block->getProduct();
-/** @var \Nebula\NftCore\ViewModel\ThemeConfig|null $themeConfig */
+/** @var \Nebula\StorefrontCore\ViewModel\ThemeConfig|null $themeConfig */
 $themeConfig = $block->getData('theme_config');
 $galleryVariant = $themeConfig ? $themeConfig->galleryVariant($product) : '';
 $layout = $themeConfig ? $themeConfig->galleryLayout($product) : [];
@@ -49,7 +49,7 @@ $modifiers = ($galleryVariant !== '' ? ' gallery--' . $galleryVariant : '')
 $sizes = is_string($layout['sizes'] ?? null) && $layout['sizes'] !== ''
     ? $layout['sizes']
     : '(min-width: 72rem) min(calc((100vw - 7rem) / 2), 584px), (min-width: 30rem) calc(100vw - 3rem), calc(100vw - 2rem)';
-$partial = $block->getLayout()->createBlock(\Nebula\NftCore\Block\Partial::class);
+$partial = $block->getLayout()->createBlock(\Nebula\StorefrontCore\Block\Partial::class);
 $count = count($images);
 $many = $count > 1;
 $frameId = 'nft-gallery-' . (int) $product->getId();

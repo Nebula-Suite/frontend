@@ -32,17 +32,17 @@
  * @var \Magento\Swatches\Block\LayeredNavigation\RenderLayered $block
  * @var \Magento\Framework\Escaper $escaper
  */
-use Nebula\NftCore\Model\Css\CustomProperties;
+use Nebula\StorefrontCore\Model\Css\CustomProperties;
 
 $swatchData = $block->getSwatchData();
 $attributeLabel = (string) ($swatchData['attribute_label'] ?? '');
 $dot = 'c-swatch --compact rounded-full';
 $text = 'c-swatch --compact --text rounded-md px-2 text-xs text-fg';
-$swatchSize = $block->getLayout()->createBlock(\Nebula\NftCore\Block\SwatchSize::class)->properties();
+$swatchSize = $block->getLayout()->createBlock(\Nebula\StorefrontCore\Block\SwatchSize::class)->properties();
 
 $filter = null;
 $nav = $block->getLayout()->getBlock('catalog.leftnav') ?: $block->getLayout()->getBlock('catalogsearch.leftnav');
-/** @var \Nebula\NftCore\ViewModel\OptionalViewModel|null $optional */
+/** @var \Nebula\StorefrontCore\ViewModel\OptionalViewModel|null $optional */
 $optional = $nav ? $nav->getData('optional') : null;
 /** @var \Nebula\Find\ViewModel\FilterUrls|null $filterUrls */
 $filterUrls = $optional?->get(\Nebula\Find\ViewModel\FilterUrls::class);

@@ -16,9 +16,9 @@ if (!$order) {
     return;
 }
 $items = $order->getAllVisibleItems();
-/** @var \Nebula\NftCore\ViewModel\OrderPages|null $orderPages */
+/** @var \Nebula\StorefrontCore\ViewModel\OrderPages|null $orderPages */
 $orderPages = $block->getData('order_pages');
-/** @var \Nebula\NftCore\ViewModel\LineDisplay|null $lineDisplay */
+/** @var \Nebula\StorefrontCore\ViewModel\LineDisplay|null $lineDisplay */
 $lineDisplay = $block->getData('line_display');
 $orderTab = (string) $block->getData('order_tab');
 $guest = (bool) $block->getData('guest');
@@ -88,7 +88,7 @@ try {
         <?php endif; ?>
     </header>
 
-    <?= /* @noEscape */ $block->getLayout()->createBlock(\Nebula\NftCore\Block\Partial::class)->render('Magento_Sales::order/tabs.phtml', ['tabs' => $tabs]) ?>
+    <?= /* @noEscape */ $block->getLayout()->createBlock(\Nebula\StorefrontCore\Block\Partial::class)->render('Magento_Sales::order/tabs.phtml', ['tabs' => $tabs]) ?>
 
     <section>
         <div tabindex="0" role="region" class="overflow-x-auto" aria-label="<?= $escaper->escapeHtmlAttr(__('Items ordered')) ?>">
@@ -239,4 +239,4 @@ try {
 </div>
 <?php if ($contained) :
 ?></div><?php endif; ?>
-<?= /* @noEscape */ $block->getLayout()->createBlock(\Nebula\NftCore\Block\Assets::class)->moduleScript('ts/orders.ts') ?>
+<?= /* @noEscape */ $block->getLayout()->createBlock(\Nebula\StorefrontCore\Block\Assets::class)->moduleScript('ts/orders.ts') ?>

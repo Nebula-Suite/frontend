@@ -7,9 +7,9 @@
  * @var \Magento\Framework\Escaper $escaper
  */
 $logo = $block->getLogo();
-/** @var \Nebula\NftCore\ViewModel\ThemeConfig|null $themeConfig */
+/** @var \Nebula\StorefrontCore\ViewModel\ThemeConfig|null $themeConfig */
 $themeConfig = $block->getData('theme_config');
-$partial = $block->getLayout()->createBlock(\Nebula\NftCore\Block\Partial::class);
+$partial = $block->getLayout()->createBlock(\Nebula\StorefrontCore\Block\Partial::class);
 $classes = $themeConfig ? $themeConfig->footerClasses() : [];
 $slot = static fn (string $role): string => $escaper->escapeHtml($classes[$role] ?? '');
 $links = [

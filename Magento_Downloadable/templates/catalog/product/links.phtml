@@ -14,7 +14,7 @@
  * @var \Magento\Downloadable\Block\Catalog\Product\Links $block
  * @var \Magento\Framework\Escaper $escaper
  */
-/** @var \Nebula\NftCore\ViewModel\DownloadableData|null $downloadableData */
+/** @var \Nebula\StorefrontCore\ViewModel\DownloadableData|null $downloadableData */
 $downloadableData = $block->getData('downloadable_data');
 if (!$downloadableData || !($block->getProduct()->isSaleable() && $block->hasLinks())) {
     return;
@@ -74,7 +74,7 @@ $hint = $separate
         </ul>
     </fieldset>
     <?php if ($separate) : ?>
-        <?= /* @noEscape */ $block->getLayout()->createBlock(\Nebula\NftCore\Block\Partial::class)
+        <?= /* @noEscape */ $block->getLayout()->createBlock(\Nebula\StorefrontCore\Block\Partial::class)
             ->render('Magento_Catalog::partials/selection-summary.phtml', ['titleId' => 'downloadable-summary-title']) ?>
     <?php endif; ?>
 </div>

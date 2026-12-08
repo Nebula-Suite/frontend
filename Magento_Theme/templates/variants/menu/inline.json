@@ -9,5 +9,5 @@
     "viewModels": ["navigation", "icons"],
     "adaptation": "native",
     "source": "",
-    "preview": "Nebula_NftCore::images/variants/menu/inline.png"
+    "preview": "Nebula_StorefrontCore::images/variants/menu/inline.png"
 }

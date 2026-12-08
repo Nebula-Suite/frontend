@@ -9,7 +9,7 @@ import { cleanRenderCaches, magentoRoot, storeCodeFor } from '../magento';
 /**
  * A menu built in the Nebula admin renders in the NFT header.
  *
- * The browser half of WS9 F4. The seam is a plugin on NftCore's Navigation view model, so
+ * The browser half of WS9 F4. The seam is a plugin on StorefrontCore's Navigation view model, so
  * the Nebula tree flows through whichever menu variant the merchant chose and no template
  * was ported — which means what can break is not markup but SHAPE, and every way it breaks
  * is silent:

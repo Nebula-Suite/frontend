@@ -22,9 +22,9 @@ $inputClass = (string) ($block->getData('input_class')
 // Per-instance so a second form on the page never duplicates the label target.
 $inputId = (string) ($block->getData('input_id') ?: 'search');
 $resultsId = $inputId . '-results';
-/** @var \Nebula\NftCore\ViewModel\ThemeConfig|null $themeConfig */
+/** @var \Nebula\StorefrontCore\ViewModel\ThemeConfig|null $themeConfig */
 $themeConfig = $block->getData('theme_config');
-/** @var \Nebula\NftCore\ViewModel\Icons|null $icons */
+/** @var \Nebula\StorefrontCore\ViewModel\Icons|null $icons */
 $icons = $block->getData('icons');
 $placeholder = ($themeConfig ? $themeConfig->headerSearchPlaceholder() : '') ?: (string) __('Search the store');
 $showButton = $icons && $themeConfig && $themeConfig->headerSearchButton();
@@ -34,7 +34,7 @@ $showLeadingIcon = $icons && $block->getData('leading_icon') && !$showButton;
 // them a card under the field instead of the header-wide drop. Inside the icon's surface the
 // surface decides.
 $sheetResults = $themeConfig && !$block->getData('in_panel')
-    && $themeConfig->headerSearchLayout() === \Nebula\NftCore\ViewModel\ThemeConfig::SEARCH_LAYOUT_SHEET;
+    && $themeConfig->headerSearchLayout() === \Nebula\StorefrontCore\ViewModel\ThemeConfig::SEARCH_LAYOUT_SHEET;
 // Nebula Find's sections, in the order search.ts walks them. Rendered only when the
 // #nft-globals island carries a `find` key; otherwise the classic list below is untouched.
 // `pages` answers only when a module registers that source (Pro's CMS pages); without it the

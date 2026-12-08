@@ -32,8 +32,8 @@
                 -->
                 <container name="customer.login.story" as="login_story" label="Customer Login Story Panel"/>
                 <arguments>
-                    <argument name="recaptcha" xsi:type="object">Nebula\NftCore\ViewModel\ReCaptcha</argument>
-                    <argument name="login_form" xsi:type="object">Nebula\NftCore\ViewModel\LoginForm</argument>
+                    <argument name="recaptcha" xsi:type="object">Nebula\StorefrontCore\ViewModel\ReCaptcha</argument>
+                    <argument name="login_form" xsi:type="object">Nebula\StorefrontCore\ViewModel\LoginForm</argument>
                     <!--
                         Follows Magento's registration seam. A module hides the link or points it
                         at its own route with `create_account_visible` (boolean) or
@@ -41,7 +41,7 @@
                         The layout strip drops a module's referenceBlock arguments, so that module
                         also keeps `customer_form_login` for its file in StripRules keptBlocks.
                     -->
-                    <argument name="create_account" xsi:type="object">Nebula\NftCore\ViewModel\CreateAccountLink</argument>
+                    <argument name="create_account" xsi:type="object">Nebula\StorefrontCore\ViewModel\CreateAccountLink</argument>
                 </arguments>
             </block>
         </referenceContainer>

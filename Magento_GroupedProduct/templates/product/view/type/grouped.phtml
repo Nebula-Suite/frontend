@@ -18,11 +18,11 @@ $items = $block->getAssociatedProducts();
 $showPrice = $block->getCanShowProductPrice($product);
 $saleable = $product->isSaleable();
 // Tier prices per row, from the view model on product.info (the grouped block's parent).
-/** @var \Nebula\NftCore\ViewModel\TierPrices|null $tierPrices */
+/** @var \Nebula\StorefrontCore\ViewModel\TierPrices|null $tierPrices */
 $tierPrices = $block->getParentBlock() ? $block->getParentBlock()->getData('tier_prices') : null;
-/** @var \Nebula\NftCore\ViewModel\Qty|null $qtyVm */
+/** @var \Nebula\StorefrontCore\ViewModel\Qty|null $qtyVm */
 $qtyVm = $block->getParentBlock() ? $block->getParentBlock()->getData('qty_view_model') : null;
-/** @var \Nebula\NftCore\ViewModel\ProductImage|null $imageVm */
+/** @var \Nebula\StorefrontCore\ViewModel\ProductImage|null $imageVm */
 $imageVm = $block->getParentBlock() ? $block->getParentBlock()->getData('product_image') : null;
 ?>
 <div class="grouped-items">

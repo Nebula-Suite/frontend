@@ -16,8 +16,8 @@
             <block class="Magento\Catalog\Block\Product\Compare\ListCompare" name="catalog.compare.list"
                    template="Magento_Catalog::product/compare/list.phtml" cacheable="false">
                 <arguments>
-                    <argument name="product_image" xsi:type="object">Nebula\NftCore\ViewModel\ProductImage</argument>
-                    <argument name="product_strip" xsi:type="object">Nebula\NftCore\ViewModel\ProductStrip</argument>
+                    <argument name="product_image" xsi:type="object">Nebula\StorefrontCore\ViewModel\ProductImage</argument>
+                    <argument name="product_strip" xsi:type="object">Nebula\StorefrontCore\ViewModel\ProductStrip</argument>
                 </arguments>
             </block>
         </referenceContainer>

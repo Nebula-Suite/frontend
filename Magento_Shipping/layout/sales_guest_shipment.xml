@@ -17,7 +17,7 @@
             <block class="Magento\Shipping\Block\Order\Shipment" name="sales.order.shipment" cacheable="false"
                    template="Magento_Shipping::order/shipment.phtml">
                 <arguments>
-                    <argument name="order_pages" xsi:type="object">Nebula\NftCore\ViewModel\OrderPages</argument>
+                    <argument name="order_pages" xsi:type="object">Nebula\StorefrontCore\ViewModel\OrderPages</argument>
                     <argument name="guest" xsi:type="boolean">true</argument>
                     <argument name="page_container" xsi:type="boolean">true</argument>
                 </arguments>

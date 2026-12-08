@@ -12,13 +12,13 @@
  * @var \Magento\Framework\View\Element\Template $block
  * @var \Magento\Framework\Escaper $escaper
  */
-/** @var \Nebula\NftCore\ViewModel\ThemeConfig|null $themeConfig */
+/** @var \Nebula\StorefrontCore\ViewModel\ThemeConfig|null $themeConfig */
 $themeConfig = $block->getThemeConfig();
 $variant = $themeConfig ? $themeConfig->menuVariant() : 'inline';
 $template = $themeConfig
     ? $themeConfig->variantTemplate('menu', $variant)
     : "Magento_Theme::variants/menu/{$variant}.phtml";
-$partial = $block->getLayout()->createBlock(\Nebula\NftCore\Block\Partial::class);
+$partial = $block->getLayout()->createBlock(\Nebula\StorefrontCore\Block\Partial::class);
 ?>
 <?= /* @noEscape */ $partial->render($template, [
     'navigation' => $block->getNavigation(),

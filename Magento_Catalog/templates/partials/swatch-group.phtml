@@ -28,14 +28,14 @@
  * @var \Magento\Framework\View\Element\Template $block
  * @var \Magento\Framework\Escaper $escaper
  */
-use Nebula\NftCore\Model\Css\CustomProperties;
+use Nebula\StorefrontCore\Model\Css\CustomProperties;
 
 $attr = (array) $block->getData('attr');
 $pdp = $block->getData('size') !== 'card';
 $aid = (int) $attr['id'];
 $radioName = $pdp ? 'super_attribute[' . $aid . ']' : 'nft-card-' . (int) $block->getData('product_id') . '-' . $aid;
 $selectId = $pdp ? 'nft-option-pdp-' . $aid : 'nft-option-card-' . (int) $block->getData('product_id') . '-' . $aid;
-$swatchSize = $block->getLayout()->createBlock(\Nebula\NftCore\Block\SwatchSize::class)->properties();
+$swatchSize = $block->getLayout()->createBlock(\Nebula\StorefrontCore\Block\SwatchSize::class)->properties();
 
 $wrapperClass = $pdp ? '' : 'mt-3';
 $labelClass = $pdp ? 'block text-sm font-medium text-fg' : 'block text-xs font-medium text-muted';

@@ -83,7 +83,7 @@ export function cleanRenderCaches(root: string): void {
 /** A config scope as the CLI names it. */
 export type Scope = { scope: 'default' | 'websites' | 'stores'; code?: string };
 
-const SKIN_PATH = 'nebula_nft/skin/active';
+const SKIN_PATH = 'nebula_storefront/skin/active';
 
 /**
  * The store under test, as a URL: `NFT_BASE_URL`, else the install's own base URL.
@@ -271,7 +271,7 @@ export function baseSkins(root: string): string[] {
     require 'app/bootstrap.php';
     $om = Magento\\Framework\\App\\Bootstrap::create(BP, $_SERVER)->getObjectManager();
     $om->get(Magento\\Framework\\App\\State::class)->setAreaCode('frontend');
-    foreach ($om->get(Nebula\\NftCore\\Model\\Skin\\Registry::class)->all() as $skin) {
+    foreach ($om->get(Nebula\\StorefrontCore\\Model\\Skin\\Registry::class)->all() as $skin) {
       if (($skin['kind'] ?? 'base') !== 'seasonal') echo $skin['key'], "\\n";
     }
   `;

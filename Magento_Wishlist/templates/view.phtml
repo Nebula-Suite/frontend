@@ -11,12 +11,12 @@
  *
  * @var \Magento\Wishlist\Block\Customer\Wishlist $block
  * @var \Magento\Framework\Escaper $escaper
- * @var \Nebula\NftCore\ViewModel\ProductImage $productImage
+ * @var \Nebula\StorefrontCore\ViewModel\ProductImage $productImage
  */
 $items = $block->getWishlistItems();
 $productImage = $block->getData('product_image');
 $wishlistHelper = $this->helper(\Magento\Wishlist\Helper\Data::class);
-$partial = $block->getLayout()->createBlock(\Nebula\NftCore\Block\Partial::class);
+$partial = $block->getLayout()->createBlock(\Nebula\StorefrontCore\Block\Partial::class);
 // The options saved with each item, through the same helpers the cart uses per product type.
 $cfgHelperByType = [
     'bundle' => \Magento\Bundle\Helper\Catalog\Product\Configuration::class,

@@ -23,7 +23,7 @@ if (!$label) {
         ? __('Notify me when back in stock')
         : __('Notify me when the price drops');
 }
-$partial = $block->getLayout()->createBlock(\Nebula\NftCore\Block\Partial::class);
+$partial = $block->getLayout()->createBlock(\Nebula\StorefrontCore\Block\Partial::class);
 echo /* @noEscape */ $partial->render('Magento_Theme::partials/button.phtml', [
     'label' => $label,
     'variant' => 'secondary',

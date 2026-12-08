@@ -14,7 +14,7 @@
  *  - Swatches without buy button: non-interactive colour/size chips.
  *  - Both off: the whole card is a single link (original behaviour).
  *
- * Each card is rendered by the cacheable Nebula\NftCore\Block\Product\ListItem
+ * Each card is rendered by the cacheable Nebula\StorefrontCore\Block\Product\ListItem
  * child block (see list/card.phtml) so the per-card configurable/swatch/price
  * work is cached per product on a full-page-cache miss and reused across pages.
  *
@@ -43,23 +43,23 @@
  * @var \Magento\Catalog\Block\Product\ListProduct $block
  * @var \Magento\Framework\Escaper $escaper
  */
-use Nebula\NftCore\Model\Css\CustomProperties;
+use Nebula\StorefrontCore\Model\Css\CustomProperties;
 
 $collection = $block->getLoadedProductCollection();
-/** @var \Nebula\NftCore\Block\Product\ListItem $itemBlock */
+/** @var \Nebula\StorefrontCore\Block\Product\ListItem $itemBlock */
 $itemBlock = $block->getChildBlock('nft_product_list_item');
 /** @var \Magento\Cms\Block\Block|false $promoBlock */
 $promoBlock = $block->getChildBlock('grid_promo_block');
-/** @var \Nebula\NftPro\ViewModel\GridPromo|null $gridPromo */
+/** @var \Nebula\StorefrontPro\ViewModel\GridPromo|null $gridPromo */
 $gridPromo = $promoBlock ? $promoBlock->getData('view_model') : null;
 $promoSlot = $gridPromo ? $gridPromo->slot() : null;
 $promoHtml = '';
 if ($promoSlot && $collection->count() > $promoSlot['position']) {
     $promoHtml = trim((string) $promoBlock->setBlockId($promoSlot['identifier'])->toHtml());
 }
-/** @var \Nebula\NftPro\Block\GridTileBlock|false $tileBlock */
+/** @var \Nebula\StorefrontPro\Block\GridTileBlock|false $tileBlock */
 $tileBlock = $block->getChildBlock('grid_tile_block');
-/** @var \Nebula\NftPro\ViewModel\GridTile|null $gridTile */
+/** @var \Nebula\StorefrontPro\ViewModel\GridTile|null $gridTile */
 $gridTile = $tileBlock ? $tileBlock->getData('view_model') : null;
 $tileSlot = $gridTile ? $gridTile->slot() : null;
 $tileHtml = [];
@@ -129,5 +129,5 @@ $renderTile = static function () use ($tileHtml, $tileSlot, $tileRowPinned, $til
         <?= $block->getToolbarBlock()->getPagerHtml() ?>
     </div>
     <?php // Catalog JS (toolbar, swatch select, AJAX add to cart) only on grid pages. ?>
-    <?= /* @noEscape */ $block->getLayout()->createBlock(\Nebula\NftCore\Block\Assets::class)->moduleScript('ts/catalog.ts') ?>
+    <?= /* @noEscape */ $block->getLayout()->createBlock(\Nebula\StorefrontCore\Block\Assets::class)->moduleScript('ts/catalog.ts') ?>
 <?php endif; ?>

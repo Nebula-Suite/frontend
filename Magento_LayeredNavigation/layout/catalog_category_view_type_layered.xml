@@ -20,15 +20,15 @@
         <referenceContainer name="sidebar.main">
             <block class="Magento\LayeredNavigation\Block\Navigation\Category" name="catalog.leftnav" before="-" template="Magento_LayeredNavigation::layer/view.phtml">
                 <arguments>
-                    <argument name="catalog_config" xsi:type="object">Nebula\NftCore\ViewModel\CatalogConfig</argument>
-                    <argument name="optional" xsi:type="object">Nebula\NftCore\ViewModel\OptionalViewModel</argument>
+                    <argument name="catalog_config" xsi:type="object">Nebula\StorefrontCore\ViewModel\CatalogConfig</argument>
+                    <argument name="optional" xsi:type="object">Nebula\StorefrontCore\ViewModel\OptionalViewModel</argument>
                 </arguments>
                 <block class="Magento\LayeredNavigation\Block\Navigation\State" name="catalog.navigation.state" as="state"/>
                 <block class="Magento\LayeredNavigation\Block\Navigation\State" name="catalog.navigation.bar" as="bar" template="Magento_LayeredNavigation::layer/bar.phtml"/>
                 <block class="Magento\LayeredNavigation\Block\Navigation\FilterRenderer" name="catalog.navigation.renderer" as="renderer" template="Magento_LayeredNavigation::layer/filter.phtml">
                     <arguments>
                         <argument name="product_layer_view_model" xsi:type="object">Magento\LayeredNavigation\ViewModel\Layer\Filter</argument>
-                        <argument name="optional" xsi:type="object">Nebula\NftCore\ViewModel\OptionalViewModel</argument>
+                        <argument name="optional" xsi:type="object">Nebula\StorefrontCore\ViewModel\OptionalViewModel</argument>
                     </arguments>
                 </block>
             </block>

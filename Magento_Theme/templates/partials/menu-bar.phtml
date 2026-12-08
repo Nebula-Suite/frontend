@@ -5,7 +5,7 @@
  *
  * Styled via the `.nft-nav-*` Fylgja-UI component. A Nebula Menu Manager item can also carry a
  * layout, an image and a badge (NebulaMenuMapper); those render with the `.nft-menu-*` classes
- * of Nebula_NftPro's module.css, which only a shop with Menu Manager loads. NFT's own category
+ * of Nebula_StorefrontPro's module.css, which only a shop with Menu Manager loads. NFT's own category
  * tree has none of the three, so on it the bar renders exactly as before.
  *
  * A top-level item's layout picks its panel:
@@ -22,10 +22,10 @@
  * and uncovered, so it stays out of the top layer.
  *
  * Data keys:
- *  - navigation:   Nebula\NftCore\ViewModel\Navigation
- *  - icons:        Nebula\NftCore\ViewModel\Icons
- *  - menu_link:    Nebula\NftCore\ViewModel\MenuLink
- *  - menu_entry:   Nebula\NftCore\ViewModel\MenuEntry
+ *  - navigation:   Nebula\StorefrontCore\ViewModel\Navigation
+ *  - icons:        Nebula\StorefrontCore\ViewModel\Icons
+ *  - menu_link:    Nebula\StorefrontCore\ViewModel\MenuLink
+ *  - menu_entry:   Nebula\StorefrontCore\ViewModel\MenuEntry
  *  - theme_config: passed on to the mobile header controls
  *  - mobile_slots: array{heading?: string, bottom?: string, footer?: string}
  *  - caps:         true for left-aligned uppercase links (the left variant)
@@ -39,7 +39,7 @@ $mobile_slots = (array) $block->getData('mobile_slots');
 $caps = (bool) $block->getData('caps');
 $linkClass = $caps ? 'nft-nav-link --caps' : 'nft-nav-link';
 $tree = $navigation ? $navigation->getMenuTree(2) : [];
-/** @var \Nebula\NftCore\ViewModel\MenuEntry $entry */
+/** @var \Nebula\StorefrontCore\ViewModel\MenuEntry $entry */
 $entry = $block->getData('menu_entry');
 /**
  * Whether a node needs a third level drawn, i.e. any of its children has children.
@@ -77,7 +77,7 @@ $panelOf = static function (array $node) use ($hasThirdLevel): string {
         default => $hasThirdLevel($node) ? 'grouped' : 'list',
     };
 };
-$menuLinkPartial = $block->getLayout()->createBlock(\Nebula\NftCore\Block\Partial::class);
+$menuLinkPartial = $block->getLayout()->createBlock(\Nebula\StorefrontCore\Block\Partial::class);
 /**
  * The configured extra link as a list item, or '' when none is set.
  *
@@ -90,7 +90,7 @@ $menuLinkHtml = static function (string $class) use ($menuLinkPartial, $block): 
         'class' => $class,
     ]);
 };
-/** @var \Nebula\NftCore\ViewModel\Icons $icons */
+/** @var \Nebula\StorefrontCore\ViewModel\Icons $icons */
 $icons = $block->getData('icons');
 $moreHtml = $menuLinkPartial->render('Magento_Theme::partials/menu-more.phtml', [
     'tree' => $tree,

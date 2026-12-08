@@ -4,35 +4,35 @@
  * Nebula NFT — one product-grid card (cached per item).
  *
  * The card body extracted from list.phtml so it can be rendered by the cacheable
- * Nebula\NftCore\Block\Product\ListItem block: the per-card configurable
+ * Nebula\StorefrontCore\Block\Product\ListItem block: the per-card configurable
  * jsonConfig + swatch build, price and image all happen here and are cached per
  * product/group/store/position. Behaviour is identical to the old inline loop;
  * only the add-to-cart URL drops uenc (getCardAddToCartUrl) so a cached card is
  * not pinned to the page it first rendered on.
  *
- * @var \Nebula\NftCore\Block\Product\ListItem $block
+ * @var \Nebula\StorefrontCore\Block\Product\ListItem $block
  * @var \Magento\Framework\Escaper $escaper
  */
-use Nebula\NftCore\Model\Css\CustomProperties;
+use Nebula\StorefrontCore\Model\Css\CustomProperties;
 
 $_product = $block->getProduct();
 if (!$_product) {
     return;
 }
 
-$partial = $block->getLayout()->createBlock(\Nebula\NftCore\Block\Partial::class);
+$partial = $block->getLayout()->createBlock(\Nebula\StorefrontCore\Block\Partial::class);
 $imageDisplayArea = 'category_page_grid';
 
-/** @var \Nebula\NftCore\ViewModel\CatalogConfig $catalogConfig */
+/** @var \Nebula\StorefrontCore\ViewModel\CatalogConfig $catalogConfig */
 $catalogConfig = $block->getCatalogConfig();
-/** @var \Nebula\NftCore\ViewModel\ListingSwatches $listingSwatches */
+/** @var \Nebula\StorefrontCore\ViewModel\ListingSwatches $listingSwatches */
 $listingSwatches = $block->getListingSwatches();
-/** @var \Nebula\NftCore\ViewModel\SwatchData $swatchData */
+/** @var \Nebula\StorefrontCore\ViewModel\SwatchData $swatchData */
 $swatchData = $block->getSwatchData();
 $cfgBlock = $block->getConfigurableCard();
 
 $showSwatches = $catalogConfig && $catalogConfig->showCardSwatches();
-$swatchSize = $showSwatches ? $block->getLayout()->createBlock(\Nebula\NftCore\Block\SwatchSize::class)->properties() : [];
+$swatchSize = $showSwatches ? $block->getLayout()->createBlock(\Nebula\StorefrontCore\Block\SwatchSize::class)->properties() : [];
 $showButtons = $catalogConfig && $catalogConfig->showCardButtons();
 $affordances = $showSwatches || $showButtons;
 // Full Magento-style cards: interactive swatches and add to cart from the grid.

@@ -19,14 +19,14 @@
  * @var \Magento\Catalog\Block\Product\View\Options $block
  * @var \Magento\Framework\Escaper $escaper
  */
-/** @var \Nebula\NftCore\ViewModel\CustomOptions $vm */
+/** @var \Nebula\StorefrontCore\ViewModel\CustomOptions $vm */
 $vm = $block->getData('custom_options_data');
 if (!$vm || !$block->hasOptions()) {
     return;
 }
 $nested = (bool) $block->getData('nested');
 $options = $vm->options($block);
-/** @var \Nebula\NftCore\ViewModel\CatalogConfig|null $catalogConfig */
+/** @var \Nebula\StorefrontCore\ViewModel\CatalogConfig|null $catalogConfig */
 $catalogConfig = $block->getData('catalog_config');
 $disclosure = $catalogConfig && $catalogConfig->optionsDisclosure();
 // A closed <details> hides required controls from native validation, and edit-from-cart values would be buried.

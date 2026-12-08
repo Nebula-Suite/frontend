@@ -9,7 +9,7 @@
 $product = $block->getProductData();
 $review = $block->getReviewData();
 $ratings = $block->getRating();
-$partial = $block->getLayout()->createBlock(\Nebula\NftCore\Block\Partial::class);
+$partial = $block->getLayout()->createBlock(\Nebula\StorefrontCore\Block\Partial::class);
 ?>
 <?php if ($product && $product->getId()) : ?>
     <?php $image = $block->getImage($product, 'customer_account_product_review_page'); ?>

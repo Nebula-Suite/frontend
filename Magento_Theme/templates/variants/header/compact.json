@@ -16,5 +16,5 @@
         "search": "c-input header-compact-input",
         "actions": "header-compact-actions"
     },
-    "preview": "Nebula_NftCore::images/variants/header/compact.png"
+    "preview": "Nebula_StorefrontCore::images/variants/header/compact.png"
 }

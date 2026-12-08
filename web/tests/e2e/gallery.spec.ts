@@ -18,7 +18,7 @@ import { test, expect, readNftState } from './fixtures';
  *   php <nebula-frontend>/dev/seed-gallery-test-data.php <shop root>
  *
  * Layout specific tests run for the layout named in `NFT_GALLERY_LAYOUT` (default
- * `rail`), which must match the store's `nebula_nft/components/gallery_variant`.
+ * `rail`), which must match the store's `nebula_storefront/components/gallery_variant`.
  * The stacked layouts (`stack`, `stack-index`, `grid`, `hero-grid`, steps 5 to 7 of #504) have no
  * thumbnail rail, so the rail and navigation tests skip for them.
  */

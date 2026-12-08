@@ -10,13 +10,13 @@
  * @var \Magento\SendFriend\Block\Send $block
  * @var \Magento\Framework\Escaper $escaper
  */
-$partial = $block->getLayout()->createBlock(\Nebula\NftCore\Block\Partial::class);
+$partial = $block->getLayout()->createBlock(\Nebula\StorefrontCore\Block\Partial::class);
 $field = static fn(array $data): string => $partial->render('Magento_Theme::partials/form-field.phtml', $data);
 $max = (int) $block->getMaxRecipients();
 
-/** @var \Nebula\NftCore\ViewModel\ReCaptcha|null $recaptcha */
+/** @var \Nebula\StorefrontCore\ViewModel\ReCaptcha|null $recaptcha */
 $recaptcha = $block->getData('recaptcha');
-$rcFormId = \Nebula\NftCore\ViewModel\ReCaptcha::FORM_SEND_FRIEND;
+$rcFormId = \Nebula\StorefrontCore\ViewModel\ReCaptcha::FORM_SEND_FRIEND;
 $rcOn = $recaptcha && $recaptcha->isV3($rcFormId);
 $rcAttr = $rcOn
     ? ' data-nft-recaptcha data-recaptcha-sitekey="' . $escaper->escapeHtmlAttr($recaptcha->getSiteKey($rcFormId))
@@ -85,4 +85,4 @@ $rcAttr = $rcOn
         </div>
     </form>
 </div>
-<?= /* @noEscape */ $block->getLayout()->createBlock(\Nebula\NftCore\Block\Assets::class)->moduleScript('ts/catalog.ts') ?>
+<?= /* @noEscape */ $block->getLayout()->createBlock(\Nebula\StorefrontCore\Block\Assets::class)->moduleScript('ts/catalog.ts') ?>

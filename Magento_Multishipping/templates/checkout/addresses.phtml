@@ -13,11 +13,11 @@
  * @var \Magento\Multishipping\Block\Checkout\Addresses $block
  * @var \Magento\Framework\Escaper $escaper
  */
-/** @var \Nebula\NftCore\ViewModel\Price $price */
+/** @var \Nebula\StorefrontCore\ViewModel\Price $price */
 $price = $block->getPrice();
-/** @var \Nebula\NftCore\ViewModel\ProductImage $imageVm */
+/** @var \Nebula\StorefrontCore\ViewModel\ProductImage $imageVm */
 $imageVm = $block->getProductImage();
-/** @var \Nebula\NftCore\ViewModel\Qty|null $qtyVm */
+/** @var \Nebula\StorefrontCore\ViewModel\Qty|null $qtyVm */
 $qtyVm = $block->getData('qty_view_model');
 $items = $block->getItems();
 $addressOptions = $block->getAddressOptions();

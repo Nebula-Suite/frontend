@@ -12,24 +12,24 @@
  */
 $items = $block->getItems();
 $quote = $block->getQuote();
-/** @var \Nebula\NftCore\ViewModel\Price $price */
+/** @var \Nebula\StorefrontCore\ViewModel\Price $price */
 $price = $block->getPrice();
-/** @var \Nebula\NftCore\ViewModel\ProductImage $imageVm */
+/** @var \Nebula\StorefrontCore\ViewModel\ProductImage $imageVm */
 $imageVm = $block->getProductImage();
-/** @var \Nebula\NftCore\ViewModel\Qty|null $qtyVm */
+/** @var \Nebula\StorefrontCore\ViewModel\Qty|null $qtyVm */
 $qtyVm = $block->getData('qty_view_model');
-/** @var \Nebula\NftCore\ViewModel\ShippingEstimator $estimator */
+/** @var \Nebula\StorefrontCore\ViewModel\ShippingEstimator $estimator */
 $estimator = $block->getShippingEstimator();
-/** @var \Nebula\NftCore\ViewModel\CartConfig $cartConfig */
+/** @var \Nebula\StorefrontCore\ViewModel\CartConfig $cartConfig */
 $cartConfig = $block->getCartConfig();
-/** @var \Nebula\NftCore\ViewModel\Icons $icons */
+/** @var \Nebula\StorefrontCore\ViewModel\Icons $icons */
 $icons = $block->getIcons();
-/** @var \Nebula\NftCore\ViewModel\LineDisplay|null $lineDisplay */
+/** @var \Nebula\StorefrontCore\ViewModel\LineDisplay|null $lineDisplay */
 $lineDisplay = $block->getData('line_display');
 $updateUrl = $block->getUrl('checkout/cart/updatePost');
 $deleteUrl = $block->getUrl('checkout/cart/delete');
 $baseUrl = $block->getBaseUrl();
-$partial = $block->getLayout()->createBlock(\Nebula\NftCore\Block\Partial::class);
+$partial = $block->getLayout()->createBlock(\Nebula\StorefrontCore\Block\Partial::class);
 $itemLabelBlocks = $block->getLayout()->getChildBlocks('nft.cart.item.labels');
 // Fixed Product Taxes (Weee). Self-suppresses: getApplied() is empty unless an
 // FPT attribute is set + Weee is enabled, so this renders nothing by default.
@@ -369,7 +369,7 @@ continue; } ?>
 
         <?php if ($giftHtml !== '') : ?>
             <?= /* @noEscape */ $giftHtml ?>
-            <?= /* @noEscape */ $block->getLayout()->createBlock(\Nebula\NftCore\Block\Assets::class)->moduleScript('ts/cart.ts') ?>
+            <?= /* @noEscape */ $block->getLayout()->createBlock(\Nebula\StorefrontCore\Block\Assets::class)->moduleScript('ts/cart.ts') ?>
         <?php endif; ?>
     <?php endif; ?>
 </div>

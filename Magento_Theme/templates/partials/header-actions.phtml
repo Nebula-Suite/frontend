@@ -18,16 +18,16 @@
  * @var \Magento\Framework\View\Element\Template $block
  * @var \Magento\Framework\Escaper $escaper
  */
-/** @var \Nebula\NftCore\ViewModel\Icons $icons */
+/** @var \Nebula\StorefrontCore\ViewModel\Icons $icons */
 $icons = $block->getIcons();
-/** @var \Nebula\NftCore\ViewModel\ThemeConfig|null $themeConfig */
+/** @var \Nebula\StorefrontCore\ViewModel\ThemeConfig|null $themeConfig */
 $themeConfig = $block->getThemeConfig();
-$partial = $block->getLayout()->createBlock(\Nebula\NftCore\Block\Partial::class);
+$partial = $block->getLayout()->createBlock(\Nebula\StorefrontCore\Block\Partial::class);
 $searchToggleClass = (string) $block->getData('search_toggle_class');
 $showSecondary = $block->getData('secondary') !== false;
 /** @var \Magento\Framework\View\Element\Template|false $header */
 $header = $block->getLayout()->getBlock('nft.header');
-/** @var \Nebula\NftCore\ViewModel\CreateAccountLink|null $createAccount */
+/** @var \Nebula\StorefrontCore\ViewModel\CreateAccountLink|null $createAccount */
 $createAccount = $header ? $header->getData('create_account') : null;
 $showCreate = $createAccount
     ? $createAccount->isVisible($header->getData('create_account_visible'))
@@ -35,14 +35,14 @@ $showCreate = $createAccount
 $createUrl = $createAccount
     ? $createAccount->url($header->getData('create_account_route'))
     : $block->getUrl('customer/account/create');
-/** @var \Nebula\NftCore\ViewModel\ReCaptcha|null $recaptcha */
+/** @var \Nebula\StorefrontCore\ViewModel\ReCaptcha|null $recaptcha */
 $recaptcha = $header ? $header->getData('recaptcha') : null;
-$rcFormId = \Nebula\NftCore\ViewModel\ReCaptcha::FORM_CUSTOMER_LOGIN;
+$rcFormId = \Nebula\StorefrontCore\ViewModel\ReCaptcha::FORM_CUSTOMER_LOGIN;
 $rcOn = $recaptcha && $recaptcha->isV3($rcFormId);
-$searchLayout = $themeConfig ? $themeConfig->headerSearchLayout() : \Nebula\NftCore\ViewModel\ThemeConfig::SEARCH_LAYOUT_SHEET;
-$sheet = $searchLayout === \Nebula\NftCore\ViewModel\ThemeConfig::SEARCH_LAYOUT_SHEET;
+$searchLayout = $themeConfig ? $themeConfig->headerSearchLayout() : \Nebula\StorefrontCore\ViewModel\ThemeConfig::SEARCH_LAYOUT_SHEET;
+$sheet = $searchLayout === \Nebula\StorefrontCore\ViewModel\ThemeConfig::SEARCH_LAYOUT_SHEET;
 $side = $themeConfig
-    && $themeConfig->headerPanelDisplay() === \Nebula\NftCore\ViewModel\ThemeConfig::PANEL_DISPLAY_SIDE;
+    && $themeConfig->headerPanelDisplay() === \Nebula\StorefrontCore\ViewModel\ThemeConfig::PANEL_DISPLAY_SIDE;
 $field = static fn (array $data): string => $partial->render('Magento_Theme::partials/form-field.phtml', $data);
 $panelTag = $side ? 'dialog' : 'div';
 $panelClass = $side ? 'c-header-panel --side' : 'c-header-panel --popover';

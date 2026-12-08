@@ -13,7 +13,7 @@
 /** @var \Magento\CatalogSearch\Helper\Data $catalogSearchHelper */
 $catalogSearchHelper = $block->getData('catalogSearchHelper');
 $maxQueryLength = (int) $catalogSearchHelper->getMaxQueryLength();
-$partial = $block->getLayout()->createBlock(\Nebula\NftCore\Block\Partial::class);
+$partial = $block->getLayout()->createBlock(\Nebula\StorefrontCore\Block\Partial::class);
 $request = $block->getRequest();
 
 /**

@@ -6,10 +6,10 @@
  * @var \Magento\Framework\Escaper $escaper
  */
 $logo = $block->getLogo();
-/** @var \Nebula\NftCore\ViewModel\ThemeConfig|null $themeConfig */
+/** @var \Nebula\StorefrontCore\ViewModel\ThemeConfig|null $themeConfig */
 $themeConfig = $block->getData('theme_config');
-$partial = $block->getLayout()->createBlock(\Nebula\NftCore\Block\Partial::class);
-/** @var \Nebula\NftCore\ViewModel\NewsletterBand|null $newsletterBand */
+$partial = $block->getLayout()->createBlock(\Nebula\StorefrontCore\Block\Partial::class);
+/** @var \Nebula\StorefrontCore\ViewModel\NewsletterBand|null $newsletterBand */
 $newsletterBand = $block->getNewsletterBand();
 $bandOn = $newsletterBand && $newsletterBand->isEnabled();
 $showSignup = !$bandOn && (!$themeConfig || $themeConfig->newsletterActive());

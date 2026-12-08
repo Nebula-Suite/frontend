@@ -10,7 +10,7 @@
  * @var \Magento\Framework\Escaper $escaper
  */
 $address = $block->getAddress();
-$partial = $block->getLayout()->createBlock(\Nebula\NftCore\Block\Partial::class);
+$partial = $block->getLayout()->createBlock(\Nebula\StorefrontCore\Block\Partial::class);
 $field = static fn(array $data): string => $partial->render('Magento_Theme::partials/form-field.phtml', $data);
 $regionProvider = $block->getRegionProvider();
 $regionJson = $regionProvider ? $regionProvider->getRegionJson() : '{}';
@@ -216,4 +216,4 @@ continue; } ?>
     <?php endif; ?>
 </form>
 <?php // Customer JS (country-dependent region field) only on the address form. ?>
-<?= /* @noEscape */ $block->getLayout()->createBlock(\Nebula\NftCore\Block\Assets::class)->moduleScript('ts/customer.ts') ?>
+<?= /* @noEscape */ $block->getLayout()->createBlock(\Nebula\StorefrontCore\Block\Assets::class)->moduleScript('ts/customer.ts') ?>

@@ -13,14 +13,14 @@ declare(strict_types=1);
  * @var \Magento\Framework\View\Element\Template $block
  * @var \Magento\Framework\Escaper $escaper
  */
-/** @var \Nebula\NftCore\ViewModel\ThemeConfig|null $themeConfig */
+/** @var \Nebula\StorefrontCore\ViewModel\ThemeConfig|null $themeConfig */
 $themeConfig = $block->getThemeConfig();
-/** @var \Nebula\NftCore\ViewModel\FooterBands|null $footerBands */
+/** @var \Nebula\StorefrontCore\ViewModel\FooterBands|null $footerBands */
 $footerBands = $block->getFooterBands();
 if ($themeConfig && $footerBands && $footerBands->owns($footerBands::PAYMENTS, $themeConfig->footerVariant())) {
     return;
 }
-/** @var \Nebula\NftCore\ViewModel\OptionalViewModel $optional */
+/** @var \Nebula\StorefrontCore\ViewModel\OptionalViewModel $optional */
 $optional = $block->getOptional();
 /** @var \Siteation\StoreInfoPayments\ViewModel\StorePayments|null $payments */
 $payments = $optional->get(\Siteation\StoreInfoPayments\ViewModel\StorePayments::class);

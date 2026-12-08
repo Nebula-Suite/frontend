@@ -13,7 +13,7 @@
                 <arguments>
                     <argument name="assistance" xsi:type="object">Magento\LoginAsCustomerAssistance\ViewModel\ShoppingAssistanceViewModel</argument>
                     <!-- The post that failed, so a wrong current password does not also lose what was typed. -->
-                    <argument name="posted_data" xsi:type="object">Nebula\NftCore\ViewModel\CustomerFormData</argument>
+                    <argument name="posted_data" xsi:type="object">Nebula\StorefrontCore\ViewModel\CustomerFormData</argument>
                 </arguments>
                 <!-- Shown with the new password fields, only while Change Password is ticked. -->
                 <container name="customer.edit.password.before" as="password_before" label="Customer Edit Before New Password"/>

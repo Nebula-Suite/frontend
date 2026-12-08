@@ -27,7 +27,7 @@ const MIDNIGHT = {
  * An admin primary color is declared after the skin's tokens and wins over them, so on a store
  * that sets one the page shows that color whatever the skin.
  */
-const configuredPrimary = root ? storeConfig(root, "nebula_nft/appearance/primary_color") : "";
+const configuredPrimary = root ? storeConfig(root, "nebula_storefront/appearance/primary_color") : "";
 
 type Reading = {
   primary: string;

@@ -15,7 +15,7 @@
  *
  * 1. **No custom properties.** `var()` is unsupported in Outlook and unreliable elsewhere, so the
  *    colours are LESS variables holding the base skin values. They are only the fallback: the
- *    active store's skin and brand colours are runtime config, so Nebula\NftCore\Plugin\Email\
+ *    active store's skin and brand colours are runtime config, so Nebula\StorefrontCore\Plugin\Email\
  *    StoreColours appends the per-store values after this file is compiled.
  * 2. **Simple selectors only.** The declarations are inlined onto elements by Emogrifier before
  *    sending. Anything it cannot resolve to an element stays in a `<style>` block that many clients

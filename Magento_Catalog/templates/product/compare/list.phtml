@@ -13,10 +13,10 @@
  * @var \Magento\Catalog\Block\Product\Compare\ListCompare $block
  * @var \Magento\Framework\Escaper $escaper
  */
-/** @var \Nebula\NftCore\ViewModel\ProductImage $productImage */
+/** @var \Nebula\StorefrontCore\ViewModel\ProductImage $productImage */
 $productImage = $block->getProductImage();
 $output = $this->helper(\Magento\Catalog\Helper\Output::class);
-/** @var \Nebula\NftCore\ViewModel\ProductStrip $productStrip */
+/** @var \Nebula\StorefrontCore\ViewModel\ProductStrip $productStrip */
 $productStrip = $block->getData('product_strip');
 $items = $block->getItems();
 $total = $items->getSize();

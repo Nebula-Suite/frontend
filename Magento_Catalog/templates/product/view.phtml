@@ -19,7 +19,7 @@
  * Type-options blocks are injected by the catalog_product_view_type_<type>
  * theme handles as the `product_type_options` child of product.info.
  *
- * Bundle layout A (nebula_nft/catalog/bundle_layout, or the product's own
+ * Bundle layout A (nebula_storefront/catalog/bundle_layout, or the product's own
  * nebula_bundle_layout) puts the summary, qty and Add to Cart under the gallery.
  * They post with the form through their `form` attribute, and nftBundleOptions
  * wraps both columns so the summary stays in its scope. `.c-pdp` names the
@@ -42,7 +42,7 @@
  * @var \Magento\Catalog\Block\Product\View $block
  * @var \Magento\Framework\Escaper $escaper
  */
-use Nebula\NftCore\Model\Css\CustomProperties;
+use Nebula\StorefrontCore\Model\Css\CustomProperties;
 
 $product = $block->getProduct();
 // A module that emits its own JSON-LD Product sets this layout argument to false on product.info.
@@ -50,7 +50,7 @@ $microdata = $block->getData('schema_microdata') !== false;
 if (!$product) {
     return;
 }
-$partial = $block->getLayout()->createBlock(\Nebula\NftCore\Block\Partial::class);
+$partial = $block->getLayout()->createBlock(\Nebula\StorefrontCore\Block\Partial::class);
 $helper = $this->helper(\Magento\Catalog\Helper\Output::class);
 $shortDescription = $product->getShortDescription();
 $description = $product->getDescription();
@@ -87,7 +87,7 @@ if ($isConfigurable && $configBlock) {
 // Tier prices ("Buy 3 for $10.00 each and save 17%"). A configurable's per-variant tiers are
 // already in its jsonConfig, so nftConfigurable words them from these two templates; grouped
 // rows word their own; a bundle's tiers are a discount, not a unit price, and are left out.
-/** @var \Nebula\NftCore\ViewModel\TierPrices|null $tierPrices */
+/** @var \Nebula\StorefrontCore\ViewModel\TierPrices|null $tierPrices */
 $tierPrices = $block->getData('tier_prices');
 $tierLines = [];
 if ($tierPrices && $isConfigurable) {
@@ -101,17 +101,17 @@ if ($tierPrices && $isConfigurable) {
 // product.info by their respective type handles (null for other types).
 $bundleData = $block->getData('bundle_data');
 $downloadableData = $block->getData('downloadable_data');
-/** @var \Nebula\NftCore\Model\Product\NotSalableReasons|null $notSalable */
+/** @var \Nebula\StorefrontCore\Model\Product\NotSalableReasons|null $notSalable */
 $notSalable = $block->getData('not_salable');
-/** @var \Nebula\NftCore\Model\BundleLayoutInterface|null $bundleLayout */
+/** @var \Nebula\StorefrontCore\Model\BundleLayoutInterface|null $bundleLayout */
 $bundleLayout = $block->getData('bundle_layout');
 $bundleLayoutKey = $isBundle && $bundleData && $bundleLayout && $product->isSaleable()
     ? $bundleLayout->forProduct($product)
     : '';
-$isBundleA = $bundleLayoutKey === \Nebula\NftCore\Model\BundleLayoutInterface::A;
-$isBundleB = $bundleLayoutKey === \Nebula\NftCore\Model\BundleLayoutInterface::B;
-$isBundleC = $bundleLayoutKey === \Nebula\NftCore\Model\BundleLayoutInterface::C;
-/** @var \Nebula\NftCore\ViewModel\ThemeConfig|null $themeConfig */
+$isBundleA = $bundleLayoutKey === \Nebula\StorefrontCore\Model\BundleLayoutInterface::A;
+$isBundleB = $bundleLayoutKey === \Nebula\StorefrontCore\Model\BundleLayoutInterface::B;
+$isBundleC = $bundleLayoutKey === \Nebula\StorefrontCore\Model\BundleLayoutInterface::C;
+/** @var \Nebula\StorefrontCore\ViewModel\ThemeConfig|null $themeConfig */
 $themeConfig = $block->getData('theme_config');
 $galleryVariant = $themeConfig ? $themeConfig->galleryVariant($product) : '';
 // Both layouts render qty and Add to Cart outside the form, joined by the form attribute.
@@ -175,9 +175,9 @@ $componentIsland = $hasComponent
 // Brand line above the name and key facts below it. Both are opt-in under Nebula NFT > Catalog;
 // without configured fact attributes the buy box keeps the SKU plus the front-visible
 // More Information color, material and size (swatch options of configurables are not in it).
-/** @var \Nebula\NftCore\ViewModel\ProductHeading|null $productHeading */
+/** @var \Nebula\StorefrontCore\ViewModel\ProductHeading|null $productHeading */
 $productHeading = $block->getData('product_heading');
-/** @var \Nebula\NftCore\ViewModel\CategoryAccent|null $categoryAccent */
+/** @var \Nebula\StorefrontCore\ViewModel\CategoryAccent|null $categoryAccent */
 $categoryAccent = $block->getData('category_accent');
 $categoryAccentColour = $categoryAccent ? $categoryAccent->colour($product) : '';
 $brandLine = $productHeading ? $productHeading->brand($product) : '';
@@ -465,7 +465,7 @@ if ($isConfigureMode && $configureItemId) {
 
                     <?php if ($isBundleC) : ?>
                         <div id="bundle-buy">
-                            <?= /* @noEscape */ $partial->render('Nebula_NftCore::ui/buy-bar.phtml', [
+                            <?= /* @noEscape */ $partial->render('Nebula_StorefrontCore::ui/buy-bar.phtml', [
                                 'total' => '<span class="bundle-total"><span x-show="!formattedTotal">' . $block->getProductPrice($product) . '</span>'
                                     . '<span x-show="formattedTotal" x-cloak x-text="formattedTotal"></span></span>',
                                 'status' => '<span aria-live="polite" aria-atomic="true" :data-done="isComplete" x-text="statusLabel"></span>',
@@ -544,7 +544,7 @@ if ($isConfigureMode && $configureItemId) {
                 <div class="c-pdp-alerts"><?= /* @noEscape */ $alerts ?></div>
             <?php endif; ?>
 
-            <?php // Profile panel (nebula_nft/catalog/profile_enabled), empty when the product has none of its attributes. ?>
+            <?php // Profile panel (nebula_storefront/catalog/profile_enabled), empty when the product has none of its attributes. ?>
             <?= $block->getChildHtml('profile') ?>
 
             <?php // CMS slot nft.product.buybox.after: widgets placed in the admin render here. ?>
@@ -562,7 +562,7 @@ if ($isConfigureMode && $configureItemId) {
                     <strong><?= $escaper->escapeHtml($product->getName()) ?></strong>
                     <span x-show="chosenNames" x-text="chosenNames"></span>
                 </p>
-                <?= /* @noEscape */ $partial->render('Nebula_NftCore::ui/buy-bar.phtml', [
+                <?= /* @noEscape */ $partial->render('Nebula_StorefrontCore::ui/buy-bar.phtml', [
                     'total' => '<span class="bundle-total" x-text="formattedTotal"></span>',
                     'status' => '<span aria-live="polite" aria-atomic="true" :data-done="isComplete" x-text="requiredMadeLabel"></span>',
                     'summaryHref' => '#bundle-build-title',
@@ -599,7 +599,7 @@ if ($isConfigureMode && $configureItemId) {
     // setting). A missing, disabled or empty block emits nothing; Free has no band block.
     /** @var \Magento\Cms\Block\Block|false $bandBlock */
     $bandBlock = $block->getChildBlock('pdp_band_block');
-    /** @var \Nebula\NftPro\ViewModel\PdpBand|null $pdpBand */
+    /** @var \Nebula\StorefrontPro\ViewModel\PdpBand|null $pdpBand */
     $pdpBand = $bandBlock ? $bandBlock->getData('pdp_band') : null;
     $bandId = $pdpBand ? $pdpBand->identifier($product) : null;
     if ($bandBlock && $pdpBand) {
@@ -711,7 +711,7 @@ if ($isConfigureMode && $configureItemId) {
     // localStorage so it is correct under FPC. The data island records THIS
     // product; the section renders previously-viewed ones (nftRecentlyViewed,
     // vanilla). Replaces the RequireJS recently-viewed widget + view beacon.
-    /** @var \Nebula\NftCore\ViewModel\ProductStrip $productStrip */
+    /** @var \Nebula\StorefrontCore\ViewModel\ProductStrip $productStrip */
     $productStrip = $block->getData('product_strip');
     $rvData = $productStrip->record(
         $product,
@@ -738,4 +738,4 @@ if ($isConfigureMode && $configureItemId) {
     </section>
 </div>
 <?php // Catalog JS (gallery, configurable/bundle/downloadable options, live price, AJAX add to cart) only on the PDP. ?>
-<?= /* @noEscape */ $block->getLayout()->createBlock(\Nebula\NftCore\Block\Assets::class)->moduleScript('ts/catalog.ts') ?>
+<?= /* @noEscape */ $block->getLayout()->createBlock(\Nebula\StorefrontCore\Block\Assets::class)->moduleScript('ts/catalog.ts') ?>

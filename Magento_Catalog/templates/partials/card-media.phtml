@@ -37,7 +37,7 @@ $eager = (bool) $block->getData('eager');
 $priority = (bool) $block->getData('priority');
 $labels = array_intersect_key(
     (array) $block->getData('labels'),
-    array_flip(\Nebula\NftCore\Model\Card\CardLabelProviderInterface::IMAGE_POSITIONS)
+    array_flip(\Nebula\StorefrontCore\Model\Card\CardLabelProviderInterface::IMAGE_POSITIONS)
 );
 ?>
 <div class="nft-card-media relative aspect-[4/5] overflow-hidden rounded-lg bg-muted/10">

@@ -7,14 +7,14 @@
  * Renders nothing unless Nebula NFT > Menu Link has both text and a link.
  *
  * Data keys:
- *  - menu_link: Nebula\NftCore\ViewModel\MenuLink (renders nothing without it)
+ *  - menu_link: Nebula\StorefrontCore\ViewModel\MenuLink (renders nothing without it)
  *  - class:     the variant's link class
  *
  * @var \Magento\Framework\View\Element\Template $block
  * @var \Magento\Framework\Escaper $escaper
  */
 
-use Nebula\NftCore\ViewModel\MenuLink;
+use Nebula\StorefrontCore\ViewModel\MenuLink;
 
 /** @var MenuLink|null $menuLink */
 $menuLink = $block->getData('menu_link');

@@ -2,7 +2,7 @@
 <!--
 /**
  * Nebula NFT — layered filters as an off-canvas panel on a category page.
- * Added by Nebula\NftCore\Observer\FiltersPresentation.
+ * Added by Nebula\StorefrontCore\Observer\FiltersPresentation.
  *
  * The drawer leaves the sidebar, so the page needs no sidebar column; a category's own
  * Layout field still wins over this. The nav is a closed popover until the Filter button

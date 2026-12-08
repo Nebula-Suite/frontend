@@ -10,7 +10,7 @@
 // so it cannot be bound as a block view_model argument).
 $reviewHelper = $this->helper(\Magento\Review\Helper\Data::class);
 $reviews = $block->getReviews();
-$partial = $block->getLayout()->createBlock(\Nebula\NftCore\Block\Partial::class);
+$partial = $block->getLayout()->createBlock(\Nebula\StorefrontCore\Block\Partial::class);
 ?>
 <?php if ($reviews && count($reviews)) : ?>
     <div tabindex="0" role="region" class="review-list" aria-label="<?= $escaper->escapeHtmlAttr(__('Your reviews')) ?>">

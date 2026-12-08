@@ -21,13 +21,13 @@
             <block class="Magento\CatalogSearch\Block\Result" name="search.result" template="Magento_CatalogSearch::result.phtml">
                 <block class="Magento\CatalogSearch\Block\SearchResult\ListProduct" name="search_result_list" template="Magento_Catalog::product/list.phtml">
                     <!-- Cacheable per-item card (list/card.phtml), wired the same as the category listing so search cards get interactive swatches + add to cart. -->
-                    <block class="Nebula\NftCore\Block\Product\ListItem" name="nft.product.list.item" as="nft_product_list_item" template="Magento_Catalog::product/list/card.phtml">
+                    <block class="Nebula\StorefrontCore\Block\Product\ListItem" name="nft.product.list.item" as="nft_product_list_item" template="Magento_Catalog::product/list/card.phtml">
                         <arguments>
-                            <argument name="catalog_config" xsi:type="object">Nebula\NftCore\ViewModel\CatalogConfig</argument>
-                            <argument name="listing_swatches" xsi:type="object">Nebula\NftCore\ViewModel\ListingSwatches</argument>
-                            <argument name="swatch_data" xsi:type="object">Nebula\NftCore\ViewModel\SwatchData</argument>
+                            <argument name="catalog_config" xsi:type="object">Nebula\StorefrontCore\ViewModel\CatalogConfig</argument>
+                            <argument name="listing_swatches" xsi:type="object">Nebula\StorefrontCore\ViewModel\ListingSwatches</argument>
+                            <argument name="swatch_data" xsi:type="object">Nebula\StorefrontCore\ViewModel\SwatchData</argument>
                         </arguments>
-                        <block class="Nebula\NftCore\Block\Product\Listing\ConfigurableCard" name="nft.card.configurable" as="nft_card_configurable">
+                        <block class="Nebula\StorefrontCore\Block\Product\Listing\ConfigurableCard" name="nft.card.configurable" as="nft_card_configurable">
                             <arguments>
                                 <argument name="configurable_view_model" xsi:type="object">Magento\Swatches\ViewModel\Product\Renderer\Configurable</argument>
                             </arguments>

@@ -12,16 +12,16 @@
  * @var \Magento\Framework\View\Element\Template $block
  * @var \Magento\Framework\Escaper $escaper
  */
-/** @var \Nebula\NftCore\ViewModel\Icons $icons */
+/** @var \Nebula\StorefrontCore\ViewModel\Icons $icons */
 $icons = $block->getIcons();
-/** @var \Nebula\NftCore\ViewModel\ThemeConfig|null $themeConfig */
+/** @var \Nebula\StorefrontCore\ViewModel\ThemeConfig|null $themeConfig */
 $themeConfig = $block->getThemeConfig();
 $classes = $themeConfig ? $themeConfig->headerClasses() : [];
 $headerBgClass = $themeConfig ? $themeConfig->headerBgClass() : 'bg-bg';
 // The toggle's `@6xl` class stays in the template: the content scan drops a manifest string that
 // holds one, and it follows the menu's own threshold rather than the merchant's styling.
 $cls = static fn (string $slot, string $structure = ''): string => trim($structure . ' ' . ($classes[$slot] ?? ''));
-$partial = $block->getLayout()->createBlock(\Nebula\NftCore\Block\Partial::class);
+$partial = $block->getLayout()->createBlock(\Nebula\StorefrontCore\Block\Partial::class);
 ?>
 <div x-data="nftNavigation" @keydown.escape.window="escapeClose()" data-nav-anchor
      class="<?= $escaper->escapeHtmlAttr($cls('header', $headerBgClass)) ?>">

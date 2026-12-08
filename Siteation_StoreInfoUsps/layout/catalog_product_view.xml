@@ -18,7 +18,7 @@
                    as="storeinfo_usps"
                    template="Siteation_StoreInfoUsps::product-usps.phtml">
                 <arguments>
-                    <argument name="optional" xsi:type="object">Nebula\NftCore\ViewModel\OptionalViewModel</argument>
+                    <argument name="optional" xsi:type="object">Nebula\StorefrontCore\ViewModel\OptionalViewModel</argument>
                 </arguments>
             </block>
         </referenceBlock>

@@ -21,9 +21,9 @@
                    after="nft.footer"
                    template="Siteation_StoreInfoMenus::footer-menus.phtml">
                 <arguments>
-                    <argument name="optional" xsi:type="object">Nebula\NftCore\ViewModel\OptionalViewModel</argument>
-                    <argument name="theme_config" xsi:type="object">Nebula\NftCore\ViewModel\ThemeConfig</argument>
-                    <argument name="footer_menus" xsi:type="object">Nebula\NftCore\ViewModel\FooterMenus</argument>
+                    <argument name="optional" xsi:type="object">Nebula\StorefrontCore\ViewModel\OptionalViewModel</argument>
+                    <argument name="theme_config" xsi:type="object">Nebula\StorefrontCore\ViewModel\ThemeConfig</argument>
+                    <argument name="footer_menus" xsi:type="object">Nebula\StorefrontCore\ViewModel\FooterMenus</argument>
                 </arguments>
             </block>
         </referenceContainer>

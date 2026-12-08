@@ -14,7 +14,7 @@
  * @var \Magento\Framework\View\Element\Template $block
  * @var \Magento\Framework\Escaper $escaper
  */
-use Nebula\NftCore\Model\Css\CustomProperties;
+use Nebula\StorefrontCore\Model\Css\CustomProperties;
 
 $percent = max(0.0, min(100.0, (float) $block->getData('percent')));
 $label = (string) ($block->getData('label') ?? '');

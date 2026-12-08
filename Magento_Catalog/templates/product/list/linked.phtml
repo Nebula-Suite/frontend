@@ -17,7 +17,7 @@
  * SameCategory can add an eyebrow and a category link; a strip with an eyebrow
  * gets the larger section heading (components/linked.css).
  *
- * @var \Magento\Catalog\Block\Product\ProductList\Related|\Magento\Catalog\Block\Product\ProductList\Upsell|\Magento\Checkout\Block\Cart\Crosssell|\Nebula\NftCore\Block\Product\ProductList\SameCategory $block
+ * @var \Magento\Catalog\Block\Product\ProductList\Related|\Magento\Catalog\Block\Product\ProductList\Upsell|\Magento\Checkout\Block\Cart\Crosssell|\Nebula\StorefrontCore\Block\Product\ProductList\SameCategory $block
  * @var \Magento\Framework\Escaper $escaper
  */
 // Related returns a collection, Upsell and Crosssell an array; all three answer getItems().
@@ -25,7 +25,7 @@ $items = $block->getItems();
 if (!is_countable($items) || !count($items)) {
     return;
 }
-/** @var \Nebula\NftCore\Block\Product\ListItem|false $itemBlock */
+/** @var \Nebula\StorefrontCore\Block\Product\ListItem|false $itemBlock */
 $itemBlock = $block->getChildBlock('nft_product_list_item');
 if (!$itemBlock) {
     return;
@@ -62,5 +62,5 @@ $link = method_exists($block, 'getCategoryLink') ? $block->getCategoryLink() : n
 </section>
 <?php if ($block->getData('load_catalog_script')) : ?>
     <?php // The cards' swatches and add to cart run on the catalog bundle, which the cart page does not load itself. ?>
-    <?= /* @noEscape */ $block->getLayout()->createBlock(\Nebula\NftCore\Block\Assets::class)->moduleScript('ts/catalog.ts') ?>
+    <?= /* @noEscape */ $block->getLayout()->createBlock(\Nebula\StorefrontCore\Block\Assets::class)->moduleScript('ts/catalog.ts') ?>
 <?php endif; ?>

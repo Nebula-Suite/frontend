@@ -12,14 +12,14 @@
  * @var \Magento\Review\Block\Form $block
  * @var \Magento\Framework\Escaper $escaper
  */
-$partial = $block->getLayout()->createBlock(\Nebula\NftCore\Block\Partial::class);
+$partial = $block->getLayout()->createBlock(\Nebula\StorefrontCore\Block\Partial::class);
 $field = fn(array $data) => $partial->render('Magento_Theme::partials/form-field.phtml', $data);
 
-/** @var \Nebula\NftCore\ViewModel\ReCaptcha|null $recaptcha */
+/** @var \Nebula\StorefrontCore\ViewModel\ReCaptcha|null $recaptcha */
 $recaptcha = $block->getData('recaptcha');
-$rcFormId = \Nebula\NftCore\ViewModel\ReCaptcha::FORM_PRODUCT_REVIEW;
+$rcFormId = \Nebula\StorefrontCore\ViewModel\ReCaptcha::FORM_PRODUCT_REVIEW;
 $rcOn = $recaptcha && $recaptcha->isV3($rcFormId);
-/** @var \Nebula\NftCore\ViewModel\CatalogConfig|null $catalogConfig */
+/** @var \Nebula\StorefrontCore\ViewModel\CatalogConfig|null $catalogConfig */
 $catalogConfig = $block->getData('catalog_config');
 $disclosure = $block->getAllowWriteReviewFlag() && $catalogConfig && $catalogConfig->reviewFormDisclosure();
 $rcAttr = $rcOn

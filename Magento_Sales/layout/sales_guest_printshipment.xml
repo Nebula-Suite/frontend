@@ -13,8 +13,8 @@
             <block class="Magento\Sales\Block\Order\View" name="sales.order.documents" cacheable="false"
                    template="Magento_Sales::order/documents.phtml">
                 <arguments>
-                    <argument name="order_documents" xsi:type="object">Nebula\NftCore\ViewModel\OrderDocuments</argument>
-                    <argument name="order_pages" xsi:type="object">Nebula\NftCore\ViewModel\OrderPages</argument>
+                    <argument name="order_documents" xsi:type="object">Nebula\StorefrontCore\ViewModel\OrderDocuments</argument>
+                    <argument name="order_pages" xsi:type="object">Nebula\StorefrontCore\ViewModel\OrderPages</argument>
                     <argument name="document_type" xsi:type="string">shipment</argument>
                     <argument name="guest" xsi:type="boolean">true</argument>
                     <argument name="print" xsi:type="boolean">true</argument>

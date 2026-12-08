@@ -12,17 +12,17 @@
  * max-w-sm; the mega footer passes w-full to fill its column), and `button_text` and
  * `placeholder` (the band passes its configured copy; empty keeps the defaults).
  *
- * @var \Nebula\NftCore\Block\Partial $block
+ * @var \Nebula\StorefrontCore\Block\Partial $block
  * @var \Magento\Framework\Escaper $escaper
  */
 // Rendered through the Partial renderer, so $block is a plain Template here (no
 // layout-argument hook). Resolve the reCAPTCHA view model via createBlock
 // (DI-injected on the head block) and use a Partial renderer for the field.
-$partial = $block->getLayout()->createBlock(\Nebula\NftCore\Block\Partial::class);
+$partial = $block->getLayout()->createBlock(\Nebula\StorefrontCore\Block\Partial::class);
 $recaptcha = $block->getLayout()
-    ->createBlock(\Nebula\NftCore\Block\ReCaptcha::class)
+    ->createBlock(\Nebula\StorefrontCore\Block\ReCaptcha::class)
     ->getViewModel();
-$rcFormId = \Nebula\NftCore\ViewModel\ReCaptcha::FORM_NEWSLETTER;
+$rcFormId = \Nebula\StorefrontCore\ViewModel\ReCaptcha::FORM_NEWSLETTER;
 $rcOn = $recaptcha->isV3($rcFormId);
 $rcAttr = $rcOn
     ? ' data-nft-recaptcha data-recaptcha-sitekey="' . $escaper->escapeHtmlAttr($recaptcha->getSiteKey($rcFormId))

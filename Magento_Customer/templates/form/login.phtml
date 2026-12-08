@@ -9,23 +9,23 @@
  * @var \Magento\Customer\Block\Form\Login $block
  * @var \Magento\Framework\Escaper $escaper
  */
-$partial = $block->getLayout()->createBlock(\Nebula\NftCore\Block\Partial::class);
+$partial = $block->getLayout()->createBlock(\Nebula\StorefrontCore\Block\Partial::class);
 $field = static fn(array $data): string => $partial->render('Magento_Theme::partials/form-field.phtml', $data);
 
-/** @var \Nebula\NftCore\ViewModel\ReCaptcha|null $recaptcha */
+/** @var \Nebula\StorefrontCore\ViewModel\ReCaptcha|null $recaptcha */
 $recaptcha = $block->getData('recaptcha');
-$rcFormId = \Nebula\NftCore\ViewModel\ReCaptcha::FORM_CUSTOMER_LOGIN;
+$rcFormId = \Nebula\StorefrontCore\ViewModel\ReCaptcha::FORM_CUSTOMER_LOGIN;
 $rcOn = $recaptcha && $recaptcha->isV3($rcFormId);
 $rcAttr = $rcOn ? $recaptcha->formAttributes($rcFormId) : '';
 $story = trim($block->getChildHtml('login_story'));
 
-/** @var \Nebula\NftCore\ViewModel\LoginForm|null $loginForm */
+/** @var \Nebula\StorefrontCore\ViewModel\LoginForm|null $loginForm */
 $loginForm = $block->getData('login_form');
 $eyebrow = $loginForm ? $loginForm->eyebrow() : '';
 $heading = $loginForm ? $loginForm->heading() : (string) __('Sign In');
 $lead = $loginForm ? $loginForm->lead() : '';
 
-/** @var \Nebula\NftCore\ViewModel\CreateAccountLink|null $createAccount */
+/** @var \Nebula\StorefrontCore\ViewModel\CreateAccountLink|null $createAccount */
 $createAccount = $block->getData('create_account');
 $showCreate = $createAccount
     ? $createAccount->isVisible($block->getData('create_account_visible'))

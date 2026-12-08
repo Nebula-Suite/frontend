@@ -48,12 +48,12 @@ const E2E_BLOCK_IDENTIFIER = 'nft_e2e_menu_block';
 /** Inside the block's content and nowhere else, so finding it proves the CONTENT rendered. */
 const E2E_BLOCK_MARKER = 'Zephyr Gazette Dispatch';
 const XML_PATH_IDENTIFIER = 'nebula_menu/general/default_menu_identifier';
-const XML_PATH_VARIANT = 'nebula_nft/components/menu_variant';
+const XML_PATH_VARIANT = 'nebula_storefront/components/menu_variant';
 /** Where the store's real settings are parked while the fixture is in place. */
-const XML_PATH_STASH_IDENTIFIER = 'nebula_nft/e2e/saved_menu_identifier';
-const XML_PATH_STASH_VARIANT = 'nebula_nft/e2e/saved_menu_variant';
+const XML_PATH_STASH_IDENTIFIER = 'nebula_storefront/e2e/saved_menu_identifier';
+const XML_PATH_STASH_VARIANT = 'nebula_storefront/e2e/saved_menu_variant';
 /** The variant row of the store view under test, parked the same way. */
-const XML_PATH_STASH_STORE_VARIANT = 'nebula_nft/e2e/saved_store_menu_variant';
+const XML_PATH_STASH_STORE_VARIANT = 'nebula_storefront/e2e/saved_store_menu_variant';
 
 require $root . '/app/bootstrap.php';
 

@@ -3,7 +3,7 @@
  * generated-sources — assert the committed template-class safelist still matches the templates.
  *
  * `web/css/generated/tailwind-scanned.txt` is produced by
- * `bin/magento nebula:nft-tailwind:sources`. Nothing regenerated it during a build, and nothing
+ * `bin/magento nebula:storefront-tailwind:sources`. Nothing regenerated it during a build, and nothing
  * checked it, so a green build could be produced from a stale safelist: a class added to a template
  * and never harvested simply does not compile, and the symptom is an unstyled element that looks
  * like a class somebody forgot to write.
@@ -31,7 +31,7 @@ import { fileURLToPath } from 'node:url';
 const TOOLS = dirname(fileURLToPath(import.meta.url));
 const THEME = join(TOOLS, '..');
 const SAFELIST = join(THEME, 'web/css/generated/tailwind-scanned.txt');
-const REGENERATE = 'bin/magento nebula:nft-tailwind:sources --scanned-only';
+const REGENERATE = 'bin/magento nebula:storefront-tailwind:sources --scanned-only';
 const REGENERATE_HERE = 'In the nebula-frontend repo: `php dev/regen-safelist.php`, and do not commit it (main regenerates it after each merge).';
 
 const verbose = process.argv.includes('--verbose');

@@ -9,12 +9,12 @@ declare(strict_types=1);
  * @var \Magento\Framework\View\Element\Template $block
  * @var \Magento\Framework\Escaper $escaper
  */
-/** @var \Nebula\NftCore\ViewModel\StoreInfoSchema|null $schema */
+/** @var \Nebula\StorefrontCore\ViewModel\StoreInfoSchema|null $schema */
 $schema = $block->getSchema();
 if (!$schema || !$schema->shouldRender()) {
     return;
 }
-/** @var \Nebula\NftCore\ViewModel\OptionalViewModel $optional */
+/** @var \Nebula\StorefrontCore\ViewModel\OptionalViewModel $optional */
 $optional = $block->getOptional();
 $models = [
     'store_info' => $optional->get(\Siteation\StoreInfo\ViewModel\StoreInfo::class),
@@ -25,6 +25,6 @@ $models = [
 if (in_array(null, $models, true)) {
     return;
 }
-$partial = $block->getLayout()->createBlock(\Nebula\NftCore\Block\Partial::class);
+$partial = $block->getLayout()->createBlock(\Nebula\StorefrontCore\Block\Partial::class);
 ?>
 <?= /* @noEscape */ $partial->render('Siteation_StoreInfo::head/schema.phtml', $models);

@@ -62,7 +62,7 @@ Ran the pass over the 24 asserted verify-only modules (browser sweep + source + 
 **23 confirmed** needing no NFT template; **1 gap** found (`SalesRule`, below). Key results:
 
 - **reCAPTCHA (7: Contact/Customer/FrontendUi/Newsletter/Review/SendFriend/Wishlist)**: NFT ships a
-  purpose-built reCAPTCHA v3 integration (`Nebula\NftCore\ViewModel\ReCaptcha` + `recaptcha.ts` +
+  purpose-built reCAPTCHA v3 integration (`Nebula\StorefrontCore\ViewModel\ReCaptcha` + `recaptcha.ts` +
   `partials/recaptcha-field.phtml`) wired into every protected form; vendor backend validation
   intact. `ReCaptchaWebapiUi` = webapi only, no storefront HTML.
 - **Analytics (GoogleAdwords/Analytics/Gtag/Optimizer)**: off by default, absent in-browser.

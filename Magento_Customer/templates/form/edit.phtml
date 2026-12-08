@@ -28,10 +28,10 @@
  * @var \Magento\Framework\Escaper $escaper
  */
 $customer = $block->getCustomer();
-$partial = $block->getLayout()->createBlock(\Nebula\NftCore\Block\Partial::class);
+$partial = $block->getLayout()->createBlock(\Nebula\StorefrontCore\Block\Partial::class);
 $field = static fn(array $data): string => $partial->render('Magento_Theme::partials/form-field.phtml', $data);
 
-/** @var \Nebula\NftCore\ViewModel\CustomerFormData $formData */
+/** @var \Nebula\StorefrontCore\ViewModel\CustomerFormData $formData */
 // Not `form_data`: Block\Form\Edit keeps its own array under that key and would read this
 // object as one.
 $formData = $block->getData('posted_data');

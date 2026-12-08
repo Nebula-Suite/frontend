@@ -28,9 +28,9 @@ $hasMessage = (bool) $block->getEntityHasMessage();
 $maxLength = 500;
 
 $field = fn(string $name, string $label, string $value): string =>
-    $block->getLayout()->createBlock(\Nebula\NftCore\Block\Partial::class)
+    $block->getLayout()->createBlock(\Nebula\StorefrontCore\Block\Partial::class)
         ->render('Magento_Theme::partials/form-field.phtml', ['name' => $name, 'label' => $label, 'value' => $value]);
-$partial = $block->getLayout()->createBlock(\Nebula\NftCore\Block\Partial::class);
+$partial = $block->getLayout()->createBlock(\Nebula\StorefrontCore\Block\Partial::class);
 
 $base = 'giftmessage[quote][' . $quoteId . ']';
 $messageField = $base . '[message]';

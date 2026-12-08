@@ -7,7 +7,7 @@
  * (the data-mage-init validation + block-submit-on-send are dropped; HTML5
  * required attributes cover client validation).
  *
- * Split layout (nebula_nft/contact/layout): the Story Block setting's CMS block
+ * Split layout (nebula_storefront/contact/layout): the Story Block setting's CMS block
  * (`nft_contact_story` by default) sits beside the form. The story is only rendered when
  * split is on, and an empty story keeps the single column. Eyebrow, heading, intro and button copy come from the same Contact Page settings.
  * A skin flag `"contact-layout": "bleed"` restyles the split through the nft-contact classes
@@ -18,7 +18,7 @@
  */
 $viewModel = $block->getViewModel();
 
-/** @var \Nebula\NftCore\ViewModel\ContactLayout|null $contactLayout */
+/** @var \Nebula\StorefrontCore\ViewModel\ContactLayout|null $contactLayout */
 $contactLayout = $block->getData('contact_layout');
 $story = $contactLayout ? $contactLayout->story($block) : '';
 $split = $story !== '';
@@ -28,12 +28,12 @@ $intro = $contactLayout
     ? $contactLayout->intro()
     : (string) __('Jot us a note and we’ll get back to you as quickly as possible.');
 $buttonLabel = $contactLayout ? $contactLayout->buttonLabel() : (string) __('Submit');
-$partial = $block->getLayout()->createBlock(\Nebula\NftCore\Block\Partial::class);
+$partial = $block->getLayout()->createBlock(\Nebula\StorefrontCore\Block\Partial::class);
 $field = static fn(array $data): string => $partial->render('Magento_Theme::partials/form-field.phtml', $data);
 
-/** @var \Nebula\NftCore\ViewModel\ReCaptcha|null $recaptcha */
+/** @var \Nebula\StorefrontCore\ViewModel\ReCaptcha|null $recaptcha */
 $recaptcha = $block->getData('recaptcha');
-$rcFormId = \Nebula\NftCore\ViewModel\ReCaptcha::FORM_CONTACT;
+$rcFormId = \Nebula\StorefrontCore\ViewModel\ReCaptcha::FORM_CONTACT;
 $rcOn = $recaptcha && $recaptcha->isV3($rcFormId);
 $rcAttr = $rcOn
     ? ' data-nft-recaptcha data-recaptcha-sitekey="' . $escaper->escapeHtmlAttr($recaptcha->getSiteKey($rcFormId))

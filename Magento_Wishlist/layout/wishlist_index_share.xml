@@ -14,7 +14,7 @@
             <block class="Magento\Wishlist\Block\Customer\Sharing" name="wishlist.sharing"
                    template="Magento_Wishlist::sharing.phtml" cacheable="false">
                 <arguments>
-                    <argument name="recaptcha" xsi:type="object">Nebula\NftCore\ViewModel\ReCaptcha</argument>
+                    <argument name="recaptcha" xsi:type="object">Nebula\StorefrontCore\ViewModel\ReCaptcha</argument>
                 </arguments>
             </block>
         </referenceContainer>

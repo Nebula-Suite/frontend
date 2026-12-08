@@ -16,7 +16,7 @@
     <body>
         <referenceBlock name="product.info">
             <arguments>
-                <argument name="downloadable_data" xsi:type="object">Nebula\NftCore\ViewModel\DownloadableData</argument>
+                <argument name="downloadable_data" xsi:type="object">Nebula\StorefrontCore\ViewModel\DownloadableData</argument>
             </arguments>
             <block class="Magento\Framework\View\Element\Template"
                    name="product.info.downloadable" as="product_type_options"
@@ -25,7 +25,7 @@
                        name="product.info.downloadable.links" as="links"
                        template="Magento_Downloadable::catalog/product/links.phtml">
                     <arguments>
-                        <argument name="downloadable_data" xsi:type="object">Nebula\NftCore\ViewModel\DownloadableData</argument>
+                        <argument name="downloadable_data" xsi:type="object">Nebula\StorefrontCore\ViewModel\DownloadableData</argument>
                     </arguments>
                 </block>
                 <block class="Magento\Downloadable\Block\Catalog\Product\Samples"

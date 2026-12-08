@@ -16,11 +16,11 @@ declare(strict_types=1);
  * @var \Magento\Framework\View\Element\Template $block
  * @var \Magento\Framework\Escaper $escaper
  */
-use Nebula\NftCore\Model\Css\CustomProperties;
+use Nebula\StorefrontCore\Model\Css\CustomProperties;
 
-/** @var \Nebula\NftCore\ViewModel\AnnouncementBar|null $bar */
+/** @var \Nebula\StorefrontCore\ViewModel\AnnouncementBar|null $bar */
 $bar = $block->getData('announcement_bar');
-/** @var \Nebula\NftCore\ViewModel\OptionalViewModel $optional */
+/** @var \Nebula\StorefrontCore\ViewModel\OptionalViewModel $optional */
 $optional = $block->getOptional();
 /** @var \Siteation\StoreInfoUsps\ViewModel\StoreInfoUsps|null $usps */
 $usps = $optional->get(\Siteation\StoreInfoUsps\ViewModel\StoreInfoUsps::class);

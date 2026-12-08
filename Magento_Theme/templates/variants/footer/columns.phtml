@@ -8,17 +8,17 @@
  * @var \Magento\Framework\View\Element\Template $block
  * @var \Magento\Framework\Escaper $escaper
  */
-use Nebula\NftCore\Model\Css\CustomProperties;
+use Nebula\StorefrontCore\Model\Css\CustomProperties;
 
 $logo = $block->getLogo();
-/** @var \Nebula\NftCore\ViewModel\ThemeConfig|null $themeConfig */
+/** @var \Nebula\StorefrontCore\ViewModel\ThemeConfig|null $themeConfig */
 $themeConfig = $block->getData('theme_config');
-$partial = $block->getLayout()->createBlock(\Nebula\NftCore\Block\Partial::class);
-/** @var \Nebula\NftCore\ViewModel\NewsletterBand|null $newsletterBand */
+$partial = $block->getLayout()->createBlock(\Nebula\StorefrontCore\Block\Partial::class);
+/** @var \Nebula\StorefrontCore\ViewModel\NewsletterBand|null $newsletterBand */
 $newsletterBand = $block->getNewsletterBand();
 $bandOn = $newsletterBand && $newsletterBand->isEnabled();
 $showSignup = !$bandOn && (!$themeConfig || $themeConfig->newsletterActive());
-/** @var \Nebula\NftCore\ViewModel\FooterMenus|null $footerMenus */
+/** @var \Nebula\StorefrontCore\ViewModel\FooterMenus|null $footerMenus */
 $footerMenus = $block->getFooterMenus();
 $columns = $footerMenus ? $footerMenus->columns() : [];
 $legal = $footerMenus ? $footerMenus->legal() : [];

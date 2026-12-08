@@ -36,7 +36,7 @@ $listTag = $attribute
     ? 'ol' : 'ul';
 $listName = $filter ? (string) __('Options for %1', $filter->getName()) : '';
 
-/** @var \Nebula\NftCore\ViewModel\OptionalViewModel|null $optional */
+/** @var \Nebula\StorefrontCore\ViewModel\OptionalViewModel|null $optional */
 $optional = $block->getData('optional');
 /** @var \Nebula\Find\ViewModel\FilterUrls|null $filterUrls */
 $filterUrls = $optional?->get(\Nebula\Find\ViewModel\FilterUrls::class);

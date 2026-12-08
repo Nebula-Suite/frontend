@@ -126,7 +126,7 @@ for (const directive of unresolved) {
 if (unresolved.length > 0) {
     console.error(
         'A generated file listed above was generated somewhere else: the generator only emits ' +
-        'paths it found, so regenerate it here with `bin/magento nebula:nft-tailwind:sources` ' +
+        'paths it found, so regenerate it here with `bin/magento nebula:storefront-tailwind:sources` ' +
         'and do not commit the result.'
     );
     process.exit(1);

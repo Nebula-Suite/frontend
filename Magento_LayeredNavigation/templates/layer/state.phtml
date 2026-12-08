@@ -14,7 +14,7 @@ $activeFilters = $block->getActiveFilters();
 if (empty($activeFilters)) {
     return;
 }
-/** @var \Nebula\NftCore\ViewModel\OptionalViewModel|null $optional */
+/** @var \Nebula\StorefrontCore\ViewModel\OptionalViewModel|null $optional */
 $optional = $block->getParentBlock()?->getData('optional');
 /** @var \Nebula\Find\ViewModel\FilterUrls|null $filterUrls */
 $filterUrls = $optional?->get(\Nebula\Find\ViewModel\FilterUrls::class);

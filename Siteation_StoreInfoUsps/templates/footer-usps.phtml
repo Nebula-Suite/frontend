@@ -8,14 +8,14 @@ declare(strict_types=1);
  * @var \Magento\Framework\View\Element\Template $block
  * @var \Magento\Framework\Escaper $escaper
  */
-/** @var \Nebula\NftCore\ViewModel\ThemeConfig|null $themeConfig */
+/** @var \Nebula\StorefrontCore\ViewModel\ThemeConfig|null $themeConfig */
 $themeConfig = $block->getThemeConfig();
-/** @var \Nebula\NftCore\ViewModel\FooterUsps|null $footerUsps */
+/** @var \Nebula\StorefrontCore\ViewModel\FooterUsps|null $footerUsps */
 $footerUsps = $block->getFooterUsps();
 if ($themeConfig && $footerUsps && $footerUsps->isOwnedBy($themeConfig->footerVariant())) {
     return;
 }
-/** @var \Nebula\NftCore\ViewModel\OptionalViewModel $optional */
+/** @var \Nebula\StorefrontCore\ViewModel\OptionalViewModel $optional */
 $optional = $block->getOptional();
 /** @var \Siteation\StoreInfoUsps\ViewModel\StoreInfoUsps|null $usps */
 $usps = $optional->get(\Siteation\StoreInfoUsps\ViewModel\StoreInfoUsps::class);

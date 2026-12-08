@@ -23,7 +23,7 @@
             <block class="Magento\SendFriend\Block\Send" name="sendfriend.send" cacheable="false"
                    template="Magento_SendFriend::send.phtml">
                 <arguments>
-                    <argument name="recaptcha" xsi:type="object">Nebula\NftCore\ViewModel\ReCaptcha</argument>
+                    <argument name="recaptcha" xsi:type="object">Nebula\StorefrontCore\ViewModel\ReCaptcha</argument>
                 </arguments>
                 <container name="form.additional.info" as="form_additional_info"/>
             </block>

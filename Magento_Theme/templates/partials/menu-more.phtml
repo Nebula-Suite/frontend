@@ -17,7 +17,7 @@
  * The panel is a popover anchored to the button: hover and focus open it through the
  * nftNavigation scope, a click through popovertarget (show only in hover mode, so a click
  * does not close a panel the hover just opened).
- *  - icons:      Nebula\NftCore\ViewModel\Icons
+ *  - icons:      Nebula\StorefrontCore\ViewModel\Icons
  *
  * @var \Magento\Framework\View\Element\Template $block
  * @var \Magento\Framework\Escaper $escaper
@@ -25,7 +25,7 @@
 
 /** @var array<int, array<string, mixed>> $tree */
 $tree = (array) $block->getData('tree');
-/** @var \Nebula\NftCore\ViewModel\Icons $icons */
+/** @var \Nebula\StorefrontCore\ViewModel\Icons $icons */
 $icons = $block->getData('icons');
 $linkClass = (string) $block->getData('link_class');
 $onClick = $block->getData('trigger') === 'click';

@@ -20,8 +20,8 @@
                    before="nft.header"
                    template="Siteation_StoreInfoUsps::header-usps.phtml">
                 <arguments>
-                    <argument name="optional" xsi:type="object">Nebula\NftCore\ViewModel\OptionalViewModel</argument>
-                    <argument name="announcement_bar" xsi:type="object">Nebula\NftCore\ViewModel\AnnouncementBar</argument>
+                    <argument name="optional" xsi:type="object">Nebula\StorefrontCore\ViewModel\OptionalViewModel</argument>
+                    <argument name="announcement_bar" xsi:type="object">Nebula\StorefrontCore\ViewModel\AnnouncementBar</argument>
                 </arguments>
             </block>
         </referenceContainer>
@@ -31,9 +31,9 @@
                    before="nft.footer"
                    template="Siteation_StoreInfoUsps::footer-usps.phtml">
                 <arguments>
-                    <argument name="optional" xsi:type="object">Nebula\NftCore\ViewModel\OptionalViewModel</argument>
-                    <argument name="theme_config" xsi:type="object">Nebula\NftCore\ViewModel\ThemeConfig</argument>
-                    <argument name="footer_usps" xsi:type="object">Nebula\NftCore\ViewModel\FooterUsps</argument>
+                    <argument name="optional" xsi:type="object">Nebula\StorefrontCore\ViewModel\OptionalViewModel</argument>
+                    <argument name="theme_config" xsi:type="object">Nebula\StorefrontCore\ViewModel\ThemeConfig</argument>
+                    <argument name="footer_usps" xsi:type="object">Nebula\StorefrontCore\ViewModel\FooterUsps</argument>
                 </arguments>
             </block>
         </referenceContainer>
