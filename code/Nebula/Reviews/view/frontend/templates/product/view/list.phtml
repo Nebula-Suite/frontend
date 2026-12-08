@@ -1,7 +1,7 @@
 <?php
 /**
  * NFT's product page review list (Magento_Review::product/view/list.phtml in
- * nebula/magento2-theme-frontend-nft) plus "Name at Company", the verified buyer badge after the
+ * nebula/magento2-theme-storefront) plus "Name at Company", the verified buyer badge after the
  * author, the approved photos with a native dialog viewer and the shop reply under the review. Keep the rest in step with NFT's template; NFT has no
  * per-review hook to add them from outside.
  *
@@ -22,7 +22,7 @@ $reviewPhotos = $block->getData('nebula_review_photos');
 $reviewPhotos = $reviewPhotos instanceof \Nebula\Reviews\ViewModel\ReviewPhotos ? $reviewPhotos : null;
 $reviewPhotos?->load($items);
 $format = $block->getDateFormat() ?: \IntlDateFormatter::SHORT;
-$partial = $block->getLayout()->createBlock(\Nebula\NftCore\Block\Partial::class);
+$partial = $block->getLayout()->createBlock(\Nebula\StorefrontCore\Block\Partial::class);
 ?>
 <div id="reviews" class="review-list">
     <h2 class="review-list-title"><?= $escaper->escapeHtml(__('Customer Reviews')) ?></h2>
