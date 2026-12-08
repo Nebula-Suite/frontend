@@ -3,7 +3,7 @@
  * (packages/csp/src/parser.js). Reading `globalThis.fence` fires Chrome's FencedFrame
  * deprecation, which fails the Lighthouse audit "Uses deprecated APIs" (Best Practices
  * 100 -> 81). Upstream skips "styleMedia" and "sharedStorage" for the same reason; the
- * fix for "fence" is alpinejs/alpine#4935, open and in no release (latest 3.17.5).
+ * fix for "fence" is alpinejs/alpine#4935, open and in no release (latest 3.17.6).
  *
  * Until it ships, add "fence" to that skip list at build time. Drop this file and its
  * plugin entry when @alpinejs/csp releases #4935. It throws when the pattern is missing,

@@ -2,7 +2,7 @@
 
 ## Alpine.js
 
-The checkout bundle `view/frontend/web/js/checkout.js` contains `@alpinejs/csp` 3.17.5 (https://github.com/alpinejs/alpine).
+The checkout bundle `view/frontend/web/js/checkout.js` contains `@alpinejs/csp` 3.17.6 (https://github.com/alpinejs/alpine).
 
 Copyright © 2019-2025 Caleb Porzio and contributors
 
