@@ -17,10 +17,11 @@ import { defineConfig } from 'vite';
  * The name is stable and unhashed because Magento owns cache busting for static files (the
  * `version<N>` segment). A content hash here would leave the PHP side guessing at a filename.
  *
- * NEBULA_CMS_JIT_OUT overrides the output directory, so a checkout of the package that ships the
- * bundle can build it from here.
+ * The bundle ships in nebula/magento2-storefront-pro, which lives in another repository. Its CI
+ * points NEBULA_CMS_JIT_OUT at that package's `view/adminhtml/web/js`; without it the build
+ * lands in the ignored `admin-dist/`, which is enough for `jit:parity`.
  */
-const OUT = process.env.NEBULA_CMS_JIT_OUT || '../../magento2-storefront-pro/view/adminhtml/web/js';
+const OUT = process.env.NEBULA_CMS_JIT_OUT || 'admin-dist';
 
 export default defineConfig({
     build: {

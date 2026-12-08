@@ -17,7 +17,7 @@
     "//build:commit": "Build AND stage dist/. Run by CI's generated-on-main job, which is the only place dist/ is committed (a pull request must not commit it): dist/ is tracked but gitignored (see web/.gitignore), so freshly hashed files do not show up in `git status` and a plain commit would drop them. Never call this from a consumer install — `build` stays git-free on purpose.",
     "build:commit": "npm run source:paths && npm run generated:sources && vite build && git add --force dist",
     "typecheck": "tsc --noEmit",
-    "//build:admin": "Builds the CMS-JIT browser compiler INTO packages/magento2-storefront-pro/view/adminhtml/web/js. It is built from this project because that is what makes it the same Tailwind the storefront is built with. Run it after a tailwindcss bump, and commit the output — a Composer install has no node_modules to build it with.",
+    "//build:admin": "Builds the CMS-JIT browser compiler into $NEBULA_CMS_JIT_OUT, or the ignored admin-dist/ when unset. The bundle ships in nebula/magento2-storefront-pro (nebula-pro repository), which sets the variable to its view/adminhtml/web/js and commits the output, because a Composer install has no node_modules to build it with. It is built from this project because that is what makes it the same Tailwind the storefront is built with.",
     "build:admin": "vite build --config vite.admin.config.ts",
     "//jit:parity": "Asserts the committed admin bundle and the Tailwind CLI compile a probe class list to the same rules. Run after build:admin, and in CI.",
     "jit:parity": "node ../tools/cms-jit-parity.mjs",
@@ -49,7 +49,7 @@
     "//test:contrast": "Store-gated: axe color-contrast alone over every skin (default, midnight, beauty, track, construction) and the campaign home pages, light and dark. Switches the skin per store view and restores it. NFT_CONTRAST_SKINS and NFT_CONTRAST_CAMPAIGNS narrow the matrix.",
     "test:contrast": "playwright test --config playwright.cross-skin.config.ts contrast"
   },
-  "//tailwind-pin": "The three tailwindcss packages are EXACT and identical, not carets. They are three separate copies of one compiler: @tailwindcss/vite builds the storefront CSS, @tailwindcss/cli is what nft-pro's CMS-JIT shells out to, and tailwindcss itself is what the admin browser compiler bundles. Under carets they drifted — the vite plugin sat on 4.3.2 with its own nested tailwindcss while the other two were 4.3.3, so a class a merchant typed was compiled by a different Tailwind than the identical class in a template. That is the one thing WS4c's version-integrity story rules out. tools/cms-jit-parity.mjs fails if they diverge again.",
+  "//tailwind-pin": "The three tailwindcss packages are EXACT and identical, not carets. They are three separate copies of one compiler: @tailwindcss/vite builds the storefront CSS, @tailwindcss/cli is what the storefront-pro CMS-JIT shells out to, and tailwindcss itself is what the admin browser compiler bundles. Under carets they drifted — the vite plugin sat on 4.3.2 with its own nested tailwindcss while the other two were 4.3.3, so a class a merchant typed was compiled by a different Tailwind than the identical class in a template. That is the one thing WS4c's version-integrity story rules out. tools/cms-jit-parity.mjs fails if they diverge again.",
   "devDependencies": {
     "@axe-core/playwright": "^4.13.0",
     "@fylgja/badge": "^2.1.0",

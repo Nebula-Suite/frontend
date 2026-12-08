@@ -21,6 +21,8 @@
 # Generated coverage report (test:unit:coverage). Ignoring it here also keeps
 # its HTML out of Tailwind's automatic content scan, which honours .gitignore.
 /coverage/
+# build:admin output when NEBULA_CMS_JIT_OUT is unset; ignored for the same Tailwind scan reason.
+/admin-dist/
 /test-results/
 /playwright-report/
 /blob-report/

@@ -34,8 +34,7 @@ import { join, dirname, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
 const WEB = join(dirname(fileURLToPath(import.meta.url)), '..', 'web');
-const OUT = process.env.NEBULA_CMS_JIT_OUT || join('..', '..', 'magento2-storefront-pro', 'view', 'adminhtml', 'web', 'js');
-const BUNDLE = join(resolve(WEB, OUT), 'nft-cms-jit.js');
+const BUNDLE = join(resolve(WEB, process.env.NEBULA_CMS_JIT_OUT || 'admin-dist'), 'nft-cms-jit.js');
 const INPUT = join(WEB, 'css', 'jit.css');
 const CLI = join(WEB, 'node_modules', '.bin', 'tailwindcss');
 
