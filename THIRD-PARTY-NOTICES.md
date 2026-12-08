@@ -2,7 +2,7 @@
 
 ## Alpine.js
 
-The storefront bundle `web/dist/nft-core.*.js` contains `@alpinejs/csp` 3.17.5 (https://github.com/alpinejs/alpine).
+The storefront bundle `web/dist/nft-core.*.js` contains `@alpinejs/csp` 3.17.6 (https://github.com/alpinejs/alpine).
 
 Copyright © 2019-2025 Caleb Porzio and contributors
 
@@ -78,7 +78,7 @@ SOFTWARE.
 
 ## Tailwind CSS
 
-The stylesheet `web/dist/nft-core.*.css` is compiled with Tailwind CSS 4.3.3 (https://tailwindcss.com) and contains its generated CSS.
+The stylesheet `web/dist/nft-core.*.css` is compiled with Tailwind CSS 4.3.5 (https://tailwindcss.com) and contains its generated CSS.
 
 MIT License
 
@@ -104,7 +104,7 @@ SOFTWARE.
 
 ## Fylgja CSS
 
-`web/dist/nft-core.*.css` contains CSS from these Fylgja packages (https://fylgja.dev): `@fylgja/tailwindcss` 1.0.4, `@fylgja/tokens` 2.3.0, `@fylgja/base` 2.2.0, `@fylgja/utilities` 2.2.0, `@fylgja/badge` 2.0.0, `@fylgja/breadcrumbs` 2.0.1, `@fylgja/card` 2.0.2, `@fylgja/input-group` 2.0.0, `@fylgja/toast` 1.0.0 and `@fylgja/form-extend` 1.1.0.
+`web/dist/nft-core.*.css` contains CSS from these Fylgja packages (https://fylgja.dev): `@fylgja/tailwindcss` 1.0.4, `@fylgja/tokens` 2.3.0, `@fylgja/base` 2.2.0, `@fylgja/utilities` 2.2.0, `@fylgja/badge` 2.1.0, `@fylgja/breadcrumbs` 2.1.0, `@fylgja/card` 2.0.2, `@fylgja/input-group` 2.0.0, `@fylgja/toast` 1.0.0 and `@fylgja/form-extend` 1.1.0.
 
 The MIT License (MIT)
 
