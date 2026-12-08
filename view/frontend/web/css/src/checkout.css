@@ -3,9 +3,8 @@
  *
  * Implements the semantic class contract (.c-checkout__*, .c-card, .c-field,
  * .c-input, .c-btn, .c-summary, …) using the --checkout-* design tokens. This is
- * a valid production skin per the CSS-framework-agnostic decision (Tailwind is a
- * POC-only skin; hand-authored or Fylgja is production). The Fylgja skin
- * (checkout.fylgja.css) is a drop-in alternate that reuses this exact contract.
+ * a valid production skin per the CSS-framework-agnostic decision. The Fylgja skin
+ * (checkout.fylgja.css) is a drop-in alternate scaffold that reuses this exact contract.
  *
  * Layered: rules sit in `@layer components` and tokens in `theme`, using the NFT theme's
  * layer names. The statement below declares the order when this sheet loads on its own.

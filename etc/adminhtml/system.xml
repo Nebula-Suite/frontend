@@ -25,7 +25,7 @@
                 <field id="skin" translate="label comment" type="select" sortOrder="20" showInDefault="1" showInWebsite="1" showInStore="1">
                     <label>Checkout Skin</label>
                     <source_model>Nebula\Checkout\Model\Config\Source\Skin</source_model>
-                    <comment><![CDATA[The visual skin for the checkout. <b>Default</b> and <b>Fylgja</b> ship with the module; installing a skin add-on (e.g. the Shopify-style skin) adds it here automatically. Selecting a skin loads its styling with no template change. Every skin renders as a focused shell — the site header/footer are always hidden on checkout.]]></comment>
+                    <comment><![CDATA[The visual skin for the checkout. <b>Default</b> is the production skin; <b>Fylgja</b> ships as a scaffold (work in progress); installing a skin add-on (e.g. the Shopify-style skin) adds it here automatically. Selecting a skin loads its styling with no template change. Every skin renders as a focused shell — the site header/footer are always hidden on checkout.]]></comment>
                 </field>
                 <field id="logo" translate="label comment" type="image" sortOrder="30" showInDefault="1" showInWebsite="1" showInStore="1">
                     <label>Checkout Logo</label>

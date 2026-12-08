@@ -13,7 +13,7 @@ web/
     (src/)             ← TS sources ported from the theme (component + config + recaptcha utils)
   css/
     tokens.css         ← design-token contract (present), load first
-    checkout.css       ← default skin, POC-built with Tailwind @apply (TODO)
+    checkout.css       ← default skin, hand-authored modern CSS
     checkout.fylgja.css← alternate skin on Fylgja, drop-in (TODO)
 ```
 
@@ -72,8 +72,7 @@ override file layered on top (`tokens → checkout.css → <skin>.css`): it re-d
 tokens and tweaks a handful of rules. Because it loads after the base and uses the same single-class `.c-*`
 selectors, its rules win by source order, so skins are tiny and cheap.
 
-- **Default** = tokens + base `checkout.css` (hand-authored modern CSS; a valid production skin, Tailwind is
-  POC-only).
+- **Default** = tokens + base `checkout.css` (hand-authored modern CSS; a valid production skin).
 - **Fylgja** `checkout.fylgja.css`, alternate skin: pill buttons, softer shapes, `--checkout-hue`/`--chroma`
   oklch re-theming.
 - **Add-on skins** = a separate module that registers a skin (e.g. `nebula/magento2-checkout-skin-shopify`,

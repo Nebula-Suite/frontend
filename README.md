@@ -4,8 +4,8 @@
 A **standalone, theme-agnostic** native Alpine checkout for Magento 2, extracted from the Nebula NFT
 stack. Single-page checkout (Shipping → Payment) over Magento **service contracts** via same-origin JSON
 controllers, `form_key` + checkout session, quote read server-side, reCAPTCHA-capable. The UI is
-**CSS-framework-agnostic**: semantic classes + design tokens, with a Tailwind (POC) or Fylgja (production)
-skin.
+**CSS-framework-agnostic**: semantic classes + design tokens, with a hand-authored default skin or a Fylgja
+skin (scaffold, work in progress).
 
 > Status: **fully decoupled + rollout-ready (steps 2 to 6 done)**. All checkout-specific PHP, the admin config
 > (migrated to `nebula_checkout/payment/*` via a data patch), the self-contained layout + `onepage.phtml`,
@@ -137,7 +137,7 @@ shared nft-core view models.
 
 ## Verify (per step)
 - After step 2: the four `nft/checkout/*` endpoints return byte-identical JSON to today.
-- After step 5: swap Tailwind skin ↔ Fylgja skin with **zero** `.phtml` changes; checkout still works.
+- After step 5: swap default skin ↔ Fylgja skin with **zero** `.phtml` changes; checkout still works.
 - End-to-end: guest + logged-in (NL) order placement on **NFT and a stock/Luma theme**, coupon
   apply/remove, reCAPTCHA v3 enforced, CSP enforce with no violations, and `composer require` with **no**
   `npm build` yields a working checkout.
