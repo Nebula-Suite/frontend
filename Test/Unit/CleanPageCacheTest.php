@@ -2,16 +2,16 @@
 
 declare(strict_types=1);
 
-namespace Nebula\NftCore\Test\Unit;
+namespace Nebula\StorefrontCore\Test\Unit;
 
 use Magento\Framework\App\Cache\TypeListInterface;
 use Magento\Framework\App\PageCache\Cache as PageCache;
 use Magento\Framework\Event\Observer;
-use Nebula\NftCore\Observer\CleanPageCache;
+use Nebula\StorefrontCore\Observer\CleanPageCache;
 use PHPUnit\Framework\TestCase;
 
 /**
- * A save in the nebula_nft section must not leave stored storefront pages or block output behind.
+ * A save in the nebula_storefront section must not leave stored storefront pages or block output behind.
  */
 class CleanPageCacheTest extends TestCase
 {

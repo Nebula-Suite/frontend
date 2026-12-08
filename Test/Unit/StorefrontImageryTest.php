@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Nebula\NftCore\Test\Unit;
+namespace Nebula\StorefrontCore\Test\Unit;
 
 use Magento\Catalog\Model\Category;
 use Magento\Catalog\Model\Layer\Resolver;
@@ -24,10 +24,10 @@ use Magento\Theme\ViewModel\Block\Html\Header\LogoPathResolver;
 use Magento\Theme\ViewModel\Block\Html\Header\LogoSizeResolver;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
-use Nebula\NftCore\ViewModel\CategoryBanner;
-use Nebula\NftCore\ViewModel\Logo;
-use Nebula\NftCore\Model\QtyLeft;
-use Nebula\NftCore\ViewModel\SwatchData;
+use Nebula\StorefrontCore\ViewModel\CategoryBanner;
+use Nebula\StorefrontCore\ViewModel\Logo;
+use Nebula\StorefrontCore\Model\QtyLeft;
+use Nebula\StorefrontCore\ViewModel\SwatchData;
 
 /**
  * The three view models that decide what pictures the storefront shows: the store logo, the
@@ -608,9 +608,9 @@ final class StorefrontImageryTest extends TestCase
     public static function flagProvider(): array
     {
         return [
-            'header monochrome' => ['headerMonochrome', 'nebula_nft/logo/header_monochrome'],
-            'footer enabled' => ['footerEnabled', 'nebula_nft/logo/footer_enabled'],
-            'footer monochrome' => ['footerMonochrome', 'nebula_nft/logo/footer_monochrome'],
+            'header monochrome' => ['headerMonochrome', 'nebula_storefront/logo/header_monochrome'],
+            'footer enabled' => ['footerEnabled', 'nebula_storefront/logo/footer_enabled'],
+            'footer monochrome' => ['footerMonochrome', 'nebula_storefront/logo/footer_monochrome'],
         ];
     }
 
@@ -621,7 +621,7 @@ final class StorefrontImageryTest extends TestCase
 
     public function testTheDarkLogoResolvesUnderTheStandardLogoUploadDirectory(): void
     {
-        $this->config['nebula_nft/logo/dark_src'] = 'dark.svg';
+        $this->config['nebula_storefront/logo/dark_src'] = 'dark.svg';
         $this->mediaFiles = ['logo/dark.svg'];
 
         self::assertSame('https://shop.test/media/logo/dark.svg', $this->makeLogo()->darkSrc());
@@ -629,14 +629,14 @@ final class StorefrontImageryTest extends TestCase
 
     public function testADarkLogoWhoseFileIsMissingIsNullRatherThanAnEmptyString(): void
     {
-        $this->config['nebula_nft/logo/dark_src'] = 'dark.svg';
+        $this->config['nebula_storefront/logo/dark_src'] = 'dark.svg';
 
         self::assertNull($this->makeLogo()->darkSrc(), 'the partial branches on null, not on emptiness');
     }
 
     public function testADisabledFooterLogoIsEmptyEvenWhenBothSourcesAreConfigured(): void
     {
-        $this->config['nebula_nft/logo/footer_src'] = 'footer.svg';
+        $this->config['nebula_storefront/logo/footer_src'] = 'footer.svg';
         $this->mediaFiles = ['logo/footer.svg', 'logo/store.svg'];
 
         self::assertSame('', $this->makeLogo('logo/store.svg')->footerSrc());
@@ -644,8 +644,8 @@ final class StorefrontImageryTest extends TestCase
 
     public function testTheFooterLogoPrefersItsOwnUpload(): void
     {
-        $this->config['nebula_nft/logo/footer_enabled'] = '1';
-        $this->config['nebula_nft/logo/footer_src'] = 'footer.svg';
+        $this->config['nebula_storefront/logo/footer_enabled'] = '1';
+        $this->config['nebula_storefront/logo/footer_src'] = 'footer.svg';
         $this->mediaFiles = ['logo/footer.svg', 'logo/store.svg'];
 
         self::assertSame('https://shop.test/media/logo/footer.svg', $this->makeLogo('logo/store.svg')->footerSrc());
@@ -653,7 +653,7 @@ final class StorefrontImageryTest extends TestCase
 
     public function testTheFooterLogoFallsBackToTheHeaderLogo(): void
     {
-        $this->config['nebula_nft/logo/footer_enabled'] = '1';
+        $this->config['nebula_storefront/logo/footer_enabled'] = '1';
         $this->mediaFiles = ['logo/store.svg'];
 
         self::assertSame('https://shop.test/media/logo/store.svg', $this->makeLogo('logo/store.svg')->footerSrc());
@@ -661,8 +661,8 @@ final class StorefrontImageryTest extends TestCase
 
     public function testAFooterLogoWhoseFileIsMissingFallsBackToTheHeaderLogo(): void
     {
-        $this->config['nebula_nft/logo/footer_enabled'] = '1';
-        $this->config['nebula_nft/logo/footer_src'] = 'gone.svg';
+        $this->config['nebula_storefront/logo/footer_enabled'] = '1';
+        $this->config['nebula_storefront/logo/footer_src'] = 'gone.svg';
         $this->mediaFiles = ['logo/store.svg'];
 
         self::assertSame('https://shop.test/media/logo/store.svg', $this->makeLogo('logo/store.svg')->footerSrc());
@@ -670,7 +670,7 @@ final class StorefrontImageryTest extends TestCase
 
     public function testAnEnabledFooterLogoWithNothingConfiguredAnywhereIsEmpty(): void
     {
-        $this->config['nebula_nft/logo/footer_enabled'] = '1';
+        $this->config['nebula_storefront/logo/footer_enabled'] = '1';
 
         self::assertSame('', $this->makeLogo()->footerSrc(), 'the footer falls back to the wordmark');
     }

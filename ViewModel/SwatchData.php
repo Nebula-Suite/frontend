@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Nebula\NftCore\ViewModel;
+namespace Nebula\StorefrontCore\ViewModel;
 
 use Magento\Catalog\Model\Product;
 use Magento\Eav\Model\Config as EavConfig;
@@ -13,7 +13,7 @@ use Magento\Framework\View\Element\Block\ArgumentInterface;
 use Magento\Store\Model\ScopeInterface;
 use Magento\Swatches\Helper\Data as SwatchHelper;
 use Magento\Swatches\Helper\Media as SwatchMedia;
-use Nebula\NftCore\Model\QtyLeft;
+use Nebula\StorefrontCore\Model\QtyLeft;
 
 /**
  * Swatch JSON contract (Option A).

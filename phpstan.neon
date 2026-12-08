@@ -25,6 +25,7 @@ parameters:
         - .
     excludePaths:
         - registration.php
+        - Test/Integration
         - dev/phpstan-bootstrap.php
     # Portable autoloader resolution (works standalone in CI + installed in dev Magento).
     bootstrapFiles:

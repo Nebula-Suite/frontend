@@ -2,12 +2,12 @@
 
 declare(strict_types=1);
 
-namespace Nebula\NftCore\Test\Unit;
+namespace Nebula\StorefrontCore\Test\Unit;
 
 use Magento\Framework\App\Config\ScopeConfigInterface;
-use Nebula\NftCore\Model\Skin\Registry as SkinRegistry;
-use Nebula\NftCore\Model\Variant\Registry as VariantRegistry;
-use Nebula\NftCore\ViewModel\ThemeConfig;
+use Nebula\StorefrontCore\Model\Skin\Registry as SkinRegistry;
+use Nebula\StorefrontCore\Model\Variant\Registry as VariantRegistry;
+use Nebula\StorefrontCore\ViewModel\ThemeConfig;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 

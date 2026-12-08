@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace Nebula\NftCore\Test\Unit;
+namespace Nebula\StorefrontCore\Test\Unit;
 
-use Nebula\NftCore\Model\Token\ColorMath;
-use Nebula\NftCore\Model\Token\ContrastCheck;
-use Nebula\NftCore\Model\Token\TokenList;
+use Nebula\StorefrontCore\Model\Token\ColorMath;
+use Nebula\StorefrontCore\Model\Token\ContrastCheck;
+use Nebula\StorefrontCore\Model\Token\TokenList;
 use PHPUnit\Framework\TestCase;
 
 class ContrastCheckTest extends TestCase

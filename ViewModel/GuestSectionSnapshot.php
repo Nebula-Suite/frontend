@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Nebula\NftCore\ViewModel;
+namespace Nebula\StorefrontCore\ViewModel;
 
 use Magento\Customer\CustomerData\SectionPool;
 use Magento\Customer\Model\Group;

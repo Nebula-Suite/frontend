@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Nebula\NftCore\Test\Unit;
+namespace Nebula\StorefrontCore\Test\Unit;
 
 use Magento\Framework\App\Filesystem\DirectoryList;
 use Magento\Framework\Component\ComponentRegistrar;
@@ -11,8 +11,8 @@ use Magento\Framework\Event\ManagerInterface as EventManager;
 use Magento\Framework\Filesystem\Driver\File as FileDriver;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
-use Nebula\NftCore\Model\Tailwind\SourceGenerator;
-use Nebula\NftCore\Model\Tailwind\TemplateClassScanner;
+use Nebula\StorefrontCore\Model\Tailwind\SourceGenerator;
+use Nebula\StorefrontCore\Model\Tailwind\TemplateClassScanner;
 
 /**
  * The generator that writes what the Tailwind build reads.
@@ -36,7 +36,7 @@ use Nebula\NftCore\Model\Tailwind\TemplateClassScanner;
  *
  * Module stylesheets used to be a third artefact here, an `@import` manifest the skins bundled.
  * They are not any more: a Vite input cannot reach a store with no Node, so they ship as their own
- * `<link>`. {@see \Nebula\NftCore\Test\Unit\ModuleAssetRegistryTest}.
+ * `<link>`. {@see \Nebula\StorefrontCore\Test\Unit\ModuleAssetRegistryTest}.
  */
 class SourceGeneratorTest extends TestCase
 {
@@ -267,7 +267,7 @@ class SourceGeneratorTest extends TestCase
         $this->generate();
 
         $this->assertStringContainsString('do not edit by hand', strtolower($this->read($file)));
-        $this->assertStringContainsString('nebula:nft-tailwind:sources', $this->read($file));
+        $this->assertStringContainsString('nebula:storefront-tailwind:sources', $this->read($file));
     }
 
     /**

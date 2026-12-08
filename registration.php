@@ -6,6 +6,6 @@ use Magento\Framework\Component\ComponentRegistrar;
 
 ComponentRegistrar::register(
     ComponentRegistrar::MODULE,
-    'Nebula_NftCore',
+    'Nebula_StorefrontCore',
     __DIR__
 );

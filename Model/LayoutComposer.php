@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Nebula\NftCore\Model;
+namespace Nebula\StorefrontCore\Model;
 
 /**
  * Option B: compile a JSON page definition into Magento layout XML.
@@ -24,7 +24,7 @@ namespace Nebula\NftCore\Model;
  *         "template": "Magento_Catalog::product/view.phtml",
  *         "container": "content",
  *         "arguments": {
- *           "swatch_data": { "type": "object", "value": "Nebula\\NftCore\\ViewModel\\SwatchData" }
+ *           "swatch_data": { "type": "object", "value": "Nebula\\StorefrontCore\\ViewModel\\SwatchData" }
  *         },
  *         "children": [
  *           { "name": "product.media", "as": "media", "class": "...", "template": "..." }
@@ -55,7 +55,7 @@ class LayoutComposer
         $dom = new \DOMDocument('1.0');
         $dom->formatOutput = true;
         $dom->appendChild($dom->createComment(
-            ' Generated from an nft-layout JSON definition by nebula:nft-layout:generate. Do not edit by hand. '
+            ' Generated from an nft-layout JSON definition by nebula:storefront-layout:generate. Do not edit by hand. '
         ));
 
         $page = $dom->createElement('page');

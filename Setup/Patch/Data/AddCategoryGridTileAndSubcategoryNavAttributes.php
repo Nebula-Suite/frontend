@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Nebula\NftCore\Setup\Patch\Data;
+namespace Nebula\StorefrontCore\Setup\Patch\Data;
 
 use Magento\Catalog\Model\Category;
 use Magento\Eav\Model\Entity\Attribute\ScopedAttributeInterface;
@@ -11,10 +11,11 @@ use Magento\Eav\Setup\EavSetupFactory;
 use Magento\Framework\Setup\ModuleDataSetupInterface;
 use Magento\Framework\Setup\Patch\DataPatchInterface;
 use Magento\Framework\Setup\Patch\PatchRevertableInterface;
-use Nebula\NftCore\Model\Category\Attribute\Source\GridTileBlock;
-use Nebula\NftCore\Model\Category\Attribute\Source\SubcategoryNav as SubcategoryNavSource;
-use Nebula\NftCore\Model\Category\GridSlot;
-use Nebula\NftCore\ViewModel\SubcategoryNav;
+use Nebula\StorefrontCore\Model\Category\Attribute\Source\GridTileBlock;
+use Nebula\StorefrontCore\Model\Category\Attribute\Source\SubcategoryNav as SubcategoryNavSource;
+use Nebula\StorefrontCore\Model\Category\GridSlot;
+use Nebula\StorefrontCore\ViewModel\SubcategoryNav;
+use Nebula\StorefrontCore\Setup\Migration\LegacyNames;
 
 /**
  * Add the category editorial tile override, `nebula_grid_tile_block` and `nebula_grid_tile_position`,
@@ -98,7 +99,7 @@ class AddCategoryGridTileAndSubcategoryNavAttributes implements DataPatchInterfa
      */
     public function getAliases(): array
     {
-        return [];
+        return [LegacyNames::patchAlias(self::class)];
     }
 
     /**

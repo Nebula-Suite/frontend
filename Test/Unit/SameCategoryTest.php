@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Nebula\NftCore\Test\Unit;
+namespace Nebula\StorefrontCore\Test\Unit;
 
 use Magento\Catalog\Block\Product\Context;
 use Magento\Catalog\Model\Category;
@@ -19,15 +19,15 @@ use Magento\Framework\App\Config\ScopeConfigInterface;
 use Magento\Framework\Registry;
 use Magento\Framework\View\LayoutInterface;
 use Magento\Store\Model\StoreManagerInterface;
-use Nebula\NftCore\Block\Product\ProductList\SameCategory;
-use Nebula\NftCore\Model\Product\CategoryResolver;
+use Nebula\StorefrontCore\Block\Product\ProductList\SameCategory;
+use Nebula\StorefrontCore\Model\Product\CategoryResolver;
 use PHPUnit\Framework\TestCase;
 
 require_once __DIR__ . '/_files/generated-code.php';
 
 final class SameCategoryTest extends TestCase
 {
-    private const CONFIG_PATH = 'nebula_nft/catalog/same_category_strip';
+    private const CONFIG_PATH = 'nebula_storefront/catalog/same_category_strip';
 
     public function testFallbackModeHidesTheStripWhenTheRelatedBlockHasItems(): void
     {
@@ -85,7 +85,7 @@ final class SameCategoryTest extends TestCase
             $this->category(7),
             $this->createStub(Collection::class),
             null,
-            ['nebula_nft/catalog/same_category_limit' => '4']
+            ['nebula_storefront/catalog/same_category_limit' => '4']
         );
         $block->setData('limit', 6);
         $this->assertSame(4, $block->getLimit());
@@ -96,7 +96,7 @@ final class SameCategoryTest extends TestCase
         $root = dirname(__DIR__, 2);
         $config = simplexml_load_file($root . '/etc/config.xml');
         $this->assertNotFalse($config);
-        $this->assertSame('0', (string) $config->default->nebula_nft->catalog->same_category_strip);
+        $this->assertSame('0', (string) $config->default->nebula_storefront->catalog->same_category_strip);
 
         $layout = (string) file_get_contents($root . '/view/frontend/nft-layout/catalog_product_view.json');
         $this->assertStringContainsString('"ifconfig": "' . self::CONFIG_PATH . '"', $layout);
@@ -172,7 +172,7 @@ final class SameCategoryTest extends TestCase
             $this->category(7, 'Bags'),
             $this->createStub(Collection::class),
             null,
-            ['nebula_nft/catalog/same_category_eyebrow' => 'Keep discovering', 'nebula_nft/catalog/same_category_link' => '1']
+            ['nebula_storefront/catalog/same_category_eyebrow' => 'Keep discovering', 'nebula_storefront/catalog/same_category_link' => '1']
         );
 
         $this->assertSame('Keep discovering', $block->getEyebrow());

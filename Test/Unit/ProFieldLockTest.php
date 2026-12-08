@@ -2,15 +2,15 @@
 
 declare(strict_types=1);
 
-namespace Nebula\NftCore\Test\Unit;
+namespace Nebula\StorefrontCore\Test\Unit;
 
 use Magento\Config\Block\System\Config\Form\Field;
 use Magento\Framework\Data\Form\Element\AbstractElement;
 use Magento\Framework\Data\Form\Element\Text;
 use Magento\Framework\Escaper;
-use Nebula\NftCore\Model\Edition;
-use Nebula\NftCore\Model\Edition\ProTier;
-use Nebula\NftCore\Plugin\Config\ProFieldLock;
+use Nebula\StorefrontCore\Model\Edition;
+use Nebula\StorefrontCore\Model\Edition\ProTier;
+use Nebula\StorefrontCore\Plugin\Config\ProFieldLock;
 use PHPUnit\Framework\TestCase;
 
 /**
@@ -18,9 +18,9 @@ use PHPUnit\Framework\TestCase;
  */
 final class ProFieldLockTest extends TestCase
 {
-    private const PRO_FIELD = ['path' => 'nebula_nft/catalog', 'id' => 'grid_promo'];
+    private const PRO_FIELD = ['path' => 'nebula_storefront/catalog', 'id' => 'grid_promo'];
 
-    private const FREE_FIELD = ['path' => 'nebula_nft/catalog', 'id' => 'bundle_layout'];
+    private const FREE_FIELD = ['path' => 'nebula_storefront/catalog', 'id' => 'bundle_layout'];
 
     public function testAProFieldIsLockedAndBadgedWithoutPro(): void
     {
@@ -51,7 +51,7 @@ final class ProFieldLockTest extends TestCase
 
     public function testAConfigPathOverrideDecides(): void
     {
-        $element = $this->render(self::FREE_FIELD + ['config_path' => 'nebula_nft/catalog/grid_promo'], false);
+        $element = $this->render(self::FREE_FIELD + ['config_path' => 'nebula_storefront/catalog/grid_promo'], false);
 
         self::assertTrue($element->getDisabled());
     }

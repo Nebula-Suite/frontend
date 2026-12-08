@@ -2,14 +2,14 @@
 
 declare(strict_types=1);
 
-namespace Nebula\NftCore\Model\Csp;
+namespace Nebula\StorefrontCore\Model\Csp;
 
 use Magento\Csp\Api\Data\PolicyInterface;
 use Magento\Csp\Api\PolicyCollectorInterface;
 use Magento\Csp\Model\Policy\FetchPolicy;
 use Magento\Framework\App\Area;
 use Magento\Framework\App\State;
-use Nebula\NftCore\Model\ActiveTheme;
+use Nebula\StorefrontCore\Model\ActiveTheme;
 
 /**
  * Storefront CSP resource-directive hardening (WS2). The NFT posture keeps inline

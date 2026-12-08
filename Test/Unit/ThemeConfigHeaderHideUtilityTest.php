@@ -2,14 +2,14 @@
 
 declare(strict_types=1);
 
-namespace Nebula\NftCore\Test\Unit;
+namespace Nebula\StorefrontCore\Test\Unit;
 
 use Magento\Framework\App\Config\ScopeConfigInterface;
 use Magento\Store\Model\ScopeInterface;
 use PHPUnit\Framework\TestCase;
-use Nebula\NftCore\Model\Skin\Registry as SkinRegistry;
-use Nebula\NftCore\Model\Variant\Registry as VariantRegistry;
-use Nebula\NftCore\ViewModel\ThemeConfig;
+use Nebula\StorefrontCore\Model\Skin\Registry as SkinRegistry;
+use Nebula\StorefrontCore\Model\Variant\Registry as VariantRegistry;
+use Nebula\StorefrontCore\ViewModel\ThemeConfig;
 
 /**
  * Hide Header Utility Row defaults to off: existing Stacked headers keep the utility row.
@@ -21,7 +21,7 @@ final class ThemeConfigHeaderHideUtilityTest extends TestCase
         $scopeConfig = $this->createMock(ScopeConfigInterface::class);
         $scopeConfig->expects($this->once())
             ->method('isSetFlag')
-            ->with('nebula_nft/components/header_hide_utility', ScopeInterface::SCOPE_STORE)
+            ->with('nebula_storefront/components/header_hide_utility', ScopeInterface::SCOPE_STORE)
             ->willReturn(true);
 
         $this->assertTrue($this->themeConfig($scopeConfig)->headerHideUtility());

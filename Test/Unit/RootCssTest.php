@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace Nebula\NftCore\Test\Unit;
+namespace Nebula\StorefrontCore\Test\Unit;
 
-use Nebula\NftCore\Model\Token\RootCss;
+use Nebula\StorefrontCore\Model\Token\RootCss;
 use PHPUnit\Framework\TestCase;
 
 /**

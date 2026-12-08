@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Nebula\NftCore\ViewModel;
+namespace Nebula\StorefrontCore\ViewModel;
 
 use Magento\Framework\DataObject;
 use Magento\Framework\Event\ManagerInterface;
@@ -11,13 +11,13 @@ use Magento\Framework\View\Element\Block\ArgumentInterface;
 /**
  * The name and amounts a cart or order line shows, with a hook for a module to replace them.
  *
- * Templates pass the item's own values; observers of `nebula_nft_line_display` may overwrite
+ * Templates pass the item's own values; observers of `nebula_storefront_line_display` may overwrite
  * `name`, `price` (unit) and `row_total` on the `line` transport. Values are plain strings and
  * floats; the template escapes and formats them.
  */
 class LineDisplay implements ArgumentInterface
 {
-    public const EVENT = 'nebula_nft_line_display';
+    public const EVENT = 'nebula_storefront_line_display';
     public const CONTEXT_CART = 'cart';
     public const CONTEXT_ORDER = 'order';
 

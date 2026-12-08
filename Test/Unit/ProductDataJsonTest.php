@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Nebula\NftCore\Test\Unit;
+namespace Nebula\StorefrontCore\Test\Unit;
 
 use Magento\Catalog\Helper\Image as ImageHelper;
 use Magento\Catalog\Model\Product;
@@ -13,11 +13,11 @@ use Magento\Framework\Pricing\Price\PriceInterface;
 use Magento\Framework\Pricing\PriceInfoInterface;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
-use Nebula\NftCore\Model\QtyLeft;
-use Nebula\NftCore\ViewModel\BundleData;
-use Nebula\NftCore\ViewModel\DownloadableData;
-use Nebula\NftCore\ViewModel\GalleryData;
-use Nebula\NftCore\ViewModel\ProductImage;
+use Nebula\StorefrontCore\Model\QtyLeft;
+use Nebula\StorefrontCore\ViewModel\BundleData;
+use Nebula\StorefrontCore\ViewModel\DownloadableData;
+use Nebula\StorefrontCore\ViewModel\GalleryData;
+use Nebula\StorefrontCore\ViewModel\ProductImage;
 use Magento\CatalogInventory\Api\StockRegistryInterface;
 use Magento\Framework\App\Config\ScopeConfigInterface;
 use Magento\Framework\Pricing\PriceCurrencyInterface;

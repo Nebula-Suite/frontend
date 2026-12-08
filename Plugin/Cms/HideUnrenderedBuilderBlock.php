@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace Nebula\NftCore\Plugin\Cms;
+namespace Nebula\StorefrontCore\Plugin\Cms;
 
 use Magento\Framework\View\Element\AbstractBlock;
-use Nebula\NftCore\Model\Home\ThemeSections;
+use Nebula\StorefrontCore\Model\Home\ThemeSections;
 
 /**
  * Keep a Nebula Content tree out of the page when nothing renders it.

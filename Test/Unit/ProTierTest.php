@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Nebula\NftCore\Test\Unit;
+namespace Nebula\StorefrontCore\Test\Unit;
 
 use Magento\Framework\App\Cache\Type\Collection as CollectionCache;
 use Magento\Framework\Component\ComponentRegistrar;
@@ -10,10 +10,10 @@ use Magento\Framework\Component\ComponentRegistrarInterface;
 use Magento\Framework\Filesystem\Driver\File;
 use Magento\Framework\Module\Manager;
 use Magento\Framework\Serialize\Serializer\Json;
-use Nebula\NftCore\Model\Edition;
-use Nebula\NftCore\Model\Edition\ProTier;
-use Nebula\NftCore\Model\Theme\FallbackDirs;
-use Nebula\NftCore\Model\Variant\Registry as VariantRegistry;
+use Nebula\StorefrontCore\Model\Edition;
+use Nebula\StorefrontCore\Model\Edition\ProTier;
+use Nebula\StorefrontCore\Model\Theme\FallbackDirs;
+use Nebula\StorefrontCore\Model\Variant\Registry as VariantRegistry;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use Psr\Log\LoggerInterface;
@@ -39,7 +39,7 @@ final class ProTierTest extends TestCase
         self::assertSame($paths, array_values(array_unique($paths)));
     }
 
-    public function testEveryProCategoryAttributeIsDeclaredInNftCore(): void
+    public function testEveryProCategoryAttributeIsDeclaredInStorefrontCore(): void
     {
         $declared = [];
         foreach (['Model', 'ViewModel'] as $dir) {
@@ -98,17 +98,17 @@ final class ProTierTest extends TestCase
     public static function lookupProvider(): array
     {
         return [
-            'pro path' => ['isConfigPath', ['nebula_nft/catalog/grid_promo'], true],
-            'free path' => ['isConfigPath', ['nebula_nft/catalog/card_badge_attribute'], false],
+            'pro path' => ['isConfigPath', ['nebula_storefront/catalog/grid_promo'], true],
+            'free path' => ['isConfigPath', ['nebula_storefront/catalog/card_badge_attribute'], false],
             'pro variant' => ['isVariant', ['header', 'centered'], true],
             'free variant' => ['isVariant', ['header', 'classic'], false],
             'pro key under another type' => ['isVariant', ['footer', 'centered'], false],
             'unknown type' => ['isVariant', ['nope', 'mega'], false],
             'pro category attribute' => ['isCategoryAttribute', ['nebula_menu_label'], true],
             'free category attribute' => ['isCategoryAttribute', ['nebula_subcategory_nav'], false],
-            'pro option' => ['isOption', ['nebula_nft/catalog/bundle_layout', 'b'], true],
-            'free option' => ['isOption', ['nebula_nft/catalog/bundle_layout', 'a'], false],
-            'option of another path' => ['isOption', ['nebula_nft/catalog/grid_promo', 'b'], false],
+            'pro option' => ['isOption', ['nebula_storefront/catalog/bundle_layout', 'b'], true],
+            'free option' => ['isOption', ['nebula_storefront/catalog/bundle_layout', 'a'], false],
+            'option of another path' => ['isOption', ['nebula_storefront/catalog/grid_promo', 'b'], false],
         ];
     }
 
@@ -120,7 +120,7 @@ final class ProTierTest extends TestCase
     public function testEditionFollowsTheProModule(bool $enabled): void
     {
         $modules = $this->createMock(Manager::class);
-        $modules->expects(self::once())->method('isEnabled')->with('Nebula_NftPro')->willReturn($enabled);
+        $modules->expects(self::once())->method('isEnabled')->with('Nebula_StorefrontPro')->willReturn($enabled);
 
         self::assertSame($enabled, (new Edition($modules))->isPro());
     }
@@ -155,7 +155,7 @@ final class ProTierTest extends TestCase
     }
 
     /**
-     * The real registry over the NFT theme plus the variants Nebula_NftPro registers in its di.xml.
+     * The real registry over the NFT theme plus the variants Nebula_StorefrontPro registers in its di.xml.
      *
      * @return VariantRegistry
      */
@@ -188,7 +188,7 @@ final class ProTierTest extends TestCase
     }
 
     /**
-     * The `variants` argument Nebula_NftPro passes to the registry, from any of its di.xml files.
+     * The `variants` argument Nebula_StorefrontPro passes to the registry, from any of its di.xml files.
      *
      * @param string $proDir
      * @return array<string,string>

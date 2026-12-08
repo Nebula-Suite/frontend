@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Nebula\NftCore\Model\Css;
+namespace Nebula\StorefrontCore\Model\Css;
 
 /**
  * A URL as a CSS url() value. Characters that could close the string or the function are percent encoded.

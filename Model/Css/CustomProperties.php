@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Nebula\NftCore\Model\Css;
+namespace Nebula\StorefrontCore\Model\Css;
 
 /**
  * The one way a storefront template hands a per-entity value to CSS: a custom property on the element.

@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Nebula\NftCore\Test\Unit;
+namespace Nebula\StorefrontCore\Test\Unit;
 
 use Magento\Framework\Component\ComponentRegistrar;
 use Magento\Framework\Component\ComponentRegistrarInterface;
@@ -13,10 +13,10 @@ use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use Psr\Log\LoggerInterface;
 use Magento\Framework\App\Cache\Type\Collection as CollectionCache;
-use Nebula\NftCore\Model\ActiveTheme;
-use Nebula\NftCore\Model\Skin\Registry as SkinRegistry;
-use Nebula\NftCore\Model\Theme\FallbackDirs;
-use Nebula\NftCore\ViewModel\Assets\ViteManifest;
+use Nebula\StorefrontCore\Model\ActiveTheme;
+use Nebula\StorefrontCore\Model\Skin\Registry as SkinRegistry;
+use Nebula\StorefrontCore\Model\Theme\FallbackDirs;
+use Nebula\StorefrontCore\ViewModel\Assets\ViteManifest;
 
 /**
  * The two lookups every NFT page makes before it can render anything: which files the build
@@ -410,7 +410,7 @@ class StorefrontResolutionTest extends TestCase
 
     public function testTheCacheIsAnInvalidatableTypeRatherThanAPrivateTag(): void
     {
-        // The registry used to save through the generic App cache under `nebula_nft_skins`, a tag
+        // The registry used to save through the generic App cache under `nebula_storefront_skins`, a tag
         // nothing anywhere cleaned. It appeared in no cache listing and no admin screen, so the only
         // way to pick a new manifest up was a full flush — while reading in the source exactly like
         // targeted invalidation somebody had implemented. Saving through the `collections` type

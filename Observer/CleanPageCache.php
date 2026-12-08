@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Nebula\NftCore\Observer;
+namespace Nebula\StorefrontCore\Observer;
 
 use Magento\Framework\App\Cache\TypeListInterface;
 use Magento\Framework\App\PageCache\Cache as PageCache;
@@ -10,7 +10,7 @@ use Magento\Framework\Event\Observer;
 use Magento\Framework\Event\ObserverInterface;
 
 /**
- * Saving any field of the nebula_nft section drops the stored storefront pages, so the change shows
+ * Saving any field of the nebula_storefront section drops the stored storefront pages, so the change shows
  * on the next request. The section has fields without a backend model, and the parent config value
  * only invalidates the config cache.
  *

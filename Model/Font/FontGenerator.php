@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Nebula\NftCore\Model\Font;
+namespace Nebula\StorefrontCore\Model\Font;
 
 use Fylgja\FontsProvider\ConfigException;
 use Fylgja\FontsProvider\DownloadStatus;
@@ -18,7 +18,7 @@ use Magento\Framework\Serialize\Serializer\Json;
 use Magento\Framework\UrlInterface;
 use Magento\Store\Model\ScopeInterface;
 use Magento\Store\Model\StoreManagerInterface;
-use Nebula\NftCore\Model\Skin\FontsProviderFactory;
+use Nebula\StorefrontCore\Model\Skin\FontsProviderFactory;
 
 /**
  * Downloads the fonts of the Appearance font fields into pub/media/nebula/fonts and stores the
@@ -26,7 +26,7 @@ use Nebula\NftCore\Model\Skin\FontsProviderFactory;
  */
 class FontGenerator
 {
-    public const XML_GENERATED = 'nebula_nft/fonts/generated';
+    public const XML_GENERATED = 'nebula_storefront/fonts/generated';
 
     public const MEDIA_DIR = 'nebula/fonts';
 

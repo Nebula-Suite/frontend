@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace Nebula\NftCore\Test\Unit;
+namespace Nebula\StorefrontCore\Test\Unit;
 
-use Nebula\NftCore\Model\Token\ColorMath;
+use Nebula\StorefrontCore\Model\Token\ColorMath;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 

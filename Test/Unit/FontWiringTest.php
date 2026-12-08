@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace Nebula\NftCore\Test\Unit;
+namespace Nebula\StorefrontCore\Test\Unit;
 
-use Nebula\NftCore\Model\Font\FontGenerator;
-use Nebula\NftCore\Model\Font\FontSettings;
+use Nebula\StorefrontCore\Model\Font\FontGenerator;
+use Nebula\StorefrontCore\Model\Font\FontSettings;
 use PHPUnit\Framework\TestCase;
 
 /**
@@ -22,9 +22,9 @@ class FontWiringTest extends TestCase
         $this->assertNotFalse($xml);
 
         $paths = [];
-        foreach ($xml->xpath('//section[@id="nebula_nft"]/group/field') ?: [] as $field) {
+        foreach ($xml->xpath('//section[@id="nebula_storefront"]/group/field') ?: [] as $field) {
             $group = $field->xpath('..')[0];
-            $paths[] = 'nebula_nft/' . $group['id'] . '/' . $field['id'];
+            $paths[] = 'nebula_storefront/' . $group['id'] . '/' . $field['id'];
         }
 
         foreach (array_keys(FontSettings::ROLES) as $role) {
@@ -40,7 +40,7 @@ class FontWiringTest extends TestCase
         $this->assertNotFalse($xml);
 
         $argument = $xml->xpath(
-            '//type[@name="Nebula\NftCore\ViewModel\ThemeConfig"]/arguments/argument[@name="fontGenerator"]'
+            '//type[@name="Nebula\StorefrontCore\ViewModel\ThemeConfig"]/arguments/argument[@name="fontGenerator"]'
         );
         $this->assertSame(FontGenerator::class, trim((string) ($argument[0] ?? '')));
     }

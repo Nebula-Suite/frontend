@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace Nebula\NftCore\Test\Unit;
+namespace Nebula\StorefrontCore\Test\Unit;
 
-use Nebula\NftCore\Test\Unit\Support\TierRendering;
+use Nebula\StorefrontCore\Test\Unit\Support\TierRendering;
 use PHPUnit\Framework\TestCase;
 
 /**
@@ -16,7 +16,7 @@ final class ProductCarouselTierTest extends TestCase
 {
     use TierRendering;
 
-    private const PRO_CARDS = 'Nebula\NftPro\Block\Product\ProductCards';
+    private const PRO_CARDS = 'Nebula\StorefrontPro\Block\Product\ProductCards';
 
     public function testTheThemeNoLongerOverridesTheCarouselTemplate(): void
     {

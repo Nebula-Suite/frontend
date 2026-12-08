@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Nebula\NftCore\Observer;
+namespace Nebula\StorefrontCore\Observer;
 
 use Magento\Framework\App\Config\ScopeConfigInterface;
 use Magento\Framework\Event\Observer;
@@ -11,17 +11,17 @@ use Magento\Framework\Message\ManagerInterface;
 use Magento\Framework\Phrase;
 use Magento\Store\Model\ScopeInterface;
 use Magento\Store\Model\StoreManagerInterface;
-use Nebula\NftCore\Model\Skin\Registry as SkinRegistry;
-use Nebula\NftCore\Model\Token\ContrastCheck;
-use Nebula\NftCore\Model\Token\TokenList;
-use Nebula\NftCore\Model\Token\TokenValues;
+use Nebula\StorefrontCore\Model\Skin\Registry as SkinRegistry;
+use Nebula\StorefrontCore\Model\Token\ContrastCheck;
+use Nebula\StorefrontCore\Model\Token\TokenList;
+use Nebula\StorefrontCore\Model\Token\TokenValues;
 
 /**
  * Warns, never refuses, when the saved Storefront Appearance colours put text below WCAG AA.
  */
 class WarnLowContrast implements ObserverInterface
 {
-    private const XML_SKIN = 'nebula_nft/skin/active';
+    private const XML_SKIN = 'nebula_storefront/skin/active';
 
     public function __construct(
         private readonly SkinRegistry $skinRegistry,

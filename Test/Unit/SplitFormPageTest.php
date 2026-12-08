@@ -2,12 +2,12 @@
 
 declare(strict_types=1);
 
-namespace Nebula\NftCore\Test\Unit;
+namespace Nebula\StorefrontCore\Test\Unit;
 
 use Magento\Framework\App\Config\ScopeConfigInterface;
 use Magento\Framework\View\Element\AbstractBlock;
 use Magento\Store\Model\ScopeInterface;
-use Nebula\NftCore\ViewModel\SplitFormPage;
+use Nebula\StorefrontCore\ViewModel\SplitFormPage;
 use PHPUnit\Framework\TestCase;
 
 /**
@@ -20,8 +20,8 @@ class SplitFormPageTest extends TestCase
     {
         $config = $this->createStub(ScopeConfigInterface::class);
         $config->method('getValue')->willReturnMap([
-            ['nebula_nft/register/layout', ScopeInterface::SCOPE_STORE, null, 'split'],
-            ['nebula_nft/register/story_block', ScopeInterface::SCOPE_STORE, null, ' signup_perks '],
+            ['nebula_storefront/register/layout', ScopeInterface::SCOPE_STORE, null, 'split'],
+            ['nebula_storefront/register/story_block', ScopeInterface::SCOPE_STORE, null, ' signup_perks '],
         ]);
         $register = new SplitFormPage($config, 'register', 'nft_register_story');
         $forgot = new SplitFormPage($config, 'forgot_password', 'nft_forgot_password_story');
@@ -71,8 +71,8 @@ class SplitFormPageTest extends TestCase
         $config = simplexml_load_file(dirname(__DIR__, 2) . '/etc/config.xml');
 
         foreach (['register' => 'nft_register_story', 'forgot_password' => 'nft_forgot_password_story'] as $group => $block) {
-            self::assertSame('single', (string) $config->default->nebula_nft->{$group}->layout);
-            self::assertSame($block, (string) $config->default->nebula_nft->{$group}->story_block);
+            self::assertSame('single', (string) $config->default->nebula_storefront->{$group}->layout);
+            self::assertSame($block, (string) $config->default->nebula_storefront->{$group}->story_block);
         }
     }
 
@@ -80,8 +80,8 @@ class SplitFormPageTest extends TestCase
     {
         $config = $this->createStub(ScopeConfigInterface::class);
         $config->method('getValue')->willReturnMap([
-            ['nebula_nft/register/layout', ScopeInterface::SCOPE_STORE, null, $layout],
-            ['nebula_nft/register/story_block', ScopeInterface::SCOPE_STORE, null, $storyBlock],
+            ['nebula_storefront/register/layout', ScopeInterface::SCOPE_STORE, null, $layout],
+            ['nebula_storefront/register/story_block', ScopeInterface::SCOPE_STORE, null, $storyBlock],
         ]);
 
         return new SplitFormPage($config, 'register', 'nft_register_story');

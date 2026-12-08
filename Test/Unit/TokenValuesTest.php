@@ -2,16 +2,16 @@
 
 declare(strict_types=1);
 
-namespace Nebula\NftCore\Test\Unit;
+namespace Nebula\StorefrontCore\Test\Unit;
 
 use InvalidArgumentException;
 use Magento\Framework\App\Config\ScopeConfigInterface;
-use Nebula\NftCore\Model\Token\ColorMath;
-use Nebula\NftCore\Model\Token\Definition;
-use Nebula\NftCore\Model\Token\RootCss;
-use Nebula\NftCore\Model\Token\TokenList;
-use Nebula\NftCore\Model\Token\TokenValues;
-use Nebula\NftCore\Model\Token\ValueValidator;
+use Nebula\StorefrontCore\Model\Token\ColorMath;
+use Nebula\StorefrontCore\Model\Token\Definition;
+use Nebula\StorefrontCore\Model\Token\RootCss;
+use Nebula\StorefrontCore\Model\Token\TokenList;
+use Nebula\StorefrontCore\Model\Token\TokenValues;
+use Nebula\StorefrontCore\Model\Token\ValueValidator;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 
@@ -31,8 +31,8 @@ class TokenValuesTest extends TestCase
                 'color-bg' => 'light-dark(#656148, #0b0f19)',
             ],
             $this->values([
-                'nebula_nft/appearance/primary_color' => '0c640d',
-                'nebula_nft/appearance/background_color' => '#656148',
+                'nebula_storefront/appearance/primary_color' => '0c640d',
+                'nebula_storefront/appearance/background_color' => '#656148',
             ])
         );
     }
@@ -41,11 +41,11 @@ class TokenValuesTest extends TestCase
     {
         self::assertSame(
             ['color-fg' => 'light-dark(#eeeeee, #f3f4f6)'],
-            $this->values(['nebula_nft/tokens/color_fg' => '#eeeeee'])
+            $this->values(['nebula_storefront/tokens/color_fg' => '#eeeeee'])
         );
         self::assertSame(
             ['color-fg' => 'light-dark(#222222, #f3f4f6)'],
-            $this->values(['nebula_nft/tokens/color_fg' => '#222222'])
+            $this->values(['nebula_storefront/tokens/color_fg' => '#222222'])
         );
     }
 
@@ -54,8 +54,8 @@ class TokenValuesTest extends TestCase
         $scopeConfig = $this->createStub(ScopeConfigInterface::class);
         $scopeConfig->method('getValue')->willReturnCallback(
             fn (string $path) => [
-                'nebula_nft/appearance/background_color' => '#f0f1e5',
-                'nebula_nft/tokens/color_fg' => '#eeeeee',
+                'nebula_storefront/appearance/background_color' => '#f0f1e5',
+                'nebula_storefront/tokens/color_fg' => '#eeeeee',
             ][$path] ?? null
         );
 
@@ -103,8 +103,8 @@ class TokenValuesTest extends TestCase
         self::assertSame(
             ['radius-control' => '6px', 'shadow-card' => '0 1px 3px rgb(0 0 0 / 0.2)'],
             $this->values([
-                'nebula_nft/tokens/radius_control' => ' 6px ',
-                'nebula_nft/tokens/shadow_card' => '0 1px 3px rgb(0 0 0 / 0.2)',
+                'nebula_storefront/tokens/radius_control' => ' 6px ',
+                'nebula_storefront/tokens/shadow_card' => '0 1px 3px rgb(0 0 0 / 0.2)',
             ])
         );
     }
@@ -112,9 +112,9 @@ class TokenValuesTest extends TestCase
     public function testAnInvalidValueIsSkippedSoTheThemeDefaultStays(): void
     {
         self::assertSame([], $this->values([
-            'nebula_nft/tokens/radius_control' => 'round',
-            'nebula_nft/tokens/shadow_card' => 'red',
-            'nebula_nft/appearance/primary_color' => 'not a colour!',
+            'nebula_storefront/tokens/radius_control' => 'round',
+            'nebula_storefront/tokens/shadow_card' => 'red',
+            'nebula_storefront/appearance/primary_color' => 'not a colour!',
         ]));
     }
 
@@ -123,13 +123,13 @@ class TokenValuesTest extends TestCase
         $list = new TokenList(['color-ink' => [
             'label' => 'Ink',
             'type' => Definition::TYPE_COLOR,
-            'configPath' => 'nebula_nft/tokens/color_ink',
+            'configPath' => 'nebula_storefront/tokens/color_ink',
             'aliases' => ['color-text'],
         ]]);
 
         self::assertSame(
             ['color-ink' => '#123456', 'color-text' => 'var(--color-ink)'],
-            $this->values(['nebula_nft/tokens/color_ink' => '#123456'], $list)
+            $this->values(['nebula_storefront/tokens/color_ink' => '#123456'], $list)
         );
     }
 

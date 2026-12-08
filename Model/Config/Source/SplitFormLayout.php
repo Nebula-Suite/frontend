@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace Nebula\NftCore\Model\Config\Source;
+namespace Nebula\StorefrontCore\Model\Config\Source;
 
 use Magento\Framework\Data\OptionSourceInterface;
-use Nebula\NftCore\ViewModel\SplitFormPage as Layout;
+use Nebula\StorefrontCore\ViewModel\SplitFormPage as Layout;
 
 /**
  * The two layouts of a split form page (contact, create account, forgot password), for the shop setting.

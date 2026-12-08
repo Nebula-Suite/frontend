@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace Nebula\NftCore\Model\GalleryLayout;
+namespace Nebula\StorefrontCore\Model\GalleryLayout;
 
 /**
  * The category attribute that chooses a product's gallery layout. Free installs it so the value
- * survives a move between tiers; only NftPro reads it.
+ * survives a move between tiers; only StorefrontPro reads it.
  */
 final class CategoryLayout
 {

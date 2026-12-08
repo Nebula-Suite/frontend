@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Nebula\NftCore\Test\Unit;
+namespace Nebula\StorefrontCore\Test\Unit;
 
 use Magento\Framework\DataObject;
 use Magento\Framework\Registry;
@@ -13,7 +13,7 @@ use Magento\Sales\Model\Order\Invoice;
 use Magento\Sales\Model\Order\Item;
 use Magento\Sales\Model\Order\Shipment;
 use Magento\Sales\Model\ResourceModel\Order\Invoice\Collection as InvoiceCollection;
-use Nebula\NftCore\ViewModel\OrderDocuments;
+use Nebula\StorefrontCore\ViewModel\OrderDocuments;
 use PHPUnit\Framework\TestCase;
 
 /**

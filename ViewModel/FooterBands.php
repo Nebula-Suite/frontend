@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace Nebula\NftCore\ViewModel;
+namespace Nebula\StorefrontCore\ViewModel;
 
 use Magento\Framework\View\Element\Block\ArgumentInterface;
-use Nebula\NftCore\Model\Variant\Registry as VariantRegistry;
+use Nebula\StorefrontCore\Model\Variant\Registry as VariantRegistry;
 
 /**
  * Which separate footer bands (`menus`, `info`, `payments`, `usps`) a footer variant renders

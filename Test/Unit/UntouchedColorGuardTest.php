@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace Nebula\NftCore\Test\Unit;
+namespace Nebula\StorefrontCore\Test\Unit;
 
 use Magento\Config\Model\Config;
 use Magento\Framework\App\Config\ScopeConfigInterface;
-use Nebula\NftCore\Plugin\Config\UntouchedColorGuard;
+use Nebula\StorefrontCore\Plugin\Config\UntouchedColorGuard;
 use PHPUnit\Framework\TestCase;
 
 /**
@@ -90,7 +90,7 @@ final class UntouchedColorGuardTest extends TestCase
 
         $config = (new \ReflectionClass(Config::class))->newInstanceWithoutConstructor();
         $config->setData($request + [
-            'section' => 'nebula_nft',
+            'section' => 'nebula_storefront',
             'groups' => ['appearance' => ['fields' => $fields]],
         ]);
 

@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Nebula\NftCore\Setup\Patch\Data;
+namespace Nebula\StorefrontCore\Setup\Patch\Data;
 
 use Magento\Catalog\Model\Category;
 use Magento\Eav\Model\Entity\Attribute\ScopedAttributeInterface;
@@ -11,8 +11,9 @@ use Magento\Eav\Setup\EavSetupFactory;
 use Magento\Framework\Setup\ModuleDataSetupInterface;
 use Magento\Framework\Setup\Patch\DataPatchInterface;
 use Magento\Framework\Setup\Patch\PatchRevertableInterface;
-use Nebula\NftCore\Model\Category\Attribute\Source\GridPromoBlock;
-use Nebula\NftCore\Model\Category\GridSlot;
+use Nebula\StorefrontCore\Model\Category\Attribute\Source\GridPromoBlock;
+use Nebula\StorefrontCore\Model\Category\GridSlot;
+use Nebula\StorefrontCore\Setup\Migration\LegacyNames;
 
 /**
  * Add the category grid promo override, `nebula_grid_promo_block` and `nebula_grid_promo_position`.
@@ -86,7 +87,7 @@ class AddCategoryGridPromoAttributes implements DataPatchInterface, PatchReverta
      */
     public function getAliases(): array
     {
-        return [];
+        return [LegacyNames::patchAlias(self::class)];
     }
 
     /**

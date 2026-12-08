@@ -2,12 +2,13 @@
 
 declare(strict_types=1);
 
-namespace Nebula\NftCore\Test\Unit;
+namespace Nebula\StorefrontCore\Test\Unit;
 
 use Magento\Framework\DB\Adapter\AdapterInterface;
 use Magento\Framework\Setup\ModuleDataSetupInterface;
-use Nebula\NftCore\Setup\Patch\Data\MigrateConfigSectionToNebula;
-use Nebula\NftCore\Setup\Patch\Data\MigrateHeaderSearchLayoutValues;
+use Nebula\StorefrontCore\Setup\Patch\Data\MigrateConfigSectionToNebula;
+use Nebula\StorefrontCore\Setup\Patch\Data\MigrateNftNames;
+use Nebula\StorefrontCore\Setup\Patch\Data\MigrateHeaderSearchLayoutValues;
 use PHPUnit\Framework\TestCase;
 
 /**
@@ -25,7 +26,7 @@ final class MigrateHeaderSearchLayoutValuesTest extends TestCase
                 'core_config_data',
                 ['value' => 'sheet'],
                 [
-                    'path = ?' => 'nebula_nft/components/header_search_layout',
+                    'path = ?' => 'nebula_storefront/components/header_search_layout',
                     'value NOT IN (?)' => ['sheet', 'panel'],
                 ]
             )
@@ -38,10 +39,10 @@ final class MigrateHeaderSearchLayoutValuesTest extends TestCase
         (new MigrateHeaderSearchLayoutValues($setup))->apply();
     }
 
-    public function testRunsAfterTheSectionRename(): void
+    public function testRunsAfterTheStorefrontAndSectionRenames(): void
     {
         $this->assertSame(
-            [MigrateConfigSectionToNebula::class],
+            [MigrateNftNames::class, MigrateConfigSectionToNebula::class],
             MigrateHeaderSearchLayoutValues::getDependencies()
         );
     }

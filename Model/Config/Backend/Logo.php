@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Nebula\NftCore\Model\Config\Backend;
+namespace Nebula\StorefrontCore\Model\Config\Backend;
 
 use Magento\Config\Model\Config\Backend\Image\Logo as MagentoLogo;
 

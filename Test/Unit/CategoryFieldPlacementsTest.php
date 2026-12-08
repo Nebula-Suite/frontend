@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace Nebula\NftCore\Test\Unit;
+namespace Nebula\StorefrontCore\Test\Unit;
 
 use Nebula\Component\Api\V1\DefinitionResolverInterface;
-use Nebula\NftCore\Plugin\Nebula\CategoryFieldPlacements;
+use Nebula\StorefrontCore\Plugin\Nebula\CategoryFieldPlacements;
 use PHPUnit\Framework\TestCase;
 
 /**

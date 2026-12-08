@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Nebula\NftCore\Model;
+namespace Nebula\StorefrontCore\Model;
 
 use Magento\Catalog\Model\Product;
 

@@ -2,15 +2,15 @@
 
 declare(strict_types=1);
 
-namespace Nebula\NftCore\Test\Unit;
+namespace Nebula\StorefrontCore\Test\Unit;
 
 use Magento\Framework\App\Config\ScopeConfigInterface;
 use Magento\Store\Model\ScopeInterface;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
-use Nebula\NftCore\Model\Skin\Registry as SkinRegistry;
-use Nebula\NftCore\Model\Variant\Registry as VariantRegistry;
-use Nebula\NftCore\ViewModel\ThemeConfig;
+use Nebula\StorefrontCore\Model\Skin\Registry as SkinRegistry;
+use Nebula\StorefrontCore\Model\Variant\Registry as VariantRegistry;
+use Nebula\StorefrontCore\ViewModel\ThemeConfig;
 
 /**
  * The optional footer copyright row items. Both default to absent: existing shops must not grow a
@@ -23,7 +23,7 @@ final class ThemeConfigFooterBottomTest extends TestCase
         $scopeConfig = $this->createMock(ScopeConfigInterface::class);
         $scopeConfig->expects($this->once())
             ->method('getValue')
-            ->with('nebula_nft/appearance/footer_centre_text', ScopeInterface::SCOPE_STORE)
+            ->with('nebula_storefront/appearance/footer_centre_text', ScopeInterface::SCOPE_STORE)
             ->willReturn(' Made for moving. ');
 
         $this->assertSame('Made for moving.', $this->themeConfig($scopeConfig)->footerCentreText());
@@ -88,7 +88,7 @@ final class ThemeConfigFooterBottomTest extends TestCase
         $scopeConfig = $this->createMock(ScopeConfigInterface::class);
         $scopeConfig->expects($this->once())
             ->method('isSetFlag')
-            ->with('nebula_nft/appearance/footer_back_to_top', ScopeInterface::SCOPE_STORE)
+            ->with('nebula_storefront/appearance/footer_back_to_top', ScopeInterface::SCOPE_STORE)
             ->willReturn(true);
 
         $this->assertTrue($this->themeConfig($scopeConfig)->footerBackToTop());

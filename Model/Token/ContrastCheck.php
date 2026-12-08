@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Nebula\NftCore\Model\Token;
+namespace Nebula\StorefrontCore\Model\Token;
 
 /**
  * WCAG contrast of the text and background pairs a palette paints, per colour scheme.

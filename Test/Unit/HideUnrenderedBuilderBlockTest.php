@@ -2,12 +2,12 @@
 
 declare(strict_types=1);
 
-namespace Nebula\NftCore\Test\Unit;
+namespace Nebula\StorefrontCore\Test\Unit;
 
 use Magento\Cms\Block\Block;
 use Magento\Cms\Block\Page;
 use Magento\Cms\Block\Widget\Block as WidgetBlock;
-use Nebula\NftCore\Plugin\Cms\HideUnrenderedBuilderBlock;
+use Nebula\StorefrontCore\Plugin\Cms\HideUnrenderedBuilderBlock;
 use PHPUnit\Framework\TestCase;
 
 /**
@@ -55,7 +55,7 @@ class HideUnrenderedBuilderBlockTest extends TestCase
         $di = simplexml_load_file(dirname(__DIR__, 2) . '/etc/frontend/di.xml');
         $types = $di->xpath(
             '//type[@name="Magento\\Cms\\Block\\Widget\\Block"]'
-            . '/plugin[@type="Nebula\\NftCore\\Plugin\\Cms\\HideUnrenderedBuilderBlock"]'
+            . '/plugin[@type="Nebula\\StorefrontCore\\Plugin\\Cms\\HideUnrenderedBuilderBlock"]'
         );
 
         self::assertCount(1, $types);

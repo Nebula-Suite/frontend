@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Nebula\NftCore\Model;
+namespace Nebula\StorefrontCore\Model;
 
 use Magento\Framework\App\Config\ScopeConfigInterface;
 use Magento\Store\Model\ScopeInterface;
@@ -16,7 +16,7 @@ use Magento\Store\Model\ScopeInterface;
  */
 class FiltersPresentation
 {
-    public const XML_PATH = 'nebula_nft/catalog/filters_presentation';
+    public const XML_PATH = 'nebula_storefront/catalog/filters_presentation';
 
     public const AUTO = 'auto';
     public const SIDEBAR = 'sidebar';

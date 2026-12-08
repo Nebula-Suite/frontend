@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace Nebula\NftCore\Block;
+namespace Nebula\StorefrontCore\Block;
 
 use Magento\Framework\View\Element\Template;
 use Magento\Framework\View\Element\Template\Context;
-use Nebula\NftCore\ViewModel\ReCaptcha as ReCaptchaViewModel;
+use Nebula\StorefrontCore\ViewModel\ReCaptcha as ReCaptchaViewModel;
 
 /**
  * Thin DI holder exposing the reCAPTCHA view model to templates that have no

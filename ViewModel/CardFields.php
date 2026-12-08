@@ -2,14 +2,14 @@
 
 declare(strict_types=1);
 
-namespace Nebula\NftCore\ViewModel;
+namespace Nebula\StorefrontCore\ViewModel;
 
 use Magento\Catalog\Model\Product;
 use Magento\Framework\App\Config\ScopeConfigInterface;
 use Magento\Framework\View\Element\Block\ArgumentInterface;
 use Magento\Store\Model\ScopeInterface;
-use Nebula\NftCore\Model\Card\CardFieldProviderInterface;
-use Nebula\NftCore\Model\Product\AttributeText;
+use Nebula\StorefrontCore\Model\Card\CardFieldProviderInterface;
+use Nebula\StorefrontCore\Model\Product\AttributeText;
 
 /**
  * Optional attribute lines on a product card: a size line and a badge over the image, each off until the
@@ -21,8 +21,8 @@ use Nebula\NftCore\Model\Product\AttributeText;
  */
 class CardFields implements ArgumentInterface
 {
-    private const XML_SIZE_ATTRIBUTE = 'nebula_nft/catalog/card_size_attribute';
-    private const XML_BADGE_ATTRIBUTE = 'nebula_nft/catalog/card_badge_attribute';
+    private const XML_SIZE_ATTRIBUTE = 'nebula_storefront/catalog/card_size_attribute';
+    private const XML_BADGE_ATTRIBUTE = 'nebula_storefront/catalog/card_badge_attribute';
 
     /**
      * @param ScopeConfigInterface $scopeConfig

@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Nebula\NftCore\Test\Unit;
+namespace Nebula\StorefrontCore\Test\Unit;
 
 use Magento\Catalog\Block\Product\ListProduct;
 use Magento\Catalog\Block\Product\ProductList\Toolbar as ToolbarBlock;
@@ -10,7 +10,7 @@ use Magento\Catalog\Model\Product;
 use Magento\Catalog\Model\ResourceModel\Product\Collection;
 use Magento\Framework\Escaper;
 use Magento\Framework\View\LayoutInterface;
-use Nebula\NftCore\Block\Assets;
+use Nebula\StorefrontCore\Block\Assets;
 use PHPUnit\Framework\TestCase;
 
 /**
@@ -26,7 +26,7 @@ class ProductListFreeTest extends TestCase
         $xml = (string) file_get_contents(self::THEME . '/layout/catalog_category_view.xml');
 
         $this->assertStringContainsString('name="category.products.list"', $xml);
-        foreach (['grid_promo', 'grid_tile', 'nft.grid.promo', 'nft.grid.tile', 'Nebula\NftPro'] as $needle) {
+        foreach (['grid_promo', 'grid_tile', 'nft.grid.promo', 'nft.grid.tile', 'Nebula\StorefrontPro'] as $needle) {
             $this->assertStringNotContainsString($needle, $xml);
         }
     }
@@ -35,7 +35,7 @@ class ProductListFreeTest extends TestCase
     {
         $code = preg_replace('~/\*.*?\*/~s', '', (string) file_get_contents(self::THEME . '/templates/product/list.phtml'));
 
-        $this->assertStringNotContainsString('NftPro', (string) $code);
+        $this->assertStringNotContainsString('StorefrontPro', (string) $code);
     }
 
     public function testListRendersCardsOnlyWithoutTheProViewModels(): void

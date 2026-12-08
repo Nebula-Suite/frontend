@@ -2,12 +2,12 @@
 
 declare(strict_types=1);
 
-namespace Nebula\NftCore\Test\Unit;
+namespace Nebula\StorefrontCore\Test\Unit;
 
 use Magento\Framework\DB\Adapter\AdapterInterface;
 use Magento\Framework\DB\Sql\Expression;
 use Magento\Framework\Setup\ModuleDataSetupInterface;
-use Nebula\NftCore\Setup\Patch\Data\RewriteNoRouteGoBackLink;
+use Nebula\StorefrontCore\Setup\Patch\Data\RewriteNoRouteGoBackLink;
 use PHPUnit\Framework\TestCase;
 
 /**

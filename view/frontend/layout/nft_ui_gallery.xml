@@ -12,10 +12,10 @@
     </head>
     <body>
         <referenceContainer name="content">
-            <block name="nft.ui.gallery" cacheable="false" template="Nebula_NftCore::ui/gallery.phtml">
+            <block name="nft.ui.gallery" cacheable="false" template="Nebula_StorefrontCore::ui/gallery.phtml">
                 <arguments>
-                    <argument name="fixtures" xsi:type="object">Nebula\NftCore\ViewModel\Ui\GalleryFixtures</argument>
-                    <argument name="icons" xsi:type="object">Nebula\NftCore\ViewModel\Icons</argument>
+                    <argument name="fixtures" xsi:type="object">Nebula\StorefrontCore\ViewModel\Ui\GalleryFixtures</argument>
+                    <argument name="icons" xsi:type="object">Nebula\StorefrontCore\ViewModel\Icons</argument>
                 </arguments>
             </block>
         </referenceContainer>

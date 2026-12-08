@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace Nebula\NftCore\Plugin\Config;
+namespace Nebula\StorefrontCore\Plugin\Config;
 
 use Magento\Config\Model\Config;
-use Nebula\NftCore\Model\Edition;
-use Nebula\NftCore\Model\Edition\ProTier;
+use Nebula\StorefrontCore\Model\Edition;
+use Nebula\StorefrontCore\Model\Edition\ProTier;
 
 /**
  * Drops Pro config values from a section save when Pro is not installed.

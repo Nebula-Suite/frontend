@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace Nebula\NftCore\Console\Command;
+namespace Nebula\StorefrontCore\Console\Command;
 
-use Nebula\NftCore\Model\Theme\UninstalledThemes;
+use Nebula\StorefrontCore\Model\Theme\UninstalledThemes;
 use Symfony\Component\Console\Command\Command;
 use Symfony\Component\Console\Input\InputInterface;
 use Symfony\Component\Console\Output\OutputInterface;
@@ -33,7 +33,7 @@ class ThemeAudit extends Command
 
     protected function configure(): void
     {
-        $this->setName('nebula:nft:theme-audit');
+        $this->setName('nebula:storefront:theme-audit');
         $this->setDescription('Report theme rows whose files are not installed on this instance.');
     }
 

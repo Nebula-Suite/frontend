@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Nebula\NftCore\Block;
+namespace Nebula\StorefrontCore\Block;
 
 use Magento\Framework\View\Element\Template;
 
@@ -14,7 +14,7 @@ use Magento\Framework\View\Element\Template;
  * including CMS-placed widgets that have no layout argument hook) and renders
  * reusable phtml partials with a scoped data array:
  *
- *   $partial = $block->getLayout()->createBlock(\Nebula\NftCore\Block\Partial::class);
+ *   $partial = $block->getLayout()->createBlock(\Nebula\StorefrontCore\Block\Partial::class);
  *   echo $partial->render('Magento_Theme::partials/button.phtml', [
  *       'label'   => __('Save'),
  *       'variant' => 'primary',

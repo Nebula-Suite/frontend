@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Nebula\NftCore\Test\Unit;
+namespace Nebula\StorefrontCore\Test\Unit;
 
 use Nebula\LayoutStrip\Model\ElementIndex;
 use Nebula\LayoutStrip\Model\LayoutXmlStripper;

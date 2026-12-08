@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Nebula\NftCore\Test\Unit;
+namespace Nebula\StorefrontCore\Test\Unit;
 
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
@@ -218,7 +218,7 @@ final class CrossStackSeamTest extends TestCase
      * covering less than it did. The failure mode of the test file is the same as the
      * failure mode of the code it tests, so it gets the same treatment.
      */
-    public function testEverySoftSeamInNftCoreIsCoveredHere(): void
+    public function testEverySoftSeamInStorefrontCoreIsCoveredHere(): void
     {
         $sources = [
             dirname(__DIR__, 2) . '/ViewModel/Logo.php',

@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Nebula\NftCore\Observer;
+namespace Nebula\StorefrontCore\Observer;
 
 use Fylgja\FontsProvider\ConfigException;
 use Magento\Config\Model\ResourceModel\Config\Data\CollectionFactory;
@@ -15,12 +15,12 @@ use Magento\Framework\Event\ObserverInterface;
 use Magento\Framework\Message\ManagerInterface;
 use Magento\Store\Model\ScopeInterface;
 use Magento\Store\Model\StoreManagerInterface;
-use Nebula\NftCore\Model\Font\FontGenerator;
-use Nebula\NftCore\Model\Font\FontSettings;
+use Nebula\StorefrontCore\Model\Font\FontGenerator;
+use Nebula\StorefrontCore\Model\Font\FontSettings;
 use Psr\Log\LoggerInterface;
 
 /**
- * After the nebula_nft section is saved with a changed font field, downloads the fonts of the saved
+ * After the nebula_storefront section is saved with a changed font field, downloads the fonts of the saved
  * scope and of every scope below it that sets fonts of its own, since those mix their own fields
  * with the inherited ones.
  */

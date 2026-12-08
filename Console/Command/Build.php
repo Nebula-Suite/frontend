@@ -2,12 +2,12 @@
 
 declare(strict_types=1);
 
-namespace Nebula\NftCore\Console\Command;
+namespace Nebula\StorefrontCore\Console\Command;
 
 use Magento\Framework\Component\ComponentRegistrar;
 use Magento\Framework\Component\ComponentRegistrarInterface;
 use Magento\Framework\Filesystem\Driver\File;
-use Nebula\NftCore\Model\Tailwind\SourceGenerator;
+use Nebula\StorefrontCore\Model\Tailwind\SourceGenerator;
 use Symfony\Component\Console\Command\Command;
 use Symfony\Component\Console\Input\ArrayInput;
 use Symfony\Component\Console\Input\InputInterface;
@@ -39,7 +39,7 @@ class Build extends Command
 
     protected function configure(): void
     {
-        $this->setName('nebula:nft:build');
+        $this->setName('nebula:storefront:build');
         $this->setDescription(
             'Regenerate all theme artifacts (layout XML, layout strip, Tailwind inputs) and compile assets.'
         );
@@ -77,9 +77,9 @@ class Build extends Command
         $application = $this->getApplication();
 
         // 1. Compile NFT layout JSON definitions into layout XML
-        if ($application && $application->has('nebula:nft-layout:generate')) {
+        if ($application && $application->has('nebula:storefront-layout:generate')) {
             $output->writeln('<info>Compiling NFT layout definitions...</info>');
-            $layoutCmd = $application->find('nebula:nft-layout:generate');
+            $layoutCmd = $application->find('nebula:storefront-layout:generate');
             $layoutInput = new ArrayInput($force ? ['--force' => true] : []);
             $layoutCmd->run($layoutInput, $output);
         }

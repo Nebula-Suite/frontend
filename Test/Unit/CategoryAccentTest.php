@@ -2,15 +2,15 @@
 
 declare(strict_types=1);
 
-namespace Nebula\NftCore\Test\Unit;
+namespace Nebula\StorefrontCore\Test\Unit;
 
 use Magento\Catalog\Model\Category;
 use Magento\Catalog\Model\Product;
 use Magento\Catalog\Model\ResourceModel\Category\Collection;
 use Magento\Catalog\Model\ResourceModel\Category\CollectionFactory;
 use Magento\Framework\App\Config\ScopeConfigInterface;
-use Nebula\NftCore\Model\Product\CategoryResolver;
-use Nebula\NftCore\ViewModel\CategoryAccent;
+use Nebula\StorefrontCore\Model\Product\CategoryResolver;
+use Nebula\StorefrontCore\ViewModel\CategoryAccent;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 

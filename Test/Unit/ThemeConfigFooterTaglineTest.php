@@ -2,15 +2,15 @@
 
 declare(strict_types=1);
 
-namespace Nebula\NftCore\Test\Unit;
+namespace Nebula\StorefrontCore\Test\Unit;
 
 use Magento\Framework\App\Config\ScopeConfigInterface;
 use Magento\Store\Model\ScopeInterface;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
-use Nebula\NftCore\Model\Skin\Registry as SkinRegistry;
-use Nebula\NftCore\Model\Variant\Registry as VariantRegistry;
-use Nebula\NftCore\ViewModel\ThemeConfig;
+use Nebula\StorefrontCore\Model\Skin\Registry as SkinRegistry;
+use Nebula\StorefrontCore\Model\Variant\Registry as VariantRegistry;
+use Nebula\StorefrontCore\ViewModel\ThemeConfig;
 
 /**
  * The footer tagline. An unset or blank field must read as empty so the variants fall back to their default text.
@@ -22,7 +22,7 @@ final class ThemeConfigFooterTaglineTest extends TestCase
         $scopeConfig = $this->createMock(ScopeConfigInterface::class);
         $scopeConfig->expects($this->once())
             ->method('getValue')
-            ->with('nebula_nft/appearance/footer_tagline', ScopeInterface::SCOPE_STORE)
+            ->with('nebula_storefront/appearance/footer_tagline', ScopeInterface::SCOPE_STORE)
             ->willReturn('For the first fix.');
 
         $this->assertSame('For the first fix.', $this->themeConfig($scopeConfig)->footerTagline());

@@ -2,16 +2,16 @@
 
 declare(strict_types=1);
 
-namespace Nebula\NftCore\Block;
+namespace Nebula\StorefrontCore\Block;
 
 use Magento\Framework\App\State;
 use Magento\Framework\View\Element\Template;
 use Magento\Framework\View\Element\Template\Context;
-use Nebula\NftCore\Model\Assets\EmittedStylesheets;
-use Nebula\NftCore\Model\Dev\ViteHmr;
-use Nebula\NftCore\Model\ModuleAsset\Registry as ModuleAssetRegistry;
-use Nebula\NftCore\ViewModel\Assets\ViteManifest;
-use Nebula\NftCore\ViewModel\ThemeConfig;
+use Nebula\StorefrontCore\Model\Assets\EmittedStylesheets;
+use Nebula\StorefrontCore\Model\Dev\ViteHmr;
+use Nebula\StorefrontCore\Model\ModuleAsset\Registry as ModuleAssetRegistry;
+use Nebula\StorefrontCore\ViewModel\Assets\ViteManifest;
+use Nebula\StorefrontCore\ViewModel\ThemeConfig;
 
 /**
  * Emits the theme's built (Vite) assets by resolving a logical entry to its URL.
@@ -22,7 +22,7 @@ use Nebula\NftCore\ViewModel\ThemeConfig;
  * Two modes:
  *  - production: content-hashed files from the Vite manifest, served by Magento
  *    static; the CSS is a <link> extracted from the core entry.
- *  - HMR (developer mode + `nebula:nft:vite-hmr --enable`): the same entries
+ *  - HMR (developer mode + `nebula:storefront:vite-hmr --enable`): the same entries
  *    are served from the running Vite dev server, plus the @vite/client, and the
  *    CSS is injected by Vite (imported in core.ts), so no <link> is emitted.
  *

@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Nebula\NftCore\Plugin\PageCache;
+namespace Nebula\StorefrontCore\Plugin\PageCache;
 
 use Magento\Framework\App\PageCache\Kernel;
 use Magento\Framework\App\Response\Http;
@@ -16,7 +16,7 @@ use Magento\Framework\App\Response\Http;
  */
 class MarkCacheHit
 {
-    public const METADATA_KEY = 'nebula_nft_fpc_hit';
+    public const METADATA_KEY = 'nebula_storefront_fpc_hit';
 
     /**
      * @param Kernel $subject

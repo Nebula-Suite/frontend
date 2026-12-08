@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace Nebula\NftCore\Model\Config\Source;
+namespace Nebula\StorefrontCore\Model\Config\Source;
 
 use Magento\Framework\Data\OptionSourceInterface;
-use Nebula\NftCore\Model\BundleLayout as Layout;
+use Nebula\StorefrontCore\Model\BundleLayout as Layout;
 
 /**
  * The three bundle page layouts, for the shop setting and the product field.

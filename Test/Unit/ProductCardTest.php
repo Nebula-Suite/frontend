@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Nebula\NftCore\Test\Unit;
+namespace Nebula\StorefrontCore\Test\Unit;
 
 use Magento\Catalog\Helper\Image as ImageHelper;
 use Magento\Catalog\Model\Product;
@@ -11,8 +11,8 @@ use Magento\ConfigurableProduct\Model\Product\Type\Configurable;
 use Magento\Swatches\Helper\Data as SwatchHelper;
 use Magento\Swatches\Helper\Media as SwatchMedia;
 use PHPUnit\Framework\TestCase;
-use Nebula\NftCore\ViewModel\ListingSwatches;
-use Nebula\NftCore\ViewModel\ProductImage;
+use Nebula\StorefrontCore\ViewModel\ListingSwatches;
+use Nebula\StorefrontCore\ViewModel\ProductImage;
 
 /**
  * The two view models a product card leans on, and both exist for the same reason: **a card is not

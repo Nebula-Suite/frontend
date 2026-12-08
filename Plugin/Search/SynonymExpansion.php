@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Nebula\NftCore\Plugin\Search;
+namespace Nebula\StorefrontCore\Plugin\Search;
 
 use Magento\Elasticsearch\SearchAdapter\Query\Builder\MatchQuery;
 use Magento\Framework\Search\Request\Query\BoolExpression;

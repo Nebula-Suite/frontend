@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Nebula\NftCore\Test\Unit;
+namespace Nebula\StorefrontCore\Test\Unit;
 
 use Magento\Catalog\Model\Product;
 use Magento\Catalog\Model\ResourceModel\Eav\Attribute;
@@ -11,10 +11,10 @@ use Magento\Eav\Model\Config as EavConfig;
 use Magento\Eav\Model\Entity\Attribute\Frontend\AbstractFrontend;
 use Magento\Framework\App\Config\ScopeConfigInterface;
 use Magento\Store\Model\ScopeInterface;
-use Nebula\NftCore\Model\Product\AttributeText;
-use Nebula\NftCore\Model\Product\WeightFormatter;
-use Nebula\NftCore\Model\Product\HeadingProvider;
-use Nebula\NftCore\ViewModel\ProductHeading;
+use Nebula\StorefrontCore\Model\Product\AttributeText;
+use Nebula\StorefrontCore\Model\Product\WeightFormatter;
+use Nebula\StorefrontCore\Model\Product\HeadingProvider;
+use Nebula\StorefrontCore\ViewModel\ProductHeading;
 use PHPUnit\Framework\MockObject\Stub;
 use PHPUnit\Framework\TestCase;
 
@@ -24,11 +24,11 @@ use PHPUnit\Framework\TestCase;
  */
 class ProductHeadingTest extends TestCase
 {
-    private const BRAND = 'nebula_nft/catalog/brand_line_attribute';
-    private const ASIDE = 'nebula_nft/catalog/brand_line_aside';
-    private const EYEBROW = 'nebula_nft/catalog/eyebrow_source';
-    private const IN_STOCK = 'nebula_nft/catalog/in_stock_text';
-    private const CARD_IN_STOCK = 'nebula_nft/catalog/show_card_in_stock_text';
+    private const BRAND = 'nebula_storefront/catalog/brand_line_attribute';
+    private const ASIDE = 'nebula_storefront/catalog/brand_line_aside';
+    private const EYEBROW = 'nebula_storefront/catalog/eyebrow_source';
+    private const IN_STOCK = 'nebula_storefront/catalog/in_stock_text';
+    private const CARD_IN_STOCK = 'nebula_storefront/catalog/show_card_in_stock_text';
 
     /** @var array<string, Attribute> */
     private array $attributes = [];
@@ -37,7 +37,7 @@ class ProductHeadingTest extends TestCase
     {
         $config = simplexml_load_file(dirname(__DIR__, 2) . '/etc/config.xml');
         $this->assertNotFalse($config);
-        $catalog = $config->default->nebula_nft->catalog;
+        $catalog = $config->default->nebula_storefront->catalog;
 
         $this->assertSame('', (string) $catalog->brand_line_attribute);
         $this->assertSame('', (string) $catalog->brand_line_aside);
@@ -58,9 +58,9 @@ class ProductHeadingTest extends TestCase
         $product = $this->product(['pack_type' => ['Pack type', '3', 'Pack'], 'sku' => ['SKU', 'A1', 'A1']]);
         $viewModel = $this->viewModel([
             self::EYEBROW => 'category',
-            'nebula_nft/catalog/eyebrow_badge_attribute' => 'pack_type',
-            'nebula_nft/catalog/key_fact_attributes' => 'sku',
-            'nebula_nft/catalog/key_fact_placement' => 'tiles',
+            'nebula_storefront/catalog/eyebrow_badge_attribute' => 'pack_type',
+            'nebula_storefront/catalog/key_fact_attributes' => 'sku',
+            'nebula_storefront/catalog/key_fact_placement' => 'tiles',
         ]);
 
         $this->assertNull($viewModel->categoryEyebrow($product));
@@ -71,12 +71,12 @@ class ProductHeadingTest extends TestCase
         $this->assertSame([], $viewModel->tileFacts($product));
     }
 
-    public function testNftCorePrefersTheFreeHeadingProvider(): void
+    public function testStorefrontCorePrefersTheFreeHeadingProvider(): void
     {
         $xml = (string) file_get_contents(dirname(__DIR__, 2) . '/etc/di.xml');
 
         $this->assertMatchesRegularExpression(
-            '~<preference for="Nebula\\\\NftCore\\\\Model\\\\Product\\\\HeadingProviderInterface"\s+type="Nebula\\\\NftCore\\\\Model\\\\Product\\\\HeadingProvider"/>~',
+            '~<preference for="Nebula\\\\StorefrontCore\\\\Model\\\\Product\\\\HeadingProviderInterface"\s+type="Nebula\\\\StorefrontCore\\\\Model\\\\Product\\\\HeadingProvider"/>~',
             $xml
         );
     }

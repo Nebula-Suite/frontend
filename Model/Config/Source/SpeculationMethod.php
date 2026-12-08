@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Nebula\NftCore\Model\Config\Source;
+namespace Nebula\StorefrontCore\Model\Config\Source;
 
 use Magento\Framework\Data\OptionSourceInterface;
 

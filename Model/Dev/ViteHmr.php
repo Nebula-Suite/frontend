@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Nebula\NftCore\Model\Dev;
+namespace Nebula\StorefrontCore\Model\Dev;
 
 use Magento\Framework\App\Filesystem\DirectoryList;
 use Magento\Framework\App\State;

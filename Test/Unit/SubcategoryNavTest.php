@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace Nebula\NftCore\Test\Unit;
+namespace Nebula\StorefrontCore\Test\Unit;
 
-use Nebula\NftCore\ViewModel\SubcategoryNav;
+use Nebula\StorefrontCore\ViewModel\SubcategoryNav;
 use PHPUnit\Framework\TestCase;
 
 /**
@@ -16,7 +16,7 @@ class SubcategoryNavTest extends TestCase
     {
         $config = simplexml_load_file(dirname(__DIR__, 2) . '/etc/config.xml');
         $this->assertNotFalse($config);
-        $this->assertSame('0', (string) $config->default->nebula_nft->catalog->subcategory_nav);
+        $this->assertSame('0', (string) $config->default->nebula_storefront->catalog->subcategory_nav);
     }
 
     public function testAnEmptyCategoryValueFollowsTheShop(): void

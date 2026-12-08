@@ -2,12 +2,12 @@
 
 declare(strict_types=1);
 
-namespace Nebula\NftCore\Test\Unit;
+namespace Nebula\StorefrontCore\Test\Unit;
 
 use Magento\Framework\Escaper;
 use Magento\Framework\Translate\InlineInterface;
 use Magento\Framework\ZendEscaper;
-use Nebula\NftCore\ViewModel\OptionalViewModel;
+use Nebula\StorefrontCore\ViewModel\OptionalViewModel;
 use PHPUnit\Framework\TestCase;
 
 /**

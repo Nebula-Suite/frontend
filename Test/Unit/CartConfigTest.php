@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Nebula\NftCore\Test\Unit;
+namespace Nebula\StorefrontCore\Test\Unit;
 
 use Magento\Directory\Helper\Data as DirectoryHelper;
 use Magento\Directory\Model\ResourceModel\Country\CollectionFactory as CountryCollectionFactory;
@@ -17,8 +17,8 @@ use Magento\Quote\Model\Quote\Address;
 use Magento\Store\Model\ScopeInterface;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
-use Nebula\NftCore\ViewModel\CartConfig;
-use Nebula\NftCore\ViewModel\ShippingEstimator;
+use Nebula\StorefrontCore\ViewModel\CartConfig;
+use Nebula\StorefrontCore\ViewModel\ShippingEstimator;
 
 require_once __DIR__ . '/_files/generated-code.php';
 
@@ -42,7 +42,7 @@ final class CartConfigTest extends TestCase
     protected function setUp(): void
     {
         Phrase::setRenderer(new Placeholder());
-        $this->config = ['nebula_nft/cart/delivery_row' => '1'];
+        $this->config = ['nebula_storefront/cart/delivery_row' => '1'];
     }
 
     /**
@@ -56,7 +56,7 @@ final class CartConfigTest extends TestCase
         array $codes,
         ?string $expected
     ): void {
-        $this->config['nebula_nft/cart/delivery_row'] = $enabled ? '1' : '0';
+        $this->config['nebula_storefront/cart/delivery_row'] = $enabled ? '1' : '0';
 
         $this->assertSame($expected, $this->cartConfig()->deliveryRowBefore($this->quote($virtual, $method), $codes));
     }
@@ -85,8 +85,8 @@ final class CartConfigTest extends TestCase
 
     public function testTheMerchantsOwnWordingWinsAndBlankFallsBackToTheDefault(): void
     {
-        $this->config['nebula_nft/cart/delivery_row_label'] = ' Shipping ';
-        $this->config['nebula_nft/cart/delivery_row_value'] = '   ';
+        $this->config['nebula_storefront/cart/delivery_row_label'] = ' Shipping ';
+        $this->config['nebula_storefront/cart/delivery_row_value'] = '   ';
         $cartConfig = $this->cartConfig();
 
         $this->assertSame('Shipping', $cartConfig->deliveryRowLabel());
@@ -121,15 +121,15 @@ final class CartConfigTest extends TestCase
         $cartConfig->emptyImageUrl();
 
         $this->assertSame([
-            'nebula_nft/cart/delivery_row' => ScopeInterface::SCOPE_STORE,
-            'nebula_nft/cart/delivery_row_label' => ScopeInterface::SCOPE_STORE,
-            'nebula_nft/cart/delivery_row_value' => ScopeInterface::SCOPE_STORE,
-            'nebula_nft/cart/eyebrow' => ScopeInterface::SCOPE_STORE,
-            'nebula_nft/cart/empty_title' => ScopeInterface::SCOPE_STORE,
-            'nebula_nft/cart/empty_message' => ScopeInterface::SCOPE_STORE,
-            'nebula_nft/cart/empty_button_label' => ScopeInterface::SCOPE_STORE,
-            'nebula_nft/cart/empty_button_url' => ScopeInterface::SCOPE_STORE,
-            'nebula_nft/cart/empty_image' => ScopeInterface::SCOPE_STORE,
+            'nebula_storefront/cart/delivery_row' => ScopeInterface::SCOPE_STORE,
+            'nebula_storefront/cart/delivery_row_label' => ScopeInterface::SCOPE_STORE,
+            'nebula_storefront/cart/delivery_row_value' => ScopeInterface::SCOPE_STORE,
+            'nebula_storefront/cart/eyebrow' => ScopeInterface::SCOPE_STORE,
+            'nebula_storefront/cart/empty_title' => ScopeInterface::SCOPE_STORE,
+            'nebula_storefront/cart/empty_message' => ScopeInterface::SCOPE_STORE,
+            'nebula_storefront/cart/empty_button_label' => ScopeInterface::SCOPE_STORE,
+            'nebula_storefront/cart/empty_button_url' => ScopeInterface::SCOPE_STORE,
+            'nebula_storefront/cart/empty_image' => ScopeInterface::SCOPE_STORE,
         ], $scopes);
 
         $system = new \SimpleXMLElement(file_get_contents(__DIR__ . '/../../etc/adminhtml/system.xml') ?: '');
@@ -138,17 +138,17 @@ final class CartConfigTest extends TestCase
             [, $group, $field] = explode('/', $path);
             $this->assertCount(
                 1,
-                $system->xpath(sprintf('//section[@id="nebula_nft"]/group[@id="%s"]/field[@id="%s"]', $group, $field)),
+                $system->xpath(sprintf('//section[@id="nebula_storefront"]/group[@id="%s"]/field[@id="%s"]', $group, $field)),
                 sprintf('%s is not offered as a field in system.xml', $path)
             );
             $this->assertCount(
                 1,
-                $config->xpath(sprintf('/config/default/nebula_nft/%s/%s', $group, $field)),
+                $config->xpath(sprintf('/config/default/nebula_storefront/%s/%s', $group, $field)),
                 sprintf('%s has no default in config.xml', $path)
             );
         }
 
-        $this->assertSame('0', (string) $config->xpath('/config/default/nebula_nft/cart/delivery_row')[0]);
+        $this->assertSame('0', (string) $config->xpath('/config/default/nebula_storefront/cart/delivery_row')[0]);
     }
 
     public function testNothingSetRendersNoEyebrowAndKeepsTheStockEmptyCart(): void
@@ -174,18 +174,18 @@ final class CartConfigTest extends TestCase
     public static function emptyBlockCases(): array
     {
         return [
-            'title' => [['nebula_nft/cart/empty_title' => 'Your bag is empty'], true],
-            'message' => [['nebula_nft/cart/empty_message' => 'Find something you love.'], true],
-            'button text' => [['nebula_nft/cart/empty_button_label' => 'Shop now'], true],
-            'only a link' => [['nebula_nft/cart/empty_button_url' => 'sale.html'], false],
-            'blank' => [['nebula_nft/cart/empty_title' => '  '], false],
+            'title' => [['nebula_storefront/cart/empty_title' => 'Your bag is empty'], true],
+            'message' => [['nebula_storefront/cart/empty_message' => 'Find something you love.'], true],
+            'button text' => [['nebula_storefront/cart/empty_button_label' => 'Shop now'], true],
+            'only a link' => [['nebula_storefront/cart/empty_button_url' => 'sale.html'], false],
+            'blank' => [['nebula_storefront/cart/empty_title' => '  '], false],
         ];
     }
 
     #[DataProvider('imageCases')]
     public function testTheImageResolvesFromTheUploadFolderOrTheMediaRootAndSkipsMissingFiles(?string $value, string $expected): void
     {
-        $this->config['nebula_nft/cart/empty_image'] = $value;
+        $this->config['nebula_storefront/cart/empty_image'] = $value;
         $this->mediaFiles = ['nebula/cart/stores/1/bag.webp', 'import/seed/sample/ritual.webp'];
 
         $this->assertSame($expected, $this->cartConfig()->emptyImageUrl());
@@ -206,7 +206,7 @@ final class CartConfigTest extends TestCase
     #[DataProvider('buttonUrlCases')]
     public function testTheButtonLinkResolvesPathsOnTheStoreAndKeepsFullUrls(?string $value, string $expected): void
     {
-        $this->config['nebula_nft/cart/empty_button_url'] = $value;
+        $this->config['nebula_storefront/cart/empty_button_url'] = $value;
 
         $this->assertSame($expected, $this->cartConfig()->emptyButtonUrl());
     }

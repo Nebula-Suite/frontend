@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Nebula\NftCore\Test\Unit\Support;
+namespace Nebula\StorefrontCore\Test\Unit\Support;
 
 use Composer\InstalledVersions;
 use Magento\Framework\App\Cache\Type\Collection as CollectionCache;
@@ -15,10 +15,10 @@ use Magento\Framework\Serialize\Serializer\Json;
 use Magento\Framework\Translate\InlineInterface;
 use Magento\Framework\ZendEscaper;
 use Magento\Store\Model\ScopeInterface;
-use Nebula\NftCore\Model\Skin\Registry as SkinRegistry;
-use Nebula\NftCore\Model\Theme\FallbackDirs;
-use Nebula\NftCore\Model\Variant\Registry as VariantRegistry;
-use Nebula\NftCore\ViewModel\ThemeConfig;
+use Nebula\StorefrontCore\Model\Skin\Registry as SkinRegistry;
+use Nebula\StorefrontCore\Model\Theme\FallbackDirs;
+use Nebula\StorefrontCore\Model\Variant\Registry as VariantRegistry;
+use Nebula\StorefrontCore\ViewModel\ThemeConfig;
 use Psr\Log\LoggerInterface;
 
 /**
@@ -26,7 +26,7 @@ use Psr\Log\LoggerInterface;
  *
  * CI runs every unit suite twice: the Pro job with the whole harness, and the Free job with
  * `nebula/magento2-storefront-pro` removed from it, which is the harness's equivalent of
- * `Nebula_NftPro` being disabled. A seam test renders through this trait and states both
+ * `Nebula_StorefrontPro` being disabled. A seam test renders through this trait and states both
  * answers with tierExpect(), so the same test proves "Free renders the Free default" in one
  * job and "Pro renders the variant" in the other:
  *
@@ -35,13 +35,13 @@ use Psr\Log\LoggerInterface;
  *
  * Templates resolve the way the storefront resolves them for the NFT theme: a theme override
  * first, then the module's view/frontend/templates. Partials a template renders through
- * `Nebula\NftCore\Block\Partial` are rendered too, down to $depth levels, and below that left
+ * `Nebula\StorefrontCore\Block\Partial` are rendered too, down to $depth levels, and below that left
  * as an HTML comment naming the template, so a test only has to feed the templates it asserts on.
  */
 trait TierRendering
 {
     /** Equals Edition::PRO_MODULE. */
-    private const PRO_MODULE = 'Nebula_NftPro';
+    private const PRO_MODULE = 'Nebula_StorefrontPro';
 
     /**
      * Whether this run is the Pro tier, read from what the harness installed.
@@ -56,8 +56,8 @@ trait TierRendering
     /**
      * The value this tier must produce.
      *
-     * @param string $free expected with Nebula_NftPro disabled
-     * @param string $pro expected with Nebula_NftPro enabled
+     * @param string $free expected with Nebula_StorefrontPro disabled
+     * @param string $pro expected with Nebula_StorefrontPro enabled
      * @return string
      */
     protected function tierExpect(string $free, string $pro): string
@@ -66,7 +66,7 @@ trait TierRendering
     }
 
     /**
-     * A module manager that reports Nebula_NftPro as this tier has it, for constructing Edition.
+     * A module manager that reports Nebula_StorefrontPro as this tier has it, for constructing Edition.
      *
      * @return ModuleManager
      */
@@ -127,7 +127,7 @@ trait TierRendering
 
         $pool = [];
         $xml = simplexml_load_file($di);
-        foreach ($xml->xpath('//type[@name="Nebula\\NftCore\\Model\\Variant\\Registry"]//argument[@name="variants"]/item') ?: [] as $item) {
+        foreach ($xml->xpath('//type[@name="Nebula\\StorefrontCore\\Model\\Variant\\Registry"]//argument[@name="variants"]/item') ?: [] as $item) {
             $pool[(string) $item['name']] = trim((string) $item);
         }
 

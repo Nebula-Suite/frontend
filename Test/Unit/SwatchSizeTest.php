@@ -2,12 +2,12 @@
 
 declare(strict_types=1);
 
-namespace Nebula\NftCore\Test\Unit;
+namespace Nebula\StorefrontCore\Test\Unit;
 
 use Magento\Framework\Config\View;
 use Magento\Framework\View\ConfigInterface;
 use Magento\Framework\View\Element\Template\Context;
-use Nebula\NftCore\Block\SwatchSize;
+use Nebula\StorefrontCore\Block\SwatchSize;
 use PHPUnit\Framework\TestCase;
 
 final class SwatchSizeTest extends TestCase

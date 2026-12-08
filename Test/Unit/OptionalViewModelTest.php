@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace Nebula\NftCore\Test\Unit;
+namespace Nebula\StorefrontCore\Test\Unit;
 
 use Magento\Framework\ObjectManagerInterface;
 use PHPUnit\Framework\TestCase;
-use Nebula\NftCore\ViewModel\OptionalViewModel;
+use Nebula\StorefrontCore\ViewModel\OptionalViewModel;
 
 /**
  * The resolver exists so a theme layout can reach into a package the stack

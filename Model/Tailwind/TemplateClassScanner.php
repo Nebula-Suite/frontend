@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Nebula\NftCore\Model\Tailwind;
+namespace Nebula\StorefrontCore\Model\Tailwind;
 
 use Magento\Framework\Filesystem\Driver\File as FileDriver;
 

@@ -2,19 +2,19 @@
 
 declare(strict_types=1);
 
-namespace Nebula\NftCore\ViewModel;
+namespace Nebula\StorefrontCore\ViewModel;
 
 use Magento\Catalog\Model\Product;
 use Magento\Catalog\Model\ResourceModel\Category\CollectionFactory as CategoryCollectionFactory;
 use Magento\Framework\App\Config\ScopeConfigInterface;
 use Magento\Framework\View\Element\Block\ArgumentInterface;
 use Magento\Store\Model\ScopeInterface;
-use Nebula\NftCore\Model\Product\CategoryResolver;
+use Nebula\StorefrontCore\Model\Product\CategoryResolver;
 
 /**
  * The accent colour a product page takes from its category, for the page root's `--category-accent`.
  *
- * The category is the one the eyebrow names (`nebula_nft/catalog/eyebrow_category_depth`), whatever the
+ * The category is the one the eyebrow names (`nebula_storefront/catalog/eyebrow_category_depth`), whatever the
  * eyebrow source is. The template sets its `nebula_accent_color` as `--category-accent`; without a value
  * nothing is set, so a skin keeps its own default. Surface and ink are the skin's to derive, for example with
  * `color-mix()`.

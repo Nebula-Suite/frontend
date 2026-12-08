@@ -2,16 +2,16 @@
 
 declare(strict_types=1);
 
-namespace Nebula\NftCore\Test\Unit;
+namespace Nebula\StorefrontCore\Test\Unit;
 
 use Magento\Framework\App\Config\ScopeConfigInterface;
 use Magento\Framework\Event\Observer;
 use Magento\Framework\View\Layout\ProcessorInterface;
 use Magento\Framework\View\LayoutInterface;
 use Magento\Framework\View\Page\Config as PageConfig;
-use Nebula\NftCore\Model\Config\Source\FiltersPresentation as Source;
-use Nebula\NftCore\Model\FiltersPresentation;
-use Nebula\NftCore\Observer\FiltersPresentation as FiltersPresentationObserver;
+use Nebula\StorefrontCore\Model\Config\Source\FiltersPresentation as Source;
+use Nebula\StorefrontCore\Model\FiltersPresentation;
+use Nebula\StorefrontCore\Observer\FiltersPresentation as FiltersPresentationObserver;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 

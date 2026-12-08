@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Nebula\NftCore\Test\Unit;
+namespace Nebula\StorefrontCore\Test\Unit;
 
 use Magento\Catalog\Block\Product\ImageFactory;
 use Magento\Catalog\Model\Layer;
@@ -17,8 +17,8 @@ use Magento\Search\Model\Query;
 use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\TestCase;
 use Psr\Log\LoggerInterface;
-use Nebula\NftCore\Controller\Search\Suggest;
-use Nebula\NftCore\Model\Search\ProductSuggestions;
+use Nebula\StorefrontCore\Controller\Search\Suggest;
+use Nebula\StorefrontCore\Model\Search\ProductSuggestions;
 
 /**
  * The search-suggestion endpoint that replaced the header dropdown's GraphQL call.

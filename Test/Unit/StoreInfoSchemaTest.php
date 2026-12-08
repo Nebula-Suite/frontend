@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace Nebula\NftCore\Test\Unit;
+namespace Nebula\StorefrontCore\Test\Unit;
 
 use Magento\Framework\App\Config\ScopeConfigInterface;
 use Magento\Framework\Module\Manager as ModuleManager;
-use Nebula\NftCore\ViewModel\StoreInfoSchema;
+use Nebula\StorefrontCore\ViewModel\StoreInfoSchema;
 use PHPUnit\Framework\TestCase;
 
 /**

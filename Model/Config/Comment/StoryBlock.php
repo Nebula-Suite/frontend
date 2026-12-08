@@ -2,13 +2,13 @@
 
 declare(strict_types=1);
 
-namespace Nebula\NftCore\Model\Config\Comment;
+namespace Nebula\StorefrontCore\Model\Config\Comment;
 
 use Magento\Backend\Model\UrlInterface;
 use Magento\Cms\Model\ResourceModel\Block\CollectionFactory;
 use Magento\Config\Model\Config\CommentInterface;
 use Magento\Framework\Escaper;
-use Nebula\NftCore\ViewModel\SplitFormPage;
+use Nebula\StorefrontCore\ViewModel\SplitFormPage;
 
 /**
  * The Story Block setting's note, with an "Edit block" link to the chosen block in the admin.

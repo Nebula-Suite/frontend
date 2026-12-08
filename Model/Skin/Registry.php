@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Nebula\NftCore\Model\Skin;
+namespace Nebula\StorefrontCore\Model\Skin;
 
 use Fylgja\FontsProvider\Metrics\FallbackBuilder;
 use Magento\Framework\App\Cache\Type\Collection as CollectionCache;
@@ -11,7 +11,7 @@ use Magento\Framework\Component\ComponentRegistrarInterface;
 use Magento\Framework\Filesystem\Driver\File;
 use Magento\Framework\Serialize\SerializerInterface;
 use Psr\Log\LoggerInterface;
-use Nebula\NftCore\Model\Theme\FallbackDirs;
+use Nebula\StorefrontCore\Model\Theme\FallbackDirs;
 
 /**
  * Runtime registry of theme "skins", discovered from co-located JSON manifests
@@ -41,7 +41,7 @@ use Nebula\NftCore\Model\Theme\FallbackDirs;
  *
  * A module adds a skin with no theme edit by naming its manifest in its own di.xml:
  *
- *   <type name="Nebula\NftCore\Model\Skin\Registry">
+ *   <type name="Nebula\StorefrontCore\Model\Skin\Registry">
  *       <arguments><argument name="skins" xsi:type="array">
  *           <item name="studio" xsi:type="string">Vendor_NftSkinStudio::skins/studio.json</item>
  *       </argument></arguments>
@@ -54,14 +54,14 @@ use Nebula\NftCore\Model\Theme\FallbackDirs;
  *
  * A bad manifest is logged and skipped so it never breaks the storefront.
  *
- * @see \Nebula\NftCore\Model\Variant\Registry the component-variant sibling
+ * @see \Nebula\StorefrontCore\Model\Variant\Registry the component-variant sibling
  */
 class Registry
 {
     /** Path under the theme holding the skin manifests. */
     private const SKINS_PATH = 'Magento_Theme/templates/skins';
 
-    private const CACHE_ID = 'nebula_nft_skin_registry';
+    private const CACHE_ID = 'nebula_storefront_skin_registry';
 
     /** A skin of its own, and what a manifest without `kind` counts as. */
     public const KIND_BASE = 'base';

@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Nebula\NftCore\Model\Search;
+namespace Nebula\StorefrontCore\Model\Search;
 
 use Magento\Catalog\Block\Product\ImageFactory;
 use Magento\Catalog\Model\Layer\Resolver as LayerResolver;

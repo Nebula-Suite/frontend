@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Nebula\NftCore\Test\Unit;
+namespace Nebula\StorefrontCore\Test\Unit;
 
 use PHPUnit\Framework\TestCase;
 
@@ -19,7 +19,7 @@ class ThemeConfigTokenValuesDiTest extends TestCase
     {
         $nodes = $this->tokenValuesArguments('/etc/di.xml');
         $this->assertCount(1, $nodes, 'ThemeConfig falls back to a non DI TokenValues without this argument.');
-        $this->assertSame('Nebula\NftCore\Model\Token\TokenValues', trim((string) $nodes[0]));
+        $this->assertSame('Nebula\StorefrontCore\Model\Token\TokenValues', trim((string) $nodes[0]));
     }
 
     public function testFrontendDiDoesNotDeclareThemeConfig(): void
@@ -36,7 +36,7 @@ class ThemeConfigTokenValuesDiTest extends TestCase
         $xml = simplexml_load_file(dirname(__DIR__, 2) . $file);
         $this->assertNotFalse($xml);
 
-        $nodes = $xml->xpath('//type[@name="Nebula\NftCore\ViewModel\ThemeConfig"]/arguments/argument[@name="tokenValues"]');
+        $nodes = $xml->xpath('//type[@name="Nebula\StorefrontCore\ViewModel\ThemeConfig"]/arguments/argument[@name="tokenValues"]');
         $this->assertIsArray($nodes);
 
         return $nodes;

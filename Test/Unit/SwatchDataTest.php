@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Nebula\NftCore\Test\Unit;
+namespace Nebula\StorefrontCore\Test\Unit;
 
 use Magento\Eav\Model\Config as EavConfig;
 use Magento\Eav\Model\Entity\Attribute\AbstractAttribute;
@@ -10,8 +10,8 @@ use Magento\Eav\Model\Entity\Attribute\Source\AbstractSource;
 use Magento\Framework\App\Config\ScopeConfigInterface;
 use Magento\Swatches\Helper\Data as SwatchHelper;
 use Magento\Swatches\Helper\Media as SwatchMedia;
-use Nebula\NftCore\Model\QtyLeft;
-use Nebula\NftCore\ViewModel\SwatchData;
+use Nebula\StorefrontCore\Model\QtyLeft;
+use Nebula\StorefrontCore\ViewModel\SwatchData;
 use PHPUnit\Framework\TestCase;
 
 final class SwatchDataTest extends TestCase

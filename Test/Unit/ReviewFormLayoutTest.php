@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Nebula\NftCore\Test\Unit;
+namespace Nebula\StorefrontCore\Test\Unit;
 
 use PHPUnit\Framework\TestCase;
 
@@ -12,7 +12,7 @@ use PHPUnit\Framework\TestCase;
  */
 final class ReviewFormLayoutTest extends TestCase
 {
-    private const VIEW_MODEL = 'Nebula\NftCore\ViewModel\CatalogConfig';
+    private const VIEW_MODEL = 'Nebula\StorefrontCore\ViewModel\CatalogConfig';
 
     public function testTheJsonLayoutBindsCatalogConfigToTheReviewForm(): void
     {

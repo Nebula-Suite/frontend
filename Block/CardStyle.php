@@ -2,16 +2,16 @@
 
 declare(strict_types=1);
 
-namespace Nebula\NftCore\Block;
+namespace Nebula\StorefrontCore\Block;
 
 use Magento\Catalog\Model\Product;
 use Magento\Framework\View\Element\Template;
 use Magento\Framework\View\Element\Template\Context;
-use Nebula\NftCore\Model\Card\CardLabels;
-use Nebula\NftCore\Model\Product\NotSalableReasons;
-use Nebula\NftCore\Model\Variant\Registry;
-use Nebula\NftCore\ViewModel\CardFields;
-use Nebula\NftCore\ViewModel\ThemeConfig;
+use Nebula\StorefrontCore\Model\Card\CardLabels;
+use Nebula\StorefrontCore\Model\Product\NotSalableReasons;
+use Nebula\StorefrontCore\Model\Variant\Registry;
+use Nebula\StorefrontCore\ViewModel\CardFields;
+use Nebula\StorefrontCore\ViewModel\ThemeConfig;
 
 /**
  * Resolves the active product-card style variant for the catalog grid.

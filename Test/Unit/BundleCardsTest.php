@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Nebula\NftCore\Test\Unit;
+namespace Nebula\StorefrontCore\Test\Unit;
 
 use Magento\Bundle\Block\Catalog\Product\View\Type\Bundle as BundleBlock;
 use Magento\Bundle\Block\Catalog\Product\View\Type\Bundle\Option as OptionBlock;
@@ -12,9 +12,9 @@ use Magento\CatalogInventory\Api\Data\StockItemInterface;
 use Magento\CatalogInventory\Api\StockRegistryInterface;
 use Magento\Framework\App\Config\ScopeConfigInterface;
 use Magento\Framework\Pricing\PriceCurrencyInterface;
-use Nebula\NftCore\Model\QtyLeft;
-use Nebula\NftCore\ViewModel\BundleData;
-use Nebula\NftCore\ViewModel\ProductImage;
+use Nebula\StorefrontCore\Model\QtyLeft;
+use Nebula\StorefrontCore\ViewModel\BundleData;
+use Nebula\StorefrontCore\ViewModel\ProductImage;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 

@@ -2,14 +2,14 @@
 
 declare(strict_types=1);
 
-namespace Nebula\NftCore\Test\Unit;
+namespace Nebula\StorefrontCore\Test\Unit;
 
 use Magento\Email\Model\Template\Filter;
 use Magento\Framework\View\Design\ThemeInterface;
 use PHPUnit\Framework\TestCase;
-use Nebula\NftCore\Plugin\Email\StoreColours;
-use Nebula\NftCore\ViewModel\ThemeConfig;
-use Nebula\NftCore\ViewModel\ThemeConfigFactory;
+use Nebula\StorefrontCore\Plugin\Email\StoreColours;
+use Nebula\StorefrontCore\ViewModel\ThemeConfig;
+use Nebula\StorefrontCore\ViewModel\ThemeConfigFactory;
 
 /**
  * The email stylesheet is compiled once per theme, while the skin and brand colours are per store,

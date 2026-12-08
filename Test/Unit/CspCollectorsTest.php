@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Nebula\NftCore\Test\Unit;
+namespace Nebula\StorefrontCore\Test\Unit;
 
 use Magento\Csp\Api\Data\PolicyInterface;
 use Magento\Csp\Model\Policy\FetchPolicy;
@@ -11,12 +11,12 @@ use Magento\Framework\App\State;
 use Magento\Framework\Exception\LocalizedException;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
-use Nebula\NftCore\Model\ActiveTheme;
-use Nebula\NftCore\Model\Csp\OffNftBaselineCollector;
-use Nebula\NftCore\Model\Csp\ResourceHardeningCollector;
-use Nebula\NftCore\Model\Csp\StyleAttrCollector;
-use Nebula\NftCore\Model\Csp\ViteHmrCollector;
-use Nebula\NftCore\Model\Dev\ViteHmr;
+use Nebula\StorefrontCore\Model\ActiveTheme;
+use Nebula\StorefrontCore\Model\Csp\OffNftBaselineCollector;
+use Nebula\StorefrontCore\Model\Csp\ResourceHardeningCollector;
+use Nebula\StorefrontCore\Model\Csp\StyleAttrCollector;
+use Nebula\StorefrontCore\Model\Csp\ViteHmrCollector;
+use Nebula\StorefrontCore\Model\Dev\ViteHmr;
 
 /**
  * The four collectors that write the storefront's Content-Security-Policy.

@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace Nebula\NftCore\Test\Unit;
+namespace Nebula\StorefrontCore\Test\Unit;
 
 use Magento\Catalog\Api\Data\ProductInterface;
-use Nebula\NftCore\Test\Unit\Support\TierRendering;
+use Nebula\StorefrontCore\Test\Unit\Support\TierRendering;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 
@@ -34,7 +34,7 @@ final class GalleryVariantTemplateTest extends TestCase
     #[DataProvider('galleryKeys')]
     public function testRendersWithoutException(string $key): void
     {
-        $themeConfig = $this->tierThemeConfig(['nebula_nft/components/gallery_variant' => $key]);
+        $themeConfig = $this->tierThemeConfig(['nebula_storefront/components/gallery_variant' => $key]);
         $own = self::templateExists($themeConfig->variantTemplate('gallery', $key));
 
         $html = $this->renderTemplate(self::GALLERY, [

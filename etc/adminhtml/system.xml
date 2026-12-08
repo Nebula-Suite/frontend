@@ -11,7 +11,7 @@
                 </field>
             </group>
         </section>
-        <section id="nebula_nft" translate="label" type="text" sortOrder="15" showInDefault="1" showInWebsite="1" showInStore="1">
+        <section id="nebula_storefront" translate="label" type="text" sortOrder="15" showInDefault="1" showInWebsite="1" showInStore="1">
             <label>Nebula Frontend Theme (NFT)</label>
             <!-- Attach to our own declared tab. Referencing an optional package's tab
                  (e.g. qoliber_nebula) fatals the whole admin System Config page when that
@@ -19,15 +19,15 @@
                  Iterator::setElements() reads $lastElement['id']. NFT must configure
                  standalone (render/configure without optional Qoliber packages). -->
             <tab>nebula</tab>
-            <resource>Nebula_NftCore::config</resource>
+            <resource>Nebula_StorefrontCore::config</resource>
             <group id="skin" translate="label comment" type="text" sortOrder="10" showInDefault="1" showInWebsite="1" showInStore="1">
                 <label>Skin</label>
-                <comment>A skin re-themes the whole storefront store-scoped with no rebuild: it applies design-token overrides (colours, radii, shadows), component-variant defaults, and feature flags. Skins are discovered from the theme's Magento_Theme/templates/skins/*.json manifests. An explicit brand colour or component choice below still overrides the skin. To reorder the groups, re-declare their sortOrder in your own module's system.xml, sequenced after Nebula_NftCore and Nebula_NftPro.</comment>
+                <comment>A skin re-themes the whole storefront store-scoped with no rebuild: it applies design-token overrides (colours, radii, shadows), component-variant defaults, and feature flags. Skins are discovered from the theme's Magento_Theme/templates/skins/*.json manifests. An explicit brand colour or component choice below still overrides the skin. To reorder the groups, re-declare their sortOrder in your own module's system.xml, sequenced after Nebula_StorefrontCore and Nebula_StorefrontPro.</comment>
                 <field id="active" translate="label comment" type="select" sortOrder="10" showInDefault="1" showInWebsite="1" showInStore="1">
                     <label>Active Skin</label>
                     <comment>Choose a skin, or "Shipped default" to follow whichever skin this release ships as the default. For the bare token contract with no overrides, pick the Default skin.</comment>
-                    <source_model>Nebula\NftCore\Model\Config\Source\Skin</source_model>
-                    <backend_model>Nebula\NftCore\Model\Config\Backend\AppearanceCache</backend_model>
+                    <source_model>Nebula\StorefrontCore\Model\Config\Source\Skin</source_model>
+                    <backend_model>Nebula\StorefrontCore\Model\Config\Backend\AppearanceCache</backend_model>
                 </field>
             </group>
             <group id="announcement_bar" translate="label comment" type="text" sortOrder="100" showInDefault="1" showInWebsite="1" showInStore="1">
@@ -36,8 +36,8 @@
                 <field id="alignment" translate="label comment" type="select" sortOrder="10" showInDefault="1" showInWebsite="1" showInStore="1">
                     <label>Alignment</label>
                     <comment>Left and right swap in right-to-left languages. With the first message left and the rest right, a phone shows only the first message.</comment>
-                    <source_model>Nebula\NftCore\Model\Config\Source\BarAlignment</source_model>
-                    <backend_model>Nebula\NftCore\Model\Config\Backend\AppearanceCache</backend_model>
+                    <source_model>Nebula\StorefrontCore\Model\Config\Source\BarAlignment</source_model>
+                    <backend_model>Nebula\StorefrontCore\Model\Config\Backend\AppearanceCache</backend_model>
                 </field>
             </group>
             <group id="appearance" translate="label" type="text" sortOrder="30" showInDefault="1" showInWebsite="1" showInStore="1">
@@ -45,87 +45,87 @@
                 <field id="primary_color" translate="label comment" type="text" sortOrder="10" showInDefault="1" showInWebsite="1" showInStore="1">
                     <label>Primary Brand Color</label>
                     <comment>CSS colour for the primary brand (e.g. #1d4ed8 or oklch(46% 0.2 265)). Hover/active tints and the readable text colour on top are derived automatically. Leave blank to use the theme default.</comment>
-                    <backend_model>Nebula\NftCore\Model\Config\Backend\TokenValue</backend_model>
+                    <backend_model>Nebula\StorefrontCore\Model\Config\Backend\TokenValue</backend_model>
                 </field>
                 <field id="secondary_color" translate="label comment" type="text" sortOrder="20" showInDefault="1" showInWebsite="1" showInStore="1">
                     <label>Secondary Brand Color</label>
                     <comment>Optional. CSS colour for secondary accents. Leave blank for the theme default.</comment>
-                    <backend_model>Nebula\NftCore\Model\Config\Backend\TokenValue</backend_model>
+                    <backend_model>Nebula\StorefrontCore\Model\Config\Backend\TokenValue</backend_model>
                 </field>
                 <field id="tertiary_color" translate="label comment" type="text" sortOrder="30" showInDefault="1" showInWebsite="1" showInStore="1">
                     <label>Tertiary Brand Color</label>
                     <comment>Optional. CSS colour for tertiary accents. Leave blank for the theme default.</comment>
-                    <backend_model>Nebula\NftCore\Model\Config\Backend\TokenValue</backend_model>
+                    <backend_model>Nebula\StorefrontCore\Model\Config\Backend\TokenValue</backend_model>
                 </field>
                 <field id="background_color" translate="label comment" type="text" sortOrder="32" showInDefault="1" showInWebsite="1" showInStore="1">
                     <label>Body Background Color</label>
                     <comment>Optional. CSS colour for the page background (e.g. #f7f7f0 or light-dark(#f7f7f0, #0b0f19)). A single colour sets light mode and dark mode keeps the default, unless you enter light-dark(light, dark). Leave blank for theme default.</comment>
-                    <backend_model>Nebula\NftCore\Model\Config\Backend\TokenValue</backend_model>
+                    <backend_model>Nebula\StorefrontCore\Model\Config\Backend\TokenValue</backend_model>
                 </field>
                 <field id="surface_color" translate="label comment" type="text" sortOrder="34" showInDefault="1" showInWebsite="1" showInStore="1">
                     <label>Surface Color</label>
                     <comment>Optional. CSS colour for elevated surfaces/cards (e.g. #ffffff or light-dark(#ffffff, #111827)). A single colour sets light mode and dark mode keeps the default, unless you enter light-dark(light, dark). Leave blank for theme default.</comment>
-                    <backend_model>Nebula\NftCore\Model\Config\Backend\TokenValue</backend_model>
+                    <backend_model>Nebula\StorefrontCore\Model\Config\Backend\TokenValue</backend_model>
                 </field>
                 <field id="header_background" translate="label comment" type="select" sortOrder="36" showInDefault="1" showInWebsite="1" showInStore="1">
                     <label>Header Background</label>
                     <comment>Select whether the header matches the body background or uses elevated surface styling.</comment>
-                    <source_model>Nebula\NftCore\Model\Config\Source\HeaderFooterBg</source_model>
-                    <backend_model>Nebula\NftCore\Model\Config\Backend\AppearanceCache</backend_model>
+                    <source_model>Nebula\StorefrontCore\Model\Config\Source\HeaderFooterBg</source_model>
+                    <backend_model>Nebula\StorefrontCore\Model\Config\Backend\AppearanceCache</backend_model>
                 </field>
                 <field id="footer_background" translate="label comment" type="select" sortOrder="38" showInDefault="1" showInWebsite="1" showInStore="1">
                     <label>Footer Background</label>
                     <comment>Select whether the footer matches the body background or uses elevated surface styling.</comment>
-                    <source_model>Nebula\NftCore\Model\Config\Source\HeaderFooterBg</source_model>
-                    <backend_model>Nebula\NftCore\Model\Config\Backend\AppearanceCache</backend_model>
+                    <source_model>Nebula\StorefrontCore\Model\Config\Source\HeaderFooterBg</source_model>
+                    <backend_model>Nebula\StorefrontCore\Model\Config\Backend\AppearanceCache</backend_model>
                 </field>
                 <field id="footer_wordmark" translate="label comment" type="text" sortOrder="39" showInDefault="1" showInWebsite="1" showInStore="1">
                     <label>Footer Wordmark</label>
                     <comment>Optional. A short line (for example your slogan) set in large display type across the footer, above the copyright row. Leave empty to show nothing.</comment>
-                    <backend_model>Nebula\NftCore\Model\Config\Backend\AppearanceCache</backend_model>
+                    <backend_model>Nebula\StorefrontCore\Model\Config\Backend\AppearanceCache</backend_model>
                 </field>
                 <field id="footer_tagline" translate="label comment" type="text" sortOrder="39" showInDefault="1" showInWebsite="1" showInStore="1">
                     <label>Footer Tagline</label>
                     <comment>A short line under the logo in the Columns and Minimal footers. Use | to start a new line. Leave empty to show "A modern storefront.".</comment>
-                    <backend_model>Nebula\NftCore\Model\Config\Backend\AppearanceCache</backend_model>
+                    <backend_model>Nebula\StorefrontCore\Model\Config\Backend\AppearanceCache</backend_model>
                 </field>
                 <field id="footer_centre_text" translate="label comment" type="text" sortOrder="39" showInDefault="1" showInWebsite="1" showInStore="1">
                     <label>Footer Centre Text</label>
                     <comment>Optional. A short line shown in the middle of the copyright row. Leave empty to show nothing.</comment>
-                    <backend_model>Nebula\NftCore\Model\Config\Backend\AppearanceCache</backend_model>
+                    <backend_model>Nebula\StorefrontCore\Model\Config\Backend\AppearanceCache</backend_model>
                 </field>
                 <field id="footer_back_to_top" translate="label comment" type="select" sortOrder="39" showInDefault="1" showInWebsite="1" showInStore="1">
                     <label>Footer Back to Top Link</label>
                     <comment>Ends the copyright row with a link back to the top of the page.</comment>
                     <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
-                    <backend_model>Nebula\NftCore\Model\Config\Backend\AppearanceCache</backend_model>
+                    <backend_model>Nebula\StorefrontCore\Model\Config\Backend\AppearanceCache</backend_model>
                 </field>
                 <field id="dark_mode_default" translate="label comment" type="select" sortOrder="40" showInDefault="1" showInWebsite="1" showInStore="1">
                     <label>Default Color Mode</label>
                     <comment>Light, Dark, or Auto (follow the visitor's operating-system preference). Visitors can override with the toggle if it is enabled.</comment>
-                    <source_model>Nebula\NftCore\Model\Config\Source\DarkMode</source_model>
-                    <backend_model>Nebula\NftCore\Model\Config\Backend\AppearanceCache</backend_model>
+                    <source_model>Nebula\StorefrontCore\Model\Config\Source\DarkMode</source_model>
+                    <backend_model>Nebula\StorefrontCore\Model\Config\Backend\AppearanceCache</backend_model>
                 </field>
                 <field id="dark_mode_toggle" translate="label comment" type="select" sortOrder="50" showInDefault="1" showInWebsite="1" showInStore="1">
                     <label>Show Light/Dark Toggle</label>
                     <comment>Show a light/dark toggle in the header so visitors can switch and have their choice remembered.</comment>
                     <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
-                    <backend_model>Nebula\NftCore\Model\Config\Backend\AppearanceCache</backend_model>
+                    <backend_model>Nebula\StorefrontCore\Model\Config\Backend\AppearanceCache</backend_model>
                 </field>
                 <field id="heading_font_family" translate="label comment" type="text" sortOrder="400" showInDefault="1" showInWebsite="1" showInStore="1">
                     <label>Heading Font</label>
                     <comment>The family name, such as Inter or Playfair Display. Leave blank to keep the skin's font. Saving downloads the font into pub/media/nebula/fonts, so pages never ask a font host.</comment>
-                    <backend_model>Nebula\NftCore\Model\Config\Backend\FontFamily</backend_model>
+                    <backend_model>Nebula\StorefrontCore\Model\Config\Backend\FontFamily</backend_model>
                 </field>
                 <field id="heading_font_provider" translate="label comment" type="select" sortOrder="401" showInDefault="1" showInWebsite="1" showInStore="1">
                     <label>Heading Font Source</label>
                     <comment>Where the font is downloaded from on save. Uploaded file serves a woff2 you upload below.</comment>
-                    <source_model>Nebula\NftCore\Model\Config\Source\FontProvider</source_model>
+                    <source_model>Nebula\StorefrontCore\Model\Config\Source\FontProvider</source_model>
                 </field>
                 <field id="heading_font_file" translate="label comment" type="file" sortOrder="402" showInDefault="1" showInWebsite="1" showInStore="1">
                     <label>Heading Font File</label>
                     <comment>A woff2 file. For a variable font, enter its weight range below.</comment>
-                    <backend_model>Nebula\NftCore\Model\Config\Backend\FontFile</backend_model>
+                    <backend_model>Nebula\StorefrontCore\Model\Config\Backend\FontFile</backend_model>
                     <upload_dir config="system/filesystem/media" scope_info="1">nebula/fonts/local</upload_dir>
                     <depends><field id="heading_font_provider">local</field></depends>
                 </field>
@@ -135,13 +135,13 @@
                 </field>
                 <field id="heading_font_styles" translate="label" type="multiselect" sortOrder="404" showInDefault="1" showInWebsite="1" showInStore="1">
                     <label>Heading Font Styles</label>
-                    <source_model>Nebula\NftCore\Model\Config\Source\FontStyle</source_model>
+                    <source_model>Nebula\StorefrontCore\Model\Config\Source\FontStyle</source_model>
                     <can_be_empty>1</can_be_empty>
                 </field>
                 <field id="heading_font_fallback" translate="label comment" type="select" sortOrder="405" showInDefault="1" showInWebsite="1" showInStore="1">
                     <label>Heading Font Fallback</label>
                     <comment>Shown while the font loads, sized to match it so the page does not shift.</comment>
-                    <source_model>Nebula\NftCore\Model\Config\Source\FontFallback</source_model>
+                    <source_model>Nebula\StorefrontCore\Model\Config\Source\FontFallback</source_model>
                 </field>
                 <field id="heading_font_preload" translate="label comment" type="select" sortOrder="406" showInDefault="1" showInWebsite="1" showInStore="1">
                     <label>Preload Heading Font</label>
@@ -151,17 +151,17 @@
                 <field id="body_font_family" translate="label comment" type="text" sortOrder="420" showInDefault="1" showInWebsite="1" showInStore="1">
                     <label>Body Font</label>
                     <comment>The family name, such as Inter or Playfair Display. Leave blank to keep the skin's font. Saving downloads the font into pub/media/nebula/fonts, so pages never ask a font host.</comment>
-                    <backend_model>Nebula\NftCore\Model\Config\Backend\FontFamily</backend_model>
+                    <backend_model>Nebula\StorefrontCore\Model\Config\Backend\FontFamily</backend_model>
                 </field>
                 <field id="body_font_provider" translate="label comment" type="select" sortOrder="421" showInDefault="1" showInWebsite="1" showInStore="1">
                     <label>Body Font Source</label>
                     <comment>Where the font is downloaded from on save. Uploaded file serves a woff2 you upload below.</comment>
-                    <source_model>Nebula\NftCore\Model\Config\Source\FontProvider</source_model>
+                    <source_model>Nebula\StorefrontCore\Model\Config\Source\FontProvider</source_model>
                 </field>
                 <field id="body_font_file" translate="label comment" type="file" sortOrder="422" showInDefault="1" showInWebsite="1" showInStore="1">
                     <label>Body Font File</label>
                     <comment>A woff2 file. For a variable font, enter its weight range below.</comment>
-                    <backend_model>Nebula\NftCore\Model\Config\Backend\FontFile</backend_model>
+                    <backend_model>Nebula\StorefrontCore\Model\Config\Backend\FontFile</backend_model>
                     <upload_dir config="system/filesystem/media" scope_info="1">nebula/fonts/local</upload_dir>
                     <depends><field id="body_font_provider">local</field></depends>
                 </field>
@@ -171,13 +171,13 @@
                 </field>
                 <field id="body_font_styles" translate="label" type="multiselect" sortOrder="424" showInDefault="1" showInWebsite="1" showInStore="1">
                     <label>Body Font Styles</label>
-                    <source_model>Nebula\NftCore\Model\Config\Source\FontStyle</source_model>
+                    <source_model>Nebula\StorefrontCore\Model\Config\Source\FontStyle</source_model>
                     <can_be_empty>1</can_be_empty>
                 </field>
                 <field id="body_font_fallback" translate="label comment" type="select" sortOrder="425" showInDefault="1" showInWebsite="1" showInStore="1">
                     <label>Body Font Fallback</label>
                     <comment>Shown while the font loads, sized to match it so the page does not shift.</comment>
-                    <source_model>Nebula\NftCore\Model\Config\Source\FontFallback</source_model>
+                    <source_model>Nebula\StorefrontCore\Model\Config\Source\FontFallback</source_model>
                 </field>
                 <field id="body_font_preload" translate="label comment" type="select" sortOrder="426" showInDefault="1" showInWebsite="1" showInStore="1">
                     <label>Preload Body Font</label>
@@ -190,78 +190,78 @@
                 <field id="header_variant" translate="label comment" type="select" sortOrder="10" showInDefault="1" showInWebsite="1" showInStore="1">
                     <label>Header</label>
                     <comment>Which header design renders site-wide. Left on the skin default, the active skin chooses.</comment>
-                    <source_model>Nebula\NftCore\Model\Config\Source\HeaderVariant</source_model>
-                    <frontend_model>Nebula\NftCore\Block\Adminhtml\System\Config\HeaderVariantPicker</frontend_model>
-                    <backend_model>Nebula\NftCore\Model\Config\Backend\AppearanceCache</backend_model>
+                    <source_model>Nebula\StorefrontCore\Model\Config\Source\HeaderVariant</source_model>
+                    <frontend_model>Nebula\StorefrontCore\Block\Adminhtml\System\Config\HeaderVariantPicker</frontend_model>
+                    <backend_model>Nebula\StorefrontCore\Model\Config\Backend\AppearanceCache</backend_model>
                 </field>
                 <field id="header_search_inline" translate="label comment" type="select" sortOrder="15" showInDefault="1" showInWebsite="1" showInStore="1">
                     <label>Inline Header Search</label>
                     <comment>Centered header only. From 1024px wide, show the search as an open field at the left of the header instead of behind the search icon. Smaller screens keep the icon, which opens as set in Header Search Layout. Results of an open field drop from the bottom edge of the header at its full width, like the Header wide panel. No effect on the other headers: Classic and Clean always use the icon, Compact always shows the field from 1024px, and Stacked always shows it.</comment>
                     <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
-                    <backend_model>Nebula\NftCore\Model\Config\Backend\AppearanceCache</backend_model>
+                    <backend_model>Nebula\StorefrontCore\Model\Config\Backend\AppearanceCache</backend_model>
                 </field>
                 <field id="header_search_layout" translate="label comment" type="select" sortOrder="16" showInDefault="1" showInWebsite="1" showInStore="1">
                     <label>Header Search Layout</label>
                     <comment>How the search opens from the header's search icon. Compact sheet under the icon: one card about 36rem wide, hanging from the icon, with the search field on top and the results below it (suggestions and categories on the left, one column of products on the right). Header wide panel: a panel that drops from the bottom edge of the header across its full width, the search field as its first row and the results below, with room for two product columns. On phones both open full width under the header with the results in one column. Used by the Classic and Clean headers at every width, and by the Compact header (and the Centered header with Inline Header Search on) below 1024px, where they show the icon. From 1024px those headers and the Stacked header show an open field, whose results follow the setting: a card about 36rem wide under the field for the sheet, the header's full width for the panel.</comment>
-                    <source_model>Nebula\NftCore\Model\Config\Source\HeaderSearchLayout</source_model>
-                    <backend_model>Nebula\NftCore\Model\Config\Backend\AppearanceCache</backend_model>
+                    <source_model>Nebula\StorefrontCore\Model\Config\Source\HeaderSearchLayout</source_model>
+                    <backend_model>Nebula\StorefrontCore\Model\Config\Backend\AppearanceCache</backend_model>
                 </field>
                 <field id="header_panel_display" translate="label comment" type="select" sortOrder="16" showInDefault="1" showInWebsite="1" showInStore="1">
                     <label>Account and Cart Display</label>
                     <comment>How the account menu and the mini cart open from their header icons. Popover under the icon: a card that hangs from the icon and closes on a click elsewhere or Escape (on phones the mini cart spans the header). Side panel: a full height panel that slides in from the end of the screen over a dimmed page, with a close button, and keeps keyboard focus inside until it closes. Applies to every header.</comment>
-                    <source_model>Nebula\NftCore\Model\Config\Source\HeaderPanelDisplay</source_model>
-                    <backend_model>Nebula\NftCore\Model\Config\Backend\AppearanceCache</backend_model>
+                    <source_model>Nebula\StorefrontCore\Model\Config\Source\HeaderPanelDisplay</source_model>
+                    <backend_model>Nebula\StorefrontCore\Model\Config\Backend\AppearanceCache</backend_model>
                 </field>
                 <field id="header_hide_utility" translate="label comment" type="select" sortOrder="17" showInDefault="1" showInWebsite="1" showInStore="1">
                     <label>Hide Header Utility Row</label>
                     <comment>Leave out the slim row above the Stacked header (customer service link and currency switcher). The currency and language switchers then move into the header's actions. Other headers have no such row.</comment>
                     <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
-                    <backend_model>Nebula\NftCore\Model\Config\Backend\AppearanceCache</backend_model>
+                    <backend_model>Nebula\StorefrontCore\Model\Config\Backend\AppearanceCache</backend_model>
                 </field>
                 <field id="header_search_placeholder" translate="label comment" type="text" sortOrder="16" showInDefault="1" showInWebsite="1" showInStore="1">
                     <label>Header Search Placeholder</label>
                     <comment>Optional. The hint text in the header search field, such as "Search tools, materials, brands...". Leave empty for "Search the store".</comment>
-                    <backend_model>Nebula\NftCore\Model\Config\Backend\AppearanceCache</backend_model>
+                    <backend_model>Nebula\StorefrontCore\Model\Config\Backend\AppearanceCache</backend_model>
                 </field>
                 <field id="header_search_button" translate="label comment" type="select" sortOrder="18" showInDefault="1" showInWebsite="1" showInStore="1">
                     <label>Header Search Button</label>
                     <comment>Show a search icon button inside the end of the header search field. Without it, the field submits on Enter only.</comment>
                     <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
-                    <backend_model>Nebula\NftCore\Model\Config\Backend\AppearanceCache</backend_model>
+                    <backend_model>Nebula\StorefrontCore\Model\Config\Backend\AppearanceCache</backend_model>
                 </field>
                 <field id="menu_variant" translate="label comment" type="select" sortOrder="20" showInDefault="1" showInWebsite="1" showInStore="1">
                     <label>Menu</label>
                     <comment>Which main-navigation design renders in the header. Left on the skin default, the active skin chooses.</comment>
-                    <source_model>Nebula\NftCore\Model\Config\Source\MenuVariant</source_model>
-                    <frontend_model>Nebula\NftCore\Block\Adminhtml\System\Config\MenuVariantPicker</frontend_model>
-                    <backend_model>Nebula\NftCore\Model\Config\Backend\AppearanceCache</backend_model>
+                    <source_model>Nebula\StorefrontCore\Model\Config\Source\MenuVariant</source_model>
+                    <frontend_model>Nebula\StorefrontCore\Block\Adminhtml\System\Config\MenuVariantPicker</frontend_model>
+                    <backend_model>Nebula\StorefrontCore\Model\Config\Backend\AppearanceCache</backend_model>
                 </field>
                 <field id="footer_variant" translate="label comment" type="select" sortOrder="30" showInDefault="1" showInWebsite="1" showInStore="1">
                     <label>Footer</label>
                     <comment>Which footer design renders site-wide. Left on the skin default, the active skin chooses.</comment>
-                    <source_model>Nebula\NftCore\Model\Config\Source\FooterVariant</source_model>
-                    <frontend_model>Nebula\NftCore\Block\Adminhtml\System\Config\FooterVariantPicker</frontend_model>
-                    <backend_model>Nebula\NftCore\Model\Config\Backend\AppearanceCache</backend_model>
+                    <source_model>Nebula\StorefrontCore\Model\Config\Source\FooterVariant</source_model>
+                    <frontend_model>Nebula\StorefrontCore\Block\Adminhtml\System\Config\FooterVariantPicker</frontend_model>
+                    <backend_model>Nebula\StorefrontCore\Model\Config\Backend\AppearanceCache</backend_model>
                 </field>
                 <field id="card_variant" translate="label comment" type="select" sortOrder="40" showInDefault="1" showInWebsite="1" showInStore="1">
                     <label>Product Card</label>
                     <comment>Which product-card style renders in catalog grids and product widgets. Left on the skin default, the active skin chooses.</comment>
-                    <source_model>Nebula\NftCore\Model\Config\Source\CardVariant</source_model>
-                    <frontend_model>Nebula\NftCore\Block\Adminhtml\System\Config\CardVariantPicker</frontend_model>
-                    <backend_model>Nebula\NftCore\Model\Config\Backend\AppearanceCache</backend_model>
+                    <source_model>Nebula\StorefrontCore\Model\Config\Source\CardVariant</source_model>
+                    <frontend_model>Nebula\StorefrontCore\Block\Adminhtml\System\Config\CardVariantPicker</frontend_model>
+                    <backend_model>Nebula\StorefrontCore\Model\Config\Backend\AppearanceCache</backend_model>
                 </field>
                 <field id="gallery_variant" translate="label comment" type="select" sortOrder="50" showInDefault="1" showInWebsite="1" showInStore="1">
                     <label>Product Gallery</label>
                     <comment>Which image gallery layout renders on the product page. Left on the skin default, the active skin chooses.</comment>
-                    <source_model>Nebula\NftCore\Model\Config\Source\GalleryVariant</source_model>
-                    <frontend_model>Nebula\NftCore\Block\Adminhtml\System\Config\GalleryVariantPicker</frontend_model>
-                    <backend_model>Nebula\NftCore\Model\Config\Backend\AppearanceCache</backend_model>
+                    <source_model>Nebula\StorefrontCore\Model\Config\Source\GalleryVariant</source_model>
+                    <frontend_model>Nebula\StorefrontCore\Block\Adminhtml\System\Config\GalleryVariantPicker</frontend_model>
+                    <backend_model>Nebula\StorefrontCore\Model\Config\Backend\AppearanceCache</backend_model>
                 </field>
                 <field id="pdp_details_variant" translate="label comment" type="select" sortOrder="60" showInDefault="1" showInWebsite="1" showInStore="1">
                     <label>Product Details</label>
                     <comment>How the product page shows its details and more information: as tabs, or as stacked sections under a bar of links that jumps to each section on the page. Left on the skin default, the active skin chooses.</comment>
-                    <source_model>Nebula\NftCore\Model\Config\Source\PdpDetailsVariant</source_model>
-                    <backend_model>Nebula\NftCore\Model\Config\Backend\AppearanceCache</backend_model>
+                    <source_model>Nebula\StorefrontCore\Model\Config\Source\PdpDetailsVariant</source_model>
+                    <backend_model>Nebula\StorefrontCore\Model\Config\Backend\AppearanceCache</backend_model>
                 </field>
             </group>
             <group id="logo" translate="label comment" type="text" sortOrder="20" showInDefault="1" showInWebsite="1" showInStore="1">
@@ -270,7 +270,7 @@
                 <field id="dark_src" translate="label comment" type="image" sortOrder="5" showInDefault="1" showInWebsite="1" showInStore="1">
                     <label>Dark-Mode Logo Image</label>
                     <comment>Optional. A logo shown when the storefront is in dark mode (swapped via CSS, no JS). Leave empty to keep the main logo in both modes; turn on Monochrome Header Logo if it is hard to read on a dark surface.</comment>
-                    <backend_model>Nebula\NftCore\Model\Config\Backend\Logo</backend_model>
+                    <backend_model>Nebula\StorefrontCore\Model\Config\Backend\Logo</backend_model>
                     <base_url type="media" scope_info="1">logo</base_url>
                 </field>
                 <field id="header_monochrome" translate="label comment" type="select" sortOrder="8" showInDefault="1" showInWebsite="1" showInStore="1">
@@ -281,7 +281,7 @@
                 <field id="header_tagline" translate="label comment" type="text" sortOrder="9" showInDefault="1" showInWebsite="1" showInStore="1">
                     <label>Header Tagline</label>
                     <comment>Optional. A short line shown beside the header logo on wide screens, such as "Built for the way out." Leave empty to show nothing.</comment>
-                    <backend_model>Nebula\NftCore\Model\Config\Backend\AppearanceCache</backend_model>
+                    <backend_model>Nebula\StorefrontCore\Model\Config\Backend\AppearanceCache</backend_model>
                 </field>
                 <field id="footer_enabled" translate="label comment" type="select" sortOrder="10" showInDefault="1" showInWebsite="1" showInStore="1">
                     <label>Show Logo In Footer</label>
@@ -297,7 +297,7 @@
                 <field id="footer_src" translate="label comment" type="image" sortOrder="30" showInDefault="1" showInWebsite="1" showInStore="1">
                     <label>Footer Logo Image</label>
                     <comment>Optional. A separate logo for the footer. Leave empty to reuse the header logo.</comment>
-                    <backend_model>Nebula\NftCore\Model\Config\Backend\Logo</backend_model>
+                    <backend_model>Nebula\StorefrontCore\Model\Config\Backend\Logo</backend_model>
                     <base_url type="media" scope_info="1">logo</base_url>
                     <depends><field id="footer_enabled">1</field></depends>
                 </field>
@@ -312,7 +312,7 @@
                 <field id="filters_presentation" translate="label comment" type="select" sortOrder="15" showInDefault="1" showInWebsite="1" showInStore="1">
                     <label>Layered Navigation Filters</label>
                     <comment>Automatic shows the filters as a sidebar column on wide screens when the page layout has a sidebar, and as an off-canvas panel opened by the Filter button everywhere else. Off-canvas panel uses the panel at every width and on every layout.</comment>
-                    <source_model>Nebula\NftCore\Model\Config\Source\FiltersPresentation</source_model>
+                    <source_model>Nebula\StorefrontCore\Model\Config\Source\FiltersPresentation</source_model>
                 </field>
                 <field id="show_card_swatches" translate="label comment" type="select" sortOrder="20" showInDefault="1" showInWebsite="1" showInStore="1">
                     <label>Show Swatches On Product Cards</label>
@@ -327,7 +327,7 @@
                 <field id="bundle_layout" translate="label comment" type="select" sortOrder="40" showInDefault="1" showInWebsite="1" showInStore="1">
                     <label>Bundle Page Layout</label>
                     <comment>How a bundle product page arranges its choices. A single bundle product can override this in its Design section.</comment>
-                    <source_model>Nebula\NftCore\Model\Config\Source\BundleLayout</source_model>
+                    <source_model>Nebula\StorefrontCore\Model\Config\Source\BundleLayout</source_model>
                 </field>
                 <field id="brand_line_attribute" translate="label comment" type="text" sortOrder="43" showInDefault="1" showInWebsite="1" showInStore="1">
                     <label>Brand Line Attribute Code</label>
@@ -365,7 +365,7 @@
                 <field id="same_category_strip" translate="label comment" type="select" sortOrder="50" showInDefault="1" showInWebsite="1" showInStore="1">
                     <label>Show More From This Category On Product Pages</label>
                     <comment>Adds a row of other products from the product's category below related products, titled with the category name. Choose the last option to show it only in place of related products.</comment>
-                    <source_model>Nebula\NftCore\Model\Config\Source\SameCategoryStrip</source_model>
+                    <source_model>Nebula\StorefrontCore\Model\Config\Source\SameCategoryStrip</source_model>
                 </field>
                 <field id="same_category_limit" translate="label comment" type="text" sortOrder="51" showInDefault="1" showInWebsite="1" showInStore="1">
                     <label>More From This Category Product Count</label>
@@ -496,7 +496,7 @@
                 <field id="empty_image" translate="label comment" type="image" sortOrder="90" showInDefault="1" showInWebsite="1" showInStore="1">
                     <label>Empty Cart Image</label>
                     <comment>Optional. Shows the image beside the empty cart copy (above it on small screens). Empty keeps the centred block without an image.</comment>
-                    <backend_model>Nebula\NftCore\Model\Config\Backend\Image</backend_model>
+                    <backend_model>Nebula\StorefrontCore\Model\Config\Backend\Image</backend_model>
                     <upload_dir config="system" scope_info="1">nebula/cart</upload_dir>
                     <base_url type="media" scope_info="1">nebula/cart</base_url>
                 </field>
@@ -506,11 +506,11 @@
                 <field id="layout" translate="label comment" type="select" sortOrder="10" showInDefault="1" showInWebsite="1" showInStore="1">
                     <label>Contact Page Layout</label>
                     <comment>Split puts a story panel on the left and the contact form on the right. The panel is the Story Block below; while that block is missing, disabled or empty the page stays single column.</comment>
-                    <source_model>Nebula\NftCore\Model\Config\Source\SplitFormLayout</source_model>
+                    <source_model>Nebula\StorefrontCore\Model\Config\Source\SplitFormLayout</source_model>
                 </field>
                 <field id="story_block" translate="label" type="select" sortOrder="15" showInDefault="1" showInWebsite="1" showInStore="1">
                     <label>Story Block</label>
-                    <comment model="Nebula\NftCore\Model\Config\Comment\StoryBlock"/>
+                    <comment model="Nebula\StorefrontCore\Model\Config\Comment\StoryBlock"/>
                     <source_model>Magento\Cms\Model\Config\Source\Block</source_model>
                     <depends>
                         <field id="layout">split</field>
@@ -538,11 +538,11 @@
                 <field id="layout" translate="label comment" type="select" sortOrder="10" showInDefault="1" showInWebsite="1" showInStore="1">
                     <label>Create Account Page Layout</label>
                     <comment>Split puts a story panel on the left and the form on the right. The panel is the Story Block below; while that block is missing, disabled or empty the page stays single column.</comment>
-                    <source_model>Nebula\NftCore\Model\Config\Source\SplitFormLayout</source_model>
+                    <source_model>Nebula\StorefrontCore\Model\Config\Source\SplitFormLayout</source_model>
                 </field>
                 <field id="story_block" translate="label" type="select" sortOrder="15" showInDefault="1" showInWebsite="1" showInStore="1">
                     <label>Story Block</label>
-                    <comment model="Nebula\NftCore\Model\Config\Comment\RegisterStoryBlock"/>
+                    <comment model="Nebula\StorefrontCore\Model\Config\Comment\RegisterStoryBlock"/>
                     <source_model>Magento\Cms\Model\Config\Source\Block</source_model>
                     <depends>
                         <field id="layout">split</field>
@@ -554,11 +554,11 @@
                 <field id="layout" translate="label comment" type="select" sortOrder="10" showInDefault="1" showInWebsite="1" showInStore="1">
                     <label>Forgot Password Page Layout</label>
                     <comment>Split puts a story panel on the left and the form on the right. The panel is the Story Block below; while that block is missing, disabled or empty the page stays single column.</comment>
-                    <source_model>Nebula\NftCore\Model\Config\Source\SplitFormLayout</source_model>
+                    <source_model>Nebula\StorefrontCore\Model\Config\Source\SplitFormLayout</source_model>
                 </field>
                 <field id="story_block" translate="label" type="select" sortOrder="15" showInDefault="1" showInWebsite="1" showInStore="1">
                     <label>Story Block</label>
-                    <comment model="Nebula\NftCore\Model\Config\Comment\ForgotPasswordStoryBlock"/>
+                    <comment model="Nebula\StorefrontCore\Model\Config\Comment\ForgotPasswordStoryBlock"/>
                     <source_model>Magento\Cms\Model\Config\Source\Block</source_model>
                     <depends>
                         <field id="layout">split</field>
@@ -586,17 +586,17 @@
                 <field id="heading" translate="label comment" type="text" sortOrder="10" showInDefault="1" showInWebsite="1" showInStore="1">
                     <label>Heading</label>
                     <comment>A line above the menu. It scrolls with the list and is hidden while a submenu is open.</comment>
-                    <backend_model>Nebula\NftCore\Model\Config\Backend\AppearanceCache</backend_model>
+                    <backend_model>Nebula\StorefrontCore\Model\Config\Backend\AppearanceCache</backend_model>
                 </field>
                 <field id="footer_text" translate="label comment" type="text" sortOrder="20" showInDefault="1" showInWebsite="1" showInStore="1">
                     <label>Footer Button Text</label>
                     <comment>A button pinned to the bottom of the menu, always visible. Needs a link as well.</comment>
-                    <backend_model>Nebula\NftCore\Model\Config\Backend\AppearanceCache</backend_model>
+                    <backend_model>Nebula\StorefrontCore\Model\Config\Backend\AppearanceCache</backend_model>
                 </field>
                 <field id="footer_url" translate="label comment" type="text" sortOrder="30" showInDefault="1" showInWebsite="1" showInStore="1">
                     <label>Footer Button Link</label>
                     <comment>A full URL or a path such as /contact.</comment>
-                    <backend_model>Nebula\NftCore\Model\Config\Backend\AppearanceCache</backend_model>
+                    <backend_model>Nebula\StorefrontCore\Model\Config\Backend\AppearanceCache</backend_model>
                 </field>
             </group>
             <group id="menu_link" translate="label comment" type="text" sortOrder="120" showInDefault="1" showInWebsite="1" showInStore="1">
@@ -604,18 +604,18 @@
                 <comment>One extra link after the categories in the top menu and the mobile menu, such as a guide or a blog. It shows only when both text and link are set.</comment>
                 <field id="label" translate="label" type="text" sortOrder="10" showInDefault="1" showInWebsite="1" showInStore="1">
                     <label>Link Text</label>
-                    <backend_model>Nebula\NftCore\Model\Config\Backend\AppearanceCache</backend_model>
+                    <backend_model>Nebula\StorefrontCore\Model\Config\Backend\AppearanceCache</backend_model>
                 </field>
                 <field id="url" translate="label comment" type="text" sortOrder="20" showInDefault="1" showInWebsite="1" showInStore="1">
                     <label>Link</label>
                     <comment>A full URL or a path such as /gear-guide.</comment>
-                    <backend_model>Nebula\NftCore\Model\Config\Backend\AppearanceCache</backend_model>
+                    <backend_model>Nebula\StorefrontCore\Model\Config\Backend\AppearanceCache</backend_model>
                 </field>
                 <field id="arrow" translate="label comment" type="select" sortOrder="30" showInDefault="1" showInWebsite="1" showInStore="1">
                     <label>Show Arrow</label>
                     <comment>Add a ↗ after the text.</comment>
                     <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
-                    <backend_model>Nebula\NftCore\Model\Config\Backend\AppearanceCache</backend_model>
+                    <backend_model>Nebula\StorefrontCore\Model\Config\Backend\AppearanceCache</backend_model>
                 </field>
             </group>
             <group id="newsletter_band" translate="label comment" type="text" sortOrder="310" showInDefault="1" showInWebsite="1" showInStore="1">
@@ -624,42 +624,42 @@
                 <field id="enabled" translate="label" type="select" sortOrder="10" showInDefault="1" showInWebsite="1" showInStore="1">
                     <label>Show Newsletter Band</label>
                     <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
-                    <backend_model>Nebula\NftCore\Model\Config\Backend\AppearanceCache</backend_model>
+                    <backend_model>Nebula\StorefrontCore\Model\Config\Backend\AppearanceCache</backend_model>
                 </field>
                 <field id="eyebrow" translate="label comment" type="text" sortOrder="20" showInDefault="1" showInWebsite="1" showInStore="1">
                     <label>Eyebrow</label>
                     <comment>Small label above the heading. Leave empty to show none.</comment>
-                    <backend_model>Nebula\NftCore\Model\Config\Backend\AppearanceCache</backend_model>
+                    <backend_model>Nebula\StorefrontCore\Model\Config\Backend\AppearanceCache</backend_model>
                     <depends><field id="enabled">1</field></depends>
                 </field>
                 <field id="heading" translate="label comment" type="text" sortOrder="30" showInDefault="1" showInWebsite="1" showInStore="1">
                     <label>Heading</label>
                     <comment>Leave empty for the default heading.</comment>
-                    <backend_model>Nebula\NftCore\Model\Config\Backend\AppearanceCache</backend_model>
+                    <backend_model>Nebula\StorefrontCore\Model\Config\Backend\AppearanceCache</backend_model>
                     <depends><field id="enabled">1</field></depends>
                 </field>
                 <field id="text" translate="label comment" type="textarea" sortOrder="40" showInDefault="1" showInWebsite="1" showInStore="1">
                     <label>Text</label>
                     <comment>Leave empty for the default text.</comment>
-                    <backend_model>Nebula\NftCore\Model\Config\Backend\AppearanceCache</backend_model>
+                    <backend_model>Nebula\StorefrontCore\Model\Config\Backend\AppearanceCache</backend_model>
                     <depends><field id="enabled">1</field></depends>
                 </field>
                 <field id="consent" translate="label comment" type="textarea" sortOrder="50" showInDefault="1" showInWebsite="1" showInStore="1">
                     <label>Consent Note</label>
                     <comment>Shown under the form. Links (a), strong and em are kept; other HTML is escaped. Leave empty to show none.</comment>
-                    <backend_model>Nebula\NftCore\Model\Config\Backend\AppearanceCache</backend_model>
+                    <backend_model>Nebula\StorefrontCore\Model\Config\Backend\AppearanceCache</backend_model>
                     <depends><field id="enabled">1</field></depends>
                 </field>
                 <field id="button_text" translate="label comment" type="text" sortOrder="60" showInDefault="1" showInWebsite="1" showInStore="1">
                     <label>Button Text</label>
                     <comment>Leave empty for "Subscribe".</comment>
-                    <backend_model>Nebula\NftCore\Model\Config\Backend\AppearanceCache</backend_model>
+                    <backend_model>Nebula\StorefrontCore\Model\Config\Backend\AppearanceCache</backend_model>
                     <depends><field id="enabled">1</field></depends>
                 </field>
                 <field id="placeholder" translate="label comment" type="text" sortOrder="70" showInDefault="1" showInWebsite="1" showInStore="1">
                     <label>Email Placeholder</label>
                     <comment>Leave empty for "Enter your email".</comment>
-                    <backend_model>Nebula\NftCore\Model\Config\Backend\AppearanceCache</backend_model>
+                    <backend_model>Nebula\StorefrontCore\Model\Config\Backend\AppearanceCache</backend_model>
                     <depends><field id="enabled">1</field></depends>
                 </field>
             </group>
@@ -668,7 +668,7 @@
                 <field id="theme_sections" translate="label comment" type="select" sortOrder="10" showInDefault="1" showInWebsite="1" showInStore="1">
                     <label>Home Page Demo Content</label>
                     <comment>The example hero, features strip and promo that the default skin shows on the home page. Keep them while you try Nebula, hide them once the home page has your own content.</comment>
-                    <source_model>Nebula\NftCore\Model\Config\Source\HomeThemeSections</source_model>
+                    <source_model>Nebula\StorefrontCore\Model\Config\Source\HomeThemeSections</source_model>
                 </field>
             </group>
             <group id="performance" translate="label" type="text" sortOrder="400" showInDefault="1" showInWebsite="1" showInStore="1">
@@ -676,14 +676,14 @@
                 <field id="speculation_method" translate="label comment" type="select" sortOrder="10" showInDefault="1" showInWebsite="1" showInStore="1">
                     <label>Link Speculation</label>
                     <comment>Emit browser Speculation Rules so same-origin links are prefetched/prerendered ahead of navigation. Private paths (cart, checkout, customer, ...) are always excluded.</comment>
-                    <source_model>Nebula\NftCore\Model\Config\Source\SpeculationMethod</source_model>
-                    <config_path>nebula_nft/speculation_rules/method</config_path>
+                    <source_model>Nebula\StorefrontCore\Model\Config\Source\SpeculationMethod</source_model>
+                    <config_path>nebula_storefront/speculation_rules/method</config_path>
                 </field>
                 <field id="speculation_eagerness" translate="label comment" type="select" sortOrder="20" showInDefault="1" showInWebsite="1" showInStore="1">
                     <label>Speculation Eagerness</label>
                     <comment>How aggressively the browser preloads matching links.</comment>
-                    <source_model>Nebula\NftCore\Model\Config\Source\SpeculationEagerness</source_model>
-                    <config_path>nebula_nft/speculation_rules/eagerness</config_path>
+                    <source_model>Nebula\StorefrontCore\Model\Config\Source\SpeculationEagerness</source_model>
+                    <config_path>nebula_storefront/speculation_rules/eagerness</config_path>
                     <depends><field id="speculation_method" separator=",">prefetch,prerender</field></depends>
                 </field>
                 <field id="bfcache" translate="label comment" type="select" sortOrder="30" showInDefault="1" showInWebsite="1" showInStore="1">

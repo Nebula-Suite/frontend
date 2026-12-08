@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace Nebula\NftCore\Model\Config\Source;
+namespace Nebula\StorefrontCore\Model\Config\Source;
 
 use Magento\Framework\Data\OptionSourceInterface;
-use Nebula\NftCore\ViewModel\AnnouncementBar;
+use Nebula\StorefrontCore\ViewModel\AnnouncementBar;
 
 /**
  * Where the announcement bar's messages sit, for the shop setting.

@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Nebula\NftCore\Setup\Patch\Data;
+namespace Nebula\StorefrontCore\Setup\Patch\Data;
 
 use Magento\Catalog\Model\Product;
 use Magento\Eav\Model\Entity\Attribute\ScopedAttributeInterface;
@@ -10,8 +10,9 @@ use Magento\Eav\Setup\EavSetupFactory;
 use Magento\Framework\Setup\ModuleDataSetupInterface;
 use Magento\Framework\Setup\Patch\DataPatchInterface;
 use Magento\Framework\Setup\Patch\PatchRevertableInterface;
-use Nebula\NftCore\Model\BundleLayout;
-use Nebula\NftCore\Model\Product\Attribute\Source\BundleLayout as Source;
+use Nebula\StorefrontCore\Model\BundleLayout;
+use Nebula\StorefrontCore\Model\Product\Attribute\Source\BundleLayout as Source;
+use Nebula\StorefrontCore\Setup\Migration\LegacyNames;
 
 /**
  * Add the per-product bundle layout override, `nebula_bundle_layout`.
@@ -82,7 +83,7 @@ class AddBundleLayoutAttribute implements DataPatchInterface, PatchRevertableInt
      */
     public function getAliases(): array
     {
-        return [];
+        return [LegacyNames::patchAlias(self::class)];
     }
 
     /**

@@ -9,6 +9,10 @@ Versions move in **lockstep** across every package in the NFT stack.
 
 ## [Unreleased]
 
+### Changed
+
+- **Renamed to storefront (nebula-frontend#175).** The module is `Nebula_StorefrontCore`, the namespace `Nebula\StorefrontCore`, the config section `nebula_storefront` and the commands `nebula:storefront:*`, `nebula:storefront-layout:generate` and `nebula:storefront-tailwind:sources`. The new `MigrateNftNames` patch moves `nebula_nft/*` config at every scope, admin role rules, class names stored in EAV attributes, widgets, CMS content and layout updates, and drops the old `setup_module` rows. Renamed patches carry their old class name as alias, so an upgraded install does not run them again. Values pinned in `app/etc/env.php` or `config.php` under `nebula_nft` are not moved; rename them by hand. Clear `var/cache` and `generated` before `setup:upgrade`: a cached plugin list that still names a `Nebula\NftCore` class stops `bin/magento` from booting.
+
 ### Fixed
 
 - The config section migration no longer overwrites a value already stored under the new path.

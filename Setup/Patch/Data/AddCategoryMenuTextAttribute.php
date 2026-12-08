@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Nebula\NftCore\Setup\Patch\Data;
+namespace Nebula\StorefrontCore\Setup\Patch\Data;
 
 use Magento\Catalog\Model\Category;
 use Magento\Eav\Model\Entity\Attribute\ScopedAttributeInterface;
@@ -10,7 +10,8 @@ use Magento\Eav\Setup\EavSetupFactory;
 use Magento\Framework\Setup\ModuleDataSetupInterface;
 use Magento\Framework\Setup\Patch\DataPatchInterface;
 use Magento\Framework\Setup\Patch\PatchRevertableInterface;
-use Nebula\NftCore\ViewModel\Navigation;
+use Nebula\StorefrontCore\ViewModel\Navigation;
+use Nebula\StorefrontCore\Setup\Migration\LegacyNames;
 
 /**
  * Add the category menu text, `nebula_menu_text`: the optional line the megamenu panel shows
@@ -73,6 +74,6 @@ class AddCategoryMenuTextAttribute implements DataPatchInterface, PatchRevertabl
      */
     public function getAliases(): array
     {
-        return [];
+        return [LegacyNames::patchAlias(self::class)];
     }
 }

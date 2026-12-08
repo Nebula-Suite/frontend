@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace Nebula\NftCore\Block;
+namespace Nebula\StorefrontCore\Block;
 
 use Magento\Framework\View\Element\Template;
 use Magento\Framework\View\Element\Template\Context;
-use Nebula\NftCore\ViewModel\GuestSectionSnapshot;
+use Nebula\StorefrontCore\ViewModel\GuestSectionSnapshot;
 
 /**
  * Renders the default private-content section-data island for the customerData

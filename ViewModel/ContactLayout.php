@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Nebula\NftCore\ViewModel;
+namespace Nebula\StorefrontCore\ViewModel;
 
 use Magento\Framework\App\Config\ScopeConfigInterface;
 
@@ -14,12 +14,12 @@ use Magento\Framework\App\Config\ScopeConfigInterface;
  */
 class ContactLayout extends SplitFormPage
 {
-    public const XML_PATH = 'nebula_nft/contact/layout';
-    public const XML_EYEBROW = 'nebula_nft/contact/eyebrow';
-    public const XML_HEADING = 'nebula_nft/contact/heading';
-    public const XML_INTRO = 'nebula_nft/contact/intro';
-    public const XML_BUTTON_LABEL = 'nebula_nft/contact/button_label';
-    public const XML_STORY_BLOCK = 'nebula_nft/contact/story_block';
+    public const XML_PATH = 'nebula_storefront/contact/layout';
+    public const XML_EYEBROW = 'nebula_storefront/contact/eyebrow';
+    public const XML_HEADING = 'nebula_storefront/contact/heading';
+    public const XML_INTRO = 'nebula_storefront/contact/intro';
+    public const XML_BUTTON_LABEL = 'nebula_storefront/contact/button_label';
+    public const XML_STORY_BLOCK = 'nebula_storefront/contact/story_block';
 
     public const DEFAULT_STORY_BLOCK = 'nft_contact_story';
 

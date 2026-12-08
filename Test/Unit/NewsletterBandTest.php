@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace Nebula\NftCore\Test\Unit;
+namespace Nebula\StorefrontCore\Test\Unit;
 
 use Magento\Framework\App\Config\ScopeConfigInterface;
 use Magento\Store\Model\ScopeInterface;
-use Nebula\NftCore\ViewModel\NewsletterBand;
+use Nebula\StorefrontCore\ViewModel\NewsletterBand;
 use PHPUnit\Framework\TestCase;
 
 /**

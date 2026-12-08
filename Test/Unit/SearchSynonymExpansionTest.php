@@ -2,12 +2,12 @@
 
 declare(strict_types=1);
 
-namespace Nebula\NftCore\Test\Unit;
+namespace Nebula\StorefrontCore\Test\Unit;
 
 use Magento\Elasticsearch\SearchAdapter\Query\Builder\MatchQuery;
 use Magento\Framework\Search\Request\QueryInterface as RequestQueryInterface;
 use Magento\Search\Api\SynonymAnalyzerInterface;
-use Nebula\NftCore\Plugin\Search\SynonymExpansion;
+use Nebula\StorefrontCore\Plugin\Search\SynonymExpansion;
 use PHPUnit\Framework\TestCase;
 
 /**

@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Nebula\NftCore\Model\Css;
+namespace Nebula\StorefrontCore\Model\Css;
 
 /**
  * Reduces a configured or per-entity value to characters that cannot leave a CSS declaration.

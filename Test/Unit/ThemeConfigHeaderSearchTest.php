@@ -2,15 +2,15 @@
 
 declare(strict_types=1);
 
-namespace Nebula\NftCore\Test\Unit;
+namespace Nebula\StorefrontCore\Test\Unit;
 
 use Magento\Framework\App\Config\ScopeConfigInterface;
 use Magento\Store\Model\ScopeInterface;
 use PHPUnit\Framework\TestCase;
-use Nebula\NftCore\Model\Config\Source\HeaderSearchLayout;
-use Nebula\NftCore\Model\Skin\Registry as SkinRegistry;
-use Nebula\NftCore\Model\Variant\Registry as VariantRegistry;
-use Nebula\NftCore\ViewModel\ThemeConfig;
+use Nebula\StorefrontCore\Model\Config\Source\HeaderSearchLayout;
+use Nebula\StorefrontCore\Model\Skin\Registry as SkinRegistry;
+use Nebula\StorefrontCore\Model\Variant\Registry as VariantRegistry;
+use Nebula\StorefrontCore\ViewModel\ThemeConfig;
 
 /**
  * Inline Header Search defaults to off: existing shops keep the search behind the icon. The
@@ -23,7 +23,7 @@ final class ThemeConfigHeaderSearchTest extends TestCase
         $scopeConfig = $this->createMock(ScopeConfigInterface::class);
         $scopeConfig->expects($this->once())
             ->method('isSetFlag')
-            ->with('nebula_nft/components/header_search_inline', ScopeInterface::SCOPE_STORE)
+            ->with('nebula_storefront/components/header_search_inline', ScopeInterface::SCOPE_STORE)
             ->willReturn(true);
 
         $this->assertTrue($this->themeConfig($scopeConfig)->headerSearchInline());
@@ -41,7 +41,7 @@ final class ThemeConfigHeaderSearchTest extends TestCase
     {
         $scopeConfig = $this->createStub(ScopeConfigInterface::class);
         $scopeConfig->method('getValue')->willReturnMap([
-            ['nebula_nft/components/header_search_placeholder', ScopeInterface::SCOPE_STORE, null, '  Search tools  '],
+            ['nebula_storefront/components/header_search_placeholder', ScopeInterface::SCOPE_STORE, null, '  Search tools  '],
         ]);
 
         $this->assertSame('Search tools', $this->themeConfig($scopeConfig)->headerSearchPlaceholder());
@@ -53,7 +53,7 @@ final class ThemeConfigHeaderSearchTest extends TestCase
         $scopeConfig = $this->createMock(ScopeConfigInterface::class);
         $scopeConfig->expects($this->once())
             ->method('isSetFlag')
-            ->with('nebula_nft/components/header_search_button', ScopeInterface::SCOPE_STORE)
+            ->with('nebula_storefront/components/header_search_button', ScopeInterface::SCOPE_STORE)
             ->willReturn(true);
 
         $this->assertTrue($this->themeConfig($scopeConfig)->headerSearchButton());
@@ -91,7 +91,7 @@ final class ThemeConfigHeaderSearchTest extends TestCase
     {
         $scopeConfig = $this->createStub(ScopeConfigInterface::class);
         $scopeConfig->method('getValue')->willReturnMap([
-            ['nebula_nft/components/header_search_layout', ScopeInterface::SCOPE_STORE, null, $stored],
+            ['nebula_storefront/components/header_search_layout', ScopeInterface::SCOPE_STORE, null, $stored],
         ]);
 
         return $this->themeConfig($scopeConfig)->headerSearchLayout();

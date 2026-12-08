@@ -2,12 +2,12 @@
 
 declare(strict_types=1);
 
-namespace Nebula\NftCore\Observer;
+namespace Nebula\StorefrontCore\Observer;
 
 use Magento\Framework\Event\Observer;
 use Magento\Framework\Event\ObserverInterface;
 use Magento\Framework\View\Page\Config as PageConfig;
-use Nebula\NftCore\ViewModel\ThemeConfig;
+use Nebula\StorefrontCore\ViewModel\ThemeConfig;
 
 /**
  * Bakes theme state into the <html> element during layout generation, so it is

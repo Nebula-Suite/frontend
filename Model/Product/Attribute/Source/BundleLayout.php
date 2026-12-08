@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace Nebula\NftCore\Model\Product\Attribute\Source;
+namespace Nebula\StorefrontCore\Model\Product\Attribute\Source;
 
 use Magento\Eav\Model\Entity\Attribute\Source\AbstractSource;
-use Nebula\NftCore\Model\Config\Source\BundleLayout as Layouts;
+use Nebula\StorefrontCore\Model\Config\Source\BundleLayout as Layouts;
 
 /**
  * Options for the per-product bundle layout field. The empty value defers to the

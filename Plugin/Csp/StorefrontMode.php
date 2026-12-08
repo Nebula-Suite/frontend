@@ -2,13 +2,13 @@
 
 declare(strict_types=1);
 
-namespace Nebula\NftCore\Plugin\Csp;
+namespace Nebula\StorefrontCore\Plugin\Csp;
 
 use Magento\Csp\Api\Data\ModeConfiguredInterface;
 use Magento\Csp\Api\ModeConfigManagerInterface;
 use Magento\Csp\Model\Mode\Data\ModeConfigured;
 use Magento\Framework\App\ResourceConnection;
-use Nebula\NftCore\Model\ActiveTheme;
+use Nebula\StorefrontCore\Model\ActiveTheme;
 
 /**
  * Keeps NFT's enforce mode on NFT's own store views.

@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Nebula\NftCore\Model\Config\Backend;
+namespace Nebula\StorefrontCore\Model\Config\Backend;
 
 use Magento\Framework\App\Cache\TypeListInterface;
 use Magento\Framework\App\Config\ScopeConfigInterface;
@@ -11,8 +11,8 @@ use Magento\Framework\Exception\LocalizedException;
 use Magento\Framework\Model\Context;
 use Magento\Framework\Model\ResourceModel\AbstractResource;
 use Magento\Framework\Registry;
-use Nebula\NftCore\Model\Token\TokenList;
-use Nebula\NftCore\Model\Token\ValueValidator;
+use Nebula\StorefrontCore\Model\Token\TokenList;
+use Nebula\StorefrontCore\Model\Token\ValueValidator;
 
 /**
  * Config backend for the Design Tokens fields: refuses a value the storefront would drop and stores

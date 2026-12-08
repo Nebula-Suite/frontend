@@ -2,13 +2,13 @@
 
 declare(strict_types=1);
 
-namespace Nebula\NftCore\Plugin\Config;
+namespace Nebula\StorefrontCore\Plugin\Config;
 
 use Magento\Config\Block\System\Config\Form\Fieldset;
 use Magento\Framework\Data\Form\Element\AbstractElement;
 use Magento\Framework\Escaper;
-use Nebula\NftCore\Model\Edition;
-use Nebula\NftCore\Model\Edition\ProTier;
+use Nebula\StorefrontCore\Model\Edition;
+use Nebula\StorefrontCore\Model\Edition\ProTier;
 
 /**
  * Locks a config group that is Pro as a whole when Pro is not installed.

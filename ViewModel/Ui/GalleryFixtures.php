@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Nebula\NftCore\ViewModel\Ui;
+namespace Nebula\StorefrontCore\ViewModel\Ui;
 
 use Magento\Framework\View\Asset\Repository;
 use Magento\Framework\View\Element\Block\ArgumentInterface;
@@ -32,7 +32,7 @@ class GalleryFixtures implements ArgumentInterface
             [
                 'id' => 'choice-tile',
                 'title' => (string)__('Choice tile'),
-                'template' => 'Nebula_NftCore::ui/choice.phtml',
+                'template' => 'Nebula_StorefrontCore::ui/choice.phtml',
                 'cases' => [
                     ['label' => 'rest', 'data' => $this->choice('tile-rest', (string)__('Aluminium frame'), ['delta' => $this->delta('+€40.00', 'plus')])],
                     ['label' => 'selected', 'data' => $this->choice('tile-selected', (string)__('Carbon frame'), ['checked' => true, 'delta' => $this->delta('', 'zero', true)])],
@@ -54,7 +54,7 @@ class GalleryFixtures implements ArgumentInterface
             [
                 'id' => 'swatch',
                 'title' => (string)__('Colour swatch'),
-                'template' => 'Nebula_NftCore::ui/choice.phtml',
+                'template' => 'Nebula_StorefrontCore::ui/choice.phtml',
                 'cases' => [
                     ['label' => 'rest', 'data' => $this->choice('swatch-rest', (string)__('Forest green'), ['variant' => 'swatch', 'swatch' => ['kind' => 'colour', 'value' => 'seagreen']])],
                     ['label' => 'selected', 'data' => $this->choice('swatch-selected', (string)__('Signal red'), ['variant' => 'swatch', 'checked' => true, 'swatch' => ['kind' => 'colour', 'value' => 'firebrick']])],
@@ -68,7 +68,7 @@ class GalleryFixtures implements ArgumentInterface
             [
                 'id' => 'segment',
                 'title' => (string)__('Segmented choice'),
-                'template' => 'Nebula_NftCore::ui/choice.phtml',
+                'template' => 'Nebula_StorefrontCore::ui/choice.phtml',
                 'cases' => [
                     ['label' => 'rest', 'data' => $this->choice('segment-rest', (string)__('Medium'), ['variant' => 'segment'])],
                     ['label' => 'selected', 'data' => $this->choice('segment-selected', (string)__('Large'), ['variant' => 'segment', 'checked' => true])],
@@ -81,7 +81,7 @@ class GalleryFixtures implements ArgumentInterface
             [
                 'id' => 'section-heading',
                 'title' => (string)__('Section heading with state'),
-                'template' => 'Nebula_NftCore::ui/section-tick.phtml',
+                'template' => 'Nebula_StorefrontCore::ui/section-tick.phtml',
                 'list' => 'c-steps-list',
                 'cases' => [
                     ['label' => 'done', 'data' => ['title' => (string)__('Frame'), 'state' => 'done', 'href' => '#section-heading', 'summary' => (string)__('Steel, Large')]],
@@ -92,7 +92,7 @@ class GalleryFixtures implements ArgumentInterface
             [
                 'id' => 'step-flow',
                 'title' => (string)__('Step flow'),
-                'template' => 'Nebula_NftCore::ui/step-flow.phtml',
+                'template' => 'Nebula_StorefrontCore::ui/step-flow.phtml',
                 'cases' => [
                     ['label' => 'three steps', 'data' => [
                         'id' => 'gallery-flow',
@@ -109,7 +109,7 @@ class GalleryFixtures implements ArgumentInterface
             [
                 'id' => 'buy-bar',
                 'title' => (string)__('Buy bar'),
-                'template' => 'Nebula_NftCore::ui/buy-bar.phtml',
+                'template' => 'Nebula_StorefrontCore::ui/buy-bar.phtml',
                 'cases' => [
                     ['label' => 'incomplete', 'data' => [
                         'total' => '€1,240.00',
@@ -129,7 +129,7 @@ class GalleryFixtures implements ArgumentInterface
             [
                 'id' => 'status',
                 'title' => (string)__('Status badge'),
-                'template' => 'Nebula_NftCore::ui/status.phtml',
+                'template' => 'Nebula_StorefrontCore::ui/status.phtml',
                 'cases' => [
                     ['label' => 'blocked', 'data' => ['tone' => 'blocked', 'label' => (string)__('Unavailable')]],
                     ['label' => 'forced', 'data' => ['tone' => 'forced', 'label' => (string)__('Included'), 'icon' => 'lock']],
@@ -142,7 +142,7 @@ class GalleryFixtures implements ArgumentInterface
             [
                 'id' => 'notice',
                 'title' => (string)__('Notice line'),
-                'template' => 'Nebula_NftCore::ui/notice.phtml',
+                'template' => 'Nebula_StorefrontCore::ui/notice.phtml',
                 'cases' => [
                     ['label' => 'forced', 'data' => ['tone' => 'forced', 'text' => (string)__('Included because you chose Electronic shifting.')]],
                     ['label' => 'info', 'data' => ['tone' => 'info', 'text' => (string)__('Frame sizes follow the rider height you entered.')]],
@@ -157,7 +157,7 @@ class GalleryFixtures implements ArgumentInterface
             [
                 'id' => 'price-line',
                 'title' => (string)__('Price line'),
-                'template' => 'Nebula_NftCore::ui/delta.phtml',
+                'template' => 'Nebula_StorefrontCore::ui/delta.phtml',
                 'cases' => [
                     ['label' => 'plus', 'data' => ['amount' => '€40.00', 'sign' => 'plus', 'current' => false]],
                     ['label' => 'minus', 'data' => ['amount' => '€40.00', 'sign' => 'minus', 'current' => false]],
@@ -215,7 +215,7 @@ class GalleryFixtures implements ArgumentInterface
     private function media(): array
     {
         return [
-            'src' => $this->assets->getUrl('Nebula_NftCore::images/gallery-option.svg'),
+            'src' => $this->assets->getUrl('Nebula_StorefrontCore::images/gallery-option.svg'),
             'alt' => '',
             'width' => 160,
             'height' => 120,

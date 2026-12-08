@@ -2,12 +2,12 @@
 
 declare(strict_types=1);
 
-namespace Nebula\NftCore\Test\Unit;
+namespace Nebula\StorefrontCore\Test\Unit;
 
 use Magento\Config\Model\Config;
-use Nebula\NftCore\Model\Edition;
-use Nebula\NftCore\Model\Edition\ProTier;
-use Nebula\NftCore\Plugin\Config\ProFieldSaveGuard;
+use Nebula\StorefrontCore\Model\Edition;
+use Nebula\StorefrontCore\Model\Edition\ProTier;
+use Nebula\StorefrontCore\Plugin\Config\ProFieldSaveGuard;
 use PHPUnit\Framework\TestCase;
 
 /**
@@ -55,7 +55,7 @@ final class ProFieldSaveGuardTest extends TestCase
         $edition->method('isPro')->willReturn($pro);
 
         $config = (new \ReflectionClass(Config::class))->newInstanceWithoutConstructor();
-        $config->setData(['section' => 'nebula_nft', 'groups' => $groups]);
+        $config->setData(['section' => 'nebula_storefront', 'groups' => $groups]);
 
         (new ProFieldSaveGuard($edition, new ProTier()))->beforeSave($config);
 

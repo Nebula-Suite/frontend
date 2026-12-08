@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Nebula\NftCore\Model\Font;
+namespace Nebula\StorefrontCore\Model\Font;
 
 use Magento\Framework\App\Config\ScopeConfigInterface;
 
@@ -16,7 +16,7 @@ class FontSettings
 
     public const FIELDS = ['family', 'provider', 'file', 'weights', 'styles', 'fallback', 'preload'];
 
-    public const PATH_PREFIX = 'nebula_nft/appearance/';
+    public const PATH_PREFIX = 'nebula_storefront/appearance/';
 
     public const LOCAL_DIR = 'local';
 

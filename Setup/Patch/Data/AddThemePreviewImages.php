@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Nebula\NftCore\Setup\Patch\Data;
+namespace Nebula\StorefrontCore\Setup\Patch\Data;
 
 use Magento\Framework\App\Filesystem\DirectoryList;
 use Magento\Framework\Component\ComponentRegistrar;
@@ -10,6 +10,7 @@ use Magento\Framework\Component\ComponentRegistrarInterface;
 use Magento\Framework\Filesystem;
 use Magento\Framework\Setup\ModuleDataSetupInterface;
 use Magento\Framework\Setup\Patch\DataPatchInterface;
+use Nebula\StorefrontCore\Setup\Migration\LegacyNames;
 
 /**
  * Gives the Nebula NFT themes their preview image on shops that registered them before the
@@ -109,6 +110,6 @@ class AddThemePreviewImages implements DataPatchInterface
      */
     public function getAliases(): array
     {
-        return [];
+        return [LegacyNames::patchAlias(self::class)];
     }
 }

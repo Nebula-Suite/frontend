@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Nebula\NftCore\ViewModel;
+namespace Nebula\StorefrontCore\ViewModel;
 
 use Magento\Config\Model\Config\Backend\Image\Logo as LogoUpload;
 use Magento\Framework\App\Config\ScopeConfigInterface;
@@ -25,7 +25,7 @@ use Magento\Theme\ViewModel\Block\Html\Header\LogoSizeResolver;
  * (design/header/logo_*): the configured image, alt, width and height are read
  * via the native 2.4.x view models (LogoPathResolver, LogoSizeResolver) rather
  * than the deprecated header Logo block. NFT-specific extras (dark-mode logo,
- * footer logo enable/monochrome/source) live under nebula_nft/logo. When no
+ * footer logo enable/monochrome/source) live under nebula_storefront/logo. When no
  * image is configured the partial falls back to the store-name text wordmark,
  * so an unconfigured store looks as it did before.
  */
@@ -33,12 +33,12 @@ class Logo implements ArgumentInterface
 {
     private const XML_LOGO_ALT = 'design/header/logo_alt';
     private const XML_STORE_NAME = 'general/store_information/name';
-    private const XML_DARK_SRC = 'nebula_nft/logo/dark_src';
-    private const XML_HEADER_MONO = 'nebula_nft/logo/header_monochrome';
-    private const XML_HEADER_TAGLINE = 'nebula_nft/logo/header_tagline';
-    private const XML_FOOTER_ENABLED = 'nebula_nft/logo/footer_enabled';
-    private const XML_FOOTER_MONO = 'nebula_nft/logo/footer_monochrome';
-    private const XML_FOOTER_SRC = 'nebula_nft/logo/footer_src';
+    private const XML_DARK_SRC = 'nebula_storefront/logo/dark_src';
+    private const XML_HEADER_MONO = 'nebula_storefront/logo/header_monochrome';
+    private const XML_HEADER_TAGLINE = 'nebula_storefront/logo/header_tagline';
+    private const XML_FOOTER_ENABLED = 'nebula_storefront/logo/footer_enabled';
+    private const XML_FOOTER_MONO = 'nebula_storefront/logo/footer_monochrome';
+    private const XML_FOOTER_SRC = 'nebula_storefront/logo/footer_src';
 
     /** Raster formats the Nebula image engine can optimise; svg/ico pass through untouched. */
     private const OPTIMISABLE = ['jpg', 'jpeg', 'png', 'gif', 'webp', 'avif'];
@@ -72,7 +72,7 @@ class Logo implements ArgumentInterface
         return $this->resolveUrl($this->logoPathResolver->getPath());
     }
 
-    /** Optional dark-mode logo URL (nebula_nft/logo/dark_src), or null. */
+    /** Optional dark-mode logo URL (nebula_storefront/logo/dark_src), or null. */
     public function darkSrc(): ?string
     {
         $url = $this->resolveUploaded(self::XML_DARK_SRC);
@@ -116,25 +116,25 @@ class Logo implements ArgumentInterface
         }
     }
 
-    /** Render the header logo single-tone (nebula_nft/logo/header_monochrome). */
+    /** Render the header logo single-tone (nebula_storefront/logo/header_monochrome). */
     public function headerMonochrome(): bool
     {
         return $this->scopeConfig->isSetFlag(self::XML_HEADER_MONO, ScopeInterface::SCOPE_STORE);
     }
 
-    /** The short line beside the header logo, or '' (nebula_nft/logo/header_tagline). */
+    /** The short line beside the header logo, or '' (nebula_storefront/logo/header_tagline). */
     public function headerTagline(): string
     {
         return trim((string) $this->scopeConfig->getValue(self::XML_HEADER_TAGLINE, ScopeInterface::SCOPE_STORE));
     }
 
-    /** Show a logo in the footer brand area (nebula_nft/logo/footer_enabled). */
+    /** Show a logo in the footer brand area (nebula_storefront/logo/footer_enabled). */
     public function footerEnabled(): bool
     {
         return $this->scopeConfig->isSetFlag(self::XML_FOOTER_ENABLED, ScopeInterface::SCOPE_STORE);
     }
 
-    /** Render the footer logo single-tone (nebula_nft/logo/footer_monochrome). */
+    /** Render the footer logo single-tone (nebula_storefront/logo/footer_monochrome). */
     public function footerMonochrome(): bool
     {
         return $this->scopeConfig->isSetFlag(self::XML_FOOTER_MONO, ScopeInterface::SCOPE_STORE);

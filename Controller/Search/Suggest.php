@@ -2,13 +2,13 @@
 
 declare(strict_types=1);
 
-namespace Nebula\NftCore\Controller\Search;
+namespace Nebula\StorefrontCore\Controller\Search;
 
 use Magento\Framework\App\Action\HttpGetActionInterface;
 use Magento\Framework\App\RequestInterface;
 use Magento\Framework\Controller\Result\Json;
 use Magento\Framework\Controller\ResultFactory;
-use Nebula\NftCore\Model\Search\ProductSuggestions;
+use Nebula\StorefrontCore\Model\Search\ProductSuggestions;
 use Psr\Log\LoggerInterface;
 
 /**

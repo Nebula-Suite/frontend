@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Nebula\NftCore\Model\Token;
+namespace Nebula\StorefrontCore\Model\Token;
 
 /**
  * Every design token a store can edit. Free ships the five brand colours below; nft-pro adds its
@@ -15,90 +15,90 @@ class TokenList
         'color-primary' => [
             'label' => 'Primary Brand Color',
             'type' => Definition::TYPE_COLOR,
-            'configPath' => 'nebula_nft/appearance/primary_color',
+            'configPath' => 'nebula_storefront/appearance/primary_color',
             'withOnColor' => true,
             'sortOrder' => 10,
         ],
         'color-secondary' => [
             'label' => 'Secondary Brand Color',
             'type' => Definition::TYPE_COLOR,
-            'configPath' => 'nebula_nft/appearance/secondary_color',
+            'configPath' => 'nebula_storefront/appearance/secondary_color',
             'withOnColor' => true,
             'sortOrder' => 20,
         ],
         'color-tertiary' => [
             'label' => 'Tertiary Brand Color',
             'type' => Definition::TYPE_COLOR,
-            'configPath' => 'nebula_nft/appearance/tertiary_color',
+            'configPath' => 'nebula_storefront/appearance/tertiary_color',
             'withOnColor' => true,
             'sortOrder' => 30,
         ],
         'color-bg' => [
             'label' => 'Body Background Color',
             'type' => Definition::TYPE_COLOR,
-            'configPath' => 'nebula_nft/appearance/background_color',
+            'configPath' => 'nebula_storefront/appearance/background_color',
             'lightDark' => ['light' => '#f7f7f0', 'dark' => '#0b0f19'],
             'sortOrder' => 40,
         ],
         'color-surface' => [
             'label' => 'Surface Color',
             'type' => Definition::TYPE_COLOR,
-            'configPath' => 'nebula_nft/appearance/surface_color',
+            'configPath' => 'nebula_storefront/appearance/surface_color',
             'lightDark' => ['light' => '#ffffff', 'dark' => '#111827'],
             'sortOrder' => 50,
         ],
         'color-fg' => [
             'label' => 'Text Color',
             'type' => Definition::TYPE_COLOR,
-            'configPath' => 'nebula_nft/tokens/color_fg',
+            'configPath' => 'nebula_storefront/tokens/color_fg',
             'lightDark' => ['light' => '#111827', 'dark' => '#f3f4f6'],
             'sortOrder' => 110,
         ],
         'color-muted' => [
             'label' => 'Muted Text Color',
             'type' => Definition::TYPE_COLOR,
-            'configPath' => 'nebula_nft/tokens/color_muted',
+            'configPath' => 'nebula_storefront/tokens/color_muted',
             'lightDark' => ['light' => '#4b5563', 'dark' => '#b9c2cf'],
             'sortOrder' => 120,
         ],
         'color-border' => [
             'label' => 'Border Color',
             'type' => Definition::TYPE_COLOR,
-            'configPath' => 'nebula_nft/tokens/color_border',
+            'configPath' => 'nebula_storefront/tokens/color_border',
             'sortOrder' => 130,
         ],
         'radius-control' => [
             'label' => 'Control Corner Radius',
             'type' => Definition::TYPE_LENGTH,
-            'configPath' => 'nebula_nft/tokens/radius_control',
+            'configPath' => 'nebula_storefront/tokens/radius_control',
             'group' => 'shape',
             'sortOrder' => 210,
         ],
         'radius-surface' => [
             'label' => 'Card Corner Radius',
             'type' => Definition::TYPE_LENGTH,
-            'configPath' => 'nebula_nft/tokens/radius_surface',
+            'configPath' => 'nebula_storefront/tokens/radius_surface',
             'group' => 'shape',
             'sortOrder' => 220,
         ],
         'shadow-card' => [
             'label' => 'Card Shadow',
             'type' => Definition::TYPE_SHADOW,
-            'configPath' => 'nebula_nft/tokens/shadow_card',
+            'configPath' => 'nebula_storefront/tokens/shadow_card',
             'group' => 'shape',
             'sortOrder' => 230,
         ],
         'shadow-pop' => [
             'label' => 'Popover Shadow',
             'type' => Definition::TYPE_SHADOW,
-            'configPath' => 'nebula_nft/tokens/shadow_pop',
+            'configPath' => 'nebula_storefront/tokens/shadow_pop',
             'group' => 'shape',
             'sortOrder' => 240,
         ],
     ];
 
     /** Config group the generated admin fields live in. */
-    public const CONFIG_GROUP_PATH = 'nebula_nft/tokens';
+    public const CONFIG_GROUP_PATH = 'nebula_storefront/tokens';
 
     /** @var array<string, Definition>|null */
     private ?array $definitions = null;

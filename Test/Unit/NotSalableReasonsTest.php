@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace Nebula\NftCore\Test\Unit;
+namespace Nebula\StorefrontCore\Test\Unit;
 
 use Magento\Catalog\Model\Product;
-use Nebula\NftCore\Model\Product\NotSalableReasonProviderInterface;
-use Nebula\NftCore\Model\Product\NotSalableReasons;
+use Nebula\StorefrontCore\Model\Product\NotSalableReasonProviderInterface;
+use Nebula\StorefrontCore\Model\Product\NotSalableReasons;
 use PHPUnit\Framework\TestCase;
 
 /**

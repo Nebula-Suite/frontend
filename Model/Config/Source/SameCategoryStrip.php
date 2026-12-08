@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace Nebula\NftCore\Model\Config\Source;
+namespace Nebula\StorefrontCore\Model\Config\Source;
 
 use Magento\Framework\Data\OptionSourceInterface;
-use Nebula\NftCore\Block\Product\ProductList\SameCategory;
+use Nebula\StorefrontCore\Block\Product\ProductList\SameCategory;
 
 /**
  * When the product page shows its "More from <category>" strip. The stored values extend the

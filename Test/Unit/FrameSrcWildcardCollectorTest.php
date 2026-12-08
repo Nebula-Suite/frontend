@@ -2,15 +2,15 @@
 
 declare(strict_types=1);
 
-namespace Nebula\NftCore\Test\Unit;
+namespace Nebula\StorefrontCore\Test\Unit;
 
 use Magento\Csp\Model\Policy\FetchPolicy;
 use Magento\Framework\App\Area;
 use Magento\Framework\App\State;
 use Magento\Framework\Exception\LocalizedException;
 use PHPUnit\Framework\TestCase;
-use Nebula\NftCore\Model\ActiveTheme;
-use Nebula\NftCore\Model\Csp\FrameSrcWildcardCollector;
+use Nebula\StorefrontCore\Model\ActiveTheme;
+use Nebula\StorefrontCore\Model\Csp\FrameSrcWildcardCollector;
 
 /**
  * A bundled payment module puts a bare `*` on `frame-src`, which makes every other host in that

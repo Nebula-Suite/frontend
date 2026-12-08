@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Nebula\NftCore\Model\Variant;
+namespace Nebula\StorefrontCore\Model\Variant;
 
 use Magento\Framework\App\Cache\Type\Collection as CollectionCache;
 use Magento\Framework\Component\ComponentRegistrar;
@@ -10,7 +10,7 @@ use Magento\Framework\Component\ComponentRegistrarInterface;
 use Magento\Framework\Filesystem\Driver\File;
 use Magento\Framework\Serialize\SerializerInterface;
 use Psr\Log\LoggerInterface;
-use Nebula\NftCore\Model\Theme\FallbackDirs;
+use Nebula\StorefrontCore\Model\Theme\FallbackDirs;
 
 /**
  * Runtime registry of component variants (header/menu/footer/...), discovered
@@ -34,7 +34,7 @@ use Nebula\NftCore\Model\Theme\FallbackDirs;
  *
  * A module ships a variant the same way a module ships a skin:
  *
- *   <type name="Nebula\NftCore\Model\Variant\Registry">
+ *   <type name="Nebula\StorefrontCore\Model\Variant\Registry">
  *       <arguments><argument name="variants" xsi:type="array">
  *           <item name="header_centered" xsi:type="string">Vendor_Module::templates/variants/header/centered.json</item>
  *       </argument></arguments>
@@ -49,7 +49,7 @@ class Registry
     /** Path under the theme holding the per-type variant manifests + templates. */
     private const VARIANTS_PATH = 'Magento_Theme/templates/variants';
 
-    private const CACHE_ID = 'nebula_nft_variant_registry';
+    private const CACHE_ID = 'nebula_storefront_variant_registry';
 
     /** @var array<string,array<string,array<string,mixed>>>|null type => key => manifest */
     private ?array $loaded = null;

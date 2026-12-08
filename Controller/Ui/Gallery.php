@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Nebula\NftCore\Controller\Ui;
+namespace Nebula\StorefrontCore\Controller\Ui;
 
 use Magento\Framework\App\Action\HttpGetActionInterface;
 use Magento\Framework\App\State;

@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Nebula\NftCore\Test\Unit;
+namespace Nebula\StorefrontCore\Test\Unit;
 
 use Magento\Catalog\Block\Product\Context;
 use Magento\Catalog\Model\Category;
@@ -10,8 +10,8 @@ use Magento\Catalog\Model\Product;
 use Magento\Framework\App\Config\ScopeConfigInterface;
 use Magento\Swatches\Helper\Data as SwatchHelper;
 use Magento\Swatches\Helper\Media as SwatchMedia;
-use Nebula\NftCore\Block\Product\BrandSpotlight;
-use Nebula\NftCore\Model\Product\CategoryResolver;
+use Nebula\StorefrontCore\Block\Product\BrandSpotlight;
+use Nebula\StorefrontCore\Model\Product\CategoryResolver;
 use PHPUnit\Framework\TestCase;
 
 require_once __DIR__ . '/_files/generated-code.php';
@@ -23,10 +23,10 @@ final class BrandSpotlightTest extends TestCase
         $root = dirname(__DIR__, 2);
         $config = simplexml_load_file($root . '/etc/config.xml');
         $this->assertNotFalse($config);
-        $this->assertSame('0', (string) $config->default->nebula_nft->catalog->brand_spotlight);
+        $this->assertSame('0', (string) $config->default->nebula_storefront->catalog->brand_spotlight);
 
         $layout = (string) file_get_contents($root . '/view/frontend/nft-layout/catalog_product_view.json');
-        $this->assertStringContainsString('"ifconfig": "nebula_nft/catalog/brand_spotlight"', $layout);
+        $this->assertStringContainsString('"ifconfig": "nebula_storefront/catalog/brand_spotlight"', $layout);
     }
 
     public function testTheLinkFiltersTheCategoryByTheBrandOption(): void

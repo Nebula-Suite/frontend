@@ -2,12 +2,12 @@
 
 declare(strict_types=1);
 
-namespace Nebula\NftCore\Test\Unit;
+namespace Nebula\StorefrontCore\Test\Unit;
 
 use Magento\Framework\App\Config\ScopeConfigInterface;
 use Magento\Store\Model\ScopeInterface;
-use Nebula\NftCore\Model\Config\Source\SplitFormLayout as ShopSource;
-use Nebula\NftCore\ViewModel\ContactLayout;
+use Nebula\StorefrontCore\Model\Config\Source\SplitFormLayout as ShopSource;
+use Nebula\StorefrontCore\ViewModel\ContactLayout;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 
@@ -61,7 +61,7 @@ class ContactLayoutTest extends TestCase
     {
         $config = simplexml_load_file(dirname(__DIR__, 2) . '/etc/config.xml');
 
-        self::assertSame('single', (string) $config->default->nebula_nft->contact->layout);
+        self::assertSame('single', (string) $config->default->nebula_storefront->contact->layout);
     }
 
     public function testUnsetCopyKeepsTheBuiltInHeadingAndButtonAndNoEyebrow(): void
@@ -128,7 +128,7 @@ class ContactLayoutTest extends TestCase
 
         self::assertSame(
             ContactLayout::DEFAULT_STORY_BLOCK,
-            (string) $config->default->nebula_nft->contact->story_block
+            (string) $config->default->nebula_storefront->contact->story_block
         );
     }
 

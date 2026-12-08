@@ -2,14 +2,14 @@
 
 declare(strict_types=1);
 
-namespace Nebula\NftCore\ViewModel;
+namespace Nebula\StorefrontCore\ViewModel;
 
 use Magento\Catalog\Model\Product;
 use Magento\Framework\App\Config\ScopeConfigInterface;
 use Magento\Framework\View\Element\Block\ArgumentInterface;
 use Magento\Store\Model\ScopeInterface;
-use Nebula\NftCore\Model\Product\AttributeText;
-use Nebula\NftCore\Model\Product\HeadingProviderInterface;
+use Nebula\StorefrontCore\Model\Product\AttributeText;
+use Nebula\StorefrontCore\Model\Product\HeadingProviderInterface;
 
 /**
  * The product page heading around the name: the brand line above it and the availability text, read from
@@ -18,11 +18,11 @@ use Nebula\NftCore\Model\Product\HeadingProviderInterface;
  */
 class ProductHeading implements ArgumentInterface
 {
-    private const XML_BRAND_ATTRIBUTE = 'nebula_nft/catalog/brand_line_attribute';
-    private const XML_BRAND_ASIDE = 'nebula_nft/catalog/brand_line_aside';
-    public const XML_EYEBROW_DEPTH = 'nebula_nft/catalog/eyebrow_category_depth';
-    private const XML_IN_STOCK_TEXT = 'nebula_nft/catalog/in_stock_text';
-    private const XML_CARD_IN_STOCK = 'nebula_nft/catalog/show_card_in_stock_text';
+    private const XML_BRAND_ATTRIBUTE = 'nebula_storefront/catalog/brand_line_attribute';
+    private const XML_BRAND_ASIDE = 'nebula_storefront/catalog/brand_line_aside';
+    public const XML_EYEBROW_DEPTH = 'nebula_storefront/catalog/eyebrow_category_depth';
+    private const XML_IN_STOCK_TEXT = 'nebula_storefront/catalog/in_stock_text';
+    private const XML_CARD_IN_STOCK = 'nebula_storefront/catalog/show_card_in_stock_text';
 
     /**
      * @param ScopeConfigInterface $scopeConfig

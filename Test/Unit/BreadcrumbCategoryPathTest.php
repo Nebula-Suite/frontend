@@ -2,14 +2,14 @@
 
 declare(strict_types=1);
 
-namespace Nebula\NftCore\Test\Unit;
+namespace Nebula\StorefrontCore\Test\Unit;
 
 use Magento\Catalog\Helper\Data;
 use Magento\Catalog\Model\Category;
 use Magento\Catalog\Model\Product;
 use Magento\Framework\App\Config\ScopeConfigInterface;
-use Nebula\NftCore\Model\Product\CategoryResolver;
-use Nebula\NftCore\Plugin\Catalog\BreadcrumbCategoryPath;
+use Nebula\StorefrontCore\Model\Product\CategoryResolver;
+use Nebula\StorefrontCore\Plugin\Catalog\BreadcrumbCategoryPath;
 use PHPUnit\Framework\TestCase;
 
 /**
@@ -24,7 +24,7 @@ class BreadcrumbCategoryPathTest extends TestCase
     {
         $config = simplexml_load_file(dirname(__DIR__, 2) . '/etc/config.xml');
         $this->assertNotFalse($config);
-        $this->assertSame('0', (string) $config->default->nebula_nft->catalog->breadcrumb_category_path);
+        $this->assertSame('0', (string) $config->default->nebula_storefront->catalog->breadcrumb_category_path);
         $this->assertSame(self::PRODUCT_ONLY, $this->plugin(false)->afterGetBreadcrumbPath($this->helper(null), self::PRODUCT_ONLY));
     }
 

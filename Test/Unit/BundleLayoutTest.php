@@ -2,17 +2,17 @@
 
 declare(strict_types=1);
 
-namespace Nebula\NftCore\Test\Unit;
+namespace Nebula\StorefrontCore\Test\Unit;
 
 use Magento\Catalog\Model\Product;
 use Magento\Eav\Setup\EavSetup;
 use Magento\Eav\Setup\EavSetupFactory;
 use Magento\Framework\DB\Adapter\AdapterInterface;
 use Magento\Framework\Setup\ModuleDataSetupInterface;
-use Nebula\NftCore\Model\BundleLayout;
-use Nebula\NftCore\Model\Config\Source\BundleLayout as ShopSource;
-use Nebula\NftCore\Model\Product\Attribute\Source\BundleLayout as ProductSource;
-use Nebula\NftCore\Setup\Patch\Data\AddBundleLayoutAttribute;
+use Nebula\StorefrontCore\Model\BundleLayout;
+use Nebula\StorefrontCore\Model\Config\Source\BundleLayout as ShopSource;
+use Nebula\StorefrontCore\Model\Product\Attribute\Source\BundleLayout as ProductSource;
+use Nebula\StorefrontCore\Setup\Patch\Data\AddBundleLayoutAttribute;
 use PHPUnit\Framework\TestCase;
 
 require_once __DIR__ . '/_files/generated-code.php';

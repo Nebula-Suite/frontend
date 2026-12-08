@@ -2,13 +2,13 @@
 
 declare(strict_types=1);
 
-namespace Nebula\NftCore\Test\Unit;
+namespace Nebula\StorefrontCore\Test\Unit;
 
 use Magento\Framework\View\Element\AbstractBlock;
-use Nebula\NftCore\Model\Card\CardLabelProviderInterface;
-use Nebula\NftCore\Model\Card\CardLabels;
-use Nebula\NftCore\Plugin\CatalogWidget\CardCacheKey;
-use Nebula\NftCore\ViewModel\CardFields;
+use Nebula\StorefrontCore\Model\Card\CardLabelProviderInterface;
+use Nebula\StorefrontCore\Model\Card\CardLabels;
+use Nebula\StorefrontCore\Plugin\CatalogWidget\CardCacheKey;
+use Nebula\StorefrontCore\ViewModel\CardFields;
 use PHPUnit\Framework\TestCase;
 
 /**

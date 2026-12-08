@@ -2,18 +2,18 @@
 
 declare(strict_types=1);
 
-namespace Nebula\NftCore\Block;
+namespace Nebula\StorefrontCore\Block;
 
 use Magento\Customer\Model\Context as CustomerContext;
 use Magento\Framework\Config\DataInterface;
 use Magento\Framework\App\Http\Context as HttpContext;
 use Magento\Framework\View\Element\Template;
 use Magento\Framework\View\Element\Template\Context;
-use Nebula\NftCore\ViewModel\Cookie;
-use Nebula\NftCore\ViewModel\Directory;
-use Nebula\NftCore\ViewModel\Locale;
-use Nebula\NftCore\ViewModel\Store;
-use Nebula\NftCore\ViewModel\StoreConfig;
+use Nebula\StorefrontCore\ViewModel\Cookie;
+use Nebula\StorefrontCore\ViewModel\Directory;
+use Nebula\StorefrontCore\ViewModel\Locale;
+use Nebula\StorefrontCore\ViewModel\Store;
+use Nebula\StorefrontCore\ViewModel\StoreConfig;
 
 /**
  * Assembles the JS globals payload (#nft-globals island) from the store/locale/
@@ -70,7 +70,7 @@ class Globals extends Template
             // When cookie restriction (GDPR) mode is on, JS must defer storage/
             // cookie writes until the visitor consents (see web/ts/util/storage.ts).
             'cookieRestrictionMode' => $this->storeConfigVm->isSetFlag('web/cookie/cookie_restriction'),
-            'bfcacheRestore' => $this->storeConfigVm->isSetFlag('nebula_nft/performance/bfcache'),
+            'bfcacheRestore' => $this->storeConfigVm->isSetFlag('nebula_storefront/performance/bfcache'),
             'cookie' => [
                 'domain' => $this->cookieVm->getDomain(),
                 'path' => $this->cookieVm->getPath(),

@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Nebula\NftCore\Plugin\Theme;
+namespace Nebula\StorefrontCore\Plugin\Theme;
 
 use Magento\Framework\App\CacheInterface;
 use Magento\Framework\Component\ComponentRegistrar;

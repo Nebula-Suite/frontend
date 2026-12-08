@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Nebula\NftCore\Setup;
+namespace Nebula\StorefrontCore\Setup;
 
 use Magento\Framework\App\Config\ScopeConfigInterface;
 use Magento\Framework\App\Config\Storage\WriterInterface;
@@ -27,7 +27,7 @@ use Magento\Framework\View\Design\Theme\ThemeProviderInterface;
  * Running on every `setup:upgrade` is what makes the repair possible, and it is also a new
  * hazard: a merchant who deliberately moves back to Luma would have the storefront taken
  * again on the next upgrade. So the claim is attempted exactly once per install and the
- * attempt is recorded in `nebula_nft/setup/default_theme_claimed`. Delete that row to
+ * attempt is recorded in `nebula_storefront/setup/default_theme_claimed`. Delete that row to
  * offer the storefront again.
  *
  * The claim itself is unchanged: it only ever takes an UNCLAIMED storefront. This package
@@ -40,7 +40,7 @@ class RecurringData implements InstallDataInterface
 {
     private const THEME_FULL_PATH = 'frontend/Nebula/Nft';
     private const XML_PATH_THEME_ID = 'design/theme/theme_id';
-    private const XML_PATH_CLAIMED = 'nebula_nft/setup/default_theme_claimed';
+    private const XML_PATH_CLAIMED = 'nebula_storefront/setup/default_theme_claimed';
 
     /** Stock themes we are willing to replace: a store on one of these has not chosen anything. */
     private const REPLACEABLE = [

@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Nebula\NftCore\ViewModel;
+namespace Nebula\StorefrontCore\ViewModel;
 
 use Magento\Framework\App\Config\ScopeConfigInterface;
 use Magento\Framework\View\Element\AbstractBlock;
@@ -11,7 +11,7 @@ use Magento\Store\Model\ScopeInterface;
 
 /**
  * A form page that can run split: a CMS story block beside the form. Each page reads its own
- * `nebula_nft/<group>/layout` and `nebula_nft/<group>/story_block` settings; the page's layout
+ * `nebula_storefront/<group>/layout` and `nebula_storefront/<group>/story_block` settings; the page's layout
  * declares the story as a `story` child block of the form block.
  *
  * An unknown layout value falls back to single, and a missing, disabled or empty story block
@@ -26,7 +26,7 @@ class SplitFormPage implements ArgumentInterface
 
     /**
      * @param ScopeConfigInterface $scopeConfig
-     * @param string $group config group under `nebula_nft`, such as `register`
+     * @param string $group config group under `nebula_storefront`, such as `register`
      * @param string $defaultStoryBlock CMS block identifier used while the setting is unset
      */
     public function __construct(
@@ -112,7 +112,7 @@ class SplitFormPage implements ArgumentInterface
     protected function text(string $field): string
     {
         return trim((string) $this->scopeConfig->getValue(
-            'nebula_nft/' . $this->group . '/' . $field,
+            'nebula_storefront/' . $this->group . '/' . $field,
             ScopeInterface::SCOPE_STORE
         ));
     }

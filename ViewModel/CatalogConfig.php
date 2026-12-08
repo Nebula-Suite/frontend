@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Nebula\NftCore\ViewModel;
+namespace Nebula\StorefrontCore\ViewModel;
 
 use Magento\Framework\App\Config\ScopeConfigInterface;
 use Magento\Framework\View\Element\Block\ArgumentInterface;
@@ -17,15 +17,15 @@ use Magento\Store\Model\ScopeInterface;
  */
 class CatalogConfig implements ArgumentInterface
 {
-    private const XML_EXPAND_FIRST_FILTER = 'nebula_nft/catalog/expand_first_filter';
-    private const XML_SHOW_CARD_SWATCHES = 'nebula_nft/catalog/show_card_swatches';
+    private const XML_EXPAND_FIRST_FILTER = 'nebula_storefront/catalog/expand_first_filter';
+    private const XML_SHOW_CARD_SWATCHES = 'nebula_storefront/catalog/show_card_swatches';
     private const XML_CORE_SHOW_LIST_SWATCHES = 'catalog/frontend/show_swatches_in_product_list';
-    private const XML_SHOW_CARD_BUTTONS = 'nebula_nft/catalog/show_card_buttons';
-    private const XML_OPTIONS_DISCLOSURE = 'nebula_nft/catalog/options_disclosure';
-    private const XML_OPTIONS_DISCLOSURE_LABEL = 'nebula_nft/catalog/options_disclosure_label';
-    private const XML_OPTIONS_DISCLOSURE_COLLAPSED = 'nebula_nft/catalog/options_disclosure_collapsed';
-    private const XML_REVIEW_FORM_DISCLOSURE = 'nebula_nft/catalog/review_form_disclosure';
-    private const XML_REVIEW_FORM_DISCLOSURE_LABEL = 'nebula_nft/catalog/review_form_disclosure_label';
+    private const XML_SHOW_CARD_BUTTONS = 'nebula_storefront/catalog/show_card_buttons';
+    private const XML_OPTIONS_DISCLOSURE = 'nebula_storefront/catalog/options_disclosure';
+    private const XML_OPTIONS_DISCLOSURE_LABEL = 'nebula_storefront/catalog/options_disclosure_label';
+    private const XML_OPTIONS_DISCLOSURE_COLLAPSED = 'nebula_storefront/catalog/options_disclosure_collapsed';
+    private const XML_REVIEW_FORM_DISCLOSURE = 'nebula_storefront/catalog/review_form_disclosure';
+    private const XML_REVIEW_FORM_DISCLOSURE_LABEL = 'nebula_storefront/catalog/review_form_disclosure_label';
 
     public function __construct(
         private readonly ScopeConfigInterface $scopeConfig

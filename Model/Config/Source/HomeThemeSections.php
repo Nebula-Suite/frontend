@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace Nebula\NftCore\Model\Config\Source;
+namespace Nebula\StorefrontCore\Model\Config\Source;
 
 use Magento\Framework\Data\OptionSourceInterface;
-use Nebula\NftCore\Model\Edition;
-use Nebula\NftCore\Model\Home\ThemeSections;
+use Nebula\StorefrontCore\Model\Edition;
+use Nebula\StorefrontCore\Model\Home\ThemeSections;
 
 /**
  * The modes for the demo content on the home page. The builder mode needs the Content Builder, so Free offers two.

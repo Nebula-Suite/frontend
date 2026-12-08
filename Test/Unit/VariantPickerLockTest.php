@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Nebula\NftCore\Test\Unit;
+namespace Nebula\StorefrontCore\Test\Unit;
 
 use Magento\Backend\Block\Template\Context;
 use Magento\Framework\App\ObjectManager;
@@ -10,9 +10,9 @@ use Magento\Framework\Data\Form\Element\AbstractElement;
 use Magento\Framework\Escaper;
 use Magento\Framework\ObjectManagerInterface;
 use Magento\Framework\View\Helper\SecureHtmlRenderer;
-use Nebula\NftCore\Block\Adminhtml\System\Config\VariantPicker;
-use Nebula\NftCore\Model\Edition;
-use Nebula\NftCore\Model\Variant\Registry;
+use Nebula\StorefrontCore\Block\Adminhtml\System\Config\VariantPicker;
+use Nebula\StorefrontCore\Model\Edition;
+use Nebula\StorefrontCore\Model\Variant\Registry;
 use PHPUnit\Framework\TestCase;
 
 /**

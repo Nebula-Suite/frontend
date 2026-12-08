@@ -2,12 +2,12 @@
 
 declare(strict_types=1);
 
-namespace Nebula\NftCore\Test\Unit;
+namespace Nebula\StorefrontCore\Test\Unit;
 
 use Magento\Customer\Model\Registration;
 use Magento\Customer\Model\Url as CustomerUrl;
 use Magento\Framework\UrlInterface;
-use Nebula\NftCore\ViewModel\CreateAccountLink;
+use Nebula\StorefrontCore\ViewModel\CreateAccountLink;
 use PHPUnit\Framework\TestCase;
 
 /**

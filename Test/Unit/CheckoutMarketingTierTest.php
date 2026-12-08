@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace Nebula\NftCore\Test\Unit;
+namespace Nebula\StorefrontCore\Test\Unit;
 
-use Nebula\NftCore\Model\Edition\ProTier;
+use Nebula\StorefrontCore\Model\Edition\ProTier;
 use PHPUnit\Framework\TestCase;
 
 /**

@@ -2,13 +2,13 @@
 
 declare(strict_types=1);
 
-namespace Nebula\NftCore\Test\Unit;
+namespace Nebula\StorefrontCore\Test\Unit;
 
 use Nebula\Component\Api\V1\DefinitionResolverInterface;
-use Nebula\NftCore\Model\Edition;
-use Nebula\NftCore\Model\Edition\ProTier;
-use Nebula\NftCore\Plugin\Nebula\CategoryFieldPlacements;
-use Nebula\NftCore\Plugin\Nebula\CategoryFormFields;
+use Nebula\StorefrontCore\Model\Edition;
+use Nebula\StorefrontCore\Model\Edition\ProTier;
+use Nebula\StorefrontCore\Plugin\Nebula\CategoryFieldPlacements;
+use Nebula\StorefrontCore\Plugin\Nebula\CategoryFormFields;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 

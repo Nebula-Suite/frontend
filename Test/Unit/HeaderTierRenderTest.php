@@ -2,17 +2,17 @@
 
 declare(strict_types=1);
 
-namespace Nebula\NftCore\Test\Unit;
+namespace Nebula\StorefrontCore\Test\Unit;
 
-use Nebula\NftCore\Test\Unit\Support\TierRendering;
-use Nebula\NftCore\ViewModel\Icons;
-use Nebula\NftCore\ViewModel\ThemeConfig;
+use Nebula\StorefrontCore\Test\Unit\Support\TierRendering;
+use Nebula\StorefrontCore\ViewModel\Icons;
+use Nebula\StorefrontCore\ViewModel\ThemeConfig;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 
 /**
  * The header dispatcher on both tiers, and the example for TierRendering: classic is the Free
- * default, so it must render whether or not Nebula_NftPro is installed.
+ * default, so it must render whether or not Nebula_StorefrontPro is installed.
  */
 final class HeaderTierRenderTest extends TestCase
 {
@@ -27,8 +27,8 @@ final class HeaderTierRenderTest extends TestCase
     {
         return [
             'nothing stored' => [[]],
-            'classic stored' => [['nebula_nft/components/header_variant' => 'classic']],
-            'unknown key stored' => [['nebula_nft/components/header_variant' => 'retired']],
+            'classic stored' => [['nebula_storefront/components/header_variant' => 'classic']],
+            'unknown key stored' => [['nebula_storefront/components/header_variant' => 'retired']],
         ];
     }
 

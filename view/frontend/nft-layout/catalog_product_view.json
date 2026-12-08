@@ -14,14 +14,14 @@
             "template": "Magento_Catalog::product/view.phtml",
             "container": "content",
             "arguments": {
-                "swatch_data": { "type": "object", "value": "Nebula\\NftCore\\ViewModel\\SwatchData" },
-                "tier_prices": { "type": "object", "value": "Nebula\\NftCore\\ViewModel\\TierPrices" },
-                "qty_view_model": { "type": "object", "value": "Nebula\\NftCore\\ViewModel\\Qty" },
-                "product_strip": { "type": "object", "value": "Nebula\\NftCore\\ViewModel\\ProductStrip" },
-                "theme_config": { "type": "object", "value": "Nebula\\NftCore\\ViewModel\\ThemeConfig" },
-                "not_salable": { "type": "object", "value": "Nebula\\NftCore\\Model\\Product\\NotSalableReasons" },
-                "category_accent": { "type": "object", "value": "Nebula\\NftCore\\ViewModel\\CategoryAccent" },
-                "product_heading": { "type": "object", "value": "Nebula\\NftCore\\ViewModel\\ProductHeading" }
+                "swatch_data": { "type": "object", "value": "Nebula\\StorefrontCore\\ViewModel\\SwatchData" },
+                "tier_prices": { "type": "object", "value": "Nebula\\StorefrontCore\\ViewModel\\TierPrices" },
+                "qty_view_model": { "type": "object", "value": "Nebula\\StorefrontCore\\ViewModel\\Qty" },
+                "product_strip": { "type": "object", "value": "Nebula\\StorefrontCore\\ViewModel\\ProductStrip" },
+                "theme_config": { "type": "object", "value": "Nebula\\StorefrontCore\\ViewModel\\ThemeConfig" },
+                "not_salable": { "type": "object", "value": "Nebula\\StorefrontCore\\Model\\Product\\NotSalableReasons" },
+                "category_accent": { "type": "object", "value": "Nebula\\StorefrontCore\\ViewModel\\CategoryAccent" },
+                "product_heading": { "type": "object", "value": "Nebula\\StorefrontCore\\ViewModel\\ProductHeading" }
             },
             "children": [
                 {
@@ -30,8 +30,8 @@
                     "class": "Magento\\Catalog\\Block\\Product\\View",
                     "template": "Magento_Catalog::product/view/gallery.phtml",
                     "arguments": {
-                        "gallery_data": { "type": "object", "value": "Nebula\\NftCore\\ViewModel\\GalleryData" },
-                        "theme_config": { "type": "object", "value": "Nebula\\NftCore\\ViewModel\\ThemeConfig" }
+                        "gallery_data": { "type": "object", "value": "Nebula\\StorefrontCore\\ViewModel\\GalleryData" },
+                        "theme_config": { "type": "object", "value": "Nebula\\StorefrontCore\\ViewModel\\ThemeConfig" }
                     },
                     "children": [
                         { "type": "container", "name": "gallery.additional" }
@@ -48,8 +48,8 @@
                     "class": "Magento\\Catalog\\Block\\Product\\View\\Options",
                     "template": "Magento_Catalog::product/view/options.phtml",
                     "arguments": {
-                        "custom_options_data": { "type": "object", "value": "Nebula\\NftCore\\ViewModel\\CustomOptions" },
-                        "catalog_config": { "type": "object", "value": "Nebula\\NftCore\\ViewModel\\CatalogConfig" }
+                        "custom_options_data": { "type": "object", "value": "Nebula\\StorefrontCore\\ViewModel\\CustomOptions" },
+                        "catalog_config": { "type": "object", "value": "Nebula\\StorefrontCore\\ViewModel\\CatalogConfig" }
                     }
                 },
                 {
@@ -102,16 +102,16 @@
                     "template": "Magento_Review::form.phtml",
                     "ifconfig": "catalog/review/active",
                     "arguments": {
-                        "recaptcha": { "type": "object", "value": "Nebula\\NftCore\\ViewModel\\ReCaptcha" },
-                        "catalog_config": { "type": "object", "value": "Nebula\\NftCore\\ViewModel\\CatalogConfig" }
+                        "recaptcha": { "type": "object", "value": "Nebula\\StorefrontCore\\ViewModel\\ReCaptcha" },
+                        "catalog_config": { "type": "object", "value": "Nebula\\StorefrontCore\\ViewModel\\CatalogConfig" }
                     }
                 },
                 {
                     "name": "nft.product.brand_spotlight",
                     "as": "brand_spotlight",
-                    "class": "Nebula\\NftCore\\Block\\Product\\BrandSpotlight",
+                    "class": "Nebula\\StorefrontCore\\Block\\Product\\BrandSpotlight",
                     "template": "Magento_Catalog::product/view/brand-spotlight.phtml",
-                    "ifconfig": "nebula_nft/catalog/brand_spotlight"
+                    "ifconfig": "nebula_storefront/catalog/brand_spotlight"
                 },
                 { "type": "container", "name": "nft.product.name.after", "as": "after_name", "label": "Product After Name" },
                 { "type": "container", "name": "nft.product.price.after", "as": "after_price", "label": "Product After Price" },
@@ -132,18 +132,18 @@
                 {
                     "name": "nft.upsell.item",
                     "as": "nft_product_list_item",
-                    "class": "Nebula\\NftCore\\Block\\Product\\ListItem",
+                    "class": "Nebula\\StorefrontCore\\Block\\Product\\ListItem",
                     "template": "Magento_Catalog::product/list/card.phtml",
                     "arguments": {
-                        "catalog_config": { "type": "object", "value": "Nebula\\NftCore\\ViewModel\\CatalogConfig" },
-                        "listing_swatches": { "type": "object", "value": "Nebula\\NftCore\\ViewModel\\ListingSwatches" },
-                        "swatch_data": { "type": "object", "value": "Nebula\\NftCore\\ViewModel\\SwatchData" }
+                        "catalog_config": { "type": "object", "value": "Nebula\\StorefrontCore\\ViewModel\\CatalogConfig" },
+                        "listing_swatches": { "type": "object", "value": "Nebula\\StorefrontCore\\ViewModel\\ListingSwatches" },
+                        "swatch_data": { "type": "object", "value": "Nebula\\StorefrontCore\\ViewModel\\SwatchData" }
                     },
                     "children": [
                         {
                             "name": "nft.upsell.item.configurable",
                             "as": "nft_card_configurable",
-                            "class": "Nebula\\NftCore\\Block\\Product\\Listing\\ConfigurableCard",
+                            "class": "Nebula\\StorefrontCore\\Block\\Product\\Listing\\ConfigurableCard",
                             "arguments": {
                                 "configurable_view_model": { "type": "object", "value": "Magento\\Swatches\\ViewModel\\Product\\Renderer\\Configurable" }
                             }
@@ -165,18 +165,18 @@
                 {
                     "name": "nft.related.item",
                     "as": "nft_product_list_item",
-                    "class": "Nebula\\NftCore\\Block\\Product\\ListItem",
+                    "class": "Nebula\\StorefrontCore\\Block\\Product\\ListItem",
                     "template": "Magento_Catalog::product/list/card.phtml",
                     "arguments": {
-                        "catalog_config": { "type": "object", "value": "Nebula\\NftCore\\ViewModel\\CatalogConfig" },
-                        "listing_swatches": { "type": "object", "value": "Nebula\\NftCore\\ViewModel\\ListingSwatches" },
-                        "swatch_data": { "type": "object", "value": "Nebula\\NftCore\\ViewModel\\SwatchData" }
+                        "catalog_config": { "type": "object", "value": "Nebula\\StorefrontCore\\ViewModel\\CatalogConfig" },
+                        "listing_swatches": { "type": "object", "value": "Nebula\\StorefrontCore\\ViewModel\\ListingSwatches" },
+                        "swatch_data": { "type": "object", "value": "Nebula\\StorefrontCore\\ViewModel\\SwatchData" }
                     },
                     "children": [
                         {
                             "name": "nft.related.item.configurable",
                             "as": "nft_card_configurable",
-                            "class": "Nebula\\NftCore\\Block\\Product\\Listing\\ConfigurableCard",
+                            "class": "Nebula\\StorefrontCore\\Block\\Product\\Listing\\ConfigurableCard",
                             "arguments": {
                                 "configurable_view_model": { "type": "object", "value": "Magento\\Swatches\\ViewModel\\Product\\Renderer\\Configurable" }
                             }
@@ -187,11 +187,11 @@
         },
         {
             "name": "nft.product.same_category",
-            "class": "Nebula\\NftCore\\Block\\Product\\ProductList\\SameCategory",
+            "class": "Nebula\\StorefrontCore\\Block\\Product\\ProductList\\SameCategory",
             "template": "Magento_Catalog::product/list/linked.phtml",
             "container": "content",
             "after": "catalog.product.related",
-            "ifconfig": "nebula_nft/catalog/same_category_strip",
+            "ifconfig": "nebula_storefront/catalog/same_category_strip",
             "arguments": {
                 "heading": { "type": "string", "value": "More from %1" },
                 "limit": { "type": "number", "value": 8 }
@@ -200,18 +200,18 @@
                 {
                     "name": "nft.same_category.item",
                     "as": "nft_product_list_item",
-                    "class": "Nebula\\NftCore\\Block\\Product\\ListItem",
+                    "class": "Nebula\\StorefrontCore\\Block\\Product\\ListItem",
                     "template": "Magento_Catalog::product/list/card.phtml",
                     "arguments": {
-                        "catalog_config": { "type": "object", "value": "Nebula\\NftCore\\ViewModel\\CatalogConfig" },
-                        "listing_swatches": { "type": "object", "value": "Nebula\\NftCore\\ViewModel\\ListingSwatches" },
-                        "swatch_data": { "type": "object", "value": "Nebula\\NftCore\\ViewModel\\SwatchData" }
+                        "catalog_config": { "type": "object", "value": "Nebula\\StorefrontCore\\ViewModel\\CatalogConfig" },
+                        "listing_swatches": { "type": "object", "value": "Nebula\\StorefrontCore\\ViewModel\\ListingSwatches" },
+                        "swatch_data": { "type": "object", "value": "Nebula\\StorefrontCore\\ViewModel\\SwatchData" }
                     },
                     "children": [
                         {
                             "name": "nft.same_category.item.configurable",
                             "as": "nft_card_configurable",
-                            "class": "Nebula\\NftCore\\Block\\Product\\Listing\\ConfigurableCard",
+                            "class": "Nebula\\StorefrontCore\\Block\\Product\\Listing\\ConfigurableCard",
                             "arguments": {
                                 "configurable_view_model": { "type": "object", "value": "Magento\\Swatches\\ViewModel\\Product\\Renderer\\Configurable" }
                             }

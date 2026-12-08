@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Nebula\NftCore\Model\Skin;
+namespace Nebula\StorefrontCore\Model\Skin;
 
 use Fylgja\FontsProvider\FontsProvider;
 use Fylgja\FontsProvider\Http\Fetcher;

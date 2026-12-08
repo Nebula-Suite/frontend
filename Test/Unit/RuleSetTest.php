@@ -2,13 +2,13 @@
 
 declare(strict_types=1);
 
-namespace Nebula\NftCore\Test\Unit;
+namespace Nebula\StorefrontCore\Test\Unit;
 
 use Magento\Framework\App\Config\ScopeConfigInterface;
 use Magento\Framework\UrlInterface;
 use Magento\Store\Model\Store;
 use Magento\Store\Model\StoreManagerInterface;
-use Nebula\NftCore\Model\Speculation\RuleSet;
+use Nebula\StorefrontCore\Model\Speculation\RuleSet;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 
@@ -19,8 +19,8 @@ use PHPUnit\Framework\TestCase;
  */
 class RuleSetTest extends TestCase
 {
-    private const METHOD = 'nebula_nft/speculation_rules/method';
-    private const EAGERNESS = 'nebula_nft/speculation_rules/eagerness';
+    private const METHOD = 'nebula_storefront/speculation_rules/method';
+    private const EAGERNESS = 'nebula_storefront/speculation_rules/eagerness';
     private const DEFAULT_PATHS = [
         'checkout', 'customer', 'wishlist', 'sales', 'paypal', 'catalog/product_compare',
         'review/product/post', 'newsletter/manage', 'stores/store/redirect', 'search', 'catalogsearch',

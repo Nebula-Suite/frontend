@@ -2,8 +2,8 @@
 <config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
         xsi:noNamespaceSchemaLocation="urn:magento:framework:ObjectManager/etc/config.xsd">
     <!-- Free product page heading: the brand line, no category eyebrow and no key facts. nft-pro prefers its own. -->
-    <preference for="Nebula\NftCore\Model\Product\HeadingProviderInterface"
-                type="Nebula\NftCore\Model\Product\HeadingProvider"/>
+    <preference for="Nebula\StorefrontCore\Model\Product\HeadingProviderInterface"
+                type="Nebula\StorefrontCore\Model\Product\HeadingProvider"/>
 
     <!--
         Every collector below is NFT's opinion about NFT's own storefront, and a module
@@ -28,16 +28,16 @@
         <arguments>
             <argument name="collectors" xsi:type="array">
                 <!-- T-05: a store view that is not on NFT gets Magento's script-src/style-src back. -->
-                <item name="nftOffThemeBaseline" xsi:type="object" sortOrder="40">Nebula\NftCore\Model\Csp\OffNftBaselineCollector</item>
-                <item name="nftStyleSrcAttr" xsi:type="object" sortOrder="50">Nebula\NftCore\Model\Csp\StyleAttrCollector</item>
+                <item name="nftOffThemeBaseline" xsi:type="object" sortOrder="40">Nebula\StorefrontCore\Model\Csp\OffNftBaselineCollector</item>
+                <item name="nftStyleSrcAttr" xsi:type="object" sortOrder="50">Nebula\StorefrontCore\Model\Csp\StyleAttrCollector</item>
                 <!-- WS2: object-src 'none' (harden resource vectors, not inline styles). Frontend-area only. -->
-                <item name="nftResourceHardening" xsi:type="object" sortOrder="55">Nebula\NftCore\Model\Csp\ResourceHardeningCollector</item>
+                <item name="nftResourceHardening" xsi:type="object" sortOrder="55">Nebula\StorefrontCore\Model\Csp\ResourceHardeningCollector</item>
                 <!-- WS1: dev-mode-only Vite HMR relaxation (dev server origin + ws:). No-op unless HMR is enabled. -->
                 <!-- After the whitelist collector (sortOrder 2), because it REWRITES what that
                      collector contributed: a bundled payment module puts a bare * on frame-src,
                      and policies with one id are merged by union, so adding cannot subtract. -->
-                <item name="nftFrameSrcWildcard" xsi:type="object" sortOrder="57">Nebula\NftCore\Model\Csp\FrameSrcWildcardCollector</item>
-                <item name="nftViteHmr" xsi:type="object" sortOrder="60">Nebula\NftCore\Model\Csp\ViteHmrCollector</item>
+                <item name="nftFrameSrcWildcard" xsi:type="object" sortOrder="57">Nebula\StorefrontCore\Model\Csp\FrameSrcWildcardCollector</item>
+                <item name="nftViteHmr" xsi:type="object" sortOrder="60">Nebula\StorefrontCore\Model\Csp\ViteHmrCollector</item>
             </argument>
         </arguments>
     </type>
@@ -107,7 +107,7 @@
                 </item>
             </argument>
             <argument name="keptBlocks" xsi:type="array">
-                <item name="Nebula_NftCore" xsi:type="array">
+                <item name="Nebula_StorefrontCore" xsi:type="array">
                     <item name="nft_ui_gallery.xml" xsi:type="array">
                         <item name="nft.ui.gallery" xsi:type="boolean">true</item>
                     </item>
@@ -116,7 +116,7 @@
         </arguments>
     </type>
 
-    <type name="Nebula\NftCore\Block\Globals">
+    <type name="Nebula\StorefrontCore\Block\Globals">
         <arguments>
             <argument name="sectionConfig" xsi:type="object">SectionInvalidationConfigData</argument>
         </arguments>
@@ -127,7 +127,7 @@
         the customer section pool, mode "fixed" emits the JSON object in "json". A section not
         listed is seeded as {}. Third parties add a section with one item.
     -->
-    <type name="Nebula\NftCore\ViewModel\GuestSectionSnapshot">
+    <type name="Nebula\StorefrontCore\ViewModel\GuestSectionSnapshot">
         <arguments>
             <argument name="sections" xsi:type="array">
                 <item name="cart" xsi:type="array">
@@ -148,7 +148,7 @@
         under them, file types are extensions, markers are CSS selectors of links to leave alone.
         Add one item to any list to extend it. Templates opt a link out with data-nebula-no-speculate.
     -->
-    <type name="Nebula\NftCore\Model\Speculation\RuleSet">
+    <type name="Nebula\StorefrontCore\Model\Speculation\RuleSet">
         <arguments>
             <argument name="excludedPaths" xsi:type="array">
                 <item name="checkout" xsi:type="string">checkout</item>
@@ -180,16 +180,16 @@
     <type name="Magento\Framework\Console\CommandListInterface">
         <arguments>
             <argument name="commands" xsi:type="array">
-                <item name="siteationNftLayoutGenerate" xsi:type="object">Nebula\NftCore\Console\Command\LayoutGenerate</item>
-                <item name="siteationNftTailwindSources" xsi:type="object">Nebula\NftCore\Console\Command\TailwindSourcesGenerate</item>
+                <item name="siteationNftLayoutGenerate" xsi:type="object">Nebula\StorefrontCore\Console\Command\LayoutGenerate</item>
+                <item name="siteationNftTailwindSources" xsi:type="object">Nebula\StorefrontCore\Console\Command\TailwindSourcesGenerate</item>
                 <!-- One command: regenerate the generated Tailwind inputs, then compile. -->
-                <item name="siteationNftBuild" xsi:type="object">Nebula\NftCore\Console\Command\Build</item>
+                <item name="siteationNftBuild" xsi:type="object">Nebula\StorefrontCore\Console\Command\Build</item>
                 <item name="siteationNftCspAudit" xsi:type="object">Nebula\CspUtilities\Console\Command\CspAudit</item>
-                <item name="siteationNftViteHmr" xsi:type="object">Nebula\NftCore\Console\Command\ViteHmr</item>
+                <item name="siteationNftViteHmr" xsi:type="object">Nebula\StorefrontCore\Console\Command\ViteHmr</item>
                 <!-- Names theme rows claiming a directory this install does not have, before
                      somebody selects one and the storefront throws about a missing parameter. -->
-                <item name="siteationNftThemeAudit" xsi:type="object">Nebula\NftCore\Console\Command\ThemeAudit</item>
-                <item name="siteationNftSkinFontsDownload" xsi:type="object">Nebula\NftCore\Console\Command\SkinFontsDownload</item>
+                <item name="siteationNftThemeAudit" xsi:type="object">Nebula\StorefrontCore\Console\Command\ThemeAudit</item>
+                <item name="siteationNftSkinFontsDownload" xsi:type="object">Nebula\StorefrontCore\Console\Command\SkinFontsDownload</item>
             </argument>
         </arguments>
     </type>
@@ -199,7 +199,7 @@
         themeCodes lists the theme builds that receive a generated/nebula-source.css partial.
         Add a theme code here to target another build.
     -->
-    <type name="Nebula\NftCore\Model\Tailwind\SourceGenerator">
+    <type name="Nebula\StorefrontCore\Model\Tailwind\SourceGenerator">
         <arguments>
             <argument name="themeCodes" xsi:type="array">
                 <item name="nft" xsi:type="string">frontend/Nebula/Nft</item>
@@ -216,32 +216,32 @@
         Adding a variant = drop the phtml + manifest, no di.xml edit. ThemeConfig
         reads the same Registry to validate the stored key.
     -->
-    <virtualType name="Nebula\NftCore\Model\Config\Source\HeaderVariant" type="Nebula\NftCore\Model\Config\Source\Variant">
+    <virtualType name="Nebula\StorefrontCore\Model\Config\Source\HeaderVariant" type="Nebula\StorefrontCore\Model\Config\Source\Variant">
         <arguments>
             <argument name="type" xsi:type="string">header</argument>
         </arguments>
     </virtualType>
-    <virtualType name="Nebula\NftCore\Model\Config\Source\FooterVariant" type="Nebula\NftCore\Model\Config\Source\Variant">
+    <virtualType name="Nebula\StorefrontCore\Model\Config\Source\FooterVariant" type="Nebula\StorefrontCore\Model\Config\Source\Variant">
         <arguments>
             <argument name="type" xsi:type="string">footer</argument>
         </arguments>
     </virtualType>
-    <virtualType name="Nebula\NftCore\Model\Config\Source\MenuVariant" type="Nebula\NftCore\Model\Config\Source\Variant">
+    <virtualType name="Nebula\StorefrontCore\Model\Config\Source\MenuVariant" type="Nebula\StorefrontCore\Model\Config\Source\Variant">
         <arguments>
             <argument name="type" xsi:type="string">menu</argument>
         </arguments>
     </virtualType>
-    <virtualType name="Nebula\NftCore\Model\Config\Source\CardVariant" type="Nebula\NftCore\Model\Config\Source\Variant">
+    <virtualType name="Nebula\StorefrontCore\Model\Config\Source\CardVariant" type="Nebula\StorefrontCore\Model\Config\Source\Variant">
         <arguments>
             <argument name="type" xsi:type="string">card</argument>
         </arguments>
     </virtualType>
-    <virtualType name="Nebula\NftCore\Model\Config\Source\GalleryVariant" type="Nebula\NftCore\Model\Config\Source\Variant">
+    <virtualType name="Nebula\StorefrontCore\Model\Config\Source\GalleryVariant" type="Nebula\StorefrontCore\Model\Config\Source\Variant">
         <arguments>
             <argument name="type" xsi:type="string">gallery</argument>
         </arguments>
     </virtualType>
-    <virtualType name="Nebula\NftCore\Model\Config\Source\PdpDetailsVariant" type="Nebula\NftCore\Model\Config\Source\Variant">
+    <virtualType name="Nebula\StorefrontCore\Model\Config\Source\PdpDetailsVariant" type="Nebula\StorefrontCore\Model\Config\Source\Variant">
         <arguments>
             <argument name="type" xsi:type="string">pdp-details</argument>
         </arguments>
@@ -252,27 +252,27 @@
         type; renders the variant registry's preview cards over the standard
         select. Wired as the field frontend_model in adminhtml/system.xml.
     -->
-    <virtualType name="Nebula\NftCore\Block\Adminhtml\System\Config\HeaderVariantPicker" type="Nebula\NftCore\Block\Adminhtml\System\Config\VariantPicker">
+    <virtualType name="Nebula\StorefrontCore\Block\Adminhtml\System\Config\HeaderVariantPicker" type="Nebula\StorefrontCore\Block\Adminhtml\System\Config\VariantPicker">
         <arguments>
             <argument name="type" xsi:type="string">header</argument>
         </arguments>
     </virtualType>
-    <virtualType name="Nebula\NftCore\Block\Adminhtml\System\Config\MenuVariantPicker" type="Nebula\NftCore\Block\Adminhtml\System\Config\VariantPicker">
+    <virtualType name="Nebula\StorefrontCore\Block\Adminhtml\System\Config\MenuVariantPicker" type="Nebula\StorefrontCore\Block\Adminhtml\System\Config\VariantPicker">
         <arguments>
             <argument name="type" xsi:type="string">menu</argument>
         </arguments>
     </virtualType>
-    <virtualType name="Nebula\NftCore\Block\Adminhtml\System\Config\FooterVariantPicker" type="Nebula\NftCore\Block\Adminhtml\System\Config\VariantPicker">
+    <virtualType name="Nebula\StorefrontCore\Block\Adminhtml\System\Config\FooterVariantPicker" type="Nebula\StorefrontCore\Block\Adminhtml\System\Config\VariantPicker">
         <arguments>
             <argument name="type" xsi:type="string">footer</argument>
         </arguments>
     </virtualType>
-    <virtualType name="Nebula\NftCore\Block\Adminhtml\System\Config\CardVariantPicker" type="Nebula\NftCore\Block\Adminhtml\System\Config\VariantPicker">
+    <virtualType name="Nebula\StorefrontCore\Block\Adminhtml\System\Config\CardVariantPicker" type="Nebula\StorefrontCore\Block\Adminhtml\System\Config\VariantPicker">
         <arguments>
             <argument name="type" xsi:type="string">card</argument>
         </arguments>
     </virtualType>
-    <virtualType name="Nebula\NftCore\Block\Adminhtml\System\Config\GalleryVariantPicker" type="Nebula\NftCore\Block\Adminhtml\System\Config\VariantPicker">
+    <virtualType name="Nebula\StorefrontCore\Block\Adminhtml\System\Config\GalleryVariantPicker" type="Nebula\StorefrontCore\Block\Adminhtml\System\Config\VariantPicker">
         <arguments>
             <argument name="type" xsi:type="string">gallery</argument>
         </arguments>
@@ -288,97 +288,97 @@
         than one stylesheet or bundle concatenates or imports them itself; the alternative is a
         contract whose surface grows with somebody else's file naming.
     -->
-    <virtualType name="Nebula\NftCore\Model\ModuleAsset\CssRegistry" type="Nebula\NftCore\Model\ModuleAsset\Registry">
+    <virtualType name="Nebula\StorefrontCore\Model\ModuleAsset\CssRegistry" type="Nebula\StorefrontCore\Model\ModuleAsset\Registry">
         <arguments>
             <argument name="modulePath" xsi:type="string">view/frontend/web/css/module.css</argument>
             <argument name="assetIdFormat" xsi:type="string">%s::css/module.css</argument>
-            <argument name="cacheId" xsi:type="string">nebula_nft_module_css_registry</argument>
+            <argument name="cacheId" xsi:type="string">nebula_storefront_module_css_registry</argument>
         </arguments>
     </virtualType>
-    <virtualType name="Nebula\NftCore\Model\ModuleAsset\NftCssRegistry" type="Nebula\NftCore\Model\ModuleAsset\Registry">
+    <virtualType name="Nebula\StorefrontCore\Model\ModuleAsset\NftCssRegistry" type="Nebula\StorefrontCore\Model\ModuleAsset\Registry">
         <arguments>
             <argument name="modulePath" xsi:type="string">view/frontend/web/css/nft.css</argument>
             <argument name="assetIdFormat" xsi:type="string">%s::css/nft.css</argument>
-            <argument name="cacheId" xsi:type="string">nebula_nft_nft_css_registry</argument>
+            <argument name="cacheId" xsi:type="string">nebula_storefront_nft_css_registry</argument>
         </arguments>
     </virtualType>
-    <virtualType name="Nebula\NftCore\Model\ModuleAsset\JsRegistry" type="Nebula\NftCore\Model\ModuleAsset\Registry">
+    <virtualType name="Nebula\StorefrontCore\Model\ModuleAsset\JsRegistry" type="Nebula\StorefrontCore\Model\ModuleAsset\Registry">
         <arguments>
             <argument name="modulePath" xsi:type="string">view/frontend/web/js/module.js</argument>
             <argument name="assetIdFormat" xsi:type="string">%s::js/module.js</argument>
-            <argument name="cacheId" xsi:type="string">nebula_nft_module_js_registry</argument>
+            <argument name="cacheId" xsi:type="string">nebula_storefront_module_js_registry</argument>
         </arguments>
     </virtualType>
 
-    <type name="Nebula\NftCore\Block\Assets">
+    <type name="Nebula\StorefrontCore\Block\Assets">
         <arguments>
-            <argument name="moduleCss" xsi:type="object">Nebula\NftCore\Model\ModuleAsset\CssRegistry</argument>
-            <argument name="moduleNftCss" xsi:type="object">Nebula\NftCore\Model\ModuleAsset\NftCssRegistry</argument>
-            <argument name="moduleJs" xsi:type="object">Nebula\NftCore\Model\ModuleAsset\JsRegistry</argument>
+            <argument name="moduleCss" xsi:type="object">Nebula\StorefrontCore\Model\ModuleAsset\CssRegistry</argument>
+            <argument name="moduleNftCss" xsi:type="object">Nebula\StorefrontCore\Model\ModuleAsset\NftCssRegistry</argument>
+            <argument name="moduleJs" xsi:type="object">Nebula\StorefrontCore\Model\ModuleAsset\JsRegistry</argument>
         </arguments>
     </type>
-    <type name="Nebula\NftCore\Model\Listing\FilterKey">
+    <type name="Nebula\StorefrontCore\Model\Listing\FilterKey">
         <arguments>
             <argument name="productImage" xsi:type="object">Magento\Swatches\Model\Plugin\ProductImage\Proxy</argument>
         </arguments>
     </type>
-    <type name="Nebula\NftCore\Model\Card\CardLabels">
+    <type name="Nebula\StorefrontCore\Model\Card\CardLabels">
         <arguments>
             <argument name="providers" xsi:type="array">
-                <item name="badge" xsi:type="object">Nebula\NftCore\Model\Card\BadgeProvider</item>
+                <item name="badge" xsi:type="object">Nebula\StorefrontCore\Model\Card\BadgeProvider</item>
             </argument>
         </arguments>
     </type>
-    <type name="Nebula\NftCore\Model\Product\NotSalableReasons">
+    <type name="Nebula\StorefrontCore\Model\Product\NotSalableReasons">
         <arguments>
             <argument name="providers" xsi:type="array"/>
         </arguments>
     </type>
     <!-- Global, not frontend only: mails are also sent from admin and cron. -->
     <type name="Magento\Email\Model\Template\Filter">
-        <plugin name="nebula_nft_email_store_colours" type="Nebula\NftCore\Plugin\Email\StoreColours"/>
+        <plugin name="nebula_storefront_email_store_colours" type="Nebula\StorefrontCore\Plugin\Email\StoreColours"/>
     </type>
     <!-- Global: theme registration runs from setup:upgrade and from admin requests in developer mode. -->
     <type name="Magento\Theme\Model\Theme\Registration">
-        <plugin name="nebula_nft_theme_registration_guard" type="Nebula\NftCore\Plugin\Theme\RegistrationGuard"/>
+        <plugin name="nebula_storefront_theme_registration_guard" type="Nebula\StorefrontCore\Plugin\Theme\RegistrationGuard"/>
     </type>
-    <!-- Global, so `config:set` accepts the generated nebula_nft/tokens/* paths as well as the admin form. -->
+    <!-- Global, so `config:set` accepts the generated nebula_storefront/tokens/* paths as well as the admin form. -->
     <type name="Magento\Config\Model\Config\Structure\Data">
-        <plugin name="nebula_nft_core_token_fields" type="Nebula\NftCore\Plugin\Config\TokenFields"/>
+        <plugin name="nebula_storefront_core_token_fields" type="Nebula\StorefrontCore\Plugin\Config\TokenFields"/>
     </type>
     <!-- Global: StoreColours builds ThemeConfig in the email filter plugin, which also runs in cron, admin and webapi. -->
-    <type name="Nebula\NftCore\ViewModel\ThemeConfig">
+    <type name="Nebula\StorefrontCore\ViewModel\ThemeConfig">
         <arguments>
-            <argument name="tokenValues" xsi:type="object">Nebula\NftCore\Model\Token\TokenValues</argument>
-            <argument name="fontGenerator" xsi:type="object">Nebula\NftCore\Model\Font\FontGenerator</argument>
+            <argument name="tokenValues" xsi:type="object">Nebula\StorefrontCore\Model\Token\TokenValues</argument>
+            <argument name="fontGenerator" xsi:type="object">Nebula\StorefrontCore\Model\Font\FontGenerator</argument>
         </arguments>
     </type>
     <!-- Layout A only. NFT Pro prefers its resolver for layouts B and C. -->
-    <preference for="Nebula\NftCore\Model\BundleLayoutInterface"
-                type="Nebula\NftCore\Model\BundleLayout"/>
+    <preference for="Nebula\StorefrontCore\Model\BundleLayoutInterface"
+                type="Nebula\StorefrontCore\Model\BundleLayout"/>
     <!--
         Split form pages beyond Contact (which has its own ContactLayout for the form copy). Each
-        reads nebula_nft/<group>/layout and story_block; the Story Block note links the page's
+        reads nebula_storefront/<group>/layout and story_block; the Story Block note links the page's
         default block while the setting is unset.
     -->
-    <virtualType name="Nebula\NftCore\ViewModel\RegisterSplitForm" type="Nebula\NftCore\ViewModel\SplitFormPage">
+    <virtualType name="Nebula\StorefrontCore\ViewModel\RegisterSplitForm" type="Nebula\StorefrontCore\ViewModel\SplitFormPage">
         <arguments>
             <argument name="group" xsi:type="string">register</argument>
             <argument name="defaultStoryBlock" xsi:type="string">nft_register_story</argument>
         </arguments>
     </virtualType>
-    <virtualType name="Nebula\NftCore\Model\Config\Comment\RegisterStoryBlock" type="Nebula\NftCore\Model\Config\Comment\StoryBlock">
+    <virtualType name="Nebula\StorefrontCore\Model\Config\Comment\RegisterStoryBlock" type="Nebula\StorefrontCore\Model\Config\Comment\StoryBlock">
         <arguments>
             <argument name="defaultBlock" xsi:type="string">nft_register_story</argument>
         </arguments>
     </virtualType>
-    <virtualType name="Nebula\NftCore\ViewModel\ForgotPasswordSplitForm" type="Nebula\NftCore\ViewModel\SplitFormPage">
+    <virtualType name="Nebula\StorefrontCore\ViewModel\ForgotPasswordSplitForm" type="Nebula\StorefrontCore\ViewModel\SplitFormPage">
         <arguments>
             <argument name="group" xsi:type="string">forgot_password</argument>
             <argument name="defaultStoryBlock" xsi:type="string">nft_forgot_password_story</argument>
         </arguments>
     </virtualType>
-    <virtualType name="Nebula\NftCore\Model\Config\Comment\ForgotPasswordStoryBlock" type="Nebula\NftCore\Model\Config\Comment\StoryBlock">
+    <virtualType name="Nebula\StorefrontCore\Model\Config\Comment\ForgotPasswordStoryBlock" type="Nebula\StorefrontCore\Model\Config\Comment\StoryBlock">
         <arguments>
             <argument name="defaultBlock" xsi:type="string">nft_forgot_password_story</argument>
         </arguments>
@@ -389,6 +389,6 @@
         quick search, the suggest endpoints and GraphQL expand a term the same way.
     -->
     <type name="Magento\Elasticsearch\SearchAdapter\Query\Builder\MatchQuery">
-        <plugin name="nebula_nft_search_synonyms" type="Nebula\NftCore\Plugin\Search\SynonymExpansion"/>
+        <plugin name="nebula_storefront_search_synonyms" type="Nebula\StorefrontCore\Plugin\Search\SynonymExpansion"/>
     </type>
 </config>

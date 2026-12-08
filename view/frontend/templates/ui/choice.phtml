@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-use Nebula\NftCore\Model\Css\CustomProperties;
+use Nebula\StorefrontCore\Model\Css\CustomProperties;
 
 /**
  * Choice tile (`.c-choice`): a native radio or checkbox inside its label, so it works without JS.
@@ -21,9 +21,9 @@ use Nebula\NftCore\Model\Css\CustomProperties;
  * @var \Magento\Framework\Escaper $escaper
  */
 
-/** @var \Nebula\NftCore\Block\Partial|null $partial */
+/** @var \Nebula\StorefrontCore\Block\Partial|null $partial */
 $partial = $block->getData('partial');
-/** @var \Nebula\NftCore\ViewModel\Icons|null $icons */
+/** @var \Nebula\StorefrontCore\ViewModel\Icons|null $icons */
 $icons = $block->getData('icons');
 $variant = (string)($block->getData('variant') ?: 'tile');
 $status = (string)$block->getData('status');
@@ -58,7 +58,7 @@ $swatchStyle = match (true) {
         <?php if ($variant === 'swatch') : ?>
             <span class="c-swatch c-choice-swatch" aria-hidden="true"<?= /* @noEscape */ $swatchStyle ?>></span>
         <?php elseif ($variant === 'tile' && $partial) : ?>
-            <?= /* @noEscape */ $partial->render('Nebula_NftCore::ui/media.phtml', ['media' => $block->getData('media')]) ?>
+            <?= /* @noEscape */ $partial->render('Nebula_StorefrontCore::ui/media.phtml', ['media' => $block->getData('media')]) ?>
         <?php endif; ?>
         <span class="c-choice-title"><?= $escaper->escapeHtml((string)$block->getData('label')) ?></span>
         <?php if ($delta !== []) : ?>

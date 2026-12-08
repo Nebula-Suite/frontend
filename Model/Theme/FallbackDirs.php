@@ -2,12 +2,12 @@
 
 declare(strict_types=1);
 
-namespace Nebula\NftCore\Model\Theme;
+namespace Nebula\StorefrontCore\Model\Theme;
 
 use Magento\Framework\Component\ComponentRegistrar;
 use Magento\Framework\Component\ComponentRegistrarInterface;
 use Magento\Framework\Filesystem\Driver\File;
-use Nebula\NftCore\Model\ActiveTheme;
+use Nebula\StorefrontCore\Model\ActiveTheme;
 
 /**
  * The theme source directories a "from the theme" file lookup falls back through (T-06).

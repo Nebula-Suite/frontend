@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Nebula\NftCore\Block\Product;
+namespace Nebula\StorefrontCore\Block\Product;
 
 use Magento\Catalog\Block\Product\AbstractProduct;
 use Magento\Catalog\Block\Product\Context;
@@ -13,7 +13,7 @@ use Magento\Store\Model\ScopeInterface;
 use Magento\Swatches\Helper\Data as SwatchHelper;
 use Magento\Swatches\Helper\Media as SwatchMedia;
 use Magento\Swatches\Model\Swatch;
-use Nebula\NftCore\Model\Product\CategoryResolver;
+use Nebula\StorefrontCore\Model\Product\CategoryResolver;
 
 /**
  * The product page aside that puts the product's brand in the spotlight: an image, the brand name,
@@ -25,8 +25,8 @@ use Nebula\NftCore\Model\Product\CategoryResolver;
  */
 class BrandSpotlight extends AbstractProduct implements IdentityInterface
 {
-    public const XML_PATH_BRAND_ATTRIBUTE = 'nebula_nft/catalog/brand_spotlight_brand_attribute';
-    public const XML_PATH_RANGE_ATTRIBUTE = 'nebula_nft/catalog/brand_spotlight_range_attribute';
+    public const XML_PATH_BRAND_ATTRIBUTE = 'nebula_storefront/catalog/brand_spotlight_brand_attribute';
+    public const XML_PATH_RANGE_ATTRIBUTE = 'nebula_storefront/catalog/brand_spotlight_range_attribute';
     private const IMAGE_ROLE = 'product_page_image_medium';
 
     /** @var Category|null|false false until resolved, null when the product has no usable category */

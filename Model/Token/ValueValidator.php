@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace Nebula\NftCore\Model\Token;
+namespace Nebula\StorefrontCore\Model\Token;
 
-use Nebula\NftCore\Model\Css\ValueSanitizer;
+use Nebula\StorefrontCore\Model\Css\ValueSanitizer;
 
 /**
  * Checks a raw token value against its type. An invalid value returns '' so the token is skipped

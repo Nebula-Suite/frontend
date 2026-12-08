@@ -2,13 +2,13 @@
 
 declare(strict_types=1);
 
-namespace Nebula\NftCore\Plugin\Nebula;
+namespace Nebula\StorefrontCore\Plugin\Nebula;
 
 use Nebula\Component\Api\V1\DefinitionResolverInterface;
-use Nebula\NftCore\Model\Category\GridSlot;
-use Nebula\NftCore\ViewModel\CategoryBottom;
-use Nebula\NftCore\Model\Category\PdpBandAttribute;
-use Nebula\NftCore\ViewModel\SubcategoryNav;
+use Nebula\StorefrontCore\Model\Category\GridSlot;
+use Nebula\StorefrontCore\ViewModel\CategoryBottom;
+use Nebula\StorefrontCore\Model\Category\PdpBandAttribute;
+use Nebula\StorefrontCore\ViewModel\SubcategoryNav;
 
 /**
  * Tells Nebula's category form where on the storefront each content field lands: a page overview at

@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Nebula\NftCore\Model\Skin;
+namespace Nebula\StorefrontCore\Model\Skin;
 
 use Fylgja\FontsProvider\DownloadStatus;
 use Fylgja\FontsProvider\Options;
@@ -21,7 +21,7 @@ use Magento\Framework\Filesystem\Driver\File;
  */
 class FontDownloader
 {
-    public const START_MARKER = '/* nft-fonts:start (written by nebula:nft:skin-fonts:download) */';
+    public const START_MARKER = '/* nft-fonts:start (written by nebula:storefront:skin-fonts:download) */';
 
     public const END_MARKER = '/* nft-fonts:end */';
 

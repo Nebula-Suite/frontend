@@ -94,7 +94,7 @@
                 <copyright> </copyright>
             </footer>
         </design>
-        <nebula_nft>
+        <nebula_storefront>
             <components>
                 <header_search_layout>sheet</header_search_layout>
                 <header_panel_display>popover</header_panel_display>
@@ -225,6 +225,6 @@
                 <method>prefetch</method>
                 <eagerness>moderate</eagerness>
             </speculation_rules>
-        </nebula_nft>
+        </nebula_storefront>
     </default>
 </config>

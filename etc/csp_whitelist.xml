@@ -20,7 +20,7 @@
           await crypto.subtle.digest('SHA-256',
             new TextEncoder().encode(
               document.querySelector('script:not([src]):not([type])').textContent)))))
-      or use `bin/magento nebula:nft:csp-audit` guidance.
+      or use `bin/magento nebula:storefront:csp-audit` guidance.
 -->
 <csp_whitelist xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
                xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Csp:etc/csp_whitelist.xsd">

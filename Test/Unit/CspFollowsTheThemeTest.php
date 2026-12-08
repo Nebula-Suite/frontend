@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Nebula\NftCore\Test\Unit;
+namespace Nebula\StorefrontCore\Test\Unit;
 
 use Magento\Csp\Api\ModeConfigManagerInterface;
 use Magento\Csp\Model\Mode\Data\ModeConfigured;
@@ -17,8 +17,8 @@ use Magento\Framework\View\Design\ThemeInterface;
 use Magento\Framework\View\DesignInterface;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
-use Nebula\NftCore\Model\ActiveTheme;
-use Nebula\NftCore\Plugin\Csp\StorefrontMode;
+use Nebula\StorefrontCore\Model\ActiveTheme;
+use Nebula\StorefrontCore\Plugin\Csp\StorefrontMode;
 
 /**
  * The question `etc/config.xml` cannot ask: which theme is this store view running?

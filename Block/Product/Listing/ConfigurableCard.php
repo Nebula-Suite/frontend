@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Nebula\NftCore\Block\Product\Listing;
+namespace Nebula\StorefrontCore\Block\Product\Listing;
 
 use Magento\Swatches\Block\Product\Renderer\Configurable;
 

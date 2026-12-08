@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace Nebula\NftCore\Test\Unit;
+namespace Nebula\StorefrontCore\Test\Unit;
 
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
-use Nebula\NftCore\Model\LayoutComposer;
+use Nebula\StorefrontCore\Model\LayoutComposer;
 
 /**
  * The compiler: a JSON page definition in, Magento layout XML out.
@@ -49,7 +49,7 @@ class LayoutComposerTest extends TestCase
         $xml = $this->compile(['handle' => 'h', 'blocks' => []]);
 
         $this->assertStringContainsString('Do not edit by hand', $xml);
-        $this->assertStringContainsString('nebula:nft-layout:generate', $xml);
+        $this->assertStringContainsString('nebula:storefront-layout:generate', $xml);
     }
 
     /** A layout is set when the definition asks for one, and left off when it does not. */
@@ -379,12 +379,12 @@ class LayoutComposerTest extends TestCase
     {
         $xml = $this->compile(['blocks' => [[
             'name' => 'a',
-            'arguments' => ['view_model' => ['type' => 'object', 'value' => 'Nebula\\NftCore\\ViewModel\\X']],
+            'arguments' => ['view_model' => ['type' => 'object', 'value' => 'Nebula\\StorefrontCore\\ViewModel\\X']],
         ]]]);
 
         $arg = $this->xpath($xml, '//argument[@name="view_model"]')[0];
         $this->assertSame('object', $arg->getAttribute('xsi:type'));
-        $this->assertSame('Nebula\\NftCore\\ViewModel\\X', $arg->nodeValue);
+        $this->assertSame('Nebula\\StorefrontCore\\ViewModel\\X', $arg->nodeValue);
     }
 
     /**
@@ -528,7 +528,7 @@ class LayoutComposerTest extends TestCase
                     'container' => 'content',
                     'class' => 'Magento\\Catalog\\Block\\Product\\View',
                     'template' => 'Magento_Catalog::product/gallery.phtml',
-                    'arguments' => ['swatches' => ['type' => 'object', 'value' => 'Nebula\\NftCore\\ViewModel\\SwatchData']],
+                    'arguments' => ['swatches' => ['type' => 'object', 'value' => 'Nebula\\StorefrontCore\\ViewModel\\SwatchData']],
                     'children' => [
                         ['name' => 'nft.product.gallery.thumbs', 'as' => 'thumbs', 'template' => 'x.phtml'],
                     ],

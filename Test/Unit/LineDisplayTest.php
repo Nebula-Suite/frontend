@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace Nebula\NftCore\Test\Unit;
+namespace Nebula\StorefrontCore\Test\Unit;
 
 use Magento\Framework\DataObject;
 use Magento\Framework\Event\ManagerInterface;
-use Nebula\NftCore\ViewModel\LineDisplay;
+use Nebula\StorefrontCore\ViewModel\LineDisplay;
 use PHPUnit\Framework\TestCase;
 
 /**

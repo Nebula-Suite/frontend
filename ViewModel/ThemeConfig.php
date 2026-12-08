@@ -2,21 +2,21 @@
 
 declare(strict_types=1);
 
-namespace Nebula\NftCore\ViewModel;
+namespace Nebula\StorefrontCore\ViewModel;
 
 use Magento\Catalog\Api\Data\ProductInterface;
 use Magento\Framework\App\Config\ScopeConfigInterface;
 use Magento\Framework\View\Element\Block\ArgumentInterface;
 use Magento\Store\Model\ScopeInterface;
-use Nebula\NftCore\Model\Config\Source\DarkMode;
-use Nebula\NftCore\Model\Config\Source\HeaderFooterBg;
-use Nebula\NftCore\Model\Css\ValueSanitizer;
-use Nebula\NftCore\Model\Font\FontGenerator;
-use Nebula\NftCore\Model\Skin\Registry as SkinRegistry;
-use Nebula\NftCore\Model\Token\ColorMath;
-use Nebula\NftCore\Model\Token\TokenList;
-use Nebula\NftCore\Model\Token\TokenValues;
-use Nebula\NftCore\Model\Variant\Registry;
+use Nebula\StorefrontCore\Model\Config\Source\DarkMode;
+use Nebula\StorefrontCore\Model\Config\Source\HeaderFooterBg;
+use Nebula\StorefrontCore\Model\Css\ValueSanitizer;
+use Nebula\StorefrontCore\Model\Font\FontGenerator;
+use Nebula\StorefrontCore\Model\Skin\Registry as SkinRegistry;
+use Nebula\StorefrontCore\Model\Token\ColorMath;
+use Nebula\StorefrontCore\Model\Token\TokenList;
+use Nebula\StorefrontCore\Model\Token\TokenValues;
+use Nebula\StorefrontCore\Model\Variant\Registry;
 
 /**
  * Storefront appearance settings for the NFT theme: brand colours and colour
@@ -39,36 +39,36 @@ class ThemeConfig implements ArgumentInterface
     private const XML_WISHLIST_ACTIVE = 'wishlist/general/active';
     private const XML_REVIEW_ACTIVE = 'catalog/review/active';
     private const XML_NEWSLETTER_ACTIVE = 'newsletter/general/active';
-    private const XML_PRIMARY = 'nebula_nft/appearance/primary_color';
-    private const XML_SECONDARY = 'nebula_nft/appearance/secondary_color';
-    private const XML_TERTIARY = 'nebula_nft/appearance/tertiary_color';
-    private const XML_BACKGROUND = 'nebula_nft/appearance/background_color';
-    private const XML_SURFACE = 'nebula_nft/appearance/surface_color';
-    private const XML_HEADER_BG = 'nebula_nft/appearance/header_background';
-    private const XML_FOOTER_BG = 'nebula_nft/appearance/footer_background';
-    private const XML_FOOTER_WORDMARK = 'nebula_nft/appearance/footer_wordmark';
-    private const XML_FOOTER_TAGLINE = 'nebula_nft/appearance/footer_tagline';
-    private const XML_FOOTER_CENTRE_TEXT = 'nebula_nft/appearance/footer_centre_text';
-    private const XML_FOOTER_BACK_TO_TOP = 'nebula_nft/appearance/footer_back_to_top';
+    private const XML_PRIMARY = 'nebula_storefront/appearance/primary_color';
+    private const XML_SECONDARY = 'nebula_storefront/appearance/secondary_color';
+    private const XML_TERTIARY = 'nebula_storefront/appearance/tertiary_color';
+    private const XML_BACKGROUND = 'nebula_storefront/appearance/background_color';
+    private const XML_SURFACE = 'nebula_storefront/appearance/surface_color';
+    private const XML_HEADER_BG = 'nebula_storefront/appearance/header_background';
+    private const XML_FOOTER_BG = 'nebula_storefront/appearance/footer_background';
+    private const XML_FOOTER_WORDMARK = 'nebula_storefront/appearance/footer_wordmark';
+    private const XML_FOOTER_TAGLINE = 'nebula_storefront/appearance/footer_tagline';
+    private const XML_FOOTER_CENTRE_TEXT = 'nebula_storefront/appearance/footer_centre_text';
+    private const XML_FOOTER_BACK_TO_TOP = 'nebula_storefront/appearance/footer_back_to_top';
     private const XML_FOOTER_COPYRIGHT = 'design/footer/copyright';
     private const XML_STORE_NAME = 'general/store_information/name';
-    private const XML_DARK_DEFAULT = 'nebula_nft/appearance/dark_mode_default';
-    private const XML_DARK_TOGGLE = 'nebula_nft/appearance/dark_mode_toggle';
-    private const XML_HEADER_VARIANT = 'nebula_nft/components/header_variant';
-    private const XML_HEADER_SEARCH_INLINE = 'nebula_nft/components/header_search_inline';
-    private const XML_HEADER_HIDE_UTILITY = 'nebula_nft/components/header_hide_utility';
-    private const XML_HEADER_SEARCH_PLACEHOLDER = 'nebula_nft/components/header_search_placeholder';
-    private const XML_HEADER_SEARCH_BUTTON = 'nebula_nft/components/header_search_button';
-    private const XML_HEADER_SEARCH_LAYOUT = 'nebula_nft/components/header_search_layout';
-    private const XML_HEADER_PANEL_DISPLAY = 'nebula_nft/components/header_panel_display';
-    private const XML_FOOTER_VARIANT = 'nebula_nft/components/footer_variant';
-    private const XML_MENU_VARIANT = 'nebula_nft/components/menu_variant';
-    private const XML_MENU_MOBILE_ROW = 'nebula_nft/components/menu_mobile_row';
-    private const XML_CARD_VARIANT = 'nebula_nft/components/card_variant';
-    private const XML_GALLERY_VARIANT = 'nebula_nft/components/gallery_variant';
-    private const XML_PDP_DETAILS_VARIANT = 'nebula_nft/components/pdp_details_variant';
-    private const XML_PDP_JUMP_LABEL = 'nebula_nft/components/pdp_jump_label_';
-    private const XML_SKIN = 'nebula_nft/skin/active';
+    private const XML_DARK_DEFAULT = 'nebula_storefront/appearance/dark_mode_default';
+    private const XML_DARK_TOGGLE = 'nebula_storefront/appearance/dark_mode_toggle';
+    private const XML_HEADER_VARIANT = 'nebula_storefront/components/header_variant';
+    private const XML_HEADER_SEARCH_INLINE = 'nebula_storefront/components/header_search_inline';
+    private const XML_HEADER_HIDE_UTILITY = 'nebula_storefront/components/header_hide_utility';
+    private const XML_HEADER_SEARCH_PLACEHOLDER = 'nebula_storefront/components/header_search_placeholder';
+    private const XML_HEADER_SEARCH_BUTTON = 'nebula_storefront/components/header_search_button';
+    private const XML_HEADER_SEARCH_LAYOUT = 'nebula_storefront/components/header_search_layout';
+    private const XML_HEADER_PANEL_DISPLAY = 'nebula_storefront/components/header_panel_display';
+    private const XML_FOOTER_VARIANT = 'nebula_storefront/components/footer_variant';
+    private const XML_MENU_VARIANT = 'nebula_storefront/components/menu_variant';
+    private const XML_MENU_MOBILE_ROW = 'nebula_storefront/components/menu_mobile_row';
+    private const XML_CARD_VARIANT = 'nebula_storefront/components/card_variant';
+    private const XML_GALLERY_VARIANT = 'nebula_storefront/components/gallery_variant';
+    private const XML_PDP_DETAILS_VARIANT = 'nebula_storefront/components/pdp_details_variant';
+    private const XML_PDP_JUMP_LABEL = 'nebula_storefront/components/pdp_jump_label_';
+    private const XML_SKIN = 'nebula_storefront/skin/active';
 
     /**
      * Memoised active-skin manifest. `false` = not yet resolved; `null` = resolved
@@ -290,7 +290,7 @@ class ThemeConfig implements ArgumentInterface
     }
 
     /**
-     * Active PDP gallery layout key, with the same precedence as the other components. NftPro lets
+     * Active PDP gallery layout key, with the same precedence as the other components. StorefrontPro lets
      * the product's categories choose first, which is why the product is passed.
      *
      * @param ProductInterface|null $product

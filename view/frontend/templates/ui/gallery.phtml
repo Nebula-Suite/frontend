@@ -10,10 +10,10 @@ declare(strict_types=1);
  * @var \Magento\Framework\Escaper $escaper
  */
 
-/** @var \Nebula\NftCore\ViewModel\Ui\GalleryFixtures $fixtures */
+/** @var \Nebula\StorefrontCore\ViewModel\Ui\GalleryFixtures $fixtures */
 $fixtures = $block->getData('fixtures');
 $icons = $block->getData('icons');
-$partial = $block->getLayout()->createBlock(\Nebula\NftCore\Block\Partial::class);
+$partial = $block->getLayout()->createBlock(\Nebula\StorefrontCore\Block\Partial::class);
 ?>
 <div class="grid gap-10 py-6">
     <h1 class="text-3xl font-semibold"><?= $escaper->escapeHtml(__('Component gallery')) ?></h1>

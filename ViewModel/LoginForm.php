@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Nebula\NftCore\ViewModel;
+namespace Nebula\StorefrontCore\ViewModel;
 
 use Magento\Framework\App\Config\ScopeConfigInterface;
 use Magento\Framework\View\Element\Block\ArgumentInterface;
@@ -16,9 +16,9 @@ use Magento\Store\Model\ScopeInterface;
  */
 class LoginForm implements ArgumentInterface
 {
-    public const XML_EYEBROW = 'nebula_nft/login/eyebrow';
-    public const XML_HEADING = 'nebula_nft/login/heading';
-    public const XML_LEAD = 'nebula_nft/login/lead';
+    public const XML_EYEBROW = 'nebula_storefront/login/eyebrow';
+    public const XML_HEADING = 'nebula_storefront/login/heading';
+    public const XML_LEAD = 'nebula_storefront/login/lead';
 
     public function __construct(
         private readonly ScopeConfigInterface $scopeConfig

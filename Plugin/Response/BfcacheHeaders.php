@@ -2,13 +2,13 @@
 
 declare(strict_types=1);
 
-namespace Nebula\NftCore\Plugin\Response;
+namespace Nebula\StorefrontCore\Plugin\Response;
 
 use Magento\Framework\App\Config\ScopeConfigInterface;
 use Magento\Framework\App\Response\Http;
 use Magento\Store\Model\ScopeInterface;
-use Nebula\NftCore\Model\ActiveTheme;
-use Nebula\NftCore\Plugin\PageCache\MarkCacheHit;
+use Nebula\StorefrontCore\Model\ActiveTheme;
+use Nebula\StorefrontCore\Plugin\PageCache\MarkCacheHit;
 
 /**
  * Lets NFT pages the full page cache may store into the browser's back/forward cache.
@@ -26,7 +26,7 @@ use Nebula\NftCore\Plugin\PageCache\MarkCacheHit;
  */
 class BfcacheHeaders
 {
-    public const CONFIG_PATH = 'nebula_nft/performance/bfcache';
+    public const CONFIG_PATH = 'nebula_storefront/performance/bfcache';
 
     private const ELIGIBLE = 'no-cache, must-revalidate, max-age=0';
 

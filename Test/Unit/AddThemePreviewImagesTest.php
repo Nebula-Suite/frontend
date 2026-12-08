@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Nebula\NftCore\Test\Unit;
+namespace Nebula\StorefrontCore\Test\Unit;
 
 use Magento\Framework\App\Filesystem\DirectoryList;
 use Magento\Framework\Component\ComponentRegistrarInterface;
@@ -11,7 +11,7 @@ use Magento\Framework\DB\Select;
 use Magento\Framework\Filesystem;
 use Magento\Framework\Filesystem\Directory\WriteInterface;
 use Magento\Framework\Setup\ModuleDataSetupInterface;
-use Nebula\NftCore\Setup\Patch\Data\AddThemePreviewImages;
+use Nebula\StorefrontCore\Setup\Patch\Data\AddThemePreviewImages;
 use PHPUnit\Framework\TestCase;
 
 /**

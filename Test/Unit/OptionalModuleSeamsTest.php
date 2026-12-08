@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Nebula\NftCore\Test\Unit;
+namespace Nebula\StorefrontCore\Test\Unit;
 
 use Magento\Customer\Model\Customer;
 use Magento\Customer\Model\Session as CustomerSession;
@@ -17,8 +17,8 @@ use Magento\Store\Api\Data\WebsiteInterface;
 use Magento\Store\Model\StoreManagerInterface;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
-use Nebula\NftCore\ViewModel\LoginAsCustomer;
-use Nebula\NftCore\ViewModel\ReCaptcha;
+use Nebula\StorefrontCore\ViewModel\LoginAsCustomer;
+use Nebula\StorefrontCore\ViewModel\ReCaptcha;
 
 /**
  * The two view models that ask about a module this package does not require.

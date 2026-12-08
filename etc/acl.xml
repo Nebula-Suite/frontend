@@ -12,7 +12,7 @@
                 <resource id="Magento_Backend::stores">
                     <resource id="Magento_Backend::stores_settings">
                         <resource id="Magento_Config::config">
-                            <resource id="Nebula_NftCore::config" title="Nebula NFT Section" translate="title" sortOrder="100"/>
+                            <resource id="Nebula_StorefrontCore::config" title="Nebula NFT Section" translate="title" sortOrder="100"/>
                         </resource>
                     </resource>
                 </resource>

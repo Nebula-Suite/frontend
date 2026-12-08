@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Nebula\NftCore\Plugin\Config;
+namespace Nebula\StorefrontCore\Plugin\Config;
 
 use Magento\Config\Model\Config;
 use Magento\Framework\App\Config\ScopeConfigInterface;
@@ -17,7 +17,7 @@ use Magento\Store\Model\ScopeInterface;
  */
 class UntouchedColorGuard
 {
-    private const SECTION = 'nebula_nft';
+    private const SECTION = 'nebula_storefront';
     private const GROUP = 'appearance';
     private const FIELD_SUFFIX = '_color';
 

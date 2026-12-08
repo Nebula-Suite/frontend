@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace Nebula\NftCore\Model\Config\Source;
+namespace Nebula\StorefrontCore\Model\Config\Source;
 
 use Magento\Framework\Data\OptionSourceInterface;
-use Nebula\NftCore\Model\FiltersPresentation as Presentation;
+use Nebula\StorefrontCore\Model\FiltersPresentation as Presentation;
 
 /**
  * How the layered filters are presented, for the shop setting.

@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Nebula\NftCore\Test\Unit;
+namespace Nebula\StorefrontCore\Test\Unit;
 
 use Magento\Framework\App\Config\ScopeConfigInterface;
 use Magento\Framework\App\Config\Storage\WriterInterface;
@@ -10,9 +10,9 @@ use Magento\Framework\Filesystem;
 use Magento\Framework\Filesystem\Directory\WriteInterface;
 use Magento\Framework\Serialize\Serializer\Json;
 use Magento\Store\Model\StoreManagerInterface;
-use Nebula\NftCore\Model\Font\FontGenerator;
-use Nebula\NftCore\Model\Font\FontSettings;
-use Nebula\NftCore\Model\Skin\FontsProviderFactory;
+use Nebula\StorefrontCore\Model\Font\FontGenerator;
+use Nebula\StorefrontCore\Model\Font\FontSettings;
+use Nebula\StorefrontCore\Model\Skin\FontsProviderFactory;
 use PHPUnit\Framework\TestCase;
 
 class FontSettingsTest extends TestCase
@@ -57,12 +57,12 @@ class FontSettingsTest extends TestCase
     public function testRemoteRoleBecomesAFamily(): void
     {
         $families = $this->settings([
-            'nebula_nft/appearance/heading_font_family' => ' Lora ',
-            'nebula_nft/appearance/heading_font_provider' => 'google-fonts',
-            'nebula_nft/appearance/heading_font_weights' => '400, 700',
-            'nebula_nft/appearance/heading_font_styles' => 'normal,italic',
-            'nebula_nft/appearance/heading_font_fallback' => 'serif',
-            'nebula_nft/appearance/heading_font_preload' => '0',
+            'nebula_storefront/appearance/heading_font_family' => ' Lora ',
+            'nebula_storefront/appearance/heading_font_provider' => 'google-fonts',
+            'nebula_storefront/appearance/heading_font_weights' => '400, 700',
+            'nebula_storefront/appearance/heading_font_styles' => 'normal,italic',
+            'nebula_storefront/appearance/heading_font_fallback' => 'serif',
+            'nebula_storefront/appearance/heading_font_preload' => '0',
         ])->families('default', 0);
 
         $this->assertSame([
@@ -81,11 +81,11 @@ class FontSettingsTest extends TestCase
     public function testUploadedFileBecomesALocalVariantPerStyle(): void
     {
         $families = $this->settings([
-            'nebula_nft/appearance/body_font_family' => 'Brand Sans',
-            'nebula_nft/appearance/body_font_provider' => 'local',
-            'nebula_nft/appearance/body_font_file' => 'stores/2/brand.woff2',
-            'nebula_nft/appearance/body_font_weights' => '100 900',
-            'nebula_nft/appearance/body_font_styles' => 'normal',
+            'nebula_storefront/appearance/body_font_family' => 'Brand Sans',
+            'nebula_storefront/appearance/body_font_provider' => 'local',
+            'nebula_storefront/appearance/body_font_file' => 'stores/2/brand.woff2',
+            'nebula_storefront/appearance/body_font_weights' => '100 900',
+            'nebula_storefront/appearance/body_font_styles' => 'normal',
         ])->families('stores', 2);
 
         $this->assertSame(
@@ -96,7 +96,7 @@ class FontSettingsTest extends TestCase
 
     public function testFormValuesReplaceStoredOnes(): void
     {
-        $families = $this->settings(['nebula_nft/appearance/body_font_family' => 'Inter'])
+        $families = $this->settings(['nebula_storefront/appearance/body_font_family' => 'Inter'])
             ->families('default', 0, ['body' => ['family' => 'Roboto']]);
 
         $this->assertSame('Roboto', $families['body']['name']);
@@ -105,8 +105,8 @@ class FontSettingsTest extends TestCase
     public function testErrorsNameTheRole(): void
     {
         $settings = $this->settings([
-            'nebula_nft/appearance/body_font_family' => 'Inter',
-            'nebula_nft/appearance/body_font_weights' => '400, 300 700',
+            'nebula_storefront/appearance/body_font_family' => 'Inter',
+            'nebula_storefront/appearance/body_font_weights' => '400, 300 700',
         ]);
         $errors = $this->generator($settings)->errors($settings->families('default', 0));
 
@@ -124,7 +124,7 @@ class FontSettingsTest extends TestCase
 
     public function testFontPathsAreRecognised(): void
     {
-        $this->assertTrue(FontSettings::isFontPath('nebula_nft/appearance/heading_font_weights'));
-        $this->assertFalse(FontSettings::isFontPath('nebula_nft/appearance/primary_color'));
+        $this->assertTrue(FontSettings::isFontPath('nebula_storefront/appearance/heading_font_weights'));
+        $this->assertFalse(FontSettings::isFontPath('nebula_storefront/appearance/primary_color'));
     }
 }

@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Nebula\NftCore\Test\Unit;
+namespace Nebula\StorefrontCore\Test\Unit;
 
 use Magento\Catalog\Model\Product;
 use Magento\Eav\Model\Config as EavConfig;
@@ -10,8 +10,8 @@ use Magento\Eav\Model\Entity\Attribute;
 use Magento\Eav\Model\Entity\Attribute\Frontend\AbstractFrontend;
 use Magento\Eav\Model\Entity\Attribute\Source\AbstractSource;
 use Magento\Framework\App\Config\ScopeConfigInterface;
-use Nebula\NftCore\Model\Product\AttributeText;
-use Nebula\NftCore\Model\Product\WeightFormatter;
+use Nebula\StorefrontCore\Model\Product\AttributeText;
+use Nebula\StorefrontCore\Model\Product\WeightFormatter;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 

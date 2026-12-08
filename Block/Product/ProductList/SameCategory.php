@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Nebula\NftCore\Block\Product\ProductList;
+namespace Nebula\StorefrontCore\Block\Product\ProductList;
 
 use Magento\Catalog\Block\Product\AbstractProduct;
 use Magento\Catalog\Block\Product\Context;
@@ -13,7 +13,7 @@ use Magento\Catalog\Model\ResourceModel\Product\CollectionFactory;
 use Magento\CatalogInventory\Helper\Stock;
 use Magento\Framework\DataObject\IdentityInterface;
 use Magento\Store\Model\ScopeInterface;
-use Nebula\NftCore\Model\Product\CategoryResolver;
+use Nebula\StorefrontCore\Model\Product\CategoryResolver;
 
 /**
  * Products from the current product's category, for the product page strip next to related and
@@ -34,10 +34,10 @@ class SameCategory extends AbstractProduct implements IdentityInterface
     public const MODE_ALWAYS = '1';
     public const MODE_FALLBACK = '2';
 
-    private const XML_MODE = 'nebula_nft/catalog/same_category_strip';
-    private const XML_LIMIT = 'nebula_nft/catalog/same_category_limit';
-    private const XML_EYEBROW = 'nebula_nft/catalog/same_category_eyebrow';
-    private const XML_LINK = 'nebula_nft/catalog/same_category_link';
+    private const XML_MODE = 'nebula_storefront/catalog/same_category_strip';
+    private const XML_LIMIT = 'nebula_storefront/catalog/same_category_limit';
+    private const XML_EYEBROW = 'nebula_storefront/catalog/same_category_eyebrow';
+    private const XML_LINK = 'nebula_storefront/catalog/same_category_link';
     private const DEFAULT_HEADING = 'More from %1';
     private const DEFAULT_LIMIT = 8;
     private const DEFAULT_RELATED_BLOCK = 'catalog.product.related';

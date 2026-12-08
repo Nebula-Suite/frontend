@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Nebula\NftCore\Test\Unit;
+namespace Nebula\StorefrontCore\Test\Unit;
 
 use Magento\Catalog\Api\CategoryRepositoryInterface;
 use Magento\Catalog\Model\ResourceModel\Category\Collection;
@@ -11,7 +11,7 @@ use Magento\Framework\DataObject;
 use Magento\Framework\DB\Select;
 use Magento\Store\Model\Store;
 use Magento\Store\Model\StoreManagerInterface;
-use Nebula\NftCore\ViewModel\Navigation;
+use Nebula\StorefrontCore\ViewModel\Navigation;
 use PHPUnit\Framework\TestCase;
 use Psr\Log\LoggerInterface;
 

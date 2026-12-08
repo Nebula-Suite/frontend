@@ -2,17 +2,17 @@
 
 declare(strict_types=1);
 
-namespace Nebula\NftCore\Plugin\Nebula;
+namespace Nebula\StorefrontCore\Plugin\Nebula;
 
 use Nebula\Component\Api\V1\DefinitionResolverInterface;
-use Nebula\NftCore\Model\Edition;
-use Nebula\NftCore\Model\Edition\ProTier;
-use Nebula\NftCore\Model\Category\GridSlot;
-use Nebula\NftCore\Model\GalleryLayout\CategoryLayout;
-use Nebula\NftCore\ViewModel\CategoryBottom;
-use Nebula\NftCore\ViewModel\CategoryAccent;
-use Nebula\NftCore\Model\Category\PdpBandAttribute;
-use Nebula\NftCore\ViewModel\SubcategoryNav;
+use Nebula\StorefrontCore\Model\Edition;
+use Nebula\StorefrontCore\Model\Edition\ProTier;
+use Nebula\StorefrontCore\Model\Category\GridSlot;
+use Nebula\StorefrontCore\Model\GalleryLayout\CategoryLayout;
+use Nebula\StorefrontCore\ViewModel\CategoryBottom;
+use Nebula\StorefrontCore\ViewModel\CategoryAccent;
+use Nebula\StorefrontCore\Model\Category\PdpBandAttribute;
+use Nebula\StorefrontCore\ViewModel\SubcategoryNav;
 
 /**
  * Puts NFT's category attributes on Nebula's category form, in one Promotions tab after the Content

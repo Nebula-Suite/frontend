@@ -2,16 +2,16 @@
 
 declare(strict_types=1);
 
-namespace Nebula\NftCore\Test\Unit;
+namespace Nebula\StorefrontCore\Test\Unit;
 
 use Magento\Framework\App\Config\ScopeConfigInterface;
 use Magento\Store\Model\ScopeInterface;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use Magento\Catalog\Api\Data\ProductInterface;
-use Nebula\NftCore\Model\Skin\Registry as SkinRegistry;
-use Nebula\NftCore\Model\Variant\Registry as VariantRegistry;
-use Nebula\NftCore\ViewModel\ThemeConfig;
+use Nebula\StorefrontCore\Model\Skin\Registry as SkinRegistry;
+use Nebula\StorefrontCore\Model\Variant\Registry as VariantRegistry;
+use Nebula\StorefrontCore\ViewModel\ThemeConfig;
 
 /**
  * Which skin the storefront wears, and which template each component renders from.
@@ -34,10 +34,10 @@ use Nebula\NftCore\ViewModel\ThemeConfig;
  */
 class ThemeConfigSkinTest extends TestCase
 {
-    private const SKIN = 'nebula_nft/skin/active';
-    private const HEADER = 'nebula_nft/components/header_variant';
-    private const CARD = 'nebula_nft/components/card_variant';
-    private const GALLERY = 'nebula_nft/components/gallery_variant';
+    private const SKIN = 'nebula_storefront/skin/active';
+    private const HEADER = 'nebula_storefront/components/header_variant';
+    private const CARD = 'nebula_storefront/components/card_variant';
+    private const GALLERY = 'nebula_storefront/components/gallery_variant';
 
     /** The shipped manifests live in the theme package, which is a sibling of this one. */
     private const SKINS_DIR = __DIR__ . '/../../../magento2-theme-storefront/Magento_Theme/templates/skins';
@@ -195,7 +195,7 @@ class ThemeConfigSkinTest extends TestCase
         $xml = simplexml_load_file(__DIR__ . '/../../etc/config.xml');
         self::assertNotFalse($xml, 'etc/config.xml does not parse.');
 
-        $found = $xml->xpath('/config/default/nebula_nft/skin/active');
+        $found = $xml->xpath('/config/default/nebula_storefront/skin/active');
 
         $this->assertSame(
             [],
@@ -302,7 +302,7 @@ class ThemeConfigSkinTest extends TestCase
         $xml = simplexml_load_file(__DIR__ . '/../../etc/config.xml');
         self::assertNotFalse($xml, 'etc/config.xml does not parse.');
 
-        $found = $xml->xpath('/config/default/nebula_nft/components/' . $node);
+        $found = $xml->xpath('/config/default/nebula_storefront/components/' . $node);
 
         $this->assertSame(
             [],
@@ -338,11 +338,11 @@ class ThemeConfigSkinTest extends TestCase
         $config = $this->themeConfig(
             [
                 self::HEADER => 'left',
-                'nebula_nft/components/footer_variant' => 'inline',
-                'nebula_nft/components/menu_variant' => 'simple',
+                'nebula_storefront/components/footer_variant' => 'inline',
+                'nebula_storefront/components/menu_variant' => 'simple',
                 self::CARD => 'compact',
                 self::GALLERY => 'stack',
-                'nebula_nft/components/pdp_details_variant' => 'jump',
+                'nebula_storefront/components/pdp_details_variant' => 'jump',
             ],
             variants: [
                 'header' => ['centred', 'left'],
@@ -415,7 +415,7 @@ class ThemeConfigSkinTest extends TestCase
         $this->assertSame('stack', $themeConfig->galleryLayout()['key'] ?? null);
     }
 
-    public function testWithoutNftProTheProductDoesNotChangeTheLayout(): void
+    public function testWithoutStorefrontProTheProductDoesNotChangeTheLayout(): void
     {
         $themeConfig = $this->themeConfig(
             [self::GALLERY => 'stack'],
@@ -547,7 +547,7 @@ class ThemeConfigSkinTest extends TestCase
     #[DataProvider('darkModeProvider')]
     public function testTheDarkModeDefaultIsOneOfThreeOrLight(mixed $stored, string $expected): void
     {
-        $config = $this->themeConfig(['nebula_nft/appearance/dark_mode_default' => $stored]);
+        $config = $this->themeConfig(['nebula_storefront/appearance/dark_mode_default' => $stored]);
 
         $this->assertSame($expected, $config->darkModeDefault());
     }
@@ -570,7 +570,7 @@ class ThemeConfigSkinTest extends TestCase
     #[DataProvider('toggleProvider')]
     public function testTheToggleIsShownOnlyWhenItIsSwitchedOn(mixed $stored, bool $expected): void
     {
-        $config = $this->themeConfig(['nebula_nft/appearance/dark_mode_toggle' => $stored]);
+        $config = $this->themeConfig(['nebula_storefront/appearance/dark_mode_toggle' => $stored]);
 
         $this->assertSame($expected, $config->showToggle());
     }
@@ -596,7 +596,7 @@ class ThemeConfigSkinTest extends TestCase
     public function testAMerchantsBrandColourBeatsTheSkinsToken(): void
     {
         $config = $this->themeConfig(
-            [self::SKIN => 'base', 'nebula_nft/appearance/primary_color' => '#0c640d'],
+            [self::SKIN => 'base', 'nebula_storefront/appearance/primary_color' => '#0c640d'],
             skins: ['base' => ['key' => 'base', 'tokens' => ['--color-primary' => '#ff0000']]]
         );
 
@@ -614,7 +614,7 @@ class ThemeConfigSkinTest extends TestCase
     public function testTheAdminBackgroundKeepsTheSkinsDarkBackground(): void
     {
         $config = $this->themeConfig(
-            [self::SKIN => 'base', 'nebula_nft/appearance/background_color' => 'F0F1E5'],
+            [self::SKIN => 'base', 'nebula_storefront/appearance/background_color' => 'F0F1E5'],
             skins: ['base' => ['key' => 'base', 'tokens' => ['--color-bg' => 'light-dark(#fcfaf7, #1b1418)']]]
         );
 
@@ -624,7 +624,7 @@ class ThemeConfigSkinTest extends TestCase
     public function testASkinWithOneBackgroundForBothModesLeavesTheThemeDarkDefault(): void
     {
         $config = $this->themeConfig(
-            [self::SKIN => 'base', 'nebula_nft/appearance/background_color' => '#f0f1e5'],
+            [self::SKIN => 'base', 'nebula_storefront/appearance/background_color' => '#f0f1e5'],
             skins: ['base' => ['key' => 'base', 'tokens' => ['--color-bg' => '#f5f4ef']]]
         );
 

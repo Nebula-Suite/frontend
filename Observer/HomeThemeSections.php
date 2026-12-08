@@ -2,13 +2,13 @@
 
 declare(strict_types=1);
 
-namespace Nebula\NftCore\Observer;
+namespace Nebula\StorefrontCore\Observer;
 
 use Magento\Framework\DataObject;
 use Magento\Framework\Event\Observer;
 use Magento\Framework\Event\ObserverInterface;
 use Magento\Framework\View\LayoutInterface;
-use Nebula\NftCore\Model\Home\ThemeSections;
+use Nebula\StorefrontCore\Model\Home\ThemeSections;
 
 /**
  * Adds the handle that drops the theme's hero, features and promo from the home page

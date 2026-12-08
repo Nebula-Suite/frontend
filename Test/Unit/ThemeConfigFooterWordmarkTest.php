@@ -2,15 +2,15 @@
 
 declare(strict_types=1);
 
-namespace Nebula\NftCore\Test\Unit;
+namespace Nebula\StorefrontCore\Test\Unit;
 
 use Magento\Framework\App\Config\ScopeConfigInterface;
 use Magento\Store\Model\ScopeInterface;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
-use Nebula\NftCore\Model\Skin\Registry as SkinRegistry;
-use Nebula\NftCore\Model\Variant\Registry as VariantRegistry;
-use Nebula\NftCore\ViewModel\ThemeConfig;
+use Nebula\StorefrontCore\Model\Skin\Registry as SkinRegistry;
+use Nebula\StorefrontCore\Model\Variant\Registry as VariantRegistry;
+use Nebula\StorefrontCore\ViewModel\ThemeConfig;
 
 /**
  * The optional footer wordmark. Every footer variant renders it only when this reader returns a
@@ -24,7 +24,7 @@ final class ThemeConfigFooterWordmarkTest extends TestCase
         $scopeConfig = $this->createMock(ScopeConfigInterface::class);
         $scopeConfig->expects($this->once())
             ->method('getValue')
-            ->with('nebula_nft/appearance/footer_wordmark', ScopeInterface::SCOPE_STORE)
+            ->with('nebula_storefront/appearance/footer_wordmark', ScopeInterface::SCOPE_STORE)
             ->willReturn('beautifully you.');
 
         $this->assertSame('beautifully you.', $this->themeConfig($scopeConfig)->footerWordmark());

@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace Nebula\NftCore\Model\Response\HeaderProvider;
+namespace Nebula\StorefrontCore\Model\Response\HeaderProvider;
 
 use Magento\Framework\App\Response\HeaderProvider\AbstractHeaderProvider;
 use Magento\Framework\UrlInterface;
-use Nebula\NftCore\Model\Speculation\RuleSet;
+use Nebula\StorefrontCore\Model\Speculation\RuleSet;
 
 /**
  * Emits the `Speculation-Rules` response header pointing at the external ruleset

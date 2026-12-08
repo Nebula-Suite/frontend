@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Nebula\NftCore\Model\Skin;
+namespace Nebula\StorefrontCore\Model\Skin;
 
 /**
  * The skin rows of an admin skin picker, shared by the Appearance config and the nft-pro campaign

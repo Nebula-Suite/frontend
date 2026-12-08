@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Nebula\NftCore\Model\Category;
+namespace Nebula\StorefrontCore\Model\Category;
 
 /**
  * The category attributes of the grid promo band and the editorial tile.

@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Nebula\NftCore\Test\Unit;
+namespace Nebula\StorefrontCore\Test\Unit;
 
 use Magento\Framework\App\Config\ScopeConfigInterface;
 use Magento\Framework\App\Config\Storage\WriterInterface;
@@ -13,7 +13,7 @@ use Magento\Framework\View\Design\Theme\ThemeProviderInterface;
 use Magento\Framework\View\Design\ThemeInterface;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
-use Nebula\NftCore\Setup\RecurringData;
+use Nebula\StorefrontCore\Setup\RecurringData;
 
 /**
  * Claiming the storefront for NFT, and the ordering that made the old version a no-op.
@@ -43,7 +43,7 @@ final class StorefrontThemeClaimTest extends TestCase
 {
     private const THEME_FULL_PATH = 'frontend/Nebula/Nft';
     private const XML_PATH_THEME_ID = 'design/theme/theme_id';
-    private const XML_PATH_CLAIMED = 'nebula_nft/setup/default_theme_claimed';
+    private const XML_PATH_CLAIMED = 'nebula_storefront/setup/default_theme_claimed';
     private const NFT_THEME_ID = 7;
 
     // ── The slot, which is the fix ───────────────────────────────────────────────────────────
@@ -60,7 +60,7 @@ final class StorefrontThemeClaimTest extends TestCase
             'The claim must implement InstallDataInterface to be run as a recurring data script'
         );
         $this->assertSame(
-            'Nebula\NftCore\Setup\RecurringData',
+            'Nebula\StorefrontCore\Setup\RecurringData',
             RecurringData::class,
             'Magento looks the recurring data script up by this exact class name'
         );

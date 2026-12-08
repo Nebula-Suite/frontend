@@ -43,7 +43,7 @@
             "registration.php"
         ],
         "psr-4": {
-            "Nebula\\NftCore\\": ""
+            "Nebula\\StorefrontCore\\": ""
         }
     },
     "scripts": {

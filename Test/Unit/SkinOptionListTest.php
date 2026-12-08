@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace Nebula\NftCore\Test\Unit;
+namespace Nebula\StorefrontCore\Test\Unit;
 
-use Nebula\NftCore\Model\Config\Source\Skin;
-use Nebula\NftCore\Model\Skin\OptionList;
-use Nebula\NftCore\Model\Skin\Registry;
+use Nebula\StorefrontCore\Model\Config\Source\Skin;
+use Nebula\StorefrontCore\Model\Skin\OptionList;
+use Nebula\StorefrontCore\Model\Skin\Registry;
 use PHPUnit\Framework\TestCase;
 
 /**

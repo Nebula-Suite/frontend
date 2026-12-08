@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace Nebula\NftCore\Model\Home;
+namespace Nebula\StorefrontCore\Model\Home;
 
 use Magento\Framework\App\Config\ScopeConfigInterface;
 use Magento\Store\Model\ScopeInterface;
-use Nebula\NftCore\Model\Edition;
+use Nebula\StorefrontCore\Model\Edition;
 
 /**
  * Whether the home page keeps the demo hero, features strip and promo of the default skin.
@@ -18,7 +18,7 @@ use Nebula\NftCore\Model\Edition;
  */
 class ThemeSections
 {
-    public const XML_PATH = 'nebula_nft/home/theme_sections';
+    public const XML_PATH = 'nebula_storefront/home/theme_sections';
 
     public const SHOW = 'show';
     public const BUILDER = 'builder';

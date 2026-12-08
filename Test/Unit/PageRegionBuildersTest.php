@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Nebula\NftCore\Test\Unit;
+namespace Nebula\StorefrontCore\Test\Unit;
 
 use Magento\Catalog\Api\CategoryRepositoryInterface;
 use Magento\Catalog\Model\Category;
@@ -20,8 +20,8 @@ use Magento\Store\Model\StoreManagerInterface;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use Psr\Log\LoggerInterface;
-use Nebula\NftCore\ViewModel\Navigation;
-use Nebula\NftCore\ViewModel\ShippingEstimator;
+use Nebula\StorefrontCore\ViewModel\Navigation;
+use Nebula\StorefrontCore\ViewModel\ShippingEstimator;
 
 require_once __DIR__ . '/_files/generated-code.php';
 

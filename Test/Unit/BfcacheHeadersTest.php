@@ -2,13 +2,13 @@
 
 declare(strict_types=1);
 
-namespace Nebula\NftCore\Test\Unit;
+namespace Nebula\StorefrontCore\Test\Unit;
 
 use Magento\Framework\App\Config\ScopeConfigInterface;
 use Magento\Framework\App\Response\Http;
-use Nebula\NftCore\Model\ActiveTheme;
-use Nebula\NftCore\Plugin\PageCache\MarkCacheHit;
-use Nebula\NftCore\Plugin\Response\BfcacheHeaders;
+use Nebula\StorefrontCore\Model\ActiveTheme;
+use Nebula\StorefrontCore\Plugin\PageCache\MarkCacheHit;
+use Nebula\StorefrontCore\Plugin\Response\BfcacheHeaders;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 

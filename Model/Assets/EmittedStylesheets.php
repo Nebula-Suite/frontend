@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Nebula\NftCore\Model\Assets;
+namespace Nebula\StorefrontCore\Model\Assets;
 
 /**
  * Which stylesheets this request has already decided about.

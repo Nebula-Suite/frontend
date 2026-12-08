@@ -2,12 +2,12 @@
 
 declare(strict_types=1);
 
-namespace Nebula\NftCore\Test\Unit;
+namespace Nebula\StorefrontCore\Test\Unit;
 
 use Magento\Framework\App\Config\ScopeConfigInterface;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
-use Nebula\NftCore\ViewModel\ThemeConfig;
+use Nebula\StorefrontCore\ViewModel\ThemeConfig;
 
 /**
  * The brand colours, on their way from a free-text config field to a CSS custom property on
@@ -264,8 +264,8 @@ class ThemeConfigColorTest extends TestCase
     public function testBackgroundColorAndSurfaceColorAreEmittedWithLightDarkFallback(): void
     {
         $values = [
-            'nebula_nft/appearance/background_color' => 'f7f7f0',
-            'nebula_nft/appearance/surface_color' => '#ffffff',
+            'nebula_storefront/appearance/background_color' => 'f7f7f0',
+            'nebula_storefront/appearance/surface_color' => '#ffffff',
         ];
 
         $scopeConfig = $this->createStub(ScopeConfigInterface::class);
@@ -291,7 +291,7 @@ class ThemeConfigColorTest extends TestCase
     public function testExplicitLightDarkExpressionsArePreservedVerbatim(): void
     {
         $values = [
-            'nebula_nft/appearance/background_color' => 'light-dark(#fafafa, #121212)',
+            'nebula_storefront/appearance/background_color' => 'light-dark(#fafafa, #121212)',
         ];
 
         $scopeConfig = $this->createStub(ScopeConfigInterface::class);
@@ -327,8 +327,8 @@ class ThemeConfigColorTest extends TestCase
     public function testHeaderAndFooterBackgroundClassesResolveSurfaceWhenConfigured(): void
     {
         $values = [
-            'nebula_nft/appearance/header_background' => 'surface',
-            'nebula_nft/appearance/footer_background' => 'surface',
+            'nebula_storefront/appearance/header_background' => 'surface',
+            'nebula_storefront/appearance/footer_background' => 'surface',
         ];
 
         $scopeConfig = $this->createStub(ScopeConfigInterface::class);
@@ -350,9 +350,9 @@ class ThemeConfigColorTest extends TestCase
     private function declarationsFor(string $primary, string $secondary = '', string $tertiary = ''): array
     {
         $values = [
-            'nebula_nft/appearance/primary_color' => $primary,
-            'nebula_nft/appearance/secondary_color' => $secondary,
-            'nebula_nft/appearance/tertiary_color' => $tertiary,
+            'nebula_storefront/appearance/primary_color' => $primary,
+            'nebula_storefront/appearance/secondary_color' => $secondary,
+            'nebula_storefront/appearance/tertiary_color' => $tertiary,
         ];
 
         $scopeConfig = $this->createStub(ScopeConfigInterface::class);

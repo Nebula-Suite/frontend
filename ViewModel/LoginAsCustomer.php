@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Nebula\NftCore\ViewModel;
+namespace Nebula\StorefrontCore\ViewModel;
 
 use Magento\Customer\Model\Session as CustomerSession;
 use Magento\Framework\Module\ModuleListInterface;
@@ -26,7 +26,7 @@ use Magento\Store\Model\StoreManagerInterface;
  * The LoginAsCustomer interfaces are resolved lazily via the ObjectManager
  * (guarded by ModuleListInterface) so module-nft-core needs no hard dependency
  * on the feature and self-suppresses when it is absent — the same approach as
- * Nebula\NftCore\ViewModel\ReCaptcha. See docs/modules/t4-infra.md.
+ * Nebula\StorefrontCore\ViewModel\ReCaptcha. See docs/modules/t4-infra.md.
  */
 class LoginAsCustomer implements ArgumentInterface
 {

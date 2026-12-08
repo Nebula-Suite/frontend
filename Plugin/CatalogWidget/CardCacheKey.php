@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace Nebula\NftCore\Plugin\CatalogWidget;
+namespace Nebula\StorefrontCore\Plugin\CatalogWidget;
 
 use Magento\Framework\View\Element\AbstractBlock;
-use Nebula\NftCore\Model\Card\CardLabels;
-use Nebula\NftCore\ViewModel\CardFields;
+use Nebula\StorefrontCore\Model\Card\CardLabels;
+use Nebula\StorefrontCore\ViewModel\CardFields;
 
 /**
  * Core's ProductsList widget caches for 24h under a key that knows nothing of the card's labels and fields,

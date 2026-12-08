@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Nebula\NftCore\Test\Unit;
+namespace Nebula\StorefrontCore\Test\Unit;
 
 use Magento\Framework\App\Cache\Type\Collection as CollectionCache;
 use Magento\Framework\Component\ComponentRegistrar;
@@ -11,7 +11,7 @@ use Magento\Framework\Filesystem\Driver\File as FileDriver;
 use Magento\Framework\Module\ModuleListInterface;
 use Magento\Framework\Serialize\Serializer\Json;
 use PHPUnit\Framework\TestCase;
-use Nebula\NftCore\Model\ModuleAsset\Registry;
+use Nebula\StorefrontCore\Model\ModuleAsset\Registry;
 
 /**
  * How a module gets its own assets onto the storefront.
@@ -193,7 +193,7 @@ class ModuleAssetRegistryTest extends TestCase
             $cache,
             $modulePath,
             $assetIdFormat,
-            'nebula_nft_module_asset_registry_test'
+            'nebula_storefront_module_asset_registry_test'
         );
     }
 

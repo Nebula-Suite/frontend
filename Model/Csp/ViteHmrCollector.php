@@ -2,14 +2,14 @@
 
 declare(strict_types=1);
 
-namespace Nebula\NftCore\Model\Csp;
+namespace Nebula\StorefrontCore\Model\Csp;
 
 use Magento\Csp\Api\Data\PolicyInterface;
 use Magento\Csp\Api\PolicyCollectorInterface;
 use Magento\Csp\Model\Policy\FetchPolicy;
 use Magento\Framework\App\Area;
 use Magento\Framework\App\State;
-use Nebula\NftCore\Model\Dev\ViteHmr;
+use Nebula\StorefrontCore\Model\Dev\ViteHmr;
 
 /**
  * Developer-mode-only CSP relaxation for the Vite HMR dev server. When (and only

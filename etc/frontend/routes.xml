@@ -19,7 +19,7 @@
         xsi:noNamespaceSchemaLocation="urn:magento:framework:App/etc/routes.xsd">
     <router id="standard">
         <route id="nft" frontName="nft">
-            <module name="Nebula_NftCore"/>
+            <module name="Nebula_StorefrontCore"/>
         </route>
     </router>
 </config>

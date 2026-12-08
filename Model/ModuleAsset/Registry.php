@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Nebula\NftCore\Model\ModuleAsset;
+namespace Nebula\StorefrontCore\Model\ModuleAsset;
 
 use Magento\Framework\App\Cache\Type\Collection as CollectionCache;
 use Magento\Framework\Component\ComponentRegistrar;
@@ -39,14 +39,14 @@ use Magento\Framework\Serialize\SerializerInterface;
  * nft-core's di.xml, i.e. an edit to the theme stack for every module that wants an asset.
  *
  * **Enabled, not merely installed** — the opposite of the policy in
- * {@see \Nebula\NftCore\Model\Tailwind\SourceGenerator}, and for the reason that makes
+ * {@see \Nebula\StorefrontCore\Model\Tailwind\SourceGenerator}, and for the reason that makes
  * that one right: there, disabling a module would silently drop its classes from a compiled
  * bundle nobody rebuilds. Here the set is computed live, so a module that comes back brings
  * its assets with it on the next request. A disabled module renders no templates, and shipping
  * its CSS or registering its components anyway is dead weight at best.
  *
  * The discovered set is cached in Magento's **`collections`** type, for the same reason
- * {@see \Nebula\NftCore\Model\Skin\Registry} gives: a cache type of our own is absent
+ * {@see \Nebula\StorefrontCore\Model\Skin\Registry} gives: a cache type of our own is absent
  * from `env.php` on an existing install, reports status 0 and is not added by
  * `setup:upgrade`, so every request would fall back to a filesystem walk until somebody ran
  * `cache:enable`. Installing or enabling a module already flushes the cache.
@@ -69,12 +69,12 @@ class Registry
         private readonly CollectionCache $cache,
         private readonly string $modulePath = 'view/frontend/web/css/module.css',
         private readonly string $assetIdFormat = '%s::css/module.css',
-        private readonly string $cacheId = 'nebula_nft_module_css_registry'
+        private readonly string $cacheId = 'nebula_storefront_module_css_registry'
     ) {
     }
 
     /**
-     * Asset ids of every contributed file, e.g. `Nebula_NftPro::css/module.css`, ordered by
+     * Asset ids of every contributed file, e.g. `Nebula_StorefrontPro::css/module.css`, ordered by
      * module name so the cascade — and the order components register in — is the same on every
      * request and every install.
      *

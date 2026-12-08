@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace Nebula\NftCore\Test\Unit;
+namespace Nebula\StorefrontCore\Test\Unit;
 
-use Nebula\NftCore\Test\Unit\Support\TierRendering;
+use Nebula\StorefrontCore\Test\Unit\Support\TierRendering;
 use PHPUnit\Framework\TestCase;
 
 /**
@@ -17,7 +17,7 @@ final class PdpMerchandisingTierTest extends TestCase
 {
     use TierRendering;
 
-    private const PRO_HEADING = 'Nebula\NftPro\Model\Product\HeadingProvider';
+    private const PRO_HEADING = 'Nebula\StorefrontPro\Model\Product\HeadingProvider';
 
     /** Arguments and block names that only nft-pro's layout binds. */
     private const PRO_LAYOUT = [
@@ -25,7 +25,7 @@ final class PdpMerchandisingTierTest extends TestCase
         'product.info.highlights',
         'nft.product.profile',
         'nft.product.pdp_band',
-        'NftPro',
+        'StorefrontPro',
     ];
 
     public function testTheJsonLayoutLeavesTheProPanelsOut(): void

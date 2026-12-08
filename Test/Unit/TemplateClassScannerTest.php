@@ -2,12 +2,12 @@
 
 declare(strict_types=1);
 
-namespace Nebula\NftCore\Test\Unit;
+namespace Nebula\StorefrontCore\Test\Unit;
 
 use Magento\Framework\Filesystem\Driver\File as FileDriver;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
-use Nebula\NftCore\Model\Tailwind\TemplateClassScanner;
+use Nebula\StorefrontCore\Model\Tailwind\TemplateClassScanner;
 
 /**
  * The scanner that decides which Tailwind utilities survive the build.

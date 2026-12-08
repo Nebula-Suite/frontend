@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Nebula\NftCore\ViewModel;
+namespace Nebula\StorefrontCore\ViewModel;
 
 use Magento\Framework\App\Config\ScopeConfigInterface;
 use Magento\Framework\App\Filesystem\DirectoryList;
@@ -19,15 +19,15 @@ use Magento\Store\Model\ScopeInterface;
  */
 class CartConfig implements ArgumentInterface
 {
-    private const XML_DELIVERY_ROW = 'nebula_nft/cart/delivery_row';
-    private const XML_DELIVERY_ROW_LABEL = 'nebula_nft/cart/delivery_row_label';
-    private const XML_DELIVERY_ROW_VALUE = 'nebula_nft/cart/delivery_row_value';
-    private const XML_EYEBROW = 'nebula_nft/cart/eyebrow';
-    private const XML_EMPTY_TITLE = 'nebula_nft/cart/empty_title';
-    private const XML_EMPTY_MESSAGE = 'nebula_nft/cart/empty_message';
-    private const XML_EMPTY_BUTTON_LABEL = 'nebula_nft/cart/empty_button_label';
-    private const XML_EMPTY_BUTTON_URL = 'nebula_nft/cart/empty_button_url';
-    private const XML_EMPTY_IMAGE = 'nebula_nft/cart/empty_image';
+    private const XML_DELIVERY_ROW = 'nebula_storefront/cart/delivery_row';
+    private const XML_DELIVERY_ROW_LABEL = 'nebula_storefront/cart/delivery_row_label';
+    private const XML_DELIVERY_ROW_VALUE = 'nebula_storefront/cart/delivery_row_value';
+    private const XML_EYEBROW = 'nebula_storefront/cart/eyebrow';
+    private const XML_EMPTY_TITLE = 'nebula_storefront/cart/empty_title';
+    private const XML_EMPTY_MESSAGE = 'nebula_storefront/cart/empty_message';
+    private const XML_EMPTY_BUTTON_LABEL = 'nebula_storefront/cart/empty_button_label';
+    private const XML_EMPTY_BUTTON_URL = 'nebula_storefront/cart/empty_button_url';
+    private const XML_EMPTY_IMAGE = 'nebula_storefront/cart/empty_image';
 
     /** Media folder the admin upload writes to (system.xml upload_dir). */
     private const EMPTY_IMAGE_DIR = 'nebula/cart';

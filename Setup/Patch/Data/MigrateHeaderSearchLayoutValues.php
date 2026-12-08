@@ -2,11 +2,12 @@
 
 declare(strict_types=1);
 
-namespace Nebula\NftCore\Setup\Patch\Data;
+namespace Nebula\StorefrontCore\Setup\Patch\Data;
 
 use Magento\Framework\Setup\ModuleDataSetupInterface;
 use Magento\Framework\Setup\Patch\DataPatchInterface;
-use Nebula\NftCore\ViewModel\ThemeConfig;
+use Nebula\StorefrontCore\ViewModel\ThemeConfig;
+use Nebula\StorefrontCore\Setup\Migration\LegacyNames;
 
 /**
  * Rewrite a stored Header Search Layout that is no longer an option onto the compact sheet.
@@ -19,7 +20,7 @@ use Nebula\NftCore\ViewModel\ThemeConfig;
  */
 class MigrateHeaderSearchLayoutValues implements DataPatchInterface
 {
-    public const PATH = 'nebula_nft/components/header_search_layout';
+    public const PATH = 'nebula_storefront/components/header_search_layout';
 
     public function __construct(
         private readonly ModuleDataSetupInterface $moduleDataSetup
@@ -49,7 +50,7 @@ class MigrateHeaderSearchLayoutValues implements DataPatchInterface
      */
     public static function getDependencies(): array
     {
-        return [MigrateConfigSectionToNebula::class];
+        return [MigrateNftNames::class, MigrateConfigSectionToNebula::class];
     }
 
     /**
@@ -57,6 +58,6 @@ class MigrateHeaderSearchLayoutValues implements DataPatchInterface
      */
     public function getAliases(): array
     {
-        return [];
+        return [LegacyNames::patchAlias(self::class)];
     }
 }

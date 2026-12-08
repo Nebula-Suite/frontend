@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Nebula\NftCore\Plugin\Customer;
+namespace Nebula\StorefrontCore\Plugin\Customer;
 
 use Magento\Customer\Controller\Account\Logout;
 use Magento\Framework\Controller\Result\Redirect;

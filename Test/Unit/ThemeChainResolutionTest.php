@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Nebula\NftCore\Test\Unit;
+namespace Nebula\StorefrontCore\Test\Unit;
 
 use Magento\Framework\App\Cache\Type\Collection as CollectionCache;
 use Magento\Framework\App\State;
@@ -15,10 +15,10 @@ use Magento\Framework\View\Design\ThemeInterface;
 use Magento\Framework\View\DesignInterface;
 use PHPUnit\Framework\TestCase;
 use Psr\Log\LoggerInterface;
-use Nebula\NftCore\Model\ActiveTheme;
-use Nebula\NftCore\Model\Skin\Registry as SkinRegistry;
-use Nebula\NftCore\Model\Theme\FallbackDirs;
-use Nebula\NftCore\Model\Variant\Registry as VariantRegistry;
+use Nebula\StorefrontCore\Model\ActiveTheme;
+use Nebula\StorefrontCore\Model\Skin\Registry as SkinRegistry;
+use Nebula\StorefrontCore\Model\Theme\FallbackDirs;
+use Nebula\StorefrontCore\Model\Variant\Registry as VariantRegistry;
 
 /**
  * Child themes resolve like themes, not like strangers (T-06).

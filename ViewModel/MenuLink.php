@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Nebula\NftCore\ViewModel;
+namespace Nebula\StorefrontCore\ViewModel;
 
 use Magento\Framework\App\Config\ScopeConfigInterface;
 use Magento\Framework\UrlInterface;
@@ -17,9 +17,9 @@ use Magento\Store\Model\ScopeInterface;
  */
 class MenuLink implements ArgumentInterface
 {
-    public const XML_LABEL = 'nebula_nft/menu_link/label';
-    public const XML_URL = 'nebula_nft/menu_link/url';
-    public const XML_ARROW = 'nebula_nft/menu_link/arrow';
+    public const XML_LABEL = 'nebula_storefront/menu_link/label';
+    public const XML_URL = 'nebula_storefront/menu_link/url';
+    public const XML_ARROW = 'nebula_storefront/menu_link/arrow';
 
     public function __construct(
         private readonly ScopeConfigInterface $scopeConfig,

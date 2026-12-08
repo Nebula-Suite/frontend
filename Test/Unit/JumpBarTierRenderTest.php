@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace Nebula\NftCore\Test\Unit;
+namespace Nebula\StorefrontCore\Test\Unit;
 
-use Nebula\NftCore\Test\Unit\Support\TierRendering;
+use Nebula\StorefrontCore\Test\Unit\Support\TierRendering;
 use PHPUnit\Framework\TestCase;
 
 /**
@@ -15,7 +15,7 @@ final class JumpBarTierRenderTest extends TestCase
 {
     use TierRendering;
 
-    private const JUMP = ['nebula_nft/components/pdp_details_variant' => 'jump'];
+    private const JUMP = ['nebula_storefront/components/pdp_details_variant' => 'jump'];
 
     public function testAStoredJumpVariantResolvesPerTier(): void
     {
@@ -36,7 +36,7 @@ final class JumpBarTierRenderTest extends TestCase
     public function testProRendersALinkPerSectionThatRenders(): void
     {
         if (!self::isProTier()) {
-            $this->markTestSkipped('The jump bar template ships with Nebula_NftPro.');
+            $this->markTestSkipped('The jump bar template ships with Nebula_StorefrontPro.');
         }
 
         $themeConfig = $this->tierThemeConfig(self::JUMP);
@@ -61,7 +61,7 @@ final class JumpBarTierRenderTest extends TestCase
     public function testProRendersNoBarForASingleSection(): void
     {
         if (!self::isProTier()) {
-            $this->markTestSkipped('The jump bar template ships with Nebula_NftPro.');
+            $this->markTestSkipped('The jump bar template ships with Nebula_StorefrontPro.');
         }
 
         $themeConfig = $this->tierThemeConfig(self::JUMP);

@@ -2,13 +2,13 @@
 
 declare(strict_types=1);
 
-namespace Nebula\NftCore\Plugin\Catalog;
+namespace Nebula\StorefrontCore\Plugin\Catalog;
 
 use Magento\Catalog\Helper\Data;
 use Magento\Catalog\Model\Category;
 use Magento\Framework\App\Config\ScopeConfigInterface;
 use Magento\Store\Model\ScopeInterface;
-use Nebula\NftCore\Model\Product\CategoryResolver;
+use Nebula\StorefrontCore\Model\Product\CategoryResolver;
 
 /**
  * Give a product page reached without a category in its URL the category path of the category
@@ -16,7 +16,7 @@ use Nebula\NftCore\Model\Product\CategoryResolver;
  */
 class BreadcrumbCategoryPath
 {
-    public const XML_ENABLED = 'nebula_nft/catalog/breadcrumb_category_path';
+    public const XML_ENABLED = 'nebula_storefront/catalog/breadcrumb_category_path';
 
     /**
      * @param ScopeConfigInterface $scopeConfig

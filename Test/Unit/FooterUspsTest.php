@@ -2,12 +2,12 @@
 
 declare(strict_types=1);
 
-namespace Nebula\NftCore\Test\Unit;
+namespace Nebula\StorefrontCore\Test\Unit;
 
-use Nebula\NftCore\Model\Variant\Registry as VariantRegistry;
-use Nebula\NftCore\ViewModel\FooterBands;
-use Nebula\NftCore\ViewModel\FooterUsps;
-use Nebula\NftCore\ViewModel\OptionalViewModel;
+use Nebula\StorefrontCore\Model\Variant\Registry as VariantRegistry;
+use Nebula\StorefrontCore\ViewModel\FooterBands;
+use Nebula\StorefrontCore\ViewModel\FooterUsps;
+use Nebula\StorefrontCore\ViewModel\OptionalViewModel;
 use PHPUnit\Framework\TestCase;
 
 /**

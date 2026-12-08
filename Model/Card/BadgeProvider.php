@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace Nebula\NftCore\Model\Card;
+namespace Nebula\StorefrontCore\Model\Card;
 
-use Nebula\NftCore\ViewModel\CardFields;
+use Nebula\StorefrontCore\ViewModel\CardFields;
 
 /**
  * The card's configured badge attribute as a label: top start, in the badge's own look.

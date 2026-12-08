@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace Nebula\NftCore\Test\Unit;
+namespace Nebula\StorefrontCore\Test\Unit;
 
 use Magento\Customer\CustomerData\SectionPool;
 use Magento\Customer\Model\Session;
-use Nebula\NftCore\ViewModel\GuestSectionSnapshot;
+use Nebula\StorefrontCore\ViewModel\GuestSectionSnapshot;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 

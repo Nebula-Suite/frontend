@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace Nebula\NftCore\Console\Command;
+namespace Nebula\StorefrontCore\Console\Command;
 
 use Magento\Framework\Component\ComponentRegistrar;
-use Nebula\NftCore\Model\LayoutComposer;
-use Nebula\NftCore\Model\LayoutDefinitionValidator;
+use Nebula\StorefrontCore\Model\LayoutComposer;
+use Nebula\StorefrontCore\Model\LayoutDefinitionValidator;
 use Symfony\Component\Console\Command\Command;
 use Symfony\Component\Console\Input\InputInterface;
 use Symfony\Component\Console\Input\InputOption;
@@ -53,7 +53,7 @@ class LayoutGenerate extends Command
 
     protected function configure(): void
     {
-        $this->setName('nebula:nft-layout:generate');
+        $this->setName('nebula:storefront-layout:generate');
         $this->setDescription('Compile NFT JSON page definitions into Magento layout XML.');
         $this->addOption('force', null, InputOption::VALUE_NONE, 'Regenerate every definition, ignoring the hash cache.');
     }
@@ -61,7 +61,7 @@ class LayoutGenerate extends Command
     protected function execute(InputInterface $input, OutputInterface $output): int
     {
         $force = (bool) $input->getOption('force');
-        $moduleDir = $this->registrar->getPath(ComponentRegistrar::MODULE, 'Nebula_NftCore');
+        $moduleDir = $this->registrar->getPath(ComponentRegistrar::MODULE, 'Nebula_StorefrontCore');
         $themeDir = $this->registrar->getPath(ComponentRegistrar::THEME, self::THEME);
         $sourceDir = $moduleDir . '/view/frontend/nft-layout';
 

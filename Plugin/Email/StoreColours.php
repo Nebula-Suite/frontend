@@ -2,12 +2,12 @@
 
 declare(strict_types=1);
 
-namespace Nebula\NftCore\Plugin\Email;
+namespace Nebula\StorefrontCore\Plugin\Email;
 
 use Magento\Email\Model\Template\Filter;
-use Nebula\NftCore\Model\ActiveTheme;
-use Nebula\NftCore\ViewModel\ThemeConfig;
-use Nebula\NftCore\ViewModel\ThemeConfigFactory;
+use Nebula\StorefrontCore\Model\ActiveTheme;
+use Nebula\StorefrontCore\ViewModel\ThemeConfig;
+use Nebula\StorefrontCore\ViewModel\ThemeConfigFactory;
 
 /**
  * Appends the store's skin and brand colours to the compiled email stylesheet.

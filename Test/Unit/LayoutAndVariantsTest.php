@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Nebula\NftCore\Test\Unit;
+namespace Nebula\StorefrontCore\Test\Unit;
 
 use Magento\Framework\Component\ComponentRegistrar;
 use Magento\Framework\Component\ComponentRegistrarInterface;
@@ -12,11 +12,11 @@ use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use Psr\Log\LoggerInterface;
 use Magento\Framework\App\Cache\Type\Collection as CollectionCache;
-use Nebula\NftCore\Model\ActiveTheme;
-use Nebula\NftCore\Model\LayoutDefinitionValidator;
-use Nebula\NftCore\Model\Config\Source\Variant as VariantSource;
-use Nebula\NftCore\Model\Theme\FallbackDirs;
-use Nebula\NftCore\Model\Variant\Registry as VariantRegistry;
+use Nebula\StorefrontCore\Model\ActiveTheme;
+use Nebula\StorefrontCore\Model\LayoutDefinitionValidator;
+use Nebula\StorefrontCore\Model\Config\Source\Variant as VariantSource;
+use Nebula\StorefrontCore\Model\Theme\FallbackDirs;
+use Nebula\StorefrontCore\Model\Variant\Registry as VariantRegistry;
 
 /**
  * The gate in front of generated layout XML, and the registry that decides which template renders a
@@ -49,14 +49,14 @@ class LayoutAndVariantsTest extends TestCase
     {
         $errors = $this->validate([
             'handle' => 'catalog_category_view',
-            'module' => 'Nebula_NftCore',
+            'module' => 'Nebula_StorefrontCore',
             'layout' => '1column',
             'blocks' => [
                 [
                     'name' => 'nft.category.banner',
                     'container' => 'content.top',
-                    'template' => 'Nebula_NftCore::category/banner.phtml',
-                    'arguments' => ['view_model' => ['type' => 'object', 'value' => 'Nebula\\NftCore\\ViewModel\\X']],
+                    'template' => 'Nebula_StorefrontCore::category/banner.phtml',
+                    'arguments' => ['view_model' => ['type' => 'object', 'value' => 'Nebula\\StorefrontCore\\ViewModel\\X']],
                     'children' => [
                         ['name' => 'nft.category.banner.inner', 'template' => 'x.phtml'],
                     ],

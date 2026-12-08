@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Nebula\NftCore\ViewModel;
+namespace Nebula\StorefrontCore\ViewModel;
 
 use Magento\Framework\App\Config\ScopeConfigInterface;
 use Magento\Framework\View\Element\Block\ArgumentInterface;
@@ -16,7 +16,7 @@ use Magento\Store\Model\ScopeInterface;
  */
 class AnnouncementBar implements ArgumentInterface
 {
-    public const XML_ALIGNMENT = 'nebula_nft/announcement_bar/alignment';
+    public const XML_ALIGNMENT = 'nebula_storefront/announcement_bar/alignment';
 
     public const CENTER = 'center';
     public const START = 'start';

@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Nebula\NftCore\Test\Unit;
+namespace Nebula\StorefrontCore\Test\Unit;
 
 use ArrayIterator;
 use Magento\Framework\App\CacheInterface;
@@ -15,7 +15,7 @@ use Magento\Theme\Model\ResourceModel\Theme\Collection;
 use Magento\Theme\Model\ResourceModel\Theme\CollectionFactory;
 use Magento\Theme\Model\Theme;
 use Magento\Theme\Model\Theme\Registration;
-use Nebula\NftCore\Plugin\Theme\RegistrationGuard;
+use Nebula\StorefrontCore\Plugin\Theme\RegistrationGuard;
 use PHPUnit\Framework\TestCase;
 use Psr\Log\LoggerInterface;
 

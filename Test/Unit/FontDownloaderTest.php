@@ -2,13 +2,13 @@
 
 declare(strict_types=1);
 
-namespace Nebula\NftCore\Test\Unit;
+namespace Nebula\StorefrontCore\Test\Unit;
 
 use Fylgja\FontsProvider\Http\Fetcher;
 use Fylgja\FontsProvider\Http\Response;
 use Magento\Framework\Filesystem\Driver\File;
-use Nebula\NftCore\Model\Skin\FontDownloader;
-use Nebula\NftCore\Model\Skin\FontsProviderFactory;
+use Nebula\StorefrontCore\Model\Skin\FontDownloader;
+use Nebula\StorefrontCore\Model\Skin\FontsProviderFactory;
 use PHPUnit\Framework\TestCase;
 
 /**

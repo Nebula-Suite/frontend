@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Nebula\NftCore\ViewModel;
+namespace Nebula\StorefrontCore\ViewModel;
 
 use Magento\Catalog\Model\Category;
 use Magento\Catalog\Model\Layer\Resolver;
@@ -21,7 +21,7 @@ use Psr\Log\LoggerInterface;
  */
 class SubcategoryNav implements ArgumentInterface
 {
-    public const XML_ENABLED = 'nebula_nft/catalog/subcategory_nav';
+    public const XML_ENABLED = 'nebula_storefront/catalog/subcategory_nav';
     public const ATTRIBUTE = 'nebula_subcategory_nav';
 
     public const SHOW = '1';

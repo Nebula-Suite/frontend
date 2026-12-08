@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace Nebula\NftCore\Console\Command;
+namespace Nebula\StorefrontCore\Console\Command;
 
-use Nebula\NftCore\Model\Dev\ViteHmr as ViteHmrService;
+use Nebula\StorefrontCore\Model\Dev\ViteHmr as ViteHmrService;
 use Symfony\Component\Console\Command\Command;
 use Symfony\Component\Console\Input\InputInterface;
 use Symfony\Component\Console\Input\InputOption;
@@ -13,9 +13,9 @@ use Symfony\Component\Console\Output\OutputInterface;
 /**
  * Toggle the Vite HMR dev server for the NFT theme.
  *
- *   bin/magento nebula:nft:vite-hmr --enable [--origin=http://localhost:5173]
- *   bin/magento nebula:nft:vite-hmr --disable
- *   bin/magento nebula:nft:vite-hmr --show
+ *   bin/magento nebula:storefront:vite-hmr --enable [--origin=http://localhost:5173]
+ *   bin/magento nebula:storefront:vite-hmr --disable
+ *   bin/magento nebula:storefront:vite-hmr --show
  *
  * When enabled (developer mode only), the theme serves its ES-module assets from
  * the running Vite dev server instead of the built hashed files, and a dev-only
@@ -32,7 +32,7 @@ class ViteHmr extends Command
 
     protected function configure(): void
     {
-        $this->setName('nebula:nft:vite-hmr')
+        $this->setName('nebula:storefront:vite-hmr')
             ->setDescription('Toggle the Vite HMR dev server for the NFT theme (developer mode only).')
             ->addOption('enable', null, InputOption::VALUE_NONE, 'Serve theme assets from the Vite dev server.')
             ->addOption('disable', null, InputOption::VALUE_NONE, 'Serve the built (hashed) assets.')

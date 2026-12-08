@@ -2,20 +2,20 @@
 <config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
         xsi:noNamespaceSchemaLocation="urn:magento:framework:ObjectManager/etc/config.xsd">
     <type name="Nebula\Component\Api\V1\DefinitionResolverInterface">
-        <plugin name="nebula_nft_core_category_form_fields"
-                type="Nebula\NftCore\Plugin\Nebula\CategoryFormFields"/>
-        <plugin name="nebula_nft_core_category_field_placements"
-                type="Nebula\NftCore\Plugin\Nebula\CategoryFieldPlacements"/>
+        <plugin name="nebula_storefront_core_category_form_fields"
+                type="Nebula\StorefrontCore\Plugin\Nebula\CategoryFormFields"/>
+        <plugin name="nebula_storefront_core_category_field_placements"
+                type="Nebula\StorefrontCore\Plugin\Nebula\CategoryFieldPlacements"/>
     </type>
     <type name="Magento\Config\Block\System\Config\Form\Field">
-        <plugin name="nebula_nft_core_pro_field_lock" type="Nebula\NftCore\Plugin\Config\ProFieldLock"/>
+        <plugin name="nebula_storefront_core_pro_field_lock" type="Nebula\StorefrontCore\Plugin\Config\ProFieldLock"/>
     </type>
     <type name="Magento\Config\Block\System\Config\Form\Fieldset">
-        <plugin name="nebula_nft_core_pro_group_lock" type="Nebula\NftCore\Plugin\Config\ProGroupLock"/>
-        <plugin name="nebula_nft_core_logo_design_config_button" type="Nebula\NftCore\Plugin\Config\LogoDesignConfigButton"/>
+        <plugin name="nebula_storefront_core_pro_group_lock" type="Nebula\StorefrontCore\Plugin\Config\ProGroupLock"/>
+        <plugin name="nebula_storefront_core_logo_design_config_button" type="Nebula\StorefrontCore\Plugin\Config\LogoDesignConfigButton"/>
     </type>
     <type name="Magento\Config\Model\Config">
-        <plugin name="nebula_nft_core_pro_field_save_guard" type="Nebula\NftCore\Plugin\Config\ProFieldSaveGuard"/>
-        <plugin name="nebula_nft_core_untouched_color_guard" type="Nebula\NftCore\Plugin\Config\UntouchedColorGuard"/>
+        <plugin name="nebula_storefront_core_pro_field_save_guard" type="Nebula\StorefrontCore\Plugin\Config\ProFieldSaveGuard"/>
+        <plugin name="nebula_storefront_core_untouched_color_guard" type="Nebula\StorefrontCore\Plugin\Config\UntouchedColorGuard"/>
     </type>
 </config>

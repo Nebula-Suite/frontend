@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Nebula\NftCore\Test\Unit;
+namespace Nebula\StorefrontCore\Test\Unit;
 
 use Magento\Catalog\Model\Category;
 use Magento\Catalog\Model\Layer;
@@ -10,7 +10,7 @@ use Magento\Catalog\Model\Layer\Resolver;
 use Magento\Catalog\Model\ResourceModel\Category\Collection;
 use Magento\Catalog\Model\ResourceModel\Category\CollectionFactory;
 use Magento\Framework\App\Config\ScopeConfigInterface;
-use Nebula\NftCore\ViewModel\CategoryBottom;
+use Nebula\StorefrontCore\ViewModel\CategoryBottom;
 use PHPUnit\Framework\TestCase;
 
 /**
@@ -24,7 +24,7 @@ class CategoryBottomTest extends TestCase
         $config = simplexml_load_file(dirname(__DIR__, 2) . '/etc/config.xml');
         $this->assertNotFalse($config);
 
-        $this->assertSame('', (string) $config->default->nebula_nft->catalog->bottom_block);
+        $this->assertSame('', (string) $config->default->nebula_storefront->catalog->bottom_block);
         $this->assertNull(CategoryBottom::resolve([], ''));
         $this->assertNull(CategoryBottom::resolve(['', ''], ' '));
     }

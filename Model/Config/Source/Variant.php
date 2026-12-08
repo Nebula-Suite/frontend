@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace Nebula\NftCore\Model\Config\Source;
+namespace Nebula\StorefrontCore\Model\Config\Source;
 
 use Magento\Framework\Data\OptionSourceInterface;
-use Nebula\NftCore\Model\Variant\Registry;
+use Nebula\StorefrontCore\Model\Variant\Registry;
 
 /**
  * Component-variant option source. One instance per component type

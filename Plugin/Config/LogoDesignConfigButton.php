@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Nebula\NftCore\Plugin\Config;
+namespace Nebula\StorefrontCore\Plugin\Config;
 
 use Magento\Backend\Model\UrlInterface;
 use Magento\Config\Block\System\Config\Form\Fieldset;
@@ -16,7 +16,7 @@ use Magento\Framework\Escaper;
  */
 class LogoDesignConfigButton
 {
-    private const GROUP_ID = 'nebula_nft_logo';
+    private const GROUP_ID = 'nebula_storefront_logo';
 
     public function __construct(
         private readonly UrlInterface $url,

@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Nebula\NftCore\Model\Config\Backend;
+namespace Nebula\StorefrontCore\Model\Config\Backend;
 
 use Magento\Framework\App\Cache\TypeListInterface;
 use Magento\Framework\App\Config\ScopeConfigInterface;
@@ -12,8 +12,8 @@ use Magento\Framework\Exception\LocalizedException;
 use Magento\Framework\Model\Context;
 use Magento\Framework\Model\ResourceModel\AbstractResource;
 use Magento\Framework\Registry;
-use Nebula\NftCore\Model\Font\FontGenerator;
-use Nebula\NftCore\Model\Font\FontSettings;
+use Nebula\StorefrontCore\Model\Font\FontGenerator;
+use Nebula\StorefrontCore\Model\Font\FontSettings;
 
 /**
  * The family field of a font role. Validates the role's fields as one family before anything is

@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace Nebula\NftCore\Model\Config\Source;
+namespace Nebula\StorefrontCore\Model\Config\Source;
 
 use Magento\Framework\Data\OptionSourceInterface;
-use Nebula\NftCore\Model\Skin\OptionList;
-use Nebula\NftCore\Model\Skin\Registry;
+use Nebula\StorefrontCore\Model\Skin\OptionList;
+use Nebula\StorefrontCore\Model\Skin\Registry;
 
 /**
  * Skin option source for the admin select (Stores > Configuration > Siteation

@@ -2,12 +2,12 @@
 
 declare(strict_types=1);
 
-namespace Nebula\NftCore\Console\Command;
+namespace Nebula\StorefrontCore\Console\Command;
 
 use Magento\Framework\Component\ComponentRegistrar;
 use Magento\Framework\Component\ComponentRegistrarInterface;
-use Nebula\NftCore\Model\Skin\FontDownloader;
-use Nebula\NftCore\Model\Skin\Registry;
+use Nebula\StorefrontCore\Model\Skin\FontDownloader;
+use Nebula\StorefrontCore\Model\Skin\Registry;
 use Symfony\Component\Console\Command\Command;
 use Symfony\Component\Console\Input\InputArgument;
 use Symfony\Component\Console\Input\InputInterface;
@@ -37,7 +37,7 @@ class SkinFontsDownload extends Command
 
     protected function configure(): void
     {
-        $this->setName('nebula:nft:skin-fonts:download');
+        $this->setName('nebula:storefront:skin-fonts:download');
         $this->setDescription('Download the Fontsource fonts a skin declares and write their @font-face rules.');
         $this->addArgument(self::ARG_SKIN, InputArgument::REQUIRED, 'The skin key.');
         $this->addOption(

@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Nebula\NftCore\Model\Category\Attribute\Source;
+namespace Nebula\StorefrontCore\Model\Category\Attribute\Source;
 
 /**
  * Options for a category's editorial grid tile: no tile, or any number of CMS blocks. It is a

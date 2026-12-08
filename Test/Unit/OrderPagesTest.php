@@ -2,15 +2,15 @@
 
 declare(strict_types=1);
 
-namespace Nebula\NftCore\Test\Unit;
+namespace Nebula\StorefrontCore\Test\Unit;
 
 use Magento\Framework\ObjectManagerInterface;
 use Magento\Framework\UrlInterface;
 use Magento\Sales\Model\Order;
 use Magento\Sales\Model\Order\Item;
 use Nebula\Checkout\ViewModel\OrderItemOptions;
-use Nebula\NftCore\ViewModel\OptionalViewModel;
-use Nebula\NftCore\ViewModel\OrderPages;
+use Nebula\StorefrontCore\ViewModel\OptionalViewModel;
+use Nebula\StorefrontCore\ViewModel\OrderPages;
 use PHPUnit\Framework\TestCase;
 
 /**

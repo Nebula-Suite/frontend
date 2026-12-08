@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Nebula\NftCore\Test\Unit;
+namespace Nebula\StorefrontCore\Test\Unit;
 
 use Magento\Catalog\Model\Config as CatalogConfig;
 use Magento\Catalog\Model\Product;
@@ -12,11 +12,11 @@ use Magento\Eav\Model\Entity\Attribute\Frontend\AbstractFrontend;
 use Magento\Eav\Model\Entity\Attribute\Source\AbstractSource;
 use Magento\Framework\App\Config\ScopeConfigInterface;
 use Magento\Store\Model\ScopeInterface;
-use Nebula\NftCore\Model\Card\CardFieldProviderInterface;
-use Nebula\NftCore\Model\Product\AttributeText;
-use Nebula\NftCore\Model\Product\WeightFormatter;
-use Nebula\NftCore\Plugin\Catalog\CardFieldAttributes;
-use Nebula\NftCore\ViewModel\CardFields;
+use Nebula\StorefrontCore\Model\Card\CardFieldProviderInterface;
+use Nebula\StorefrontCore\Model\Product\AttributeText;
+use Nebula\StorefrontCore\Model\Product\WeightFormatter;
+use Nebula\StorefrontCore\Plugin\Catalog\CardFieldAttributes;
+use Nebula\StorefrontCore\ViewModel\CardFields;
 use PHPUnit\Framework\TestCase;
 
 /**
@@ -26,9 +26,9 @@ use PHPUnit\Framework\TestCase;
  */
 final class CardFieldsTest extends TestCase
 {
-    private const BRAND = 'nebula_nft/catalog/brand_line_attribute';
-    private const SIZE = 'nebula_nft/catalog/card_size_attribute';
-    private const BADGE = 'nebula_nft/catalog/card_badge_attribute';
+    private const BRAND = 'nebula_storefront/catalog/brand_line_attribute';
+    private const SIZE = 'nebula_storefront/catalog/card_size_attribute';
+    private const BADGE = 'nebula_storefront/catalog/card_badge_attribute';
 
     /** @var array<string, Attribute> */
     private array $attributes = [];
@@ -37,7 +37,7 @@ final class CardFieldsTest extends TestCase
     {
         $config = simplexml_load_file(dirname(__DIR__, 2) . '/etc/config.xml');
         $this->assertNotFalse($config);
-        $catalog = $config->default->nebula_nft->catalog;
+        $catalog = $config->default->nebula_storefront->catalog;
 
         $this->assertSame('', (string) $catalog->card_size_attribute);
         $this->assertSame('', (string) $catalog->card_badge_attribute);

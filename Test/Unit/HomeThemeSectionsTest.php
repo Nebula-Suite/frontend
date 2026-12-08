@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Nebula\NftCore\Test\Unit;
+namespace Nebula\StorefrontCore\Test\Unit;
 
 use Magento\Framework\App\Config\ScopeConfigInterface;
 use Magento\Framework\DataObject;
@@ -10,10 +10,10 @@ use Magento\Framework\Event\Observer;
 use Magento\Framework\Module\Manager;
 use Magento\Framework\View\Layout\ProcessorInterface;
 use Magento\Framework\View\LayoutInterface;
-use Nebula\NftCore\Model\Config\Source\HomeThemeSections as Source;
-use Nebula\NftCore\Model\Edition;
-use Nebula\NftCore\Model\Home\ThemeSections;
-use Nebula\NftCore\Observer\HomeThemeSections;
+use Nebula\StorefrontCore\Model\Config\Source\HomeThemeSections as Source;
+use Nebula\StorefrontCore\Model\Edition;
+use Nebula\StorefrontCore\Model\Home\ThemeSections;
+use Nebula\StorefrontCore\Observer\HomeThemeSections;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 

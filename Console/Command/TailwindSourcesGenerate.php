@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace Nebula\NftCore\Console\Command;
+namespace Nebula\StorefrontCore\Console\Command;
 
-use Nebula\NftCore\Model\Tailwind\SourceGenerator;
+use Nebula\StorefrontCore\Model\Tailwind\SourceGenerator;
 use Symfony\Component\Console\Command\Command;
 use Symfony\Component\Console\Input\InputInterface;
 use Symfony\Component\Console\Input\InputOption;
@@ -30,7 +30,7 @@ class TailwindSourcesGenerate extends Command
 
     protected function configure(): void
     {
-        $this->setName('nebula:nft-tailwind:sources');
+        $this->setName('nebula:storefront-tailwind:sources');
         $this->setDescription(
             'Generate Tailwind @source partials for Nebula CMS component modules '
             . 'and the scanned template-class safelist (retires the hand-maintained tailwind-safelist.txt).'

@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Nebula\NftCore\Model\Speculation;
+namespace Nebula\StorefrontCore\Model\Speculation;
 
 use Magento\Framework\App\Config\ScopeConfigInterface;
 use Magento\Framework\UrlInterface;
@@ -20,8 +20,8 @@ use Magento\Store\Model\StoreManagerInterface;
 class RuleSet
 {
     public const TAG = 'nebula-nft';
-    private const METHOD_PATH = 'nebula_nft/speculation_rules/method';
-    private const EAGERNESS_PATH = 'nebula_nft/speculation_rules/eagerness';
+    private const METHOD_PATH = 'nebula_storefront/speculation_rules/method';
+    private const EAGERNESS_PATH = 'nebula_storefront/speculation_rules/eagerness';
     private const DEFAULT_EAGERNESS = 'moderate';
     private const METHODS = ['prefetch', 'prerender'];
 

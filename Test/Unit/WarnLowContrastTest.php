@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Nebula\NftCore\Test\Unit;
+namespace Nebula\StorefrontCore\Test\Unit;
 
 use Magento\Framework\App\Config\ScopeConfigInterface;
 use Magento\Framework\Event;
@@ -10,11 +10,11 @@ use Magento\Framework\Event\Observer;
 use Magento\Framework\Message\ManagerInterface;
 use Magento\Store\Api\Data\StoreInterface;
 use Magento\Store\Model\StoreManagerInterface;
-use Nebula\NftCore\Model\Skin\Registry as SkinRegistry;
-use Nebula\NftCore\Model\Token\ContrastCheck;
-use Nebula\NftCore\Model\Token\TokenList;
-use Nebula\NftCore\Model\Token\TokenValues;
-use Nebula\NftCore\Observer\WarnLowContrast;
+use Nebula\StorefrontCore\Model\Skin\Registry as SkinRegistry;
+use Nebula\StorefrontCore\Model\Token\ContrastCheck;
+use Nebula\StorefrontCore\Model\Token\TokenList;
+use Nebula\StorefrontCore\Model\Token\TokenValues;
+use Nebula\StorefrontCore\Observer\WarnLowContrast;
 use PHPUnit\Framework\TestCase;
 
 /**

@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Nebula\NftCore\Test\Unit;
+namespace Nebula\StorefrontCore\Test\Unit;
 
 use Magento\Framework\App\Cache\TypeListInterface;
 use Magento\Framework\App\Config\ScopeConfigInterface;
@@ -10,8 +10,8 @@ use Magento\Framework\Event\ManagerInterface;
 use Magento\Framework\Exception\LocalizedException;
 use Magento\Framework\Model\Context;
 use Magento\Framework\Registry;
-use Nebula\NftCore\Model\Config\Backend\TokenValue;
-use Nebula\NftCore\Model\Token\TokenList;
+use Nebula\StorefrontCore\Model\Config\Backend\TokenValue;
+use Nebula\StorefrontCore\Model\Token\TokenList;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 
@@ -27,7 +27,7 @@ class TokenValueBackendTest extends TestCase
     #[DataProvider('storedProvider')]
     public function testStoresTheValueTheStorefrontWillUse(string $typed, string $stored): void
     {
-        $backend = $this->backend('nebula_nft/appearance/primary_color', $typed);
+        $backend = $this->backend('nebula_storefront/appearance/primary_color', $typed);
         $backend->beforeSave();
 
         self::assertSame($stored, $backend->getValue());
@@ -56,7 +56,7 @@ class TokenValueBackendTest extends TestCase
         $this->expectException(LocalizedException::class);
         $this->expectExceptionMessage('is not a valid value for Primary Brand Color.');
 
-        $this->backend('nebula_nft/appearance/primary_color', $typed)->beforeSave();
+        $this->backend('nebula_storefront/appearance/primary_color', $typed)->beforeSave();
     }
 
     /**
@@ -74,7 +74,7 @@ class TokenValueBackendTest extends TestCase
 
     public function testAPathThatIsNoTokenIsLeftAlone(): void
     {
-        $backend = $this->backend('nebula_nft/appearance/not_a_token', 'banana');
+        $backend = $this->backend('nebula_storefront/appearance/not_a_token', 'banana');
         $backend->beforeSave();
 
         self::assertSame('banana', $backend->getValue());

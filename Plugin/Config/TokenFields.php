@@ -2,20 +2,20 @@
 
 declare(strict_types=1);
 
-namespace Nebula\NftCore\Plugin\Config;
+namespace Nebula\StorefrontCore\Plugin\Config;
 
 use Magento\Config\Model\Config\Structure\Data;
-use Nebula\NftCore\Model\Config\Backend\TokenValue;
-use Nebula\NftCore\Model\Token\Definition;
-use Nebula\NftCore\Model\Token\TokenList;
+use Nebula\StorefrontCore\Model\Config\Backend\TokenValue;
+use Nebula\StorefrontCore\Model\Token\Definition;
+use Nebula\StorefrontCore\Model\Token\TokenList;
 
 /**
  * Adds the "Design Tokens" group to Stores › Configuration › Nebula Frontend Theme, one field per
- * token in `TokenList` that is kept under `nebula_nft/tokens/`. A new token needs no system.xml.
+ * token in `TokenList` that is kept under `nebula_storefront/tokens/`. A new token needs no system.xml.
  */
 class TokenFields
 {
-    private const SECTION = 'nebula_nft';
+    private const SECTION = 'nebula_storefront';
     private const GROUP = 'tokens';
     private const SORT_ORDER = 40;
 

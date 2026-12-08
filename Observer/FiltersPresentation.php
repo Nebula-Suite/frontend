@@ -2,13 +2,13 @@
 
 declare(strict_types=1);
 
-namespace Nebula\NftCore\Observer;
+namespace Nebula\StorefrontCore\Observer;
 
 use Magento\Framework\Event\Observer;
 use Magento\Framework\Event\ObserverInterface;
 use Magento\Framework\View\LayoutInterface;
 use Magento\Framework\View\Page\Config as PageConfig;
-use Nebula\NftCore\Model\FiltersPresentation as Presentation;
+use Nebula\StorefrontCore\Model\FiltersPresentation as Presentation;
 
 /**
  * Adds the off-canvas filters handle to a layered page when the filters resolve to the panel.

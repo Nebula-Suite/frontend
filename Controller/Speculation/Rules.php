@@ -2,12 +2,12 @@
 
 declare(strict_types=1);
 
-namespace Nebula\NftCore\Controller\Speculation;
+namespace Nebula\StorefrontCore\Controller\Speculation;
 
 use Magento\Framework\App\Action\HttpGetActionInterface;
 use Magento\Framework\Controller\Result\Raw;
 use Magento\Framework\Controller\ResultFactory;
-use Nebula\NftCore\Model\Speculation\RuleSet;
+use Nebula\StorefrontCore\Model\Speculation\RuleSet;
 
 /**
  * Serves the browser Speculation Rules as an external JSON ruleset

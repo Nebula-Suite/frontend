@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace Nebula\NftCore\Test\Unit;
+namespace Nebula\StorefrontCore\Test\Unit;
 
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
-use Nebula\NftCore\ViewModel\Icons;
+use Nebula\StorefrontCore\ViewModel\Icons;
 
 /**
  * The one view model that emits markup rather than data.

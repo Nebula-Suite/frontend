@@ -2,16 +2,16 @@
 
 declare(strict_types=1);
 
-namespace Nebula\NftCore\Test\Unit;
+namespace Nebula\StorefrontCore\Test\Unit;
 
 use Magento\Framework\App\Cache\Type\Collection as CollectionCache;
 use Magento\Framework\Component\ComponentRegistrar;
 use Magento\Framework\Component\ComponentRegistrarInterface;
 use Magento\Framework\Filesystem\Driver\File;
 use Magento\Framework\Serialize\SerializerInterface;
-use Nebula\NftCore\Model\Config\Source\Variant as VariantSource;
-use Nebula\NftCore\Model\Theme\FallbackDirs;
-use Nebula\NftCore\Model\Variant\Registry as VariantRegistry;
+use Nebula\StorefrontCore\Model\Config\Source\Variant as VariantSource;
+use Nebula\StorefrontCore\Model\Theme\FallbackDirs;
+use Nebula\StorefrontCore\Model\Variant\Registry as VariantRegistry;
 use PHPUnit\Framework\TestCase;
 use Psr\Log\LoggerInterface;
 

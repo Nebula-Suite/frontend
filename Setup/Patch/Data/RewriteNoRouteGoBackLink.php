@@ -2,11 +2,12 @@
 
 declare(strict_types=1);
 
-namespace Nebula\NftCore\Setup\Patch\Data;
+namespace Nebula\StorefrontCore\Setup\Patch\Data;
 
 use Magento\Framework\DB\Sql\Expression;
 use Magento\Framework\Setup\ModuleDataSetupInterface;
 use Magento\Framework\Setup\Patch\DataPatchInterface;
+use Nebula\StorefrontCore\Setup\Migration\LegacyNames;
 
 /**
  * Replace the inline back handler in stored CMS content with a data attribute.
@@ -61,6 +62,6 @@ class RewriteNoRouteGoBackLink implements DataPatchInterface
      */
     public function getAliases(): array
     {
-        return [];
+        return [LegacyNames::patchAlias(self::class)];
     }
 }

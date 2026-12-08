@@ -7,7 +7,7 @@
             "container": "content",
             "template": "Magento_Theme::home/hero.phtml",
             "arguments": {
-                "navigation": {"type": "object", "value": "Nebula\\NftCore\\ViewModel\\Navigation"}
+                "navigation": {"type": "object", "value": "Nebula\\StorefrontCore\\ViewModel\\Navigation"}
             }
         },
         {
@@ -16,7 +16,7 @@
             "container": "content",
             "template": "Magento_Theme::home/features.phtml",
             "arguments": {
-                "icons": {"type": "object", "value": "Nebula\\NftCore\\ViewModel\\Icons"}
+                "icons": {"type": "object", "value": "Nebula\\StorefrontCore\\ViewModel\\Icons"}
             },
             "children": [
                 {
@@ -33,8 +33,8 @@
             "container": "content",
             "template": "Magento_Theme::home/promo.phtml",
             "arguments": {
-                "icons": {"type": "object", "value": "Nebula\\NftCore\\ViewModel\\Icons"},
-                "create_account": {"type": "object", "value": "Nebula\\NftCore\\ViewModel\\CreateAccountLink"}
+                "icons": {"type": "object", "value": "Nebula\\StorefrontCore\\ViewModel\\Icons"},
+                "create_account": {"type": "object", "value": "Nebula\\StorefrontCore\\ViewModel\\CreateAccountLink"}
             },
             "children": [
                 {

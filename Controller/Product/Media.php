@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Nebula\NftCore\Controller\Product;
+namespace Nebula\StorefrontCore\Controller\Product;
 
 use Magento\Catalog\Api\Data\ProductInterface;
 use Magento\Catalog\Api\ProductRepositoryInterface;
@@ -16,7 +16,7 @@ use Magento\Framework\Controller\ResultFactory;
 use Magento\Framework\Exception\NoSuchEntityException;
 use Magento\Framework\View\LayoutInterface;
 use Magento\PageCache\Model\Config as PageCacheConfig;
-use Nebula\NftCore\Block\Product\Listing\ConfigurableCard;
+use Nebula\StorefrontCore\Block\Product\Listing\ConfigurableCard;
 
 /**
  * Lazy variant-image callback for the listing cards (nft/product/media?id=<id>).

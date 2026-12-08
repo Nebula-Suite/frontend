@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Nebula\NftCore\ViewModel;
+namespace Nebula\StorefrontCore\ViewModel;
 
 use Magento\Framework\App\Config\ScopeConfigInterface;
 use Magento\Framework\View\Element\Block\ArgumentInterface;
@@ -17,9 +17,9 @@ use Magento\Store\Model\ScopeInterface;
  */
 class MobileMenu implements ArgumentInterface
 {
-    public const XML_HEADING = 'nebula_nft/mobile_menu/heading';
-    public const XML_FOOTER_TEXT = 'nebula_nft/mobile_menu/footer_text';
-    public const XML_FOOTER_URL = 'nebula_nft/mobile_menu/footer_url';
+    public const XML_HEADING = 'nebula_storefront/mobile_menu/heading';
+    public const XML_FOOTER_TEXT = 'nebula_storefront/mobile_menu/footer_text';
+    public const XML_FOOTER_URL = 'nebula_storefront/mobile_menu/footer_url';
 
     public function __construct(
         private readonly ScopeConfigInterface $scopeConfig

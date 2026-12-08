@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Nebula\NftCore\ViewModel;
+namespace Nebula\StorefrontCore\ViewModel;
 
 use Magento\Bundle\Block\Catalog\Product\View\Type\Bundle\Option as OptionBlock;
 use Magento\Catalog\Model\Product;
@@ -12,7 +12,7 @@ use Magento\Framework\DataObject;
 use Magento\Framework\Pricing\PriceCurrencyInterface;
 use Magento\Framework\View\Element\Block\ArgumentInterface;
 use Magento\Store\Model\ScopeInterface;
-use Nebula\NftCore\Model\QtyLeft;
+use Nebula\StorefrontCore\Model\QtyLeft;
 
 /**
  * Bundle configurator contract (Option A JSON) and card render data.

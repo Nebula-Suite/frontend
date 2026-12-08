@@ -2,13 +2,13 @@
 
 declare(strict_types=1);
 
-namespace Nebula\NftCore\Block;
+namespace Nebula\StorefrontCore\Block;
 
 use Magento\Framework\View\Element\Template;
 use Magento\Framework\View\Element\Template\Context;
 use Nebula\CspUtilities\ViewModel\InlineScript;
-use Nebula\NftCore\ViewModel\ThemeConfig;
-use Nebula\NftCore\Model\Token\RootCss;
+use Nebula\StorefrontCore\ViewModel\ThemeConfig;
+use Nebula\StorefrontCore\Model\Token\RootCss;
 
 /**
  * Renders the theme <head> additions (the :root custom-property <style> + dark-mode

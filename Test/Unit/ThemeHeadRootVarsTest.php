@@ -2,14 +2,14 @@
 
 declare(strict_types=1);
 
-namespace Nebula\NftCore\Test\Unit;
+namespace Nebula\StorefrontCore\Test\Unit;
 
 use Magento\Framework\View\Element\Template\Context;
 use Nebula\CspUtilities\ViewModel\InlineScript;
-use Nebula\NftCore\Block\ThemeHead;
-use Nebula\NftCore\ViewModel\ThemeConfig;
+use Nebula\StorefrontCore\Block\ThemeHead;
+use Nebula\StorefrontCore\ViewModel\ThemeConfig;
 use PHPUnit\Framework\TestCase;
-use Nebula\NftCore\Model\Token\RootCss;
+use Nebula\StorefrontCore\Model\Token\RootCss;
 
 /**
  * The skin and brand-colour custom properties as the `:root{…}` rule theme-head.phtml renders

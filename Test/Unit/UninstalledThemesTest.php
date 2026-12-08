@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Nebula\NftCore\Test\Unit;
+namespace Nebula\StorefrontCore\Test\Unit;
 
 use ArrayIterator;
 use Magento\Framework\App\Config\ScopeConfigInterface;
@@ -15,8 +15,8 @@ use Magento\Store\Model\StoreManagerInterface;
 use Magento\Theme\Model\ResourceModel\Theme\Collection;
 use Magento\Theme\Model\ResourceModel\Theme\CollectionFactory;
 use PHPUnit\Framework\TestCase;
-use Nebula\NftCore\Console\Command\ThemeAudit;
-use Nebula\NftCore\Model\Theme\UninstalledThemes;
+use Nebula\StorefrontCore\Console\Command\ThemeAudit;
+use Nebula\StorefrontCore\Model\Theme\UninstalledThemes;
 use Symfony\Component\Console\Command\Command;
 use Symfony\Component\Console\Input\ArrayInput;
 use Symfony\Component\Console\Output\BufferedOutput;

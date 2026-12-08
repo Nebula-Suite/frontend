@@ -2,14 +2,14 @@
 
 declare(strict_types=1);
 
-namespace Nebula\NftCore\Test\Unit;
+namespace Nebula\StorefrontCore\Test\Unit;
 
 use Magento\Catalog\Model\Product;
 use Magento\Catalog\Pricing\Price\TierPrice;
 use Magento\Framework\Pricing\Amount\AmountInterface;
 use Magento\Framework\Pricing\PriceCurrencyInterface;
 use Magento\Framework\Pricing\PriceInfo\Base as PriceInfo;
-use Nebula\NftCore\ViewModel\TierPrices;
+use Nebula\StorefrontCore\ViewModel\TierPrices;
 use PHPUnit\Framework\TestCase;
 
 /**

@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace Nebula\NftCore\Plugin\Catalog;
+namespace Nebula\StorefrontCore\Plugin\Catalog;
 
 use Magento\Catalog\Model\Config;
-use Nebula\NftCore\ViewModel\CardFields;
+use Nebula\StorefrontCore\ViewModel\CardFields;
 
 /**
  * Select the product card's brand, chip and size attributes on every listing collection.

@@ -2,13 +2,13 @@
 
 declare(strict_types=1);
 
-namespace Nebula\NftCore\Test\Unit;
+namespace Nebula\StorefrontCore\Test\Unit;
 
 use Magento\Framework\Component\ComponentRegistrarInterface;
 use Magento\Framework\Filesystem\Driver\File as FileDriver;
 use PHPUnit\Framework\TestCase;
-use Nebula\NftCore\Console\Command\Build;
-use Nebula\NftCore\Model\Tailwind\SourceGenerator;
+use Nebula\StorefrontCore\Console\Command\Build;
+use Nebula\StorefrontCore\Model\Tailwind\SourceGenerator;
 use Symfony\Component\Console\Application;
 use Symfony\Component\Console\Command\Command;
 use Symfony\Component\Console\Input\ArrayInput;
@@ -24,7 +24,7 @@ class BuildCommandTest extends TestCase
 
         $command = new Build($generator, $registrar, $file);
 
-        $this->assertSame('nebula:nft:build', $command->getName());
+        $this->assertSame('nebula:storefront:build', $command->getName());
         $this->assertTrue($command->getDefinition()->hasOption('scanned-only'));
         $this->assertTrue($command->getDefinition()->hasOption('skip-resets'));
         $this->assertTrue($command->getDefinition()->hasOption('force'));
@@ -57,7 +57,7 @@ class BuildCommandTest extends TestCase
             public bool $forcePassed = false;
             protected function configure(): void
             {
-                $this->setName('nebula:nft-layout:generate');
+                $this->setName('nebula:storefront-layout:generate');
                 $this->addOption('force');
             }
             protected function execute(\Symfony\Component\Console\Input\InputInterface $input, \Symfony\Component\Console\Output\OutputInterface $output): int
@@ -86,7 +86,7 @@ class BuildCommandTest extends TestCase
         $app->add($mockStripCmd);
 
         $input = new ArrayInput([
-            'command' => 'nebula:nft:build',
+            'command' => 'nebula:storefront:build',
             '--no-compile' => true,
             '--force' => true,
         ]);
@@ -142,7 +142,7 @@ class BuildCommandTest extends TestCase
         $app->add($mockStripCmd);
 
         $input = new ArrayInput([
-            'command' => 'nebula:nft:build',
+            'command' => 'nebula:storefront:build',
             '--no-compile' => true,
             '--skip-resets' => true,
         ]);

@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Nebula\NftCore\Model;
+namespace Nebula\StorefrontCore\Model;
 
 use Magento\Framework\App\Area;
 use Magento\Framework\App\State;

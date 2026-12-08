@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Nebula\NftCore\ViewModel;
+namespace Nebula\StorefrontCore\ViewModel;
 
 use Magento\Catalog\Model\Category;
 use Magento\Catalog\Model\Layer\Resolver;
@@ -10,7 +10,7 @@ use Magento\Catalog\Model\ResourceModel\Category\CollectionFactory as CategoryCo
 use Magento\Framework\App\Config\ScopeConfigInterface;
 use Magento\Framework\View\Element\Block\ArgumentInterface;
 use Magento\Store\Model\ScopeInterface;
-use Nebula\NftCore\Model\Category\GridSlot;
+use Nebula\StorefrontCore\Model\Category\GridSlot;
 
 /**
  * The CMS block a category page shows after the product grid and pagination, on every page.
@@ -22,7 +22,7 @@ use Nebula\NftCore\Model\Category\GridSlot;
  */
 class CategoryBottom implements ArgumentInterface
 {
-    public const XML_BLOCK = 'nebula_nft/catalog/bottom_block';
+    public const XML_BLOCK = 'nebula_storefront/catalog/bottom_block';
 
     public const ATTRIBUTE_BLOCK = 'nebula_bottom_block';
 

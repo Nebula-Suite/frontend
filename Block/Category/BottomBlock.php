@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Nebula\NftCore\Block\Category;
+namespace Nebula\StorefrontCore\Block\Category;
 
 use Magento\Cms\Block\Block;
 

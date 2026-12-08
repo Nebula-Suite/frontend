@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Nebula\NftCore\Model\Category;
+namespace Nebula\StorefrontCore\Model\Category;
 
 /**
  * The category attribute that picks the product page band (`nebula_pdp_band_block`). nft-core installs it

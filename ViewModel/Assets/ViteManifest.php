@@ -2,13 +2,13 @@
 
 declare(strict_types=1);
 
-namespace Nebula\NftCore\ViewModel\Assets;
+namespace Nebula\StorefrontCore\ViewModel\Assets;
 
 use Magento\Framework\Filesystem\Driver\File;
 use Magento\Framework\Serialize\Serializer\Json;
 use Magento\Framework\View\Element\Block\ArgumentInterface;
 use Psr\Log\LoggerInterface;
-use Nebula\NftCore\Model\Theme\FallbackDirs;
+use Nebula\StorefrontCore\Model\Theme\FallbackDirs;
 
 /**
  * Resolves a logical Vite entry (e.g. "ts/core.ts") to its content-hashed,

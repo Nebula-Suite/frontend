@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Nebula\NftCore\Model;
+namespace Nebula\StorefrontCore\Model;
 
 use Magento\Catalog\Model\Product;
 use Magento\Framework\View\Element\Block\ArgumentInterface;
@@ -16,7 +16,7 @@ use Magento\Framework\View\Element\Block\ArgumentInterface;
 interface BundleLayoutInterface extends ArgumentInterface
 {
     public const ATTRIBUTE = 'nebula_bundle_layout';
-    public const XML_PATH = 'nebula_nft/catalog/bundle_layout';
+    public const XML_PATH = 'nebula_storefront/catalog/bundle_layout';
 
     public const A = 'a';
     public const B = 'b';

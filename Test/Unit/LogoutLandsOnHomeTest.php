@@ -2,12 +2,12 @@
 
 declare(strict_types=1);
 
-namespace Nebula\NftCore\Test\Unit;
+namespace Nebula\StorefrontCore\Test\Unit;
 
 use Magento\Customer\Controller\Account\Logout;
 use Magento\Framework\Controller\Result\Redirect;
 use Magento\Framework\Message\ManagerInterface;
-use Nebula\NftCore\Plugin\Customer\LogoutLandsOnHome;
+use Nebula\StorefrontCore\Plugin\Customer\LogoutLandsOnHome;
 use PHPUnit\Framework\TestCase;
 
 /**

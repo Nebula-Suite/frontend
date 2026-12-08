@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace Nebula\NftCore\Test\Unit;
+namespace Nebula\StorefrontCore\Test\Unit;
 
-use Nebula\NftCore\ViewModel\OptionalViewModel;
-use Nebula\NftCore\ViewModel\StoreDetails;
+use Nebula\StorefrontCore\ViewModel\OptionalViewModel;
+use Nebula\StorefrontCore\ViewModel\StoreDetails;
 use PHPUnit\Framework\TestCase;
 
 /**

@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Nebula\NftCore\Test\Unit\Support;
+namespace Nebula\StorefrontCore\Test\Unit\Support;
 
 /**
  * The `$block` a template sees under TierRendering: block data through getData() and the magic

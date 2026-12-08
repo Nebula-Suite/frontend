@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace Nebula\NftCore\Model\Category\Attribute\Source;
+namespace Nebula\StorefrontCore\Model\Category\Attribute\Source;
 
 use Magento\Eav\Model\Entity\Attribute\Source\AbstractSource;
-use Nebula\NftCore\Model\Variant\Registry;
+use Nebula\StorefrontCore\Model\Variant\Registry;
 
 /**
  * Options for a category's gallery layout. The empty value follows the parent category, and

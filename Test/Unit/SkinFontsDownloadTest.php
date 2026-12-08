@@ -2,12 +2,12 @@
 
 declare(strict_types=1);
 
-namespace Nebula\NftCore\Test\Unit;
+namespace Nebula\StorefrontCore\Test\Unit;
 
 use Magento\Framework\Component\ComponentRegistrarInterface;
-use Nebula\NftCore\Console\Command\SkinFontsDownload;
-use Nebula\NftCore\Model\Skin\FontDownloader;
-use Nebula\NftCore\Model\Skin\Registry;
+use Nebula\StorefrontCore\Console\Command\SkinFontsDownload;
+use Nebula\StorefrontCore\Model\Skin\FontDownloader;
+use Nebula\StorefrontCore\Model\Skin\Registry;
 use PHPUnit\Framework\TestCase;
 use Symfony\Component\Console\Tester\CommandTester;
 

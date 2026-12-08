@@ -2,16 +2,17 @@
 
 declare(strict_types=1);
 
-namespace Nebula\NftCore\Setup\Patch\Data;
+namespace Nebula\StorefrontCore\Setup\Patch\Data;
 
 use Magento\Framework\DB\Sql\Expression;
 use Magento\Framework\Setup\ModuleDataSetupInterface;
 use Magento\Framework\Setup\Patch\DataPatchInterface;
+use Nebula\StorefrontCore\Setup\Migration\LegacyNames;
 
 /**
- * Move this module's stored configuration onto the nebula_nft section.
+ * Move this module's stored configuration onto the nebula_storefront section.
  *
- *   siteation_nft/<group>/<field> → nebula_nft/<group>/<field>
+ *   siteation_nft/<group>/<field> → nebula_storefront/<group>/<field>
  *
  * The section id was renamed on 2026-09-21 with the rest of the stack's
  * identifiers. A section rename is invisible to Magento: the admin renders the
@@ -20,9 +21,10 @@ use Magento\Framework\Setup\Patch\DataPatchInterface;
  * silently revert to defaults. Nothing reports this, which is why it is a patch
  * and not a release note.
  *
- * Runs before nft-core's RecurringData, because recurring scripts run after every
+ * Runs after MigrateNftNames, so a row already moved from the old nft section wins over
+ * an older siteation_nft one. Runs before nft-core's RecurringData, because recurring scripts run after every
  * module's data patches. That ordering is what carries
- * `nebula_nft/setup/default_theme_claimed` across, so a store that already
+ * `nebula_storefront/setup/default_theme_claimed` across, so a store that already
  * declined the theme claim is not claimed a second time.
  *
  * Idempotent: it upserts each old-path row onto the new path preserving scope and
@@ -33,7 +35,7 @@ use Magento\Framework\Setup\Patch\DataPatchInterface;
 class MigrateConfigSectionToNebula implements DataPatchInterface
 {
     private const OLD_SECTION = 'siteation_nft';
-    private const NEW_SECTION = 'nebula_nft';
+    private const NEW_SECTION = 'nebula_storefront';
 
     public function __construct(
         private readonly ModuleDataSetupInterface $moduleDataSetup
@@ -83,7 +85,7 @@ class MigrateConfigSectionToNebula implements DataPatchInterface
      */
     public static function getDependencies(): array
     {
-        return [];
+        return [MigrateNftNames::class];
     }
 
     /**
@@ -91,6 +93,6 @@ class MigrateConfigSectionToNebula implements DataPatchInterface
      */
     public function getAliases(): array
     {
-        return [];
+        return [LegacyNames::patchAlias(self::class)];
     }
 }

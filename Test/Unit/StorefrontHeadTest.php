@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Nebula\NftCore\Test\Unit;
+namespace Nebula\StorefrontCore\Test\Unit;
 
 use Magento\Framework\App\Config\ScopeConfigInterface;
 use Magento\Framework\UrlInterface;
@@ -10,12 +10,12 @@ use Magento\Framework\View\Element\Template\Context;
 use Magento\Store\Model\ScopeInterface;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
-use Nebula\NftCore\Block\Assets;
-use Nebula\NftCore\Model\Dev\ViteHmr;
-use Nebula\NftCore\Model\Assets\EmittedStylesheets;
-use Nebula\NftCore\Model\ModuleAsset\Registry as ModuleAssetRegistry;
-use Nebula\NftCore\ViewModel\Assets\ViteManifest;
-use Nebula\NftCore\ViewModel\ThemeConfig;
+use Nebula\StorefrontCore\Block\Assets;
+use Nebula\StorefrontCore\Model\Dev\ViteHmr;
+use Nebula\StorefrontCore\Model\Assets\EmittedStylesheets;
+use Nebula\StorefrontCore\Model\ModuleAsset\Registry as ModuleAssetRegistry;
+use Nebula\StorefrontCore\ViewModel\Assets\ViteManifest;
+use Nebula\StorefrontCore\ViewModel\ThemeConfig;
 
 /**
  * What goes into the storefront `<head>`: the asset tags.

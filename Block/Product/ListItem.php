@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Nebula\NftCore\Block\Product;
+namespace Nebula\StorefrontCore\Block\Product;
 
 use Magento\Catalog\Api\Data\ProductInterface;
 use Magento\Catalog\Block\Product\AbstractProduct;
@@ -11,10 +11,10 @@ use Magento\Catalog\Model\Product;
 use Magento\Customer\Model\Context as CustomerContext;
 use Magento\Framework\App\Http\Context as HttpContext;
 use Magento\Framework\DataObject\IdentityInterface;
-use Nebula\NftCore\Block\CardStyle;
-use Nebula\NftCore\Block\Product\Listing\ConfigurableCard;
-use Nebula\NftCore\Model\Listing\FilterKey;
-use Nebula\NftCore\ViewModel\ProductHeading;
+use Nebula\StorefrontCore\Block\CardStyle;
+use Nebula\StorefrontCore\Block\Product\Listing\ConfigurableCard;
+use Nebula\StorefrontCore\Model\Listing\FilterKey;
+use Nebula\StorefrontCore\ViewModel\ProductHeading;
 
 /**
  * One cacheable product-grid card (per-item block_html cache).

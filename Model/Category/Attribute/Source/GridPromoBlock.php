@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace Nebula\NftCore\Model\Category\Attribute\Source;
+namespace Nebula\StorefrontCore\Model\Category\Attribute\Source;
 
 use Magento\Cms\Model\ResourceModel\Block\CollectionFactory;
 use Magento\Eav\Model\Entity\Attribute\Source\AbstractSource;
-use Nebula\NftCore\Model\Category\GridSlot;
+use Nebula\StorefrontCore\Model\Category\GridSlot;
 
 /**
  * Options for a category's grid promo: follow the shop setting (the default), no band, or one of

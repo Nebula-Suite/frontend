@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Nebula\NftCore\Test\Unit;
+namespace Nebula\StorefrontCore\Test\Unit;
 
 use Magento\Framework\App\Config\ScopeConfigInterface;
 use Magento\Framework\Locale\ResolverInterface as LocaleResolver;
@@ -11,10 +11,10 @@ use Magento\Framework\Validator\Ip as IpValidator;
 use Magento\Store\Model\ScopeInterface;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
-use Nebula\NftCore\ViewModel\CatalogConfig;
-use Nebula\NftCore\ViewModel\Cookie;
-use Nebula\NftCore\ViewModel\Locale;
-use Nebula\NftCore\ViewModel\StoreConfig;
+use Nebula\StorefrontCore\ViewModel\CatalogConfig;
+use Nebula\StorefrontCore\ViewModel\Cookie;
+use Nebula\StorefrontCore\ViewModel\Locale;
+use Nebula\StorefrontCore\ViewModel\StoreConfig;
 
 /**
  * The four view models that read configuration and hand it to the page.
@@ -26,7 +26,7 @@ use Nebula\NftCore\ViewModel\StoreConfig;
  * between "the merchant turned this off" and "we asked the wrong question".
  *
  * So what is asserted here is mostly the ARGUMENTS, not the return values. Every one of these
- * reads store scope, and the paths under `nebula_nft/catalog/*` are the contract with
+ * reads store scope, and the paths under `nebula_storefront/catalog/*` are the contract with
  * `system.xml` — rename a field there and nothing in this repository says so.
  *
  * `Cookie` is the one with real logic, and it earns it: Magento dot-prefixes a cookie domain so
@@ -104,8 +104,8 @@ final class StorefrontConfigReadersTest extends TestCase
         $scopeConfig = $this->createStub(ScopeConfigInterface::class);
         $scopeConfig->method('isSetFlag')->willReturnMap([
             ['catalog/frontend/show_swatches_in_product_list', ScopeInterface::SCOPE_STORE, null, false],
-            ['nebula_nft/catalog/show_card_swatches', ScopeInterface::SCOPE_STORE, null, true],
-            ['nebula_nft/catalog/show_card_buttons', ScopeInterface::SCOPE_STORE, null, false],
+            ['nebula_storefront/catalog/show_card_swatches', ScopeInterface::SCOPE_STORE, null, true],
+            ['nebula_storefront/catalog/show_card_buttons', ScopeInterface::SCOPE_STORE, null, false],
         ]);
         $config = new CatalogConfig($scopeConfig);
 
@@ -123,12 +123,12 @@ final class StorefrontConfigReadersTest extends TestCase
     public static function catalogToggles(): array
     {
         return [
-            'expand the first filter' => ['expandFirstFilter', 'nebula_nft/catalog/expand_first_filter'],
-            'swatches on the card' => ['showCardSwatches', 'nebula_nft/catalog/show_card_swatches'],
-            'buttons on the card' => ['showCardButtons', 'nebula_nft/catalog/show_card_buttons'],
-            'options disclosure' => ['optionsDisclosure', 'nebula_nft/catalog/options_disclosure'],
-            'options disclosure collapsed' => ['optionsDisclosureCollapsed', 'nebula_nft/catalog/options_disclosure_collapsed'],
-            'review form disclosure' => ['reviewFormDisclosure', 'nebula_nft/catalog/review_form_disclosure'],
+            'expand the first filter' => ['expandFirstFilter', 'nebula_storefront/catalog/expand_first_filter'],
+            'swatches on the card' => ['showCardSwatches', 'nebula_storefront/catalog/show_card_swatches'],
+            'buttons on the card' => ['showCardButtons', 'nebula_storefront/catalog/show_card_buttons'],
+            'options disclosure' => ['optionsDisclosure', 'nebula_storefront/catalog/options_disclosure'],
+            'options disclosure collapsed' => ['optionsDisclosureCollapsed', 'nebula_storefront/catalog/options_disclosure_collapsed'],
+            'review form disclosure' => ['reviewFormDisclosure', 'nebula_storefront/catalog/review_form_disclosure'],
         ];
     }
 
@@ -146,14 +146,14 @@ final class StorefrontConfigReadersTest extends TestCase
         $system = new \SimpleXMLElement(file_get_contents(__DIR__ . '/../../etc/adminhtml/system.xml') ?: '');
         $this->assertCount(
             1,
-            $system->xpath(sprintf('//section[@id="nebula_nft"]/group[@id="%s"]/field[@id="%s"]', $group, $field)),
+            $system->xpath(sprintf('//section[@id="nebula_storefront"]/group[@id="%s"]/field[@id="%s"]', $group, $field)),
             sprintf('%s() reads %s, which system.xml does not offer as a field', $method, $path)
         );
 
         $config = new \SimpleXMLElement(file_get_contents(__DIR__ . '/../../etc/config.xml') ?: '');
         $this->assertCount(
             1,
-            $config->xpath(sprintf('/config/default/nebula_nft/%s/%s', $group, $field)),
+            $config->xpath(sprintf('/config/default/nebula_storefront/%s/%s', $group, $field)),
             sprintf('%s() reads %s, which config.xml gives no default — so an unconfigured store gets null', $method, $path)
         );
     }
@@ -167,8 +167,8 @@ final class StorefrontConfigReadersTest extends TestCase
         $scopeConfig = $this->createStub(ScopeConfigInterface::class);
         $scopeConfig->method('isSetFlag')->willReturnMap([
             ['catalog/frontend/show_swatches_in_product_list', ScopeInterface::SCOPE_STORE, null, true],
-            ['nebula_nft/catalog/show_card_swatches', ScopeInterface::SCOPE_STORE, null, $swatches],
-            ['nebula_nft/catalog/show_card_buttons', ScopeInterface::SCOPE_STORE, null, $buttons],
+            ['nebula_storefront/catalog/show_card_swatches', ScopeInterface::SCOPE_STORE, null, $swatches],
+            ['nebula_storefront/catalog/show_card_buttons', ScopeInterface::SCOPE_STORE, null, $buttons],
         ]);
 
         $this->assertSame($expected, (new CatalogConfig($scopeConfig))->cardHasAffordances());

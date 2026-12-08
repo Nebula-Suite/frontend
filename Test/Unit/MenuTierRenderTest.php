@@ -2,17 +2,17 @@
 
 declare(strict_types=1);
 
-namespace Nebula\NftCore\Test\Unit;
+namespace Nebula\StorefrontCore\Test\Unit;
 
-use Nebula\NftCore\Test\Unit\Support\TierRendering;
-use Nebula\NftCore\ViewModel\Icons;
-use Nebula\NftCore\ViewModel\ThemeConfig;
+use Nebula\StorefrontCore\Test\Unit\Support\TierRendering;
+use Nebula\StorefrontCore\ViewModel\Icons;
+use Nebula\StorefrontCore\ViewModel\ThemeConfig;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 
 /**
  * The menu dispatcher on both tiers: inline is the Free default, and the left, shop, megamenu and
- * departments variants ship with Nebula_NftPro.
+ * departments variants ship with Nebula_StorefrontPro.
  */
 final class MenuTierRenderTest extends TestCase
 {
@@ -20,7 +20,7 @@ final class MenuTierRenderTest extends TestCase
 
     private const DISPATCHER = 'Magento_Theme::partials/menu-dispatcher.phtml';
     private const BAR = '<!-- partial:Magento_Theme::partials/menu-bar.phtml -->';
-    private const DIRECTORY = '<!-- partial:Nebula_NftPro::partials/menu-directory.phtml -->';
+    private const DIRECTORY = '<!-- partial:Nebula_StorefrontPro::partials/menu-directory.phtml -->';
 
     /**
      * @return array<string, array{array<string, string>}>
@@ -29,8 +29,8 @@ final class MenuTierRenderTest extends TestCase
     {
         return [
             'nothing stored' => [[]],
-            'inline stored' => [['nebula_nft/components/menu_variant' => 'inline']],
-            'unknown key stored' => [['nebula_nft/components/menu_variant' => 'retired']],
+            'inline stored' => [['nebula_storefront/components/menu_variant' => 'inline']],
+            'unknown key stored' => [['nebula_storefront/components/menu_variant' => 'retired']],
         ];
     }
 
@@ -61,7 +61,7 @@ final class MenuTierRenderTest extends TestCase
     #[DataProvider('panelVariants')]
     public function testPanelVariantsRenderOnProAndFallBackToInlineOnFree(string $key): void
     {
-        $themeConfig = $this->tierThemeConfig(['nebula_nft/components/menu_variant' => $key]);
+        $themeConfig = $this->tierThemeConfig(['nebula_storefront/components/menu_variant' => $key]);
         $html = $this->renderMenu($themeConfig);
 
         $this->assertSame($this->tierExpect('inline', $key), $themeConfig->menuVariant());
@@ -71,11 +71,11 @@ final class MenuTierRenderTest extends TestCase
 
     public function testLeftIsProOnly(): void
     {
-        $themeConfig = $this->tierThemeConfig(['nebula_nft/components/menu_variant' => 'left']);
+        $themeConfig = $this->tierThemeConfig(['nebula_storefront/components/menu_variant' => 'left']);
 
         $this->assertSame($this->tierExpect('inline', 'left'), $themeConfig->menuVariant());
         $this->assertSame(
-            $this->tierExpect('Magento_Theme::variants/menu/inline.phtml', 'Nebula_NftPro::variants/menu/left.phtml'),
+            $this->tierExpect('Magento_Theme::variants/menu/inline.phtml', 'Nebula_StorefrontPro::variants/menu/left.phtml'),
             $themeConfig->variantTemplate('menu', $themeConfig->menuVariant())
         );
     }

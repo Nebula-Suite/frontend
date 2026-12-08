@@ -2,13 +2,13 @@
 
 declare(strict_types=1);
 
-namespace Nebula\NftCore\Test\Unit;
+namespace Nebula\StorefrontCore\Test\Unit;
 
 use Magento\Framework\DB\Adapter\AdapterInterface;
 use Magento\Framework\DB\Select;
 use Magento\Framework\DB\Sql\Expression;
 use Magento\Framework\Setup\ModuleDataSetupInterface;
-use Nebula\NftCore\Setup\Patch\Data\MigrateConfigSectionToNebula;
+use Nebula\StorefrontCore\Setup\Patch\Data\MigrateConfigSectionToNebula;
 use PHPUnit\Framework\TestCase;
 
 /**
@@ -84,10 +84,10 @@ final class MigrateConfigSectionToNebulaTest extends TestCase
     {
         $values = $this->migrate([
             ['scope' => 'default', 'scope_id' => 0, 'path' => 'siteation_nft/general/enabled', 'value' => '0'],
-            ['scope' => 'default', 'scope_id' => 0, 'path' => 'nebula_nft/general/enabled', 'value' => '1'],
+            ['scope' => 'default', 'scope_id' => 0, 'path' => 'nebula_storefront/general/enabled', 'value' => '1'],
         ]);
 
-        $this->assertSame(['nebula_nft/general/enabled' => '1'], $values);
+        $this->assertSame(['nebula_storefront/general/enabled' => '1'], $values);
     }
 
     public function testOldValueMovesWhenNothingIsStoredUnderTheNewPath(): void
@@ -96,6 +96,6 @@ final class MigrateConfigSectionToNebulaTest extends TestCase
             ['scope' => 'default', 'scope_id' => 0, 'path' => 'siteation_nft/general/enabled', 'value' => '0'],
         ]);
 
-        $this->assertSame(['nebula_nft/general/enabled' => '0'], $values);
+        $this->assertSame(['nebula_storefront/general/enabled' => '0'], $values);
     }
 }

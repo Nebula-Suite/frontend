@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Nebula\NftCore\ViewModel;
+namespace Nebula\StorefrontCore\ViewModel;
 
 use Magento\Framework\Escaper;
 use Magento\Framework\View\Element\Block\ArgumentInterface;
@@ -12,7 +12,7 @@ use Magento\Framework\View\Element\Block\ArgumentInterface;
  * partials/menu-directory.phtml).
  *
  * A Nebula Menu Manager item can carry an image and a badge (NebulaMenuMapper); those render with
- * the `.nft-menu-*` classes of Nebula_NftPro's module.css, which only a shop with Menu Manager
+ * the `.nft-menu-*` classes of Nebula_StorefrontPro's module.css, which only a shop with Menu Manager
  * loads. NFT's own category tree has neither, so on it every method returns the plain markup.
  */
 class MenuEntry implements ArgumentInterface
