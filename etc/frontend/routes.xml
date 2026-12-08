@@ -7,7 +7,7 @@
  * ShippingInformation, PaymentInformation, Coupon) — the compiled Alpine bundle
  * posts to these hardcoded endpoints. This module DECLARES the `nft` route
  * itself, so it works standalone with no other Siteation module. When
- * Nebula_NftCore is also installed it declares the same route id/frontName;
+ * Nebula_StorefrontCore is also installed it declares the same route id/frontName;
  * Magento merges the module lists, so both share the `nft` frontName safely.
  *
  * (The `nft` frontName is heritage; a future major can make it configurable for a

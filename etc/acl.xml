@@ -6,7 +6,7 @@
                 Nest under the full canonical path so the resource merges with the
                 existing titled Magento_Config::config node. A shortcut path places
                 Magento_Config::config at a tree position with no title and breaks
-                the merged ACL document (see the same note in Nebula_NftCore).
+                the merged ACL document (see the same note in Nebula_StorefrontCore).
             -->
             <resource id="Magento_Backend::admin">
                 <resource id="Magento_Backend::stores">

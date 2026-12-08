@@ -61,7 +61,7 @@ feature to the theme. This module reunites the feature and makes it installable 
 | `Model/Checkout/MollieRedirectResolver.php` | `Model/Checkout/MollieRedirectResolver.php` |
 | `Api/V1/CheckoutRedirectResolverInterface.php` | `Api/V1/CheckoutRedirectResolverInterface.php` |
 
-On move: change namespace `Nebula\NftCore\` → `Nebula\Checkout\` for these classes.
+On move: change namespace `Nebula\StorefrontCore\` → `Nebula\Checkout\` for these classes.
 
 ### View models: OWNED (follow-up: dropped the nft-core dep)
 `ViewModel/{Price,ProductImage,Directory,ReCaptcha}.php`, the module ships its own (trimmed) copies, so it
@@ -74,11 +74,11 @@ them; the two are independent.
 |---|---|
 | `etc/frontend/di.xml` → `PaymentInformation` `redirectResolvers` (mollie) | move to this module's `etc/frontend/di.xml` (re-point to `Nebula\Checkout\...`) |
 | `etc/frontend/di.xml` → `HeaderManager` speculation-rules | **stays** in nft-core (not checkout) |
-| `etc/adminhtml/system.xml` → `nebula_nft/checkout/gateway_redirect_map` | move the checkout field group here (keep config path or migrate, see below) |
+| `etc/adminhtml/system.xml` → `nebula_storefront/checkout/gateway_redirect_map` | move the checkout field group here (keep config path or migrate, see below) |
 | `etc/acl.xml`, `etc/csp_whitelist.xml`, `etc/config.xml` CSP | checkout needs **nothing** moved, CSP posture is site-wide and inherited; the checkout is already inline-script-free |
 | `etc/frontend/routes.xml` (`nft/cart/giftMessage`) | **stays** in nft-core; this module joins the `nft` route (done) |
 
-> `gateway_redirect_map` config-path: keep `nebula_nft/checkout/gateway_redirect_map` for a zero-migration
+> `gateway_redirect_map` config-path: keep `nebula_storefront/checkout/gateway_redirect_map` for a zero-migration
 > move, or switch to `nebula_checkout/general/gateway_redirect_map` with a data patch. Decide at move time.
 
 ### Frontend: MOVE from the theme
