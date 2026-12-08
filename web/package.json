@@ -21,6 +21,8 @@
     "build:admin": "vite build --config vite.admin.config.ts",
     "//jit:parity": "Asserts the committed admin bundle and the Tailwind CLI compile a probe class list to the same rules. Run after build:admin, and in CI.",
     "jit:parity": "node ../tools/cms-jit-parity.mjs",
+    "//child:parity": "Asserts the child theme template's web/package.json carries the parent's exact Tailwind pins and the same Alpine, Fylgja, Vite and TypeScript ranges, so an own build of the child compiles what the parent compiles.",
+    "child:parity": "node ../tools/child-parity.mjs",
     "//test:unit": "Vitest + jsdom over web/ts/. No store, no browser, no build - fast enough to gate every push (see vitest.config.ts). Playwright keeps tests/e2e + tests/cross-skin.",
     "test:unit": "vitest run",
     "//test:unit:coverage": "test:unit plus a v8 coverage report over ts/ (text + html). Reporting only - no threshold fails the build; wiring coverage into CI is the integrator's call.",
