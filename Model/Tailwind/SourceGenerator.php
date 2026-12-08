@@ -53,7 +53,7 @@ class SourceGenerator
         private readonly FileDriver $file,
         private readonly DirectoryList $directoryList,
         private readonly TemplateClassScanner $scanner,
-        private readonly array $themeCodes = ['frontend/Nebula/Nft'],
+        private readonly array $themeCodes = ['frontend/Nebula/Storefront'],
         private readonly array $extraTemplateModules = [],
         private readonly ?\Nebula\StorefrontCore\Model\ActiveTheme $activeTheme = null
     ) {

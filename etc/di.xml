@@ -202,7 +202,7 @@
     <type name="Nebula\StorefrontCore\Model\Tailwind\SourceGenerator">
         <arguments>
             <argument name="themeCodes" xsi:type="array">
-                <item name="nft" xsi:type="string">frontend/Nebula/Nft</item>
+                <item name="nft" xsi:type="string">frontend/Nebula/Storefront</item>
             </argument>
         </arguments>
     </type>

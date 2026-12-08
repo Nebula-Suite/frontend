@@ -26,7 +26,7 @@ use Symfony\Component\Process\Process;
  */
 class Build extends Command
 {
-    private const THEME = 'frontend/Nebula/Nft';
+    private const THEME = 'frontend/Nebula/Storefront';
 
     public function __construct(
         private readonly SourceGenerator $generator,

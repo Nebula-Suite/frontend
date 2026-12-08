@@ -10,9 +10,10 @@ use Magento\Framework\Setup\InstallDataInterface;
 use Magento\Framework\Setup\ModuleContextInterface;
 use Magento\Framework\Setup\ModuleDataSetupInterface;
 use Magento\Framework\View\Design\Theme\ThemeProviderInterface;
+use Nebula\StorefrontCore\Setup\Migration\ThemeCodeRename;
 
 /**
- * Claims the storefront for the Nebula NFT theme once, so a fresh install does not
+ * Claims the storefront for the Nebula Storefront theme once, so a fresh install does not
  * require enabling it manually in the admin Design Configuration.
  *
  * This has to be a recurring data script rather than a data patch. Themes are registered
@@ -38,7 +39,7 @@ use Magento\Framework\View\Design\Theme\ThemeProviderInterface;
  */
 class RecurringData implements InstallDataInterface
 {
-    private const THEME_FULL_PATH = 'frontend/Nebula/Nft';
+    private const THEME_FULL_PATH = 'frontend/Nebula/Storefront';
     private const XML_PATH_THEME_ID = 'design/theme/theme_id';
     private const XML_PATH_CLAIMED = 'nebula_storefront/setup/default_theme_claimed';
 
@@ -52,6 +53,7 @@ class RecurringData implements InstallDataInterface
         private readonly ThemeProviderInterface $themeProvider,
         private readonly WriterInterface $configWriter,
         private readonly ScopeConfigInterface $scopeConfig,
+        private readonly ThemeCodeRename $themeCodeRename,
     ) {
     }
 
@@ -60,6 +62,8 @@ class RecurringData implements InstallDataInterface
      */
     public function install(ModuleDataSetupInterface $setup, ModuleContextInterface $context): void
     {
+        $this->themeCodeRename->migrate();
+
         if ($this->claimAlreadyAttempted()) {
             return;
         }

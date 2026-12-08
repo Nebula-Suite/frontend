@@ -414,7 +414,7 @@ class SourceGeneratorTest extends TestCase
     {
         $result = $this->generate(classes: ['gap-4', 'rounded-lg']);
 
-        $this->assertSame(['frontend/Nebula/Nft' => 2], $result['scanned']);
+        $this->assertSame(['frontend/Nebula/Storefront' => 2], $result['scanned']);
         $this->assertStringContainsString("gap-4\nrounded-lg\n", $this->read('tailwind-scanned.txt'));
     }
 
@@ -494,10 +494,10 @@ class SourceGeneratorTest extends TestCase
     /** A theme that is not installed is reported as skipped rather than written to. */
     public function testAThemeThatIsNotInstalledIsReportedAsSkipped(): void
     {
-        $result = $this->generate(themes: ['frontend/Nebula/Nft', 'frontend/Vendor/Gone']);
+        $result = $this->generate(themes: ['frontend/Nebula/Storefront', 'frontend/Vendor/Gone']);
 
         $this->assertSame(['frontend/Vendor/Gone'], $result['skippedThemes']);
-        $this->assertArrayHasKey('frontend/Nebula/Nft', $result['themes']);
+        $this->assertArrayHasKey('frontend/Nebula/Storefront', $result['themes']);
     }
 
     /** The generated directory is created rather than assumed — a fresh theme has no `generated/`. */
@@ -564,7 +564,7 @@ class SourceGeneratorTest extends TestCase
 
     private function themeDir(): string
     {
-        return $this->root . '/app/design/frontend/Nebula/Nft';
+        return $this->root . '/app/design/frontend/Nebula/Storefront';
     }
 
     /**
@@ -591,7 +591,7 @@ class SourceGeneratorTest extends TestCase
     private function generate(
         array $sources = [],
         array $classes = [],
-        array $themes = ['frontend/Nebula/Nft'],
+        array $themes = ['frontend/Nebula/Storefront'],
         array $extraModules = [],
         bool $scannedOnly = false
     ): array {
@@ -614,7 +614,7 @@ class SourceGeneratorTest extends TestCase
         );
         $registrar->method('getPath')->willReturnCallback(
             fn (string $type, string $name): ?string => match (true) {
-                $type === ComponentRegistrar::THEME && $name === 'frontend/Nebula/Nft' => $this->themeDir(),
+                $type === ComponentRegistrar::THEME && $name === 'frontend/Nebula/Storefront' => $this->themeDir(),
                 $type === ComponentRegistrar::MODULE => $modulePaths[$name] ?? null,
                 default => null,
             }

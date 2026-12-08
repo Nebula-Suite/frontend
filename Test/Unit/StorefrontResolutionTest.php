@@ -40,8 +40,8 @@ use Nebula\StorefrontCore\ViewModel\Assets\ViteManifest;
  */
 class StorefrontResolutionTest extends TestCase
 {
-    private const THEME = 'frontend/Nebula/Nft';
-    private const THEME_PATH = '/var/www/app/design/frontend/Nebula/Nft';
+    private const THEME = 'frontend/Nebula/Storefront';
+    private const THEME_PATH = '/var/www/app/design/frontend/Nebula/Storefront';
     private const MANIFEST = self::THEME_PATH . '/web/dist/.vite/manifest.json';
     private const SKINS = self::THEME_PATH . '/Magento_Theme/templates/skins';
 

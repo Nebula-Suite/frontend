@@ -50,7 +50,7 @@ use Nebula\StorefrontCore\Plugin\Csp\StorefrontMode;
  */
 final class CspFollowsTheThemeTest extends TestCase
 {
-    private const NFT = 'frontend/Nebula/Nft';
+    private const NFT = 'frontend/Nebula/Storefront';
 
     // ── ActiveTheme ──────────────────────────────────────────────────────────────────────────
 
@@ -106,11 +106,11 @@ final class CspFollowsTheThemeTest extends TestCase
     public function testAThemeInheritingFromNftCounts(): void
     {
         // A merchant who customises NFT in admin gets a VIRTUAL theme. Its own full path is not
-        // `frontend/Nebula/Nft` — it is generated — and its parent is NFT. Comparing the active
+        // `frontend/Nebula/Storefront` — it is generated — and its parent is NFT. Comparing the active
         // theme's own path alone would read that store as somebody else's and hand it the
         // permissive policy, on the storefront the strict one was built for.
         $this->assertTrue(
-            $this->activeTheme(chain: [self::NFT, 'frontend/Nebula/Nft_merchant_copy'])->isNft()
+            $this->activeTheme(chain: [self::NFT, 'frontend/Nebula/Storefront_merchant_copy'])->isNft()
         );
     }
 

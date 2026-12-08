@@ -26,6 +26,11 @@ final class LegacyNames
 
     public const CONFIG_SECTION = 'nebula_nft';
 
+    public const THEME_CODES = [
+        'Nebula/Nft' => 'Nebula/Storefront',
+        'Nebula/NftChild' => 'Nebula/StorefrontChild',
+    ];
+
     /**
      * Old to new pairs for any stored text: class names (single or escaped backslashes) and module names.
      *

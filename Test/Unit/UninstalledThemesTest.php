@@ -34,8 +34,8 @@ class UninstalledThemesTest extends TestCase
     public function testAThemeWhoseDirectoryIsRegisteredIsNotReported(): void
     {
         $subject = $this->subject(
-            [$this->theme(7, 'frontend/Nebula/Nft', ThemeInterface::TYPE_PHYSICAL)],
-            registered: ['frontend/Nebula/Nft']
+            [$this->theme(7, 'frontend/Nebula/Storefront', ThemeInterface::TYPE_PHYSICAL)],
+            registered: ['frontend/Nebula/Storefront']
         );
 
         self::assertSame([], $subject->find());

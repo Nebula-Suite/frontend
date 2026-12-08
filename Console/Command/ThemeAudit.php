@@ -75,7 +75,7 @@ class ThemeAudit extends Command
         );
         $output->writeln(
             'A virtual theme created by Magento carries NO path and is not listed here. NFT never'
-            . ' uses virtual themes: skins are token sets on the physical Nebula/Nft theme.'
+            . ' uses virtual themes: skins are token sets on the physical Nebula/Storefront theme.'
         );
         $output->writeln(
             'Nebula themes are no longer demoted (RegistrationGuard), and any listed row is promoted'

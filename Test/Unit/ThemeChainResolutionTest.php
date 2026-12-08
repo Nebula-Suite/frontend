@@ -23,7 +23,7 @@ use Nebula\StorefrontCore\Model\Variant\Registry as VariantRegistry;
 /**
  * Child themes resolve like themes, not like strangers (T-06).
  *
- * The old resolution asked the ComponentRegistrar for `frontend/Nebula/Nft` by name, so a
+ * The old resolution asked the ComponentRegistrar for `frontend/Nebula/Storefront` by name, so a
  * child theme inherited every Magento behaviour (templates, layout, static files) and NONE of
  * this stack's own (manifest, skins, variants, compile input). What is pinned here is the chain:
  * ActiveTheme walks it once, FallbackDirs turns it into directories with the NFT theme as the
@@ -34,7 +34,7 @@ use Nebula\StorefrontCore\Model\Variant\Registry as VariantRegistry;
  */
 class ThemeChainResolutionTest extends TestCase
 {
-    private const NFT_DIR = '/design/frontend/Nebula/Nft';
+    private const NFT_DIR = '/design/frontend/Nebula/Storefront';
     private const CHILD = 'frontend/MyVendor/nft-child';
     private const CHILD_DIR = '/design/frontend/MyVendor/nft-child';
 

@@ -39,8 +39,8 @@ use Nebula\StorefrontCore\Model\Variant\Registry as VariantRegistry;
  */
 class LayoutAndVariantsTest extends TestCase
 {
-    private const THEME = 'frontend/Nebula/Nft';
-    private const THEME_PATH = '/var/www/app/design/frontend/Nebula/Nft';
+    private const THEME = 'frontend/Nebula/Storefront';
+    private const THEME_PATH = '/var/www/app/design/frontend/Nebula/Storefront';
     private const VARIANTS = self::THEME_PATH . '/Magento_Theme/templates/variants';
 
     // ── a definition that is fine ──────────────────────────────────────────────────────────────

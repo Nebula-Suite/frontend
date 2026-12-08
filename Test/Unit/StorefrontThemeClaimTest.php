@@ -13,6 +13,7 @@ use Magento\Framework\View\Design\Theme\ThemeProviderInterface;
 use Magento\Framework\View\Design\ThemeInterface;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
+use Nebula\StorefrontCore\Setup\Migration\ThemeCodeRename;
 use Nebula\StorefrontCore\Setup\RecurringData;
 
 /**
@@ -41,7 +42,7 @@ use Nebula\StorefrontCore\Setup\RecurringData;
  */
 final class StorefrontThemeClaimTest extends TestCase
 {
-    private const THEME_FULL_PATH = 'frontend/Nebula/Nft';
+    private const THEME_FULL_PATH = 'frontend/Nebula/Storefront';
     private const XML_PATH_THEME_ID = 'design/theme/theme_id';
     private const XML_PATH_CLAIMED = 'nebula_storefront/setup/default_theme_claimed';
     private const NFT_THEME_ID = 7;
@@ -286,7 +287,7 @@ final class StorefrontThemeClaimTest extends TestCase
     ): void {
         // The two setup arguments are the InstallDataInterface signature and nothing more; the
         // claim reads configuration, not the setup connection.
-        (new RecurringData($themeProvider, $writer, $scopeConfig))->install(
+        (new RecurringData($themeProvider, $writer, $scopeConfig, $this->createMock(ThemeCodeRename::class)))->install(
             $this->createStub(ModuleDataSetupInterface::class),
             $this->createStub(ModuleContextInterface::class)
         );

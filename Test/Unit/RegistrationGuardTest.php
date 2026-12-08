@@ -33,9 +33,9 @@ class RegistrationGuardTest extends TestCase
     {
         $logger = $this->createMock(LoggerInterface::class);
         $logger->expects($this->once())->method('warning')
-            ->with($this->stringContains('frontend/Nebula/Nft'));
+            ->with($this->stringContains('frontend/Nebula/Storefront'));
 
-        $this->check([$this->theme(5, 'Nebula/Nft', ThemeInterface::TYPE_PHYSICAL)], registered: [], logger: $logger);
+        $this->check([$this->theme(5, 'Nebula/Storefront', ThemeInterface::TYPE_PHYSICAL)], registered: [], logger: $logger);
 
         self::assertSame([], $this->saved);
     }
@@ -51,8 +51,8 @@ class RegistrationGuardTest extends TestCase
     public function testAPhysicalThemeWithFilesIsLeftAlone(): void
     {
         $this->check(
-            [$this->theme(5, 'Nebula/Nft', ThemeInterface::TYPE_PHYSICAL)],
-            registered: ['frontend/Nebula/Nft']
+            [$this->theme(5, 'Nebula/Storefront', ThemeInterface::TYPE_PHYSICAL)],
+            registered: ['frontend/Nebula/Storefront']
         );
 
         self::assertSame([], $this->saved);

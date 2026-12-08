@@ -38,7 +38,7 @@ class BuildCommandTest extends TestCase
             ->method('generate')
             ->with(false)
             ->willReturn([
-                'scanned' => ['frontend/Nebula/Nft' => 120],
+                'scanned' => ['frontend/Nebula/Storefront' => 120],
                 'skippedThemes' => [],
                 'modules' => 2,
             ]);
@@ -112,7 +112,7 @@ class BuildCommandTest extends TestCase
             ->method('generate')
             ->with(false)
             ->willReturn([
-                'scanned' => ['frontend/Nebula/Nft' => 50],
+                'scanned' => ['frontend/Nebula/Storefront' => 50],
                 'skippedThemes' => [],
                 'modules' => 1,
             ]);

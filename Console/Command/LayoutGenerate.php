@@ -43,7 +43,7 @@ class LayoutGenerate extends Command
      * inherits the generated layout through Magento's own theme fallback, so generating into the
      * child would duplicate files it already resolves.
      */
-    private const THEME = 'frontend/Nebula/Nft';
+    private const THEME = 'frontend/Nebula/Storefront';
 
     /**
      * Bumped when the compiler output changes so committed files regenerate even

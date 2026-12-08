@@ -36,12 +36,12 @@ use Magento\Framework\View\DesignInterface;
  *
  * The comparison walks the whole inheritance chain rather than the theme's own path, because a
  * merchant who customises NFT in admin gets a **virtual** theme whose own full path is not
- * `frontend/Nebula/Nft` and whose parent is. Comparing the theme alone would read that store as
+ * `frontend/Nebula/Storefront` and whose parent is. Comparing the theme alone would read that store as
  * somebody else's and hand it the permissive policy.
  */
 class ActiveTheme
 {
-    public const NFT = 'frontend/Nebula/Nft';
+    public const NFT = 'frontend/Nebula/Storefront';
 
     private ?bool $resolved = null;
 
@@ -81,8 +81,8 @@ class ActiveTheme
 
     /**
      * The configured storefront theme's inheritance chain as theme full paths, most specific
-     * first — `['frontend/MyVendor/nft-child', 'frontend/Nebula/Nft']` for a child install,
-     * `['frontend/Nebula/Nft']` for a stock one, `[]` when no usable theme is configured.
+     * first — `['frontend/MyVendor/nft-child', 'frontend/Nebula/Storefront']` for a child install,
+     * `['frontend/Nebula/Storefront']` for a stock one, `[]` when no usable theme is configured.
      *
      * This is the ONE parent walk in the stack (T-06): everything that resolves a file "from the
      * theme" — the Vite manifest, the skin and variant registries, the JIT compile input — asks

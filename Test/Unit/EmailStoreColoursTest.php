@@ -61,7 +61,7 @@ class EmailStoreColoursTest extends TestCase
 
     public function testAChildOfNftInheritsTheColours(): void
     {
-        $css = $this->filtered('--color-primary:#0c640d', theme: 'frontend/Shop/Child', parent: 'frontend/Nebula/Nft');
+        $css = $this->filtered('--color-primary:#0c640d', theme: 'frontend/Shop/Child', parent: 'frontend/Nebula/Storefront');
 
         $this->assertStringContainsString('background-color:#0c640d;', $css);
     }
@@ -84,7 +84,7 @@ class EmailStoreColoursTest extends TestCase
         $this->assertSame($comment, $this->directive($comment, 'frontend/Vendor/Other'));
     }
 
-    private function directive(string $result, string $theme = 'frontend/Nebula/Nft'): string
+    private function directive(string $result, string $theme = 'frontend/Nebula/Storefront'): string
     {
         $own = $this->createStub(ThemeInterface::class);
         $own->method('getFullPath')->willReturn($theme);
@@ -98,7 +98,7 @@ class EmailStoreColoursTest extends TestCase
     private function filtered(
         string $declarations,
         string $css = self::BASE,
-        string $theme = 'frontend/Nebula/Nft',
+        string $theme = 'frontend/Nebula/Storefront',
         ?string $parent = null
     ): string {
         $themeConfig = $this->createStub(ThemeConfig::class);

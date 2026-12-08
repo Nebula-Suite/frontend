@@ -25,8 +25,8 @@ use Nebula\StorefrontCore\Setup\Migration\LegacyNames;
 class AddThemePreviewImages implements DataPatchInterface
 {
     public const THEMES = [
-        'Nebula/Nft' => 'nebula-nft-preview',
-        'Nebula/NftChild' => 'nebula-nft-child-preview',
+        'Nebula/Storefront' => 'nebula-nft-preview',
+        'Nebula/StorefrontChild' => 'nebula-nft-child-preview',
     ];
 
     private const SOURCE = 'media/preview.jpg';
