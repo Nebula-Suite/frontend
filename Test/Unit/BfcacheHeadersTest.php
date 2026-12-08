@@ -7,6 +7,7 @@ namespace Nebula\NftCore\Test\Unit;
 use Magento\Framework\App\Config\ScopeConfigInterface;
 use Magento\Framework\App\Response\Http;
 use Nebula\NftCore\Model\ActiveTheme;
+use Nebula\NftCore\Plugin\PageCache\MarkCacheHit;
 use Nebula\NftCore\Plugin\Response\BfcacheHeaders;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
@@ -57,6 +58,31 @@ class BfcacheHeadersTest extends TestCase
             str_contains($expected, 'no-store'),
             str_contains($response->getHeader('Cache-Control')->getFieldValue(), 'no-store')
         );
+    }
+
+    public function testCacheHitDropsNoStoreWithoutPublicHeader(): void
+    {
+        $response = $this->response('max-age=0, must-revalidate, no-cache');
+        $response->setMetadata(MarkCacheHit::METADATA_KEY, true);
+        $plugin = $this->plugin(true, true);
+
+        $plugin->beforeSetNoCacheHeaders($response);
+        $response->setHeader('cache-control', self::NO_STORE, true);
+        $plugin->afterSetNoCacheHeaders($response, null);
+
+        $this->assertStringNotContainsString('no-store', $response->getHeader('Cache-Control')->getFieldValue());
+    }
+
+    public function testUnmarkedHitLookalikeKeepsNoStore(): void
+    {
+        $response = $this->response('max-age=0, must-revalidate, no-cache');
+        $plugin = $this->plugin(true, true);
+
+        $plugin->beforeSetNoCacheHeaders($response);
+        $response->setHeader('cache-control', self::NO_STORE, true);
+        $plugin->afterSetNoCacheHeaders($response, null);
+
+        $this->assertStringContainsString('no-store', $response->getHeader('Cache-Control')->getFieldValue());
     }
 
     public function testSecondCallAfterStoringKeepsNoStore(): void

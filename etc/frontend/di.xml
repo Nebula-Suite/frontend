@@ -17,6 +17,9 @@
     <type name="Magento\Framework\App\Response\Http">
         <plugin name="nft_bfcache_headers" type="Nebula\NftCore\Plugin\Response\BfcacheHeaders"/>
     </type>
+    <type name="Magento\Framework\App\PageCache\Kernel">
+        <plugin name="nft_bfcache_mark_cache_hit" type="Nebula\NftCore\Plugin\PageCache\MarkCacheHit"/>
+    </type>
     <type name="Magento\Framework\View\Result\Page">
         <plugin name="nebula_nft_noindex_not_found" type="Nebula\NftCore\Plugin\Result\NoindexNotFound"/>
     </type>

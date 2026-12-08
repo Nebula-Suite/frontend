@@ -8,6 +8,7 @@ use Magento\Framework\App\Config\ScopeConfigInterface;
 use Magento\Framework\App\Response\Http;
 use Magento\Store\Model\ScopeInterface;
 use Nebula\NftCore\Model\ActiveTheme;
+use Nebula\NftCore\Plugin\PageCache\MarkCacheHit;
 
 /**
  * Lets NFT pages the full page cache may store into the browser's back/forward cache.
@@ -38,7 +39,8 @@ class BfcacheHeaders
     }
 
     /**
-     * Note whether the page carried a public `s-maxage` before core overwrites it.
+     * Note whether the page is storable: it carried a public `s-maxage` before core overwrites it,
+     * or the full page cache served it (see MarkCacheHit).
      *
      * @param Http $subject
      * @return null
@@ -46,8 +48,9 @@ class BfcacheHeaders
     public function beforeSetNoCacheHeaders(Http $subject)
     {
         $header = $subject->getHeader('Cache-Control');
-        $this->storable = $header
-            && preg_match('/public.*s-maxage=\d+/', (string) $header->getFieldValue()) === 1;
+        $this->storable = ($header
+            && preg_match('/public.*s-maxage=\d+/', (string) $header->getFieldValue()) === 1)
+            || $subject->getMetadata(MarkCacheHit::METADATA_KEY) === true;
 
         return null;
     }
