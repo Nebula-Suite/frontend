@@ -21,9 +21,9 @@
     "php": "~8.3.0 || ~8.4.0 || ~8.5.0",
     "magento/framework": "~103.0.9",
     "nebula/magento2-checkout": "^1.0",
-    "siteation/magento2-storeinfo-usps": ">=2.1.0",
+    "siteation/magento2-storeinfo-usps": "^2.1",
     "siteation/magento2-storeinfo-payments": "^2.2",
-    "siteation/magento2-icons-payment": ">=1.0.0"
+    "siteation/magento2-icons-payment": "^1.0"
   },
   "autoload": {
     "files": [
