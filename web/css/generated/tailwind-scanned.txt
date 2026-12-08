@@ -6,7 +6,7 @@
 # Regenerate after editing template class lists, then rebuild the theme CSS.
 # 
 # inputs-scope: theme-only
-# inputs-sha256: c78496e5e5c33dbd87315ddd1dfc4611a0a0022d46f3543cbd93af96c4659fab
+# inputs-sha256: bf4fda4ef7a545e317271fb5a377f941d7810b188f458e53b2f2fa8ab127a27b
 # 
 -hint
 -lightbox
@@ -46,6 +46,7 @@ Magento_Sales::order/recent.phtml
 Magento_Sales::order/tabs.phtml
 Magento_Store::switch/languages.phtml
 Magento_Store::switch/stores.phtml
+Magento_Theme::apple-touch-icon.png
 Magento_Theme::partials/button.phtml
 Magento_Theme::partials/footer-back-to-top.phtml
 Magento_Theme::partials/footer-centre-text.phtml
@@ -63,6 +64,7 @@ Magento_Theme::partials/menu-more.phtml
 Magento_Theme::partials/recaptcha-field.phtml
 Magento_Theme::partials/section-data.phtml
 Magento_Theme::partials/theme-head.phtml
+Magento_Theme::partials/touch-icon.phtml
 Magento_Theme::variants/footer/columns.phtml
 Magento_Theme::variants/footer/minimal.phtml
 Magento_Theme::variants/footer/simple.phtml
@@ -125,6 +127,7 @@ address-select-card
 address-select-footer
 address-select-list
 and
+apple-touch-icon
 application/json
 aria-hidden
 arrivals,
