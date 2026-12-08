@@ -4,7 +4,7 @@
     xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Config:etc/system_file.xsd"
 >
     <system>
-        <!-- Declared here as well as in Nebula_NftCore so the module configures on its own; identical declarations merge. -->
+        <!-- Declared here as well as in Nebula_StorefrontCore so the module configures on its own; identical declarations merge. -->
         <tab id="nebula" translate="label" sortOrder="900">
             <label>Nebula</label>
         </tab>

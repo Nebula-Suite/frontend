@@ -3,7 +3,7 @@
     Nebula_CookieConsent: cookie consent for the NFT storefront.
 
     Sequenced after Magento_Cookie, whose restriction mode and consent cookie it builds on, and
-    after Nebula_NftCore, whose layout reset it has to survive (see etc/di.xml).
+    after Nebula_StorefrontCore, whose layout reset it has to survive (see etc/di.xml).
 -->
 <config
     xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
@@ -17,7 +17,7 @@
             <module name="Magento_Cron"/>
             <module name="Magento_Customer"/>
             <module name="Magento_Cookie"/>
-            <module name="Nebula_NftCore"/>
+            <module name="Nebula_StorefrontCore"/>
             <module name="Nebula_Menu"/>
         </sequence>
     </module>
