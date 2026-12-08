@@ -16,8 +16,11 @@ import { defineConfig } from 'vite';
  *
  * The name is stable and unhashed because Magento owns cache busting for static files (the
  * `version<N>` segment). A content hash here would leave the PHP side guessing at a filename.
+ *
+ * NEBULA_CMS_JIT_OUT overrides the output directory, so a checkout of the package that ships the
+ * bundle can build it from here.
  */
-const OUT = '../../magento2-storefront-pro/view/adminhtml/web/js';
+const OUT = process.env.NEBULA_CMS_JIT_OUT || '../../magento2-storefront-pro/view/adminhtml/web/js';
 
 export default defineConfig({
     build: {

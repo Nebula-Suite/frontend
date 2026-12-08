@@ -25,16 +25,17 @@
  * three. Measured 2026-08-21 under carets: the vite plugin sat on 4.3.2 with its own nested copy
  * while the other two were 4.3.3, and neither this gate nor any other could see it.
  *
- * Run: `npm run jit:parity` (from web/).
+ * Run: `npm run jit:parity` (from web/), with the same NEBULA_CMS_JIT_OUT as `npm run build:admin`.
  */
 import { execFileSync } from 'node:child_process';
 import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
-import { join, dirname } from 'node:path';
+import { join, dirname, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
 const WEB = join(dirname(fileURLToPath(import.meta.url)), '..', 'web');
-const BUNDLE = join(WEB, '..', '..', 'magento2-storefront-pro', 'view', 'adminhtml', 'web', 'js', 'nft-cms-jit.js');
+const OUT = process.env.NEBULA_CMS_JIT_OUT || join('..', '..', 'magento2-storefront-pro', 'view', 'adminhtml', 'web', 'js');
+const BUNDLE = join(resolve(WEB, OUT), 'nft-cms-jit.js');
 const INPUT = join(WEB, 'css', 'jit.css');
 const CLI = join(WEB, 'node_modules', '.bin', 'tailwindcss');
 
