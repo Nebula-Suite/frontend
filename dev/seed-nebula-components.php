@@ -17,7 +17,7 @@
  *
  * The CMS session's suite asserts the render endpoint returns 200 for exactly this input.
  * This script exists so the storefront side can ask the other half of the question: does
- * it LOOK like anything, on both skins, in both colour schemes.
+ * it LOOK like anything, in both colour schemes.
  *
  * Usage:  php seed-nebula-components.php <magento-root> [store-code]
  * Output: the storefront path to fetch, on stdout. Any other output is a failure.

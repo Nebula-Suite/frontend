@@ -24,9 +24,9 @@ if (!$cookieHelper->isCookieRestrictionModeEnabled()) {
      role="alertdialog" aria-label="<?= $escaper->escapeHtmlAttr(__('Cookie consent')) ?>"
      class="c-cookie-notice">
     <?php // Fylgja var-driven flex bar (matches the toolbar/footer). NOT `sm:flex-row`:
-          // on the default skin the unlayered @fylgja/utilities `.flex` flex-flow beats
-          // Tailwind's @layer, and `sm:flex-row` isn't scanned/safelisted anyway, so the
-          // row switch never took. `--sm_flex-dir` works on both skins. ?>
+          // the unlayered @fylgja/utilities `.flex` flex-flow beats Tailwind's @layer,
+          // and `sm:flex-row` isn't scanned/safelisted anyway, so the row switch never
+          // took. `--sm_flex-dir` works. ?>
     <div class="mx-auto flex max-w-7xl gap-3 flex-col sm:flex-row sm:justify-between sm:items-center"
         >
         <p class="text-sm text-fg">

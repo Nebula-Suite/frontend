@@ -34,9 +34,8 @@ $extra = (string) ($block->getData('class') ?? '');
 $style = (string) ($block->getData('style') ?? '');
 $form = (string) ($block->getData('form') ?? '');
 
-// Fylgja-native button vocabulary (.btn + `--`-modifier classes) — implemented
-// per skin (Tailwind @apply in web/css/source/components.css; Fylgja skin via
-// @fylgja/base/btn-class-only + --btn-* knobs in css/skins/fylgja/skin.css).
+// Fylgja-native button vocabulary (.btn + `--`-modifier classes), styled by the single
+// stylesheet (@fylgja/base/btn-class-only plus the --btn-* knobs in web/css/fylgja-knobs.css).
 $variants = ['primary' => '--primary', 'secondary' => '--secondary', 'tertiary' => '--tertiary'];
 $sizes = ['sm' => '--sm', 'md' => '--md', 'lg' => '--lg'];
 

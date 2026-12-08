@@ -218,9 +218,9 @@ if ($isConfigureMode && $configureItemId) {
 ?>
 <div class="container c-pdp-page"<?= /* @noEscape */ CustomProperties::attribute(['--category-accent' => $categoryAccentColour]) ?>>
     <?php // Two-column media | buy-box split authored as `.c-pdp` in
-          // web/css/source/authored-content.css (both skins, one edit) — the old
-          // `lg:grid-cols-*`/`lg:gap-*` utilities never compiled on the served
-          // default skin (content-scan gap) so the PDP stacked into one column. ?>
+          // web/css/authored-content.css — the old
+          // `lg:grid-cols-*`/`lg:gap-*` utilities never compiled (content-scan gap)
+          // so the PDP stacked into one column. ?>
     <?php if ($isBundleB) : ?>
     <div x-data="<?= /* @noEscape */ $componentName ?>">
         <?= /* @noEscape */ $componentIsland ?>

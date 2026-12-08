@@ -15,7 +15,7 @@
 $wrapperClass = (string) ($block->getData('wrapper_class') ?: 'relative hidden sm:block');
 // Shared `.c-input` chrome (border/bg/radius/focus, WS4d Phase 2) + the header's
 // own narrow width + tighter padding as utilities (Phase 3 layout). The utility
-// layer overrides `.c-input`'s w-full / py-2 on the Tailwind skin, so the shipping
+// layer overrides `.c-input`'s w-full / py-2, so the shipping
 // look is unchanged; a caller can still pass a fully custom `input_class`.
 $inputClass = (string) ($block->getData('input_class')
     ?: 'c-input w-48 py-1.5 lg:w-64');
