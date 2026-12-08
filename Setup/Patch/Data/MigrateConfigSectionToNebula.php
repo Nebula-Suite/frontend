@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Nebula\NftCore\Setup\Patch\Data;
 
+use Magento\Framework\DB\Sql\Expression;
 use Magento\Framework\Setup\ModuleDataSetupInterface;
 use Magento\Framework\Setup\Patch\DataPatchInterface;
 
@@ -63,7 +64,7 @@ class MigrateConfigSectionToNebula implements DataPatchInterface
                     'path' => $newPath,
                     'value' => $row['value'],
                 ],
-                []
+                ['value' => new Expression('`value`')]
             );
         }
 
