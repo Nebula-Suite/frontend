@@ -58,11 +58,11 @@ const STOCK_MARKERS = [
  */
 /**
  * Which theme identity the store is expected to serve. Overridable so the suite can exercise a
- * CHILD of NFT (T-06): `SMOKE_THEME=Nebula/NftChild npm run test:e2e` runs the same
+ * CHILD of NFT (T-06): `SMOKE_THEME=Nebula/StorefrontChild npm run test:e2e` runs the same
  * absolute assertions — one shell, no stock markers — against a store on the child-theme
  * fixture, which is exactly where the doubled shell historically reappeared.
  */
-const NFT_THEME = process.env.SMOKE_THEME || 'Nebula/Nft';
+const NFT_THEME = process.env.SMOKE_THEME || 'Nebula/Storefront';
 let themesSeen: string[] | null = null;
 
 async function themesOf(page: Page): Promise<string[]> {

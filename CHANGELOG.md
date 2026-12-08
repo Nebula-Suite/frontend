@@ -9,6 +9,10 @@ Versions move in **lockstep** across every package in the NFT stack.
 
 ## [Unreleased]
 
+### Changed
+
+- **Theme code renamed (nebula-frontend#175 part 3).** `Nebula/Nft` is now `Nebula/Storefront`, titled "Nebula Storefront". A child theme must declare `<parent>Nebula/Storefront</parent>`. See the `Nebula_StorefrontCore` changelog for the upgrade.
+
 ### Added
 
 - **Hooks beside the new password fields on the account edit form.** `customer_account_edit` has two containers, `customer.edit.password.before` and `customer.edit.password.after`, rendered above New Password and below Confirm New Password. A module can place a note there (for example that saving a new password signs the customer out) without overriding `form/edit.phtml`. As with any module block on NFT, list it under `keptBlocks` for `customer_account_edit.xml` or the layout strip drops it (see docs/developer/extending/from-a-module.md, Placing your own markup). Both show only while Change Password is ticked; empty containers add no markup.

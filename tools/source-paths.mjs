@@ -6,7 +6,7 @@
  * the build is byte-identical to one where the glob was never written. So a `@source`
  * line is a claim about coverage that nothing has ever checked, and one of them was
  * false for months: `../../../../../../../code/Siteation/**` was seven levels up to
- * `app/design/frontend/Nebula/Nft/`, where the theme lived until it moved out into a
+ * `app/design/frontend/Nebula/Storefront/`, where the theme lived until it moved out into a
  * package. It scanned nothing, in every layout, and the only symptom was utilities that
  * did not compile — which reads exactly like a class the author forgot to write.
  *
