@@ -15,11 +15,11 @@ use PHPUnit\Framework\TestCase;
  * The `clean`, `compact` and `stacked` headers take every restylable class from their manifest's
  * `classes` slots, so a merchant restyles one by overriding the manifest rather than the template.
  * A slot the template reads and the manifest lacks renders an element with no class at all.
+ * `clean` and `stacked` ship in nebula-pro, which checks them the same way.
  */
 class HeaderClassSlotsTest extends TestCase
 {
-    private const FREE_DIR = __DIR__ . '/../../../magento2-theme-storefront/Magento_Theme/templates/variants/header';
-    private const PRO_DIR = __DIR__ . '/../../../magento2-storefront-pro/view/frontend/templates/variants/header';
+    private const DIR = __DIR__ . '/../../../magento2-theme-storefront/Magento_Theme/templates/variants/header';
 
     /** @var list<string> */
     private const COMMON_SLOTS = ['header', 'band', 'logo', 'nav', 'actions'];
@@ -30,9 +30,7 @@ class HeaderClassSlotsTest extends TestCase
     public static function slotProvider(): array
     {
         return [
-            'clean' => ['clean', []],
             'compact' => ['compact', ['brand', 'search']],
-            'stacked' => ['stacked', ['search', 'utility']],
         ];
     }
 
@@ -44,7 +42,7 @@ class HeaderClassSlotsTest extends TestCase
     public function testEverySlotTheTemplateReadsIsInTheManifest(string $key, array $extra): void
     {
         $manifest = $this->manifest($key);
-        $template = (string) file_get_contents($this->dir($key) . "/{$key}.phtml");
+        $template = (string) file_get_contents(self::DIR . "/{$key}.phtml");
 
         preg_match_all("/\\\$cls\('([a-z]+)'/", $template, $read);
         $read = array_values(array_unique($read[1]));
@@ -93,18 +91,13 @@ class HeaderClassSlotsTest extends TestCase
         $this->assertSame(['band' => 'flex'], $themeConfig->headerClasses());
     }
 
-    private function dir(string $key): string
-    {
-        return $key === 'compact' ? self::FREE_DIR : self::PRO_DIR;
-    }
-
     /**
      * @param string $key
      * @return array<string, mixed>
      */
     private function manifest(string $key): array
     {
-        $manifest = json_decode((string) file_get_contents($this->dir($key) . "/{$key}.json"), true);
+        $manifest = json_decode((string) file_get_contents(self::DIR . "/{$key}.json"), true);
         $this->assertIsArray($manifest);
 
         return $manifest;

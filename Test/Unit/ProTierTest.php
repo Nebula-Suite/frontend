@@ -5,7 +5,6 @@ declare(strict_types=1);
 namespace Nebula\StorefrontCore\Test\Unit;
 
 use Magento\Framework\App\Cache\Type\Collection as CollectionCache;
-use Magento\Framework\Component\ComponentRegistrar;
 use Magento\Framework\Component\ComponentRegistrarInterface;
 use Magento\Framework\Filesystem\Driver\File;
 use Magento\Framework\Module\Manager;
@@ -20,22 +19,17 @@ use Psr\Log\LoggerInterface;
 
 /**
  * The tier list must name things that exist: a typo in it would leave a Pro setting unlocked in
- * Free admin without any error. Paths are checked against nft-core's system.xml (live field or,
- * once the field moves to Pro, its Free stub); variants against the real registry with Pro on.
+ * Free admin without any error. Paths and variants live in the Pro packages, so nebula-pro checks
+ * them against its system.xml files and the registry with Pro on; Free checks what it owns.
  */
 final class ProTierTest extends TestCase
 {
     private const PACKAGES = __DIR__ . '/../../..';
 
-    /** @var list<string> */
-    private array $warnings = [];
-
-    public function testEveryProConfigPathIsAFieldInSystemXml(): void
+    public function testTheTierListNamesEachPathOnce(): void
     {
-        $fields = $this->systemXmlPaths();
         $paths = array_merge(ProTier::CONFIG_PATHS, array_keys(ProTier::OPTIONS));
 
-        self::assertSame([], array_values(array_diff($paths, $fields)));
         self::assertSame($paths, array_values(array_unique($paths)));
     }
 
@@ -56,25 +50,9 @@ final class ProTierTest extends TestCase
         self::assertSame([], array_values(array_diff(ProTier::CATEGORY_ATTRIBUTES, $declared)));
     }
 
-    public function testEveryProVariantResolvesInTheRegistryWhenProIsOn(): void
-    {
-        $registry = $this->proRegistry();
-        $missing = [];
-        foreach (ProTier::VARIANTS as $type => $keys) {
-            foreach ($keys as $key) {
-                if ($registry->get($type, $key) === null) {
-                    $missing[] = $type . '/' . $key;
-                }
-            }
-        }
-
-        self::assertSame([], $missing);
-        self::assertSame([], $this->warnings);
-    }
-
     public function testNoTypeDefaultsToAProVariant(): void
     {
-        $registry = $this->proRegistry();
+        $registry = $this->freeRegistry();
         foreach (array_keys(ProTier::VARIANTS) as $type) {
             self::assertFalse((new ProTier())->isVariant($type, $registry->default($type)), $type);
         }
@@ -134,77 +112,27 @@ final class ProTierTest extends TestCase
     }
 
     /**
-     * Every `section/group/field` path in the admin config of nft-core and the Pro packages.
-     *
-     * @return list<string>
-     */
-    private function systemXmlPaths(): array
-    {
-        $paths = [];
-        foreach (['magento2-storefront-core', 'magento2-storefront-pro', 'magento2-checkout-marketing'] as $package) {
-            $xml = simplexml_load_file(self::PACKAGES . '/' . $package . '/etc/adminhtml/system.xml');
-            self::assertNotFalse($xml);
-            foreach ($xml->xpath('/config/system/section/group/field') ?: [] as $field) {
-                $group = $field->xpath('..')[0];
-                $section = $group->xpath('..')[0];
-                $paths[] = $section['id'] . '/' . $group['id'] . '/' . $field['id'];
-            }
-        }
-
-        return $paths;
-    }
-
-    /**
-     * The real registry over the NFT theme plus the variants Nebula_StorefrontPro registers in its di.xml.
+     * The real registry over the NFT theme alone, as a Free install has it.
      *
      * @return VariantRegistry
      */
-    private function proRegistry(): VariantRegistry
+    private function freeRegistry(): VariantRegistry
     {
-        $proDir = (string) realpath(self::PACKAGES . '/magento2-storefront-pro');
-        $themeDir = (string) realpath(self::PACKAGES . '/magento2-theme-storefront');
-
         $dirs = $this->createStub(FallbackDirs::class);
-        $dirs->method('dirs')->willReturn([$themeDir]);
+        $dirs->method('dirs')->willReturn([(string) realpath(self::PACKAGES . '/magento2-theme-storefront')]);
         $dirs->method('fingerprint')->willReturn('');
-
-        $registrar = $this->createStub(ComponentRegistrarInterface::class);
-        $registrar->method('getPath')->willReturnCallback(
-            static fn (string $type, string $name): ?string => $type === ComponentRegistrar::MODULE
-                && $name === Edition::PRO_MODULE ? $proDir : null
-        );
 
         $cache = $this->createStub(CollectionCache::class);
         $cache->method('load')->willReturn(false);
 
-        $logger = $this->createStub(LoggerInterface::class);
-        $logger->method('warning')->willReturnCallback(
-            function (string|\Stringable $message): void {
-                $this->warnings[] = (string) $message;
-            }
+        return new VariantRegistry(
+            $dirs,
+            new File(),
+            new Json(),
+            $cache,
+            $this->createStub(LoggerInterface::class),
+            $this->createStub(ComponentRegistrarInterface::class),
+            []
         );
-
-        return new VariantRegistry($dirs, new File(), new Json(), $cache, $logger, $registrar, $this->proPool($proDir));
-    }
-
-    /**
-     * The `variants` argument Nebula_StorefrontPro passes to the registry, from any of its di.xml files.
-     *
-     * @param string $proDir
-     * @return array<string,string>
-     */
-    private function proPool(string $proDir): array
-    {
-        $pool = [];
-        foreach (glob($proDir . '/etc/{,*/}di.xml', GLOB_BRACE) ?: [] as $file) {
-            $xml = simplexml_load_file($file);
-            self::assertNotFalse($xml);
-            $query = sprintf('//type[@name="%s"]/arguments/argument[@name="variants"]/item', VariantRegistry::class);
-            foreach ($xml->xpath($query) ?: [] as $item) {
-                $pool[(string) $item['name']] = (string) $item;
-            }
-        }
-
-        return $pool;
     }
 }

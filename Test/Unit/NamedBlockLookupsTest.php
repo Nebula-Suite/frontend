@@ -19,7 +19,7 @@ use PHPUnit\Framework\TestCase;
  * on blocks the theme declares, and reads frontend files only.
  *
  * Lookups come from two places: literal `getBlock('...')` calls in the theme's templates and
- * in nft-core and nft-pro, and `_files/named-block-lookups.php` for the ones core makes. Each
+ * in nft-core, and `_files/named-block-lookups.php` for the ones core makes. Each
  * must be declared by the theme or survive the strip of some module layout file, base area
  * included, under the StripRules every package in this repo declares.
  */
@@ -107,7 +107,6 @@ final class NamedBlockLookupsTest extends TestCase
         $sources = array_merge(
             $this->files(self::THEME, '/\.phtml$/'),
             $this->files(self::PACKAGES . '/magento2-storefront-core', '/\.(php|phtml)$/'),
-            $this->files(self::PACKAGES . '/magento2-storefront-pro', '/\.(php|phtml)$/'),
         );
         foreach ($sources as $file) {
             if (str_contains($file, '/Test/') || str_contains($file, '/node_modules/')) {
