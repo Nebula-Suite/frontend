@@ -45,11 +45,6 @@ final class StyleElementGuardTest extends TestCase
             'reason' => 'Root variables (ThemeHead::rootVarsCss): merchant skin and brand colours are runtime config.',
         ],
         [
-            'path' => 'packages/magento2-storefront-pro/Model/Cms/AuthoredCssProvider.php',
-            'kind' => self::RENDER_TAG,
-            'reason' => 'Authored CMS CSS (data-nft-cms-jit): the class set is the content, compiled per tree.',
-        ],
-        [
             'path' => 'packages/magento2-theme-storefront/Magento_Theme/templates/root.phtml',
             'kind' => self::LITERAL,
             'reason' => '[x-cloak] rule: byte constant, hashed in csp_whitelist.xml, inline to hide before CSS loads.',
