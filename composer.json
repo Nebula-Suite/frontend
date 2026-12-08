@@ -15,15 +15,15 @@
     "require": {
         "php": "~8.3.0 || ~8.4.0 || ~8.5.0",
         "magento/framework": "~103.0.9",
-        "magento/module-catalog": "*",
-        "magento/module-checkout": "*",
-        "magento/module-config": "*",
-        "magento/module-configurable-product": "*",
-        "magento/module-customer": "*",
-        "magento/module-email": "*",
-        "magento/module-review": "*",
-        "magento/module-sales": "*",
-        "magento/module-store": "*"
+        "magento/module-catalog": "^104.0",
+        "magento/module-checkout": "^100.4",
+        "magento/module-config": "^101.2",
+        "magento/module-configurable-product": "^100.4",
+        "magento/module-customer": "^103.0",
+        "magento/module-email": "^101.1",
+        "magento/module-review": "^100.4",
+        "magento/module-sales": "^103.0",
+        "magento/module-store": "^101.1"
     },
     "suggest": {
         "nebula/admin": "Draws the review request queue grid (Marketing > User Content > Review Requests). Without it the queue still runs.",
