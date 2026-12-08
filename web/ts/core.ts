@@ -27,6 +27,7 @@ import initRecaptcha from './recaptcha';
 import initRecentlyCompared from './components/recently-compared';
 import initQtyStepper from './qty-stepper';
 import initDialogLightDismiss from './dialog-light-dismiss';
+import initHistoryBack from './history-back';
 import initDialogCommand from './dialog-command';
 import initReducedMotion from './reduced-motion';
 import customerData from './store/customer-data';
@@ -113,6 +114,8 @@ const start = (): void => {
     initQtyStepper();
     // Backdrop close for closedby="any" dialogs (header side panels) where the browser lacks it.
     initDialogLightDismiss();
+    // The no-route Go back link carries data-history-back, not an inline handler the CSP would block.
+    initHistoryBack();
     // Open and close the header side panels where commandfor/command is unsupported.
     initDialogCommand();
     // Skip x-transition animations while the visitor prefers reduced motion.
