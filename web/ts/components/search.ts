@@ -245,6 +245,12 @@ export default function search(): AlpineComponent<SearchComponent> {
             // their text-box meaning unless an option is active, which a modifier
             // cannot decide, and the CSP build allows one statement per handler.
             input?.addEventListener('keydown', (event) => this.onKeydown(event));
+            // The inline desktop form sits in no disclosure, so the central restore cannot close it.
+            window.addEventListener('nft-bfcache-restore', () => {
+                cancel();
+                this.loading = false;
+                this.close();
+            });
         },
 
         onInput() {

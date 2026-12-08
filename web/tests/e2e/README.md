@@ -24,6 +24,10 @@ npm run test:ui               # interactive UI mode
 - `fixtures.ts`: extends `page` with a `securitypolicyviolation` collector (installed
   before first paint), a `pageErrors` fixture, and `readNftState(page)`.
 - `smoke.spec.ts`: home / PDP / search boot checks.
+- `bfcache-search.spec.ts`: desktop search results closed after Back. Needs `CHROME` (the
+  bundled headless shell never uses the back/forward cache), products matching `bag`, and a
+  store in production mode with the full page cache on, since developer mode keeps every page
+  out of the cache.
 
 Deeper flows (add-to-cart/minicart, native place-order, multishipping A to D, auth +
 `reconcileAuth`, compare/recently-viewed, reCAPTCHA) are follow-up WS3 phases built on

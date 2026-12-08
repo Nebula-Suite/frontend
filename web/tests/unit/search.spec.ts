@@ -285,6 +285,29 @@ describe('header disclosure', () => {
     });
 });
 
+describe('back/forward cache restore', () => {
+    it('closes open results and drops a pending request', async () => {
+        const c = mount(await setup(), '');
+        type(c, 'shirt');
+        await vi.advanceTimersByTimeAsync(250);
+        calls[0].resolve([product('red-shirt')]);
+        await vi.runAllTimersAsync();
+        expect(c.open).toBe(true);
+
+        type(c, 'shirts');
+        await vi.advanceTimersByTimeAsync(250);
+        window.dispatchEvent(new CustomEvent('nft-bfcache-restore'));
+        expect(c.open).toBe(false);
+        expect(c.loading).toBe(false);
+        expect(calls[1].aborted()).toBe(true);
+
+        calls[1].resolve([product('late-shirt')]);
+        await vi.runAllTimersAsync();
+        expect(c.open).toBe(false);
+        expect(c.query).toBe('shirts');
+    });
+});
+
 /** Render the header markup around the component and run its init(), as Alpine would. */
 function mount(component: Awaited<ReturnType<typeof setup>>, value: string) {
     const details = document.createElement('details');
