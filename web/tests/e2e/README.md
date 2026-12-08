@@ -24,6 +24,7 @@ npm run test:ui               # interactive UI mode
 - `fixtures.ts`: extends `page` with a `securitypolicyviolation` collector (installed
   before first paint), a `pageErrors` fixture, and `readNftState(page)`.
 - `smoke.spec.ts`: home / PDP / search boot checks.
+- `bfcache-signed-in.spec.ts`: a signed-in page cache HIT is restored by Back. Needs `CHROME`, a store in production mode with the full page cache on, and `NFT_CUSTOMER_EMAIL` plus `NFT_CUSTOMER_PASSWORD` of an existing customer.
 - `bfcache-search.spec.ts`: desktop search results closed after Back. Needs `CHROME` (the
   bundled headless shell never uses the back/forward cache), products matching `bag`, and a
   store in production mode with the full page cache on, since developer mode keeps every page
