@@ -106,7 +106,7 @@ class CspAudit extends Command
         // The SHIPPED theme, deliberately not the active chain (T-06): the no-argument audit
         // covers the sources this stack ships. A child theme's own templates are audited by
         // pointing the path argument at them.
-        $theme = $this->componentRegistrar->getPath(ComponentRegistrar::THEME, 'frontend/Nebula/Nft');
+        $theme = $this->componentRegistrar->getPath(ComponentRegistrar::THEME, 'frontend/Nebula/Storefront');
         if ($theme) {
             $paths[] = $theme;
         }
