@@ -53,7 +53,7 @@ class CspAudit extends Command
 
     protected function configure(): void
     {
-        $this->setName('nebula:nft:csp-audit');
+        $this->setName('nebula:storefront:csp-audit');
         $this->setDescription('Audit .phtml for strict-CSP incompatibilities (Alpine eval, inline script/style).');
         $this->addArgument(
             'path',
@@ -110,7 +110,7 @@ class CspAudit extends Command
         if ($theme) {
             $paths[] = $theme;
         }
-        $module = $this->componentRegistrar->getPath(ComponentRegistrar::MODULE, 'Nebula_NftCore');
+        $module = $this->componentRegistrar->getPath(ComponentRegistrar::MODULE, 'Nebula_StorefrontCore');
         if ($module) {
             $paths[] = $module;
         }
