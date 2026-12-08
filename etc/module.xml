@@ -1,0 +1,16 @@
+<?xml version="1.0"?>
+<!--
+    Nebula_ProductLabelStorefront.
+
+    Draws Nebula_ProductLabel's labels on the NFT product card. A module of its own so that an install
+    without nft-core never loads a class that implements an interface it does not have.
+-->
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:framework:Module/etc/module.xsd">
+    <module name="Nebula_ProductLabelStorefront">
+        <sequence>
+            <module name="Nebula_ProductLabel"/>
+            <module name="Nebula_NftCore"/>
+        </sequence>
+    </module>
+</config>

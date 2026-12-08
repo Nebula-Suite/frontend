@@ -1,0 +1,59 @@
+{
+    "name": "nebula/module-product-label-storefront",
+    "description": "Nebula_ProductLabelStorefront — Part of the Nebula admin theme for Magento Open Source and MageOS.",
+    "type": "magento2-module",
+    "version": "1.4.0",
+    "license": ["OSL-3.0", "AFL-3.0"],
+    "authors": [
+        {
+            "name": "Qoliber",
+            "homepage": "https://qoliber.com"
+        },
+        {
+            "name": "Siteation",
+            "homepage": "https://siteation.dev"
+        }
+    ],
+    "require": {
+        "magento/framework": "~103.0.9",
+        "nebula/magento2-storefront-core": "^1.0",
+        "nebula/module-product-label": "^1.0",
+        "php": "~8.3.0 || ~8.4.0 || ~8.5.0"
+    },
+    "replace": {
+        "nebula/module-product-label-nft": "self.version"
+    },
+    "autoload": {
+        "psr-4": {
+            "Nebula\\ProductLabelStorefront\\": ""
+        },
+        "files": [
+            "registration.php"
+        ]
+    },
+    "extra": {
+        "nebula-release": "1.4.0"
+    },
+    "archive": {
+        "exclude": [
+            "/Test",
+            "/tests",
+            "/docs",
+            "/dev",
+            "/node_modules",
+            "/web/node_modules",
+            "/web/coverage",
+            "/web/test-results",
+            "/web/playwright-report",
+            "/web/.vite",
+            "/.github",
+            "/phpunit.xml*",
+            "/phpstan*.neon*"
+        ]
+    },
+    "homepage": "https://github.com/Nebula-Suite/nebula-admin",
+    "support": {
+        "source": "https://github.com/Nebula-Suite/nebula-admin",
+        "issues": "https://github.com/Nebula-Suite/nebula-admin/issues"
+    }
+}
