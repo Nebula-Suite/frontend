@@ -1,8 +1,9 @@
 /* Status colours shared by the cards' stock line and the summary. --color-success
- * is too light for 12px text on white (3.3:1), so these stay darker. */
+ * is too light for 12px text on white (3.3:1), so these stay darker. The light halves hold 4.5:1
+ * on the tinted surfaces skins use (beauty's #f4ece5 is the darkest). */
 :where(:root) {
-    --bundle-ok: light-dark(#15803d, #4ade80);
-    --bundle-warn: light-dark(#a16207, #facc15);
+    --bundle-ok: light-dark(#166534, #4ade80);
+    --bundle-warn: light-dark(#854d0e, #facc15);
 }
 
 /*
