@@ -3,11 +3,11 @@
 
 Reusable strict-CSP tooling for Magento 2: an FPC-safe inline-script hashing view model and a strict-CSP template auditor CLI.
 
-Part of the Nebula NFT theme stack.
+Part of the Nebula Storefront theme stack.
 
 ## Install
 
-Consumed via a Composer path repository as part of the NFT theme stack; it is not
+Consumed via a Composer path repository as part of the Nebula Storefront theme stack; it is not
 installed standalone from a public registry.
 
 ## Docs
