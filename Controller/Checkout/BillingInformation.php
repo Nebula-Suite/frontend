@@ -81,7 +81,7 @@ class BillingInformation implements HttpPostActionInterface
         } catch (LocalizedException $e) {
             return $result->setData(['success' => false, 'error' => $e->getMessage()]);
         } catch (\Throwable $e) {
-            $this->logger->error('NFT checkout billing-information failed: ' . $e->getMessage(), ['exception' => $e]);
+            $this->logger->error('Nebula Storefront checkout billing-information failed: ' . $e->getMessage(), ['exception' => $e]);
             return $result->setData([
                 'success' => false,
                 'error' => __('We could not save your billing information.'),

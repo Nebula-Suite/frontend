@@ -91,7 +91,7 @@ class ShippingInformation implements HttpPostActionInterface
         } catch (\Magento\Framework\Exception\LocalizedException $e) {
             return $result->setData(['success' => false, 'error' => $e->getMessage()]);
         } catch (\Throwable $e) {
-            $this->logger->error('NFT checkout shipping-information failed: ' . $e->getMessage(), ['exception' => $e]);
+            $this->logger->error('Nebula Storefront checkout shipping-information failed: ' . $e->getMessage(), ['exception' => $e]);
             return $result->setData([
                 'success' => false,
                 'error' => __('We could not save your shipping information.'),

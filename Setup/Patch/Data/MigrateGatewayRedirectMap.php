@@ -9,7 +9,7 @@ use Magento\Framework\Setup\ModuleDataSetupInterface;
 use Magento\Framework\Setup\Patch\DataPatchInterface;
 
 /**
- * Migrate the gateway-redirect-map config from the old NFT-core path to the
+ * Migrate the gateway-redirect-map config from the old Nebula Storefront-core path to the
  * standalone checkout module's own path, across every scope it was saved in.
  *
  *   siteation_nft/checkout/gateway_redirect_map  (original)

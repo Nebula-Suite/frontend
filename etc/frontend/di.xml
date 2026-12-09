@@ -17,7 +17,7 @@
     </type>
     <!--
         Rollout-toggle fallback: when the native checkout is active, blank the stock
-        KO checkout root so it can't render alongside. No-op on NFT (the layout strip
+        KO checkout root so it can't render alongside. No-op on Nebula Storefront (the layout strip
         already dropped it); matters on stock/Luma themes. See DisableKnockoutCheckout.
     -->
     <type name="Magento\Checkout\Block\Onepage">

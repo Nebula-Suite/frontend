@@ -114,7 +114,7 @@ class PaymentInformation implements HttpPostActionInterface
         } catch (\Magento\Framework\Exception\LocalizedException $e) {
             return $result->setData(['success' => false, 'error' => $e->getMessage()]);
         } catch (\Throwable $e) {
-            $this->logger->error('NFT checkout place-order failed: ' . $e->getMessage(), ['exception' => $e]);
+            $this->logger->error('Nebula Storefront checkout place-order failed: ' . $e->getMessage(), ['exception' => $e]);
             return $result->setData(['success' => false, 'error' => __('We could not place your order.')]);
         }
     }
@@ -238,7 +238,7 @@ class PaymentInformation implements HttpPostActionInterface
             }
         } catch (\Throwable $e) {
             // Never block a placed order on redirect resolution — fall back to success.
-            $this->logger->error('NFT checkout redirect resolution failed: ' . $e->getMessage());
+            $this->logger->error('Nebula Storefront checkout redirect resolution failed: ' . $e->getMessage());
         }
 
         return $this->url->getUrl('checkout/onepage/success');

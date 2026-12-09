@@ -72,7 +72,7 @@ class Coupon implements HttpPostActionInterface
             // Invalid code: report it without changing anything.
             return $result->setData(['success' => false, 'error' => $e->getMessage()]);
         } catch (\Throwable $e) {
-            $this->logger->error('NFT checkout coupon failed: ' . $e->getMessage(), ['exception' => $e]);
+            $this->logger->error('Nebula Storefront checkout coupon failed: ' . $e->getMessage(), ['exception' => $e]);
             return $result->setData(['success' => false, 'error' => __('We could not apply that discount code.')]);
         }
     }

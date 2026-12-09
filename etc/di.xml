@@ -77,7 +77,7 @@
         </arguments>
     </type>
     <!--
-        Keep the module's success-page layout alive through the layout strip (NFT theme),
+        Keep the module's success-page layout alive through the layout strip (Nebula Storefront theme),
         like the checkout page. Merges with any exclusion declared elsewhere (nft-core
         already excludes checkout_index_index.xml). Inert on themes the strip does not
         apply to, and on stores without Nebula_LayoutStrip.

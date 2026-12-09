@@ -76,7 +76,7 @@ class EstimateShipping implements HttpPostActionInterface
 
             return $result->setData(['rates' => $rates]);
         } catch (\Exception $e) {
-            $this->logger->error('NFT checkout estimate-shipping failed: ' . $e->getMessage());
+            $this->logger->error('Nebula Storefront checkout estimate-shipping failed: ' . $e->getMessage());
             return $result->setData(['rates' => [], 'error' => __('We could not estimate shipping for that address.')]);
         }
     }
