@@ -34,7 +34,7 @@ if ($pdp && $pdp->getData('schema_microdata') === false) {
     <?php /* Vite HMR client (developer mode only, when `nebula:storefront:vite-hmr
            --enable` is set) — loaded before the entry modules so hot updates work. */ ?>
     <?= /* @noEscape */ $assets->hmrClient() ?>
-    <?php /* NFT loads no RequireJS on any page — checkout is native (M5), so the
+    <?php /* Nebula Storefront loads no RequireJS on any page — checkout is native (M5), so the
            legacy require.js bridge is gone and $requireJs is never emitted. */ ?>
     <?= /* @noEscape */ $headContent ?>
     <?= /* @noEscape */ $headCritical ?>

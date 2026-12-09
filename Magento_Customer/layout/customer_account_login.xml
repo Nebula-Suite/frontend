@@ -17,7 +17,7 @@
             <block class="Magento\Customer\Block\Form\Login" name="customer_form_login" template="Magento_Customer::form/login.phtml" cacheable="false">
                 <!--
                     Stock declares this container as a child of the login block, and the login
-                    template (stock's and NFT's alike) renders it with
+                    template (stock's and Nebula Storefront's alike) renders it with
                     getChildHtml('form_additional_info'). Re-adding it after the reset is what makes
                     module layout targeting `form.additional.info` reach the page at all: a
                     `referenceContainer` on a container that does not exist is a silent no-op, so
@@ -48,7 +48,7 @@
         <!--
             The base-layout reset keeps Magento's stock, now-empty `customer.login.container`
             (the "Customer Login Container" widgets/CMS blocks target). Reparent it under the
-            login block so the NFT template can render it as a styled card inside the centered
+            login block so the Nebula Storefront template can render it as a styled card inside the centered
             column instead of full-bleed at the viewport edge. Empty → renders nothing.
         -->
         <move element="customer.login.container" destination="customer_form_login" as="login_extra"/>

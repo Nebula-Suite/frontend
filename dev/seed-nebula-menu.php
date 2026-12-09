@@ -229,7 +229,7 @@ $tree = [
 
 $menu = $load() ?? $menuFactory->create();
 $menu->setIdentifier(E2E_IDENTIFIER);
-$menu->setTitle('NFT e2e menu');
+$menu->setTitle('Nebula Storefront e2e menu');
 $menu->setIsActive(true);
 $menu->setJsonStructure((string) json_encode($tree, JSON_UNESCAPED_SLASHES));
 // Store 0: the menu resolves for every store view, so the test needs no store lookup.

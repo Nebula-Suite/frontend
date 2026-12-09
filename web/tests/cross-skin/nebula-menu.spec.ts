@@ -109,7 +109,7 @@ async function menuKeys(page: Page): Promise<number[]> {
   });
 }
 
-test.describe('nebula menu in the NFT header', () => {
+test.describe('nebula menu in the Nebula Storefront header', () => {
   test.skip(
     root === null,
     'No Magento CLI found — set MAGENTO_ROOT, or run this from inside the dev install.',

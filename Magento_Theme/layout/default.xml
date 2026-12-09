@@ -10,7 +10,7 @@
                    before="-"/>
             <!--
                 The base-layout reset stripped Magento_Theme's global_notices. Re-add it for the demo store
-                notice; the NFT template self-suppresses unless design/head/demonotice is on.
+                notice; the Nebula Storefront template self-suppresses unless design/head/demonotice is on.
             -->
             <block class="Magento\Theme\Block\Html\Notices"
                    name="global_notices"
@@ -58,7 +58,7 @@
                         Mobile menu slots, top to bottom: heading and bottom scroll with the list, the
                         footer stays pinned. A module adds a block to any of them from its own layout
                         XML and keeps it through the layout strip with keptBlocks on StripRules. Each slot
-                        ships one default block fed by Stores > Configuration > Nebula NFT > Mobile Menu.
+                        ships one default block fed by Stores > Configuration > Nebula Storefront > Mobile Menu.
                     -->
                     <container name="nft.menu.mobile.heading" as="mobile_heading" label="Mobile Menu Heading">
                         <block class="Magento\Framework\View\Element\Template"

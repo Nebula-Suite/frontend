@@ -2,7 +2,7 @@ Tailwind safelist for classes used in NON-NEBULA CMS content.
 
 WHAT THIS IS NOT, since 2026-08-20: it is no longer the route for classes a merchant types into
 a Nebula component's "CSS classes" field. Those are compiled per class list and injected inline
-by NFT Pro's CMS-JIT (WS4c), so adding them here is now duplicated work.
+by Nebula Storefront Pro's CMS-JIT (WS4c), so adding them here is now duplicated work.
 
 WHAT IT IS STILL FOR: plain HTML and PageBuilder CMS content. The JIT hooks the Nebula content
 filter, so it only ever sees a Nebula envelope; a utility class typed into ordinary CMS HTML is

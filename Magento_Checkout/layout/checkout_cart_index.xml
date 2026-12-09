@@ -20,7 +20,7 @@
                      vendor Link block self-suppresses when multishipping is unavailable. -->
                 <block class="Magento\Multishipping\Block\Checkout\Link" name="multishipping.link" as="multishipping_link" template="Magento_Multishipping::checkout/link.phtml"/>
                 <!-- Above the cart heading and in place of the empty cart message. A module or CMS block
-                     can fill either; the default blocks render the Nebula NFT > Cart settings and
+                     can fill either; the default blocks render the Nebula Storefront > Cart settings and
                      nothing when those are empty. -->
                 <container name="nft.cart.header" as="cart_header" label="Cart Header">
                     <block class="Magento\Framework\View\Element\Template" name="nft.cart.eyebrow" template="Magento_Checkout::cart/eyebrow.phtml">
