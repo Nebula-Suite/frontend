@@ -58,7 +58,7 @@ class CspAudit extends Command
         $this->addArgument(
             'path',
             InputArgument::OPTIONAL,
-            'Directory to scan. Defaults to the NFT theme + nft-core module.'
+            'Directory to scan. Defaults to the Nebula Storefront theme + nft-core module.'
         );
         $this->addOption('strict', null, InputOption::VALUE_NONE, 'Return a non-zero exit code if any finding is present (CI gate).');
         $this->addOption('by-file', null, InputOption::VALUE_NONE, 'Group the report by file instead of by category.');
@@ -271,7 +271,7 @@ class CspAudit extends Command
      */
     private function report(OutputInterface $output, array $findings, int $fileCount, bool $byFile): void
     {
-        $output->writeln(sprintf("\n<info>NFT CSP audit</info> — scanned %d .phtml file(s).", $fileCount));
+        $output->writeln(sprintf("\n<info>Nebula Storefront CSP audit</info> — scanned %d .phtml file(s).", $fileCount));
 
         if (!$findings) {
             $output->writeln('<info>✓ No CSP-incompatible constructs found. Strict CSP is a config flag away.</info>');
