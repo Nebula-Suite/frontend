@@ -27,6 +27,10 @@ Versions move in **lockstep** across every package in the NFT stack. See
 - The preferences dialog is the native `<dialog>` again, with no Alpine in the module templates: `banner.ts` calls `showModal()`, closes on the close button, a backdrop click and a saved choice, and leaves Escape to the browser. The `nebula-consent-open` event and the `x-htmldialog` and `nftDialog` attributes are gone. The package still requires `nebula/magento2-theme-storefront`, which loads `module.js`.
 - The config and tags payloads sit in two `<script type="application/json">` blocks (`data-nebula-consent-config`, `data-nebula-consent-tags`) inside the consent root instead of `data-config` / `data-tags` attributes. About a third smaller, readable in devtools, no CSP hash needed. Encoded with `JSON_HEX_TAG|JSON_HEX_AMP`. The script still reads the attributes for one release, for themes that override `consent.phtml`.
 
+### Fixed
+
+- Consent dialog fit (Nebula-Suite/module-nebula-cookie-consent#48): the switch thumb is drawn as a background image on the input, so it no longer overshoots the track in Chromium, and the disabled "Always on" switch is no longer faded. The cookie table stacks as labelled rows below 40rem instead of scrolling the dialog sideways. The re-open button is a round icon button with the text as its accessible name.
+
 ### Added
 
 - Nebula Admin screens for the banner texts (Stores > Cookie Consent Texts) and the cookie list (Stores > Cookie Consent Cookies), each edited per store view with a store switcher; a store view can inherit the Default Values list. Own route `nebula_cookieconsent` and ACL `Nebula_CookieConsent::config`, so they coexist with the Pro screens. They show only where Nebula Admin (`nebula/admin`) runs. Labels in seven locales; Dutch is reviewed, the others are draft translations pending the legal review. Nebula-Suite/module-nebula-cookie-consent#10.
