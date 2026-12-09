@@ -1,4 +1,4 @@
-# Siteation: Checkout ⇢ StoreInfo bridge
+# Nebula Checkout ⇢ StoreInfo bridge
 ![Nebula Theme](https://img.shields.io/badge/Nebula-Theme-0E6B68) ![Free](https://img.shields.io/badge/Edition-Free-1C6B45)
 
 Renders the Siteation **StoreInfo** content into the [Siteation
@@ -40,7 +40,7 @@ Stores → Configuration → **Siteation → Checkout (Native) → Marketing**:
 ## Notes
 
 - **Framework-agnostic**: works on Luma, Hyvä, Nebula or any theme (no Hyvä runtime).
-- On a `Nebula_LayoutStrip` theme (e.g. NFT), this module's checkout layout is
+- On a `Nebula_LayoutStrip` theme (e.g. Nebula Storefront), this module's checkout layout is
   excluded from the strip via `etc/di.xml` so its blocks survive (inert on other themes).
 
 ## License
