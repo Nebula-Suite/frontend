@@ -1,9 +1,9 @@
 /**
- * NFT back/forward cache restore.
+ * Nebula Storefront back/forward cache restore.
  *
  * A page restored from bfcache resumes with the JS state it had when the visitor left, so
  * nothing that ran on load runs again. Magento core's own fix (magento/magento2#40750) adds
- * this to its RequireJS customer-data.js, which NFT never loads. On a restore this:
+ * this to its RequireJS customer-data.js, which Nebula Storefront never loads. On a restore this:
  *  1. reloads the page when the visitor logged in or out since it was rendered;
  *  2. otherwise repaints the header sections, refetching them when stale or invalidated;
  *  3. re-syncs the form key, so a post made after a login or logout is not rejected;

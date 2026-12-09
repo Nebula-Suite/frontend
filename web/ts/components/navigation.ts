@@ -1,7 +1,7 @@
 /**
- * NFT top navigation component.
+ * Nebula Storefront top navigation component.
  *
- * First NFT Alpine component. Pattern: components are plain factory functions
+ * First Nebula Storefront Alpine component. Pattern: components are plain factory functions
  * registered with Alpine.data(name, factory) in core.ts, so all logic lives in
  * TypeScript and the phtml only references the registered name plus simple
  * directives. Markup is server rendered from the Navigation view model.

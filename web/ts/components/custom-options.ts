@@ -1,5 +1,5 @@
 /**
- * NFT product custom options component (PDP live price + the checks native
+ * Nebula Storefront product custom options component (PDP live price + the checks native
  * validation cannot express).
  *
  * The option controls are server rendered (product/view/options.phtml) and post

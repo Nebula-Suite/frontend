@@ -1,9 +1,9 @@
-# NFT Frontend Theme
+# Nebula Storefront
 ![Nebula Theme](https://img.shields.io/badge/Nebula-Theme-0E6B68) ![Free](https://img.shields.io/badge/Edition-Free-1C6B45)
 
-The NFT ("No-Legacy Frontend Theme") storefront theme for Magento 2: templates, layout XML,
+The Nebula Storefront ("No-Legacy Frontend Theme") storefront theme for Magento 2: templates, layout XML,
 Tailwind/CSS, and TypeScript/Alpine bundles, with a `web/` Node build. Part of the Siteation
-NFT theme stack.
+Nebula Storefront theme stack.
 
 ## Highlights
 
@@ -49,7 +49,7 @@ The transport arrives filled with what the template would show anyway: in the ca
 
 ## Install
 
-Consumed via a Composer path repository as part of the NFT theme stack; it is not
+Consumed via a Composer path repository as part of the Nebula Storefront theme stack; it is not
 installed standalone from a public registry.
 
 ## Docs

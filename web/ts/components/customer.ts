@@ -1,5 +1,5 @@
 /**
- * NFT customer (account menu) component.
+ * Nebula Storefront customer (account menu) component.
  *
  * Shows the logged-in first name and the right account menu (account links when
  * logged in, sign in / register when not). Customer state comes from the shared

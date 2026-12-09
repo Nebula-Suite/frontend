@@ -1,5 +1,5 @@
 /**
- * NFT colour-mode toggle.
+ * Nebula Storefront colour-mode toggle.
  *
  * The .dark class is set on <html> before paint by the no-flash inline setter
  * in theme-head.phtml. This component just reflects and flips that state from a

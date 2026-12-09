@@ -1,6 +1,6 @@
 <?php
 /**
- * Nebula NFT — Multishipping "Addresses" step (Set A).
+ * Nebula Storefront — Multishipping "Addresses" step (Set A).
  *
  * Assign each cart line (per qty unit) to a saved shipping address, adjust qty,
  * remove a line, add a new address, or continue to shipping. One native POST
@@ -24,7 +24,7 @@ $addressOptions = $block->getAddressOptions();
 $continueDisabled = $block->isContinueDisabled();
 
 // Per-line selected options (configurable variant / bundle / downloadable /
-// custom options), mirroring the NFT cart renderer.
+// custom options), mirroring the Nebula Storefront cart renderer.
 $cfgHelperByType = [
     'bundle' => \Magento\Bundle\Helper\Catalog\Product\Configuration::class,
     'downloadable' => \Magento\Downloadable\Helper\Catalog\Product\Configuration::class,

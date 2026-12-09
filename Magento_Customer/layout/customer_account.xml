@@ -1,7 +1,7 @@
 <?xml version="1.0"?>
 <!--
 /**
- * Nebula NFT — customer account shell (S-32).
+ * Nebula Storefront — customer account shell (S-32).
  *
  * Applied to all logged in account pages (dashboard, orders, address, ...).
  * 2columns-left layout with the account navigation sidebar and a page title.

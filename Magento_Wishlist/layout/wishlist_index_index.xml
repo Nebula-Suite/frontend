@@ -1,8 +1,8 @@
 <?xml version="1.0"?>
 <!--
 /**
- * Nebula NFT — My Wish List page (Tier 1 set #7).
- * Re-adds the wishlist block (per-customer, cacheable="false") in the NFT account
+ * Nebula Storefront — My Wish List page (Tier 1 set #7).
+ * Re-adds the wishlist block (per-customer, cacheable="false") in the Nebula Storefront account
  * shell (customer_account: 2columns-left, nav sidebar, page title), as core does.
  * ProductImage view model bound for the item thumbnails.
  */

@@ -1,7 +1,7 @@
 <?xml version="1.0"?>
 <!--
 /**
- * NFT theme integration for Siteation StoreInfo.
+ * Nebula Storefront theme integration for Siteation StoreInfo.
  *
  * One place per setting: the notice bar above the header, the contact, hours and company band
  * after the footer, the social row inside every footer variant (FooterSocials, wired on nft.footer),

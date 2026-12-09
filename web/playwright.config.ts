@@ -2,7 +2,7 @@ import { defineConfig, devices } from '@playwright/test';
 import { storeBaseUrl } from './tests/magento';
 
 /**
- * NFT theme e2e config.
+ * Nebula Storefront theme e2e config.
  *
  * The suite drives the live storefront (Valet, self-signed cert), so it needs
  * `ignoreHTTPSErrors` + `--ignore-certificate-errors`. Point `CHROME` at a cached

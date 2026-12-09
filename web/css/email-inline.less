@@ -2,7 +2,7 @@
  * Inlined styles for transactional email.
  *
  * Core's `email/header.html` carries `{{inlinecss file="css/email-inline.css"}}`, and that path is
- * theme scoped. NFT declares no `<parent>` (see decisions/standalone-theme-no-parent.md), so there
+ * theme scoped. Nebula Storefront declares no `<parent>` (see decisions/standalone-theme-no-parent.md), so there
  * is no Blank to fall back to. With the file missing the LESS preprocessor received an empty source
  * and threw, `Filter::applyInlineCss()` caught it, and every message went out with the exception
  * text prepended to its body. The send succeeded every time, which is why nothing caught it.

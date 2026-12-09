@@ -1,5 +1,5 @@
 /**
- * NFT qty-stepper enhancement (WS4d Phase 4 Session C).
+ * Nebula Storefront qty-stepper enhancement (WS4d Phase 4 Session C).
  *
  * Progressive enhancement for the `.qty-stepper` component (PDP add-to-cart qty +
  * cart line-item qty). The native <input type="number"> is fully usable on its own

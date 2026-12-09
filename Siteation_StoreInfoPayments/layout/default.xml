@@ -1,9 +1,9 @@
 <?xml version="1.0"?>
 <!--
 /**
- * NFT theme integration for Siteation StoreInfo Payments.
+ * Nebula Storefront theme integration for Siteation StoreInfo Payments.
  *
- * Re-adds an accepted-payment-marks row into the NFT footer (theme-level, reset-
+ * Re-adds an accepted-payment-marks row into the Nebula Storefront footer (theme-level, reset-
  * safe). Payment method codes come from StoreInfo Payments (active gateways); icons
  * from the framework-agnostic Siteation\IconsPayment\ViewModel\PaymentIcons. Both
  * are resolved in the template through StorefrontCore's OptionalViewModel rather than

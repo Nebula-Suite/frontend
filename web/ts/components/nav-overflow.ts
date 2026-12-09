@@ -1,5 +1,5 @@
 /**
- * NFT menu bar overflow.
+ * Nebula Storefront menu bar overflow.
  *
  * A one-row menu bar cannot grow, and wrapping its labels runs it under the search and the
  * header actions. The bar keeps every item on one line instead: the items that do not fit are

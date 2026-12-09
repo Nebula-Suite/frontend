@@ -1,7 +1,7 @@
 <?xml version="1.0"?>
 <!--
 /**
- * Nebula NFT — layered navigation on search results.
+ * Nebula Storefront — layered navigation on search results.
  *
  * The reset stripped core's catalogsearch.leftnav from this handle. Re-add it
  * with the same template, renderer and config as the category sidebar,

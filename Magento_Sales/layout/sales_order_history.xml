@@ -1,7 +1,7 @@
 <?xml version="1.0"?>
 <!--
 /**
- * Nebula NFT — order history (S-31). Uses the customer_account shell.
+ * Nebula Storefront — order history (S-31). Uses the customer_account shell.
  */
 -->
 <page xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"

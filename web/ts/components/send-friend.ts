@@ -1,5 +1,5 @@
 /**
- * NFT "Email to a Friend" recipient rows (verification-backlog, SendFriend).
+ * Nebula Storefront "Email to a Friend" recipient rows (verification-backlog, SendFriend).
  *
  * Progressive enhancement only: one recipient row is server-rendered (works with
  * JS off), and this adds/removes extra rows up to the configured maximum. The

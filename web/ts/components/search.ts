@@ -1,7 +1,7 @@
 /**
- * NFT search autocomplete (S-35), and the Nebula Find popover.
+ * Nebula Storefront search autocomplete (S-35), and the Nebula Find popover.
  *
- * Debounced suggestions from the NFT suggest controller. The form still submits
+ * Debounced suggestions from the Nebula Storefront suggest controller. The form still submits
  * to /catalogsearch/result on enter; this only adds a suggestion dropdown. The
  * endpoint comes from the #nft-globals island: a literal here breaks
  * subdirectory installs and store-code-in-URL setups.

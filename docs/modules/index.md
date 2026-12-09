@@ -1,23 +1,23 @@
-# NFT module-parity tracker: index
+# Nebula Storefront module-parity tracker: index
 
 _Reconstructed 2026-07-11 from ground truth (installed `vendor/magento/module-*` frontend
-areas vs. the NFT theme's template dirs). Supersedes the never-committed tracker referenced by
+areas vs. the Nebula Storefront theme's template dirs). Supersedes the never-committed tracker referenced by
 the `nft-module-compatibility` skill. Source of truth for module-parity status._
 
 ## The decision rule (triage)
 
-A module needs NFT templates **only if the layout strip removes block markup a shopper sees
+A module needs Nebula Storefront templates **only if the layout strip removes block markup a shopper sees
 or interacts with**. Modules whose frontend surface is legacy-JS-only (RequireJS / Knockout /
-UI-component XML), pure config/infra, or rendered by their own block into an NFT-owned surface get
+UI-component XML), pure config/infra, or rendered by their own block into a Nebula Storefront owned surface get
 a **verification note**, not templates. `/checkout` internals are owned by **Loki Checkout**.
-NFT does not build checkout-internal surfaces (see `00-tiering.md`).
+Nebula Storefront does not build checkout-internal surfaces (see `00-tiering.md`).
 
 ## Roll-up (89 frontend modules)
 
 | Status | Count | Meaning |
 |---|:---:|---|
-| **Done** | 51 | Shopper surface rendered by NFT (own dir, Catalog/gallery/JS, native checkout 5a, ReCaptchaCheckout, **Weee + MSI stockQty**, **Multishipping**) |
-| **Verify-only ✓** | 23 | No NFT template needed, verified 2026-07-11, **re-certified under CSP-enforce 2026-07-12** |
+| **Done** | 51 | Shopper surface rendered by Nebula Storefront (own dir, Catalog/gallery/JS, native checkout 5a, ReCaptchaCheckout, **Weee + MSI stockQty**, **Multishipping**) |
+| **Verify-only ✓** | 23 | No Nebula Storefront template needed, verified 2026-07-11, **re-certified under CSP-enforce 2026-07-12** |
 | **M5 5b (deferred)** | 11 | Checkout add-ons needing a real gateway/credentials or non-single-address flows (below) |
 | **N/A** | 4 | PageBuilder (out of scope) + Swagger ×3 (dev API UI) |
 | **Total** | **89** | |
@@ -32,8 +32,8 @@ module left to build. The full per-module map lives in [`00-tiering.md`](00-tier
 Post-Multishipping browser sweep of the surfaces where the 23 verify-only modules inject/render
 (home, PDP, search, cart, contact, register, login): **all 200, 0 CSP violations, 0 legacy** (precise
 patterns, not prose), **analytics off** (no external script), **reCAPTCHA off → no field** (correct
-default). Confirms these modules render their own blocks into NFT surfaces / stay inert without needing
-an NFT template.
+default). Confirms these modules render their own blocks into Nebula Storefront surfaces / stay inert without needing
+a Nebula Storefront template.
 
 ### M5 native checkout: 5a DONE (2026-07-12)
 
@@ -49,7 +49,7 @@ The legacy KnockoutJS/RequireJS checkout is **replaced by a native Alpine checko
   (self-suppressing server validator + client token; verified OFF works / ON blocks).
 - **`Multishipping` DONE 2026-07-12**: the full ship-to-multiple-addresses flow is native + 0-legacy +
   0-CSP end-to-end (entry link → guest gate → Addresses → Shipping → Billing → Overview → places N
-  orders → Success). Sets A to D, all merged; reuses vendor blocks/controllers, NFT owns templates + the
+  orders → Success). Sets A to D, all merged; reuses vendor blocks/controllers, Nebula Storefront owns templates + the
   layout XML re-adding the stripped blocks.
 - **5b deferred (11):** `Paypal`, `PaymentServicesPaypal`, `PaypalCaptcha`, `CardinalCommerce`
   (in-page SDK + CSP whitelist), `Vault` (saved cards), `InventoryInStorePickupFrontend`/`…Sales`,
@@ -59,9 +59,9 @@ The legacy KnockoutJS/RequireJS checkout is **replaced by a native Alpine checko
 ### Verify-only pass (2026-07-11)
 
 Ran the pass over the 24 asserted verify-only modules (browser sweep + source + config check).
-**23 confirmed** needing no NFT template; **1 gap** found (`SalesRule`, below). Key results:
+**23 confirmed** needing no Nebula Storefront template; **1 gap** found (`SalesRule`, below). Key results:
 
-- **reCAPTCHA (7: Contact/Customer/FrontendUi/Newsletter/Review/SendFriend/Wishlist)**: NFT ships a
+- **reCAPTCHA (7: Contact/Customer/FrontendUi/Newsletter/Review/SendFriend/Wishlist)**: Nebula Storefront ships a
   purpose-built reCAPTCHA v3 integration (`Nebula\StorefrontCore\ViewModel\ReCaptcha` + `recaptcha.ts` +
   `partials/recaptcha-field.phtml`) wired into every protected form; vendor backend validation
   intact. `ReCaptchaWebapiUi` = webapi only, no storefront HTML.
@@ -70,8 +70,8 @@ Ran the pass over the 24 asserted verify-only modules (browser sweep + source + 
   CSP to enforce.
 - **Legacy Captcha**: off (`customer/captcha/enable=0`); injects into forms when enabled.
 - **Robots / Sitemap**: theme-independent SEO infra. `/robots.txt` + `/sitemap.xml` 404 here because
-  Valet lacks the robots rewrite and no sitemap is generated, **not an NFT concern**.
-- **Csp**: NFT builds on it; report-only CSP verified 0-violation across pages.
+  Valet lacks the robots rewrite and no sitemap is generated, **not a Nebula Storefront concern**.
+- **Csp**: Nebula Storefront builds on it; report-only CSP verified 0-violation across pages.
 - **No shopper surface** (Email, ConfigurableProductSales, InventorySwatchesFrontendUi,
   OrderCancellation, Translation, Ui, Widget), confirmed no stripped shopper markup.
 - Contact / register / review / newsletter surfaces render with **0 legacy, 0 CSP**.
@@ -89,7 +89,7 @@ not template work. The genuinely-shopper-facing gaps are a short tail:
 
 1. ~~**Product Compare**~~, **DONE 2026-07-11** (`feat/nft-product-compare`). Re-added the whole
    compare surface: header badge (`nftCompare` on the `compare-products` customerData section),
-   PDP "Add to Compare", and the compare page (`catalog_product_compare_index` → NFT
+   PDP "Add to Compare", and the compare page (`catalog_product_compare_index` → Nebula Storefront
    `product/compare/list.phtml`, reusing the core `ListCompare` block). Add/remove/clear are native
    POST forms (form_key filled by `form-key.ts`). Verified in-browser: add→badge 1→2, page renders
    both products + attribute rows, remove/clear work, **0 CSP violations, 0 legacy**.
@@ -108,11 +108,11 @@ not template work. The genuinely-shopper-facing gaps are a short tail:
    configurable PDPs. Small; only visible with MSI + configurable sample data.
 4. **`Magento_Weee`** (Backlog), FPT price display in cart/PDP. Needs Weee sample data enabled.
 4. **`Magento_PageBuilder`** (Backlog / soft-dep), Nebula_Cms owns PageBuilder content
-   rendering; NFT should degrade gracefully without it. Large; track under the Nebula CMS plan,
+   rendering; Nebula Storefront should degrade gracefully without it. Large; track under the Nebula CMS plan,
    not core M4.
 
 Everything else is either **verify-only** (confirm the module's own block still renders into the
-NFT surface, no template) or **N/A Loki** (checkout/payment/carrier).
+Nebula Storefront surface, no template) or **N/A Loki** (checkout/payment/carrier).
 
 ## Per-set workflow (unchanged)
 
@@ -127,7 +127,7 @@ NFT surface, no template) or **N/A Loki** (checkout/payment/carrier).
 
 ## Notes / caveats
 
-- Counts are derived from template-dir presence + verified NFT coverage, not from the stale
+- Counts are derived from template-dir presence + verified Nebula Storefront coverage, not from the stale
   "35/89" figure in the old skill text. Treat this file as authoritative.
 - `Verify-only` rows are **asserted from module identity**, not each individually browser-checked
   this session. When touching a related page, spot-confirm the module's block still renders.

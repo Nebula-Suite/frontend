@@ -1,7 +1,7 @@
 <?xml version="1.0"?>
 <!--
 /**
- * Nebula NFT — advanced search results.
+ * Nebula Storefront — advanced search results.
  *
  * The reset stripped core's advanced result blocks. Re-add them with the same
  * product list, card and toolbar as the quick search results.

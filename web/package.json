@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "description": "Build pipeline for the Nebula NFT (No-Legacy Frontend Theme): Tailwind CSS v4 with @fylgja/tailwindcss + Vite + Alpine (CSP build).",
+  "description": "Build pipeline for Nebula Storefront: Tailwind CSS v4 with @fylgja/tailwindcss + Vite + Alpine (CSP build).",
   "scripts": {
     "setup": "npm install && npm run build",
     "dev": "vite",

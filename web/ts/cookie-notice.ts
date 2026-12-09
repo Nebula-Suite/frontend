@@ -1,5 +1,5 @@
 /**
- * NFT cookie consent banner (Magento_Cookie, cookie-restriction mode).
+ * Nebula Storefront cookie consent banner (Magento_Cookie, cookie-restriction mode).
  *
  * The banner is server-rendered hidden whenever restriction mode is on. This
  * runs on every page (core bundle) and is FPC-safe: it reveals the banner only

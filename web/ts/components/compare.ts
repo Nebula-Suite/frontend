@@ -1,5 +1,5 @@
 /**
- * NFT product-compare header count (Product Compare set).
+ * Nebula Storefront product-compare header count (Product Compare set).
  *
  * The compare list is per-visitor (uncacheable) but the header is cached, so the
  * count comes from the shared `customerData` Alpine store (see

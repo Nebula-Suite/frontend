@@ -1,5 +1,5 @@
 /**
- * NFT cart bundle — deferred, loaded on the cart page.
+ * Nebula Storefront cart bundle — deferred, loaded on the cart page.
  *
  * Adds a live character count on the gift-message textarea (pure progressive
  * enhancement). Guarded so a double load is harmless.

@@ -1,9 +1,9 @@
 <?xml version="1.0"?>
 <!--
 /**
- * Nebula NFT — My Downloadable Products account page (Tier 1 set #2).
+ * Nebula Storefront — My Downloadable Products account page (Tier 1 set #2).
  *
- * The reset stripped the list block. Re-add it in the NFT account shell
+ * The reset stripped the list block. Re-add it in the Nebula Storefront account shell
  * (customer_account: 2columns-left, nav sidebar, page title). Per-customer, so
  * cacheable="false".
  */

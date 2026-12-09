@@ -1,9 +1,9 @@
 <?xml version="1.0"?>
 <!--
 /**
- * Nebula NFT — view configuration.
+ * Nebula Storefront — view configuration.
  *
- * NFT has no parent theme, so it must define the product image roles itself.
+ * Nebula Storefront has no parent theme, so it must define the product image roles itself.
  * Without these, Block\Product\Image::getImage($product, '<role>') throws.
  * Roles and sizes mirror the standard Magento set (Phase 3, S-14/S-15).
  */

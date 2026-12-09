@@ -1,7 +1,7 @@
 <?xml version="1.0"?>
 <!--
 /**
- * Nebula NFT — "Track your order" link on the guest order view (Phase C).
+ * Nebula Storefront — "Track your order" link on the guest order view (Phase C).
  * Same Tracking\Link block as the customer order view (set #9), on the guest
  * handle; the template gates on the order having tracks.
  */

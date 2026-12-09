@@ -1,9 +1,9 @@
 <?xml version="1.0"?>
 <!--
 /**
- * Nebula NFT — Multishipping "Billing Information" step (Set B).
+ * Nebula Storefront — Multishipping "Billing Information" step (Set B).
  *
- * Re-add the reset-stripped Billing block with an NFT Tailwind template. Payment
+ * Re-add the reset-stripped Billing block with a Nebula Storefront Tailwind template. Payment
  * methods render generically off getMethods() (the block already filters to
  * multishipping-capable methods — offline first, as planned). Native POST →
  * overviewPost. The vendor KO/RequireJS payment head-components are intentionally

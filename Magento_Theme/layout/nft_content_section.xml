@@ -1,7 +1,7 @@
 <?xml version="1.0"?>
 <!--
 /**
- * Nebula NFT — the page's main content as a named section.
+ * Nebula Storefront — the page's main content as a named section.
  *
  * A page includes this handle to render its `content` container inside a section named by the
  * page heading (Magento_Theme::html/content-section.phtml). CMS pages name their own section.

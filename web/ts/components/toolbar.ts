@@ -1,5 +1,5 @@
 /**
- * NFT catalog toolbar (S-16).
+ * Nebula Storefront catalog toolbar (S-16).
  *
  * Sort and page size are <select> elements whose option values are full server
  * generated URLs (built by the Toolbar block's getPagerUrl). One delegated change

@@ -1,9 +1,9 @@
 <?xml version="1.0"?>
 <!--
 /**
- * Nebula NFT — Multishipping "Review Order" step (Set C).
+ * Nebula Storefront — Multishipping "Review Order" step (Set C).
  *
- * Re-add the reset-stripped Overview block. The NFT template renders items,
+ * Re-add the reset-stripped Overview block. The Nebula Storefront template renders items,
  * per-address totals and the payment method directly (from the block's data), so
  * the vendor renderer-list / totals / payment_info children are not re-added.
  * Native POST -> overviewPost places N orders. Agreements are off on this store;

@@ -1,7 +1,7 @@
 <?xml version="1.0"?>
 <!--
 /**
- * Nebula NFT — customer registration (S-29). Standalone (no account nav),
+ * Nebula Storefront — customer registration (S-29). Standalone (no account nav),
  * native POST to customer/account/createpost.
  */
 -->

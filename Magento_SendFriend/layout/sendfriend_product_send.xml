@@ -1,7 +1,7 @@
 <?xml version="1.0"?>
 <!--
 /**
- * Nebula NFT — Email to a Friend (verification-backlog, SendFriend).
+ * Nebula Storefront — Email to a Friend (verification-backlog, SendFriend).
  *
  * Re-add the send form the reset stripped, as a Tailwind form posting natively.
  * The captcha child container is kept for the ReCaptchaSendFriend widget (empty

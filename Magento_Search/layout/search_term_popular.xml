@@ -1,7 +1,7 @@
 <?xml version="1.0"?>
 <!--
 /**
- * Nebula NFT — popular search terms page (Tier 1 set #11).
+ * Nebula Storefront — popular search terms page (Tier 1 set #11).
  *
  * The reset stripped the seo.searchterm block. Re-add it in the content column
  * as a Tailwind tag cloud (cacheable=false — the term list tracks live search

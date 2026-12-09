@@ -1,5 +1,5 @@
 /**
- * NFT recently-viewed strip (Tier 1 set #9) — vanilla, no Alpine.
+ * Nebula Storefront recently-viewed strip (Tier 1 set #9) — vanilla, no Alpine.
  *
  * Replaces the vendor RequireJS recently-viewed widget + its localStorage/beacon
  * machinery. The PDP carries the current product's display fields in a data

@@ -1,5 +1,5 @@
 /**
- * NFT customer-data store (M1).
+ * Nebula Storefront customer-data store (M1).
  *
  * Single source of truth for Magento private-content sections (cart, customer,
  * wishlist) shared by the header components. Replaces the per-component
@@ -46,7 +46,7 @@ const STORE_KEY = 'last_visited_store';
 const INVALIDATION_KEY = 'mage-cache-storage-section-invalidation';
 /** Section cache lifetime; matches Magento's default 1h section TTL. */
 const LIFETIME_MS = 3600 * 1000;
-/** Sections the NFT header renders; the only ones we fetch/persist. */
+/** Sections the Nebula Storefront header renders; the only ones we fetch/persist. */
 const HEADER_SECTIONS = ['cart', 'customer', 'wishlist', 'compare-products'];
 
 type Section = Record<string, unknown>;

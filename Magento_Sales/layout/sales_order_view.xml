@@ -1,7 +1,7 @@
 <?xml version="1.0"?>
 <!--
 /**
- * Nebula NFT — customer order view (Tier 1 set #9).
+ * Nebula Storefront — customer order view (Tier 1 set #9).
  *
  * The base-layout reset stripped the vendor sales_order_view tree (order info,
  * items, totals, addresses, comments) along with its KO/UI bits. Re-add a clean

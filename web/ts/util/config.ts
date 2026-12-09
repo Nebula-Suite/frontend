@@ -12,7 +12,7 @@
  *   </div>
  *
  * and the component reads it in init() via readConfig(this.$el, fallback). This
- * keeps NFT's typed "Option A" data contracts (the JSON shape mirrors a TS
+ * keeps Nebula Storefront's typed "Option A" data contracts (the JSON shape mirrors a TS
  * interface) — only WHERE the JSON is read moves. It is also faster than the old
  * escaped-attribute form (a plain JSON.parse instead of a parsed Alpine
  * expression), which resolves the performance review's x-data-attribute finding.

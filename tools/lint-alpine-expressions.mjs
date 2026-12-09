@@ -14,7 +14,7 @@
  * **Two modes, because the rule is not the theme's private business.** Given this
  * repository it scans `packages/` and `dev/fixtures/`; given anything else it scans
  * that directory itself. A module author runs it over their own module and gets the
- * same answer, which matters: the hazard is Alpine's, not NFT's, and an extension
+ * same answer, which matters: the hazard is Alpine's, not Nebula Storefront's, and an extension
  * author has no other way to see it — a second statement fails at runtime, on the
  * keypress, with nothing at build time to say so.
  *

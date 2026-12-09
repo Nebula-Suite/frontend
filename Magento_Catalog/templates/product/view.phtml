@@ -1,7 +1,7 @@
 <?php
 
 /**
- * Nebula NFT — product detail page (S-18, extended for product types).
+ * Nebula Storefront — product detail page (S-18, extended for product types).
  *
  * Self contained PDP: media (gallery), name, price, sku, descriptions,
  * additional attributes, and a type-aware add-to-cart form.
@@ -172,7 +172,7 @@ $componentIsland = $hasComponent
     ? '<script type="application/json">' . json_encode($componentJson, JSON_HEX_TAG | JSON_HEX_AMP) . '</script>'
     : '';
 
-// Brand line above the name and key facts below it. Both are opt-in under Nebula NFT > Catalog;
+// Brand line above the name and key facts below it. Both are opt-in under Nebula Storefront > Catalog;
 // without configured fact attributes the buy box keeps the SKU plus the front-visible
 // More Information color, material and size (swatch options of configurables are not in it).
 /** @var \Nebula\StorefrontCore\ViewModel\ProductHeading|null $productHeading */

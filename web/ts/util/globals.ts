@@ -1,8 +1,8 @@
 /**
- * NFT JS globals (M2).
+ * Nebula Storefront JS globals (M2).
  *
  * Reads the server-rendered `#nft-globals` JSON island once (base URL, store code
- * + website id, locale, default country, cookie config). The NFT counterpart of
+ * + website id, locale, default country, cookie config). The Nebula Storefront counterpart of
  * Hyvä's BASE_URL / CURRENT_STORE_CODE / COOKIE_CONFIG globals, but as an inert
  * JSON island (CSP-safe) rather than inline assignments. Consumers: the
  * customerData store (store-change reconciliation) and, later, cookie-consent and

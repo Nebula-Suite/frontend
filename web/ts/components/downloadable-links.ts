@@ -1,5 +1,5 @@
 /**
- * NFT downloadable link picker (PDP link cards, summary, live total, select all).
+ * Nebula Storefront downloadable link picker (PDP link cards, summary, live total, select all).
  *
  * The links[] checkboxes are server rendered inside cards (links.phtml, shown
  * only when the links are purchased separately), so the native POST works

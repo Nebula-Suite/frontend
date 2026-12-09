@@ -1,12 +1,12 @@
 <?xml version="1.0"?>
 <!--
 /**
- * Nebula NFT — cart gift options (Tier 1 set #8).
+ * Nebula Storefront — cart gift options (Tier 1 set #8).
  *
  * The base-layout reset stripped the Knockout `checkout.cart.order.actions
  * .gift_options` block. Re-add the order-level gift message as a child of the
- * NFT cart block, using the legacy non-KO Inline block (which exposes the
- * availability gate, the saved message and the default From/To) with an NFT
+ * Nebula Storefront cart block, using the legacy non-KO Inline block (which exposes the
+ * availability gate, the saved message and the default From/To) with a Nebula Storefront
  * Tailwind template. cart.phtml sets its entity (the quote) and renders it.
  * The KO `jsLayout`, `giftOptionsConfig` global and per-item path are dropped.
  */

@@ -1,6 +1,6 @@
 {
     "name": "nebula/magento2-theme-storefront",
-    "description": "No-Legacy Magento 2 frontend theme (NFT). No parent, no RequireJS, no KnockoutJS, no jQuery, no LESS.",
+    "description": "No-Legacy Magento 2 theme. No parent, no RequireJS, no KnockoutJS, no jQuery, no LESS.",
     "config": {
         "sort-packages": true
     },

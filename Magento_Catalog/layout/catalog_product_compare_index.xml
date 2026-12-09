@@ -1,9 +1,9 @@
 <?xml version="1.0"?>
 <!--
 /**
- * Nebula NFT — Compare Products page (Product Compare set).
+ * Nebula Storefront — Compare Products page (Product Compare set).
  * The base-layout reset strips the core compare block, so re-add it here with
- * the NFT template. Reuses the core ListCompare block (cacheable="false", it is
+ * the Nebula Storefront template. Reuses the core ListCompare block (cacheable="false", it is
  * per-visitor); the ProductImage view model supplies plain <img> URLs.
  */
 -->

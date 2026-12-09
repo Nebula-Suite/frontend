@@ -26,7 +26,7 @@ const PAGES = [
  *
  * This is not hypothetical. On 2026-08-13 the storefront was seen in exactly that state
  * — stock header links, the cookie notice and Magento's copyright bracketing a correctly
- * rendered NFT page — and no gate noticed. Cross-skin parity cannot: it compares two
+ * rendered Nebula Storefront page — and no gate noticed. Cross-skin parity cannot: it compares two
  * skins on one install, so a doubled shell appears in both and passes. Only an absolute
  * assertion catches it, which is what this is.
  */
@@ -58,7 +58,7 @@ const STOCK_MARKERS = [
  */
 /**
  * Which theme identity the store is expected to serve. Overridable so the suite can exercise a
- * CHILD of NFT (T-06): `SMOKE_THEME=Nebula/StorefrontChild npm run test:e2e` runs the same
+ * CHILD of Nebula Storefront (T-06): `SMOKE_THEME=Nebula/StorefrontChild npm run test:e2e` runs the same
  * absolute assertions — one shell, no stock markers — against a store on the child-theme
  * fixture, which is exactly where the doubled shell historically reappeared.
  */

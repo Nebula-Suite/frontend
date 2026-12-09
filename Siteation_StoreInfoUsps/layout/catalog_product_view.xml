@@ -1,7 +1,7 @@
 <?xml version="1.0"?>
 <!--
 /**
- * NFT theme integration for Siteation StoreInfo USPs — product page.
+ * Nebula Storefront theme integration for Siteation StoreInfo USPs — product page.
  *
  * Adds the product USP list as a child of `product.info` (alias `storeinfo_usps`);
  * product/view.phtml renders it with getChildHtml('storeinfo_usps') directly under

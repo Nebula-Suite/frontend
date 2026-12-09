@@ -1,5 +1,5 @@
 /**
- * NFT orders bundle — deferred, loaded on the order view / shipment pages.
+ * Nebula Storefront orders bundle — deferred, loaded on the order view / shipment pages.
  *
  * Registers the shipment tracking dialog against the Alpine that nft-core owns. The tracking
  * link's href is the real popup URL, so with JS off it opens that page in a new tab; with JS the

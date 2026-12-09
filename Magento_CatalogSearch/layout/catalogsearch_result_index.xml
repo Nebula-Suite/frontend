@@ -1,7 +1,7 @@
 <?xml version="1.0"?>
 <!--
 /**
- * Nebula NFT — search results (S-34).
+ * Nebula Storefront — search results (S-34).
  *
  * The reset stripped the search blocks. Re-add the result wrapper plus the
  * search product list, which reuses Magento_Catalog::product/list.phtml (the

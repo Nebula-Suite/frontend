@@ -6,7 +6,7 @@
  *
  * The labels are invented ("Zephyr Lookbook", not "Women") on purpose, and it is the whole
  * point of this script. The obvious way to seed is `nebula-menu:populate:categories`, which
- * builds the menu from the category tree — and NFT's own navigation IS the category tree,
+ * builds the menu from the category tree — and Nebula Storefront's own navigation IS the category tree,
  * so a test against that menu passes identically whether the Nebula seam works or does
  * nothing at all. A label no category and no CMS page carries is the only assertion that
  * can tell the two apart.
@@ -182,10 +182,10 @@ if ($cleanup) {
 }
 
 /**
- * String ids and one level more than an NFT dropdown draws, both deliberate.
+ * String ids and one level more than a Nebula Storefront dropdown draws, both deliberate.
  *
  * The ids are the shape the builder actually produces — it reads them from the DOM
- * dataset, so they are strings — and every NFT variant casts them with `(int)`. Left
+ * dataset, so they are strings — and every Nebula Storefront variant casts them with `(int)`. Left
  * unmapped they all become 0, every node shares one Alpine key, and hovering any parent
  * opens every panel at once. Nothing errors. "Studio Diary" sits at the third level, so a
  * variant that stops short of what the merchant authored is visible too.
@@ -272,7 +272,7 @@ echo json_encode([
     'tooDeep' => 'Studio Diary',
     // A heading with no target. Every variant rendered it as href="" until 2026-09-05.
     'labelRoot' => 'Zephyr Atlas',
-    // Two settings the builder offers that no NFT variant read until 2026-08-20.
+    // Two settings the builder offers that no Nebula Storefront variant read until 2026-08-20.
     'newWindowLabel' => 'Zephyr Archive',
     'authoredClass' => 'is-highlighted',
     // The static_block fixture: the marker lives only in the block's CONTENT, so finding it

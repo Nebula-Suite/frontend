@@ -1,9 +1,9 @@
 <?xml version="1.0"?>
 <!--
 /**
- * Nebula NFT — Multishipping "Shipping Method" step (Set B).
+ * Nebula Storefront — Multishipping "Shipping Method" step (Set B).
  *
- * Re-add the reset-stripped Shipping block with an NFT Tailwind template that
+ * Re-add the reset-stripped Shipping block with a Nebula Storefront Tailwind template that
  * reuses the vendor block (per-address rate groups, selected method, edit URLs).
  * Native POST → shippingPost. Items are rendered directly from the quote item
  * (like the cart), so the vendor renderer-list / billing-items children are not

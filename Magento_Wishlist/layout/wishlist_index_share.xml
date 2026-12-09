@@ -1,7 +1,7 @@
 <?xml version="1.0"?>
 <!--
 /**
- * Nebula NFT — Share Wish List (Tier 4 reCAPTCHA cluster).
+ * Nebula Storefront — Share Wish List (Tier 4 reCAPTCHA cluster).
  * Re-adds the share form the reset stripped, as a native Tailwind POST in the
  * account shell. reCAPTCHA re-added per docs/modules/t4-cluster-captcha.md.
  */

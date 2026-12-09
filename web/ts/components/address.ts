@@ -1,5 +1,5 @@
 /**
- * NFT address form component.
+ * Nebula Storefront address form component.
  *
  * Country dependent region field, plus the two requirements Magento configures
  * per country: whether a region must be chosen (`general/region/state_required`)

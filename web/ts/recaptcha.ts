@@ -1,5 +1,5 @@
 /**
- * NFT reCAPTCHA shim (Tier 4 CAPTCHA cluster) — no RequireJS / Knockout.
+ * Nebula Storefront reCAPTCHA shim (Tier 4 CAPTCHA cluster) — no RequireJS / Knockout.
  *
  * Part of the core bundle (the footer newsletter form is on every page, so a
  * protected form can appear anywhere). It binds every protected form

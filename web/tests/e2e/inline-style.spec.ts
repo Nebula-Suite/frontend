@@ -5,7 +5,7 @@ import { test, expect } from './fixtures';
 /**
  * Every inline `<style>` on the page must have reached the CSSOM.
  *
- * NFT ships `style-src` in ENFORCE mode admitting exactly one sha256, the theme's own
+ * Nebula Storefront ships `style-src` in ENFORCE mode admitting exactly one sha256, the theme's own
  * `[x-cloak]` rule (`magento2-storefront-core/etc/csp_whitelist.xml`). Any other inline `<style>`
  * element is blocked, and blocked does not mean absent: the element parses, lands in the DOM
  * and keeps its text content. What it does not get is a stylesheet — `sheet` is `null` and not

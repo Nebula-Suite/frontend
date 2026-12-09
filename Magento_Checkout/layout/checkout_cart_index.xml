@@ -1,7 +1,7 @@
 <?xml version="1.0"?>
 <!--
 /**
- * Nebula NFT — cart page (S-21).
+ * Nebula Storefront — cart page (S-21).
  *
  * The reset stripped the checkout cart blocks (and their KnockoutJS UI
  * components). Rebuild a clean server side cart: one Cart block renders line

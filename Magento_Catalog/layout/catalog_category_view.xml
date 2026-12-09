@@ -1,10 +1,10 @@
 <?xml version="1.0"?>
 <!--
 /**
- * Nebula NFT — category page (S-14).
+ * Nebula Storefront — category page (S-14).
  *
  * The reset stripped all blocks from catalog_category_view.xml (containers
- * survived). Re-add the NFT structure: page title, category description, and
+ * survived). Re-add the Nebula Storefront structure: page title, category description, and
  * the product list. Layout is 1column for now; the layered navigation sidebar
  * (2columns-left) arrives in S-17.
  */

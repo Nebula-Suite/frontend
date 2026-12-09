@@ -1,9 +1,9 @@
 /**
- * NFT recently-compared strip (Magento_Reports parity) — vanilla, no Alpine.
+ * Nebula Storefront recently-compared strip (Magento_Reports parity) — vanilla, no Alpine.
  *
  * The vendor "recently compared products" widget is a per-visitor, server-
  * rendered block backed by the report_compared_product_index table + a cookie —
- * so it is uncacheable and never survives full-page cache. NFT re-implements it
+ * so it is uncacheable and never survives full-page cache. Nebula Storefront re-implements it
  * fully client-side, mirroring the recently-viewed strip (shared store + card in
  * util/product-strip): the compare page carries every currently-compared product
  * in a data island; this records them in localStorage (dedupe + cap) and renders

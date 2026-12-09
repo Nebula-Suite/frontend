@@ -1,7 +1,7 @@
 <?xml version="1.0"?>
 <!--
 /**
- * NFT theme integration for Siteation StoreInfo Menus.
+ * Nebula Storefront theme integration for Siteation StoreInfo Menus.
  *
  * Renders the merchant's configured footer menus (about / services / legal /
  * custom) as footer columns. Theme-level + reset-safe; consumes the ViewModel as a

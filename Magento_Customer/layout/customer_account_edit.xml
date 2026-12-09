@@ -1,7 +1,7 @@
 <?xml version="1.0"?>
 <!--
 /**
- * Nebula NFT — account information edit (gap fill). Uses the customer_account
+ * Nebula Storefront — account information edit (gap fill). Uses the customer_account
  * shell (nav sidebar). Native POST to customer/account/editPost.
  */
 -->

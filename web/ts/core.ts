@@ -1,5 +1,5 @@
 /**
- * NFT core bundle — loaded on every page as an ES module (type="module") at the
+ * Nebula Storefront core bundle — loaded on every page as an ES module (type="module") at the
  * end of <body> in root.phtml. Module scripts are deferred, so this runs after
  * the document is parsed.
  *

@@ -1,5 +1,5 @@
 /**
- * NFT customer bundle — deferred, loaded only on the customer address form
+ * Nebula Storefront customer bundle — deferred, loaded only on the customer address form
  * (the template emits the <script> for it). Registers nftAddress against the
  * Alpine that nft-core owns; it does not import Alpine, so Alpine ships once.
  */

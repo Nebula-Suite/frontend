@@ -1,7 +1,7 @@
 <?xml version="1.0"?>
 <!--
 /**
- * Nebula NFT — layered navigation (S-17).
+ * Nebula Storefront — layered navigation (S-17).
  *
  * The reset stripped the layered nav blocks from this handle. Re-add them and
  * switch to a left sidebar layout for anchor categories only (this handle is

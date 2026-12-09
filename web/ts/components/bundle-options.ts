@@ -1,5 +1,5 @@
 /**
- * NFT bundle configurator component (PDP picture cards, summary, live total).
+ * Nebula Storefront bundle configurator component (PDP picture cards, summary, live total).
  *
  * The option cards are server rendered (option/cards.phtml): each is a label
  * around a real input posting Magento's own bundle_option[...] names, so the

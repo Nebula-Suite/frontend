@@ -1,5 +1,5 @@
 /**
- * The NFT storefront's public type surface, for a module that extends it.
+ * The Nebula Storefront's public type surface, for a module that extends it.
  *
  * **Copy or reference this one file.** It has no imports and no dependencies — not even
  * `alpinejs` — because a module author cannot `npm install` this theme: it is a Composer

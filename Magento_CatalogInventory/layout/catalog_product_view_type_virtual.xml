@@ -1,7 +1,7 @@
 <?xml version="1.0"?>
 <!--
 /**
- * Nebula NFT — virtual product low-stock count (Tier 1 set #3).
+ * Nebula Storefront — virtual product low-stock count (Tier 1 set #3).
  * Twin of the simple handle: re-adds DefaultStockqty as `stock_qty`.
  */
 -->

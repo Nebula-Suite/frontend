@@ -1,13 +1,13 @@
 <?xml version="1.0"?>
 <!--
 /**
- * Nebula NFT — Multishipping new/edit address form (Set A).
+ * Nebula Storefront — Multishipping new/edit address form (Set A).
  *
  * Shared by the address_newshipping / editshipping / newbilling / editbilling
  * handles (they <update> this one, which survives the base-layout reset). The
  * reset stripped the block declaration, so re-add the customer Address\Edit
- * block with the existing NFT address form template. The multishipping Address
- * controllers set title / successUrl / backUrl on this block, and the NFT
+ * block with the existing Nebula Storefront address form template. The multishipping Address
+ * controllers set title / successUrl / backUrl on this block, and the Nebula Storefront
  * template posts success_url/error_url so the save returns into the wizard.
  */
 -->

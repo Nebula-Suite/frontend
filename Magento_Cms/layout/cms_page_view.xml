@@ -1,7 +1,7 @@
 <?xml version="1.0"?>
 <!--
 /**
- * Nebula NFT — S-09: CMS page rendering.
+ * Nebula Storefront — S-09: CMS page rendering.
  *
  * The base layout reset strips the cms_page block from Magento_Cms's
  * cms_page_view.xml (it strips all blocks). Theme layout files are not reset,

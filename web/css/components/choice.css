@@ -1,6 +1,6 @@
 /*
  * Choice tile: a radio or checkbox in its label. Variants tile (with optional .c-media), segment and
- * swatch (the NFT .c-swatch chip, filled from --swatch-bg or --swatch-img on the chip). A grid of
+ * swatch (the Nebula Storefront .c-swatch chip, filled from --swatch-bg or --swatch-img on the chip). A grid of
  * tiles is the caller's layout; .c-choice-group gives the default tracks.
  */
 .c-choice {

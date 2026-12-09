@@ -1,5 +1,5 @@
 /**
- * NFT product gallery component (S-19).
+ * Nebula Storefront product gallery component (S-19).
  *
  * A scroll-snap track of slides plus thumbnails. Swipe is native scrolling; prev/next,
  * thumbnails and arrow keys scroll the track, and the settled scroll position

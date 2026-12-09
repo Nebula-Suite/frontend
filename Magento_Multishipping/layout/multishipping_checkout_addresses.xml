@@ -1,14 +1,14 @@
 <?xml version="1.0"?>
 <!--
 /**
- * Nebula NFT — Multishipping "Addresses" step (Set A).
+ * Nebula Storefront — Multishipping "Addresses" step (Set A).
  *
  * The base-layout reset stripped the vendor block declarations from every
- * multishipping_checkout_* handle. This re-adds the Addresses block with an NFT
+ * multishipping_checkout_* handle. This re-adds the Addresses block with a Nebula Storefront
  * Tailwind template that reuses the vendor block (item list, address options,
  * post/remove URLs). Native POST forms — no RequireJS/Knockout, so the vendor
  * js/components.phtml bootstrap is intentionally NOT re-added. Forced to
- * 1column like every other NFT page (the base handle sets the legacy `checkout`
+ * 1column like every other Nebula Storefront page (the base handle sets the legacy `checkout`
  * page layout).
  */
 -->

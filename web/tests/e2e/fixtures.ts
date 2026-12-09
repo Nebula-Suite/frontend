@@ -6,7 +6,7 @@ import { test as base, type Page } from '@playwright/test';
  */
 export type CspViolation = { directive: string; blocked: string };
 
-/** NFT boot state snapshot read from the page after Alpine has started. */
+/** Nebula Storefront boot state snapshot read from the page after Alpine has started. */
 export type NftState = {
   alpine: boolean;
   alpineVersion: string | null;
@@ -52,7 +52,7 @@ export const test = base.extend<NftFixtures>({
 
 export { expect } from '@playwright/test';
 
-/** Read the NFT boot state (Alpine + CSP) from the live page. */
+/** Read the Nebula Storefront boot state (Alpine + CSP) from the live page. */
 export async function readNftState(page: Page): Promise<NftState> {
   return page.evaluate(() => {
     const w = window as unknown as {

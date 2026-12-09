@@ -1,10 +1,10 @@
 /**
- * NFT consent-aware storage (M3).
+ * Nebula Storefront consent-aware storage (M3).
  *
  * When Magento cookie-restriction (GDPR) mode is on, client-side storage writes
  * must wait until the visitor consents; when it is off, writes are always
  * allowed. Reads are never gated (reading existing storage sets nothing). This
- * is the NFT counterpart of Hyvä's consent-deferring hyva.getCookie/setCookie.
+ * is the Nebula Storefront counterpart of Hyvä's consent-deferring hyva.getCookie/setCookie.
  *
  * Route every localStorage WRITE in the theme through setItem/removeItem so a
  * single policy governs the dark-mode preference, recently-viewed list, and the

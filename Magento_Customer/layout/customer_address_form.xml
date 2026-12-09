@@ -1,7 +1,7 @@
 <?xml version="1.0"?>
 <!--
 /**
- * Nebula NFT — address add/edit form (gap fill). Uses the customer_account shell.
+ * Nebula Storefront — address add/edit form (gap fill). Uses the customer_account shell.
  */
 -->
 <page xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"

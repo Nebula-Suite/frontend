@@ -1,10 +1,10 @@
 <?xml version="1.0"?>
 <!--
 /**
- * Nebula NFT — MSRP popup on the PDP (verification-backlog, Msrp).
+ * Nebula Storefront — MSRP popup on the PDP (verification-backlog, Msrp).
  *
  * The reset strips vendor layout (the msrp_popup handle is empty), so re-add the
- * shared Popup block directly. The NFT popup.phtml override renders the
+ * shared Popup block directly. The Nebula Storefront popup.phtml override renders the
  * nftMsrpPopup modal, hidden until a "Click for price" trigger opens it.
  */
 -->

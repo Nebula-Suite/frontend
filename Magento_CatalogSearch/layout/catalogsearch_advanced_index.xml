@@ -1,7 +1,7 @@
 <?xml version="1.0"?>
 <!--
 /**
- * Nebula NFT — advanced search form.
+ * Nebula Storefront — advanced search form.
  *
  * The reset stripped core's form block. Re-add it with a themed template; core's
  * page_calendar handle and html_calendar block are left out, the date ranges

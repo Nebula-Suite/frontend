@@ -1,7 +1,7 @@
 <?xml version="1.0"?>
 <!--
 /**
- * Nebula NFT — Contact Us page (Tier 1 set #6).
+ * Nebula Storefront — Contact Us page (Tier 1 set #6).
  * Re-adds the contact form block stripped by the reset. The story child is the
  * CMS block the split layout renders beside the form.
  */

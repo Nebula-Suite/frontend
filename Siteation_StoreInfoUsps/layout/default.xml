@@ -1,13 +1,13 @@
 <?xml version="1.0"?>
 <!--
 /**
- * NFT theme integration for Siteation StoreInfo USPs.
+ * Nebula Storefront theme integration for Siteation StoreInfo USPs.
  *
  * The StoreInfo USPs module's own frontend layouts target stock Hyvä containers
- * that don't exist in the NFT theme (and are stripped by the base-layout reset).
- * This theme-level layout (reset-safe) re-adds a top bar above the NFT header (group
- * Header Usps) and a USP strip into the NFT footer, consuming the module's ViewModel
- * as a block argument (NFT uses no Hyvä ViewModelRegistry).
+ * that don't exist in the Nebula Storefront theme (and are stripped by the base-layout reset).
+ * This theme-level layout (reset-safe) re-adds a top bar above the Nebula Storefront header (group
+ * Header Usps) and a USP strip into the Nebula Storefront footer, consuming the module's ViewModel
+ * as a block argument (Nebula Storefront uses no Hyvä ViewModelRegistry).
  * Only active when Siteation_StoreInfoUsps is installed.
  */
 -->

@@ -1,4 +1,4 @@
-# NFT theme e2e (Playwright)
+# Nebula Storefront theme e2e (Playwright)
 
 Smoke suite that drives the **live storefront** and asserts the WS1/WS2 control:
 the critical pages boot the Alpine (CSP build) runtime with a strict, eval-free

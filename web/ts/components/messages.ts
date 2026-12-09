@@ -1,5 +1,5 @@
 /**
- * NFT flash messages component (S-13).
+ * Nebula Storefront flash messages component (S-13).
  *
  * Replaces Magento's KnockoutJS message component. Magento's MessagePlugin
  * drains session messages into the public 'mage-messages' cookie (JSON array of

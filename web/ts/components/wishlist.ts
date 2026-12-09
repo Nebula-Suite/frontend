@@ -1,5 +1,5 @@
 /**
- * NFT wishlist header count (Tier 1 set #7).
+ * Nebula Storefront wishlist header count (Tier 1 set #7).
  *
  * The wishlist is per-customer (uncacheable) but the header is cached, so the
  * count comes from the shared `customerData` Alpine store (see

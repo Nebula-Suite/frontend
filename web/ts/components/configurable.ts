@@ -1,5 +1,5 @@
 /**
- * NFT configurable product component (PDP polish).
+ * Nebula Storefront configurable product component (PDP polish).
  *
  * Reads the configurable product's jsonConfig and:
  *  - disables option values that cannot combine with the current selection

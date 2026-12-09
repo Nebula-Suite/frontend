@@ -1,7 +1,7 @@
 <?xml version="1.0"?>
 <!--
 /**
- * Nebula NFT — Remember Me on the create-account form (verification-backlog,
+ * Nebula Storefront — Remember Me on the create-account form (verification-backlog,
  * Persistent). Same self-suppressing block as the login form; register.phtml
  * renders it via getChildHtml('remember_me').
  */

@@ -1,10 +1,10 @@
 <?xml version="1.0"?>
 <!--
 /**
- * Nebula NFT — re-add the MSRP popup (verification-backlog, Msrp).
+ * Nebula Storefront — re-add the MSRP popup (verification-backlog, Msrp).
  *
  * The reset empties the msrp_popup handle, so re-add the shared Popup block
- * directly; the NFT popup.phtml override renders the nftMsrpPopup modal (hidden
+ * directly; the Nebula Storefront popup.phtml override renders the nftMsrpPopup modal (hidden
  * until a "Click for price" trigger opens it).
  */
 -->

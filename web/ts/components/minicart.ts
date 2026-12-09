@@ -1,5 +1,5 @@
 /**
- * NFT mini cart component (S-24).
+ * Nebula Storefront mini cart component (S-24).
  *
  * The cart is private (uncacheable) but the header is cached, so the count
  * cannot be baked into the HTML. Cart data now comes from the shared

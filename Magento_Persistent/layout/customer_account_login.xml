@@ -1,9 +1,9 @@
 <?xml version="1.0"?>
 <!--
 /**
- * Nebula NFT — Remember Me on the login form (verification-backlog, Persistent).
+ * Nebula Storefront — Remember Me on the login form (verification-backlog, Persistent).
  *
- * Re-add the persistent remember-me block as a child of the NFT login form; the
+ * Re-add the persistent remember-me block as a child of the Nebula Storefront login form; the
  * block self-suppresses unless persistent + remember-me are enabled. login.phtml
  * renders it via getChildHtml('remember_me').
  */

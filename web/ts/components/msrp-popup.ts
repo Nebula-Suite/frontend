@@ -1,5 +1,5 @@
 /**
- * NFT MSRP "Click for price" popup (verification-backlog, Msrp).
+ * Nebula Storefront MSRP "Click for price" popup (verification-backlog, Msrp).
  *
  * One shared native <dialog> per page, opened by x-htmldialog. Each "Click for price" trigger
  * carries the product's name / real price / id / add-to-cart URL in data-* attributes; a click on

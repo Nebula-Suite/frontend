@@ -1,5 +1,5 @@
 /**
- * NFT catalog bundle — deferred, loaded only on pages that render a product
+ * Nebula Storefront catalog bundle — deferred, loaded only on pages that render a product
  * grid (category, search), the PDP, or a catalog-product widget. Each owning
  * template emits the <script> for it, so it never ships to a page that has no
  * catalog component on it.

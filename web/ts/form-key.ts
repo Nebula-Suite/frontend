@@ -1,5 +1,5 @@
 /**
- * NFT form key provider (S-20).
+ * Nebula Storefront form key provider (S-20).
  *
  * Replaces Magento's Magento_PageCache/js/form-key-provider. With full page
  * cache on, the form_key baked into cached HTML does not match the visitor's

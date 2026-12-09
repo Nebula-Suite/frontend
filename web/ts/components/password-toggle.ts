@@ -1,5 +1,5 @@
 /**
- * NFT show/hide password toggle (CSP-safe).
+ * Nebula Storefront show/hide password toggle (CSP-safe).
  *
  * Wraps a password input in the shared form-field partial. Flips the input
  * between `password` and `text` and swaps the eye / eye-slash icon. Uses only

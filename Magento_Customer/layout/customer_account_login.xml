@@ -1,7 +1,7 @@
 <?xml version="1.0"?>
 <!--
 /**
- * Nebula NFT — customer login (S-28).
+ * Nebula Storefront — customer login (S-28).
  *
  * The reset stripped the login blocks. Re-add the login form (server side, no
  * legacy JS). Native POST to customer/account/loginPost; the form key is synced

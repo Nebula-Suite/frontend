@@ -1,5 +1,5 @@
 /**
- * NFT review form star-rating input (Tier 1 set #5).
+ * Nebula Storefront review form star-rating input (Tier 1 set #5).
  *
  * Interactive star rating per rating dimension: click sets the rating, hover
  * previews it. Each star maps to the rating option's id, posted as

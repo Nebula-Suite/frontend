@@ -35,7 +35,7 @@
         .c-specs > div { padding-block: 0.6rem; row-gap: 0.15rem; }
     }
 
-    /* Grouped specs (Nebula NFT > Catalog > Group Specifications): one closed disclosure per
+    /* Grouped specs (Nebula Storefront > Catalog > Group Specifications): one closed disclosure per
      * attribute group, its row count beside the title. */
     .c-specs-group { max-inline-size: 48rem; border-block-end: 1px solid var(--color-border); }
     .c-specs-group:first-child { border-block-start: 1px solid var(--color-border); }
@@ -62,7 +62,7 @@
     .c-specs-group .c-specs { margin-block: 0 1rem; }
 
     /* ---- Buy-box brand line and key facts (.c-pdp brand line, .c-facts) ------------- *
-     * Not `.cms-content` scoped. Attributes configured under Nebula NFT > Catalog, in the
+     * Not `.cms-content` scoped. Attributes configured under Nebula Storefront > Catalog, in the
      * PDP buy box (Magento_Catalog/templates/product/view.phtml). Tighter than .c-specs:
      * no dividers, no measure cap. Each fact is a <div> wrapper laid out as
      * `display: contents`, so a skin can turn the list into boxed cells. */

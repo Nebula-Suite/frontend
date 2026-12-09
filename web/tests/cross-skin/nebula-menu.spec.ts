@@ -7,7 +7,7 @@ import { test, expect, type Page } from '@playwright/test';
 import { cleanRenderCaches, magentoRoot, storeCodeFor } from '../magento';
 
 /**
- * A menu built in the Nebula admin renders in the NFT header.
+ * A menu built in the Nebula admin renders in the Nebula Storefront header.
  *
  * The browser half of WS9 F4. The seam is a plugin on StorefrontCore's Navigation view model, so
  * the Nebula tree flows through whichever menu variant the merchant chose and no template
@@ -15,7 +15,7 @@ import { cleanRenderCaches, magentoRoot, storeCodeFor } from '../magento';
  * is silent:
  *
  * - **Identity.** The obvious seed is `nebula-menu:populate:categories`, and it would make
- *   this suite worthless: NFT's own navigation IS the category tree, so that menu renders
+ *   this suite worthless: Nebula Storefront's own navigation IS the category tree, so that menu renders
  *   identically whether the seam works or does nothing at all. The fixture invents labels
  *   no category and no CMS page carries, and the test asserts the category labels are GONE
  *   as well as the Nebula ones present.
@@ -54,7 +54,7 @@ type Fixture = {
   staticBlockMarker: string;
 };
 
-/** Labels NFT's own navigation shows. Their absence is what proves the swap happened. */
+/** Labels Nebula Storefront's own navigation shows. Their absence is what proves the swap happened. */
 const CATEGORY_LABELS = ['Women', 'Men', 'Gear', 'Training'] as const;
 
 const root = magentoRoot();
@@ -156,7 +156,7 @@ test.describe('nebula menu in the NFT header', () => {
     for (const label of [...fixture!.roots, ...fixture!.children]) {
       expect(text, `header should show the Nebula item "${label}"`).toContain(label);
     }
-    // The half that fails on an unpatched theme: NFT's own tree must be gone, not merely
+    // The half that fails on an unpatched theme: Nebula Storefront's own tree must be gone, not merely
     // joined by the Nebula one.
     for (const label of CATEGORY_LABELS) {
       expect(text, `category label "${label}" should be gone once a Nebula menu is configured`)

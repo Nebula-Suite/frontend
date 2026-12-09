@@ -1,7 +1,7 @@
 <?xml version="1.0"?>
 <!--
 /**
- * Nebula NFT — guest order view (Tier 1 set #9).
+ * Nebula Storefront — guest order view (Tier 1 set #9).
  *
  * Same Order\View template as the customer order view, on the guest handle
  * (no account shell). The block reads the registered current_order, so the one

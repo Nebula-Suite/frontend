@@ -1,7 +1,7 @@
 <?xml version="1.0"?>
 <!--
 /**
- * Nebula NFT — "Login as Customer" impersonation notice bar (Tier 4 infra).
+ * Nebula Storefront — "Login as Customer" impersonation notice bar (Tier 4 infra).
  *
  * The base-layout reset stripped LoginAsCustomerFrontendUi's Knockout notice.
  * Re-add a server-rendered Tailwind bar into after.body.start (the same
