@@ -88,7 +88,7 @@ class SubcategoryNav implements ArgumentInterface
 
             return $items;
         } catch (\Throwable $e) {
-            $this->logger->error('NFT subcategory nav failed: ' . $e->getMessage());
+            $this->logger->error('Nebula Storefront subcategory nav failed: ' . $e->getMessage());
             return [];
         }
     }

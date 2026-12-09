@@ -91,7 +91,7 @@ class ViteManifest implements ArgumentInterface
 
         if ($path === null || !$this->file->isExists($path)) {
             $this->logger->warning(
-                'NFT Vite manifest not found; run `npm run build` in the theme web/ dir.',
+                'Nebula Storefront Vite manifest not found; run `npm run build` in the theme web/ dir.',
                 ['path' => $path]
             );
 
@@ -101,7 +101,7 @@ class ViteManifest implements ArgumentInterface
         try {
             $decoded = $this->json->unserialize($this->file->fileGetContents($path));
         } catch (\Throwable $e) {
-            $this->logger->warning('NFT Vite manifest is not valid JSON.', ['path' => $path, 'exception' => $e]);
+            $this->logger->warning('Nebula Storefront Vite manifest is not valid JSON.', ['path' => $path, 'exception' => $e]);
 
             return $this->manifest = [];
         }

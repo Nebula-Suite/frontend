@@ -80,7 +80,7 @@ class Cancel implements HttpPostActionInterface
             $this->messageManager->addErrorMessage(__('We could not find that order.'));
             $redirect->setPath('sales/order/history');
         } catch (\Exception $e) {
-            $this->logger->error('NFT order cancel failed: ' . $e->getMessage());
+            $this->logger->error('Nebula Storefront order cancel failed: ' . $e->getMessage());
             $this->messageManager->addErrorMessage(__('We could not cancel your order. Please try again.'));
         }
 

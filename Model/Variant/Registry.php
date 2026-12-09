@@ -214,7 +214,7 @@ class Registry
         $path = $moduleDir === null ? null : $moduleDir . '/view/frontend/' . ltrim($parts[1], '/');
 
         if ($path === null || !$this->file->isFile($path)) {
-            $this->logger->warning('NFT variant manifest not found for pool entry: ' . $id);
+            $this->logger->warning('Nebula Storefront variant manifest not found for pool entry: ' . $id);
             return null;
         }
 
@@ -235,12 +235,12 @@ class Registry
         try {
             $data = $this->serializer->unserialize($this->file->fileGetContents($path));
         } catch (\Throwable $e) {
-            $this->logger->warning('NFT variant manifest is not valid JSON: ' . $path, ['exception' => $e]);
+            $this->logger->warning('Nebula Storefront variant manifest is not valid JSON: ' . $path, ['exception' => $e]);
             return null;
         }
 
         if (!is_array($data) || !isset($data['key'], $data['label']) || !is_string($data['key'])) {
-            $this->logger->warning('NFT variant manifest missing key/label: ' . $path);
+            $this->logger->warning('Nebula Storefront variant manifest missing key/label: ' . $path);
             return null;
         }
 

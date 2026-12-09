@@ -54,7 +54,7 @@ class LayoutGenerate extends Command
     protected function configure(): void
     {
         $this->setName('nebula:storefront-layout:generate');
-        $this->setDescription('Compile NFT JSON page definitions into Magento layout XML.');
+        $this->setDescription('Compile Nebula Storefront JSON page definitions into Magento layout XML.');
         $this->addOption('force', null, InputOption::VALUE_NONE, 'Regenerate every definition, ignoring the hash cache.');
     }
 

@@ -69,7 +69,7 @@ class GiftMessage implements HttpPostActionInterface
             $this->giftMessageManager->add($payload, $quote);
             $this->messageManager->addSuccessMessage(__('Gift options updated.'));
         } catch (\Exception $e) {
-            $this->logger->error('NFT cart gift message save failed: ' . $e->getMessage());
+            $this->logger->error('Nebula Storefront cart gift message save failed: ' . $e->getMessage());
             $this->messageManager->addErrorMessage(__('We could not save your gift options.'));
         }
 

@@ -74,7 +74,7 @@ class ThemeAudit extends Command
             . ' and keeps its path, so the row still claims a directory.'
         );
         $output->writeln(
-            'A virtual theme created by Magento carries NO path and is not listed here. NFT never'
+            'A virtual theme created by Magento carries NO path and is not listed here. Nebula Storefront never'
             . ' uses virtual themes: skins are token sets on the physical Nebula/Storefront theme.'
         );
         $output->writeln(

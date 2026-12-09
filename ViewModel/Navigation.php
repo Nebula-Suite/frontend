@@ -64,7 +64,7 @@ class Navigation implements ArgumentInterface
             }
             $this->treeByDepth[$depth] = $tree;
         } catch (\Throwable $e) {
-            $this->logger->error('NFT navigation tree build failed: ' . $e->getMessage());
+            $this->logger->error('Nebula Storefront navigation tree build failed: ' . $e->getMessage());
             $this->treeByDepth[$depth] = [];
         }
 

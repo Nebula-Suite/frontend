@@ -688,7 +688,7 @@
                 </field>
                 <field id="bfcache" translate="label comment" type="select" sortOrder="30" showInDefault="1" showInWebsite="1" showInStore="1">
                     <label>Back/Forward Cache</label>
-                    <comment>Lets the browser keep home, category, product and CMS pages in memory, so Back and Forward show them instantly. On a return NFT refreshes the cart, account and form key, and closes open panels. Cart, checkout and account pages are never kept. With No, pages keep Magento's no-store header.</comment>
+                    <comment>Lets the browser keep home, category, product and CMS pages in memory, so Back and Forward show them instantly. On a return the storefront refreshes the cart, account and form key, and closes open panels. Cart, checkout and account pages are never kept. With No, pages keep Magento's no-store header.</comment>
                     <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
                 </field>
             </group>

@@ -6,7 +6,7 @@
                 type="Nebula\StorefrontCore\Model\Product\HeadingProvider"/>
 
     <!--
-        Every collector below is NFT's opinion about NFT's own storefront, and a module
+        Every collector below is Nebula Storefront's opinion about Nebula Storefront's own storefront, and a module
         installs into every store view. `etc/config.xml` hardens script-src and style-src
         at `<default>` scope, which has no theme dimension, so the exception has to be made
         at request time: OffNftBaselineCollector hands a store view on another theme its
@@ -44,10 +44,10 @@
     <!--
         Keep the standalone Nebula_Checkout module's native checkout layout OUT of
         the layout strip (the strip drops block declarations from module layout files;
-        without this it would delete the native `checkout.native` block on the NFT
+        without this it would delete the native `checkout.native` block on the Nebula Storefront
         theme). This opt-out lives HERE, in nft-core, because nft-core owns the
         layout strip relationship. (Only takes effect when both packages are present,
-        i.e. on the NFT stack.) The NFT theme qualifies through the strip package's
+        i.e. on the Nebula Storefront stack.) The Nebula Storefront theme qualifies through the strip package's
         own default theme list, so nft-core declares no theme here.
     -->
     <type name="Nebula\LayoutStrip\Model\StripRules">
@@ -72,7 +72,7 @@
 
                     Two things here are outside kept blocks. The <head> carries the checkout's own
                     token contract and skin, and the module is deliberately standalone and
-                    engine-agnostic, so it cannot reach NFT's module.css contract the way a Nebula
+                    engine-agnostic, so it cannot reach Nebula Storefront's module.css contract the way a Nebula
                     package can; the layout <css> is its only route on the themes it promises to
                     work on. And the block nests the containers that are its published extension
                     points, which a keptBlocks list does not describe.
@@ -99,7 +99,7 @@
                     form and those defects with it.
 
                     Same placement rationale as before: passkey is a free-tier Nebula package and
-                    must not know NFT exists, so the opt-out lives here. Harmless when passkey is
+                    must not know Nebula Storefront exists, so the opt-out lives here. Harmless when passkey is
                     absent; this is a config list, not a dependency.
                 -->
                 <item name="Nebula_Passkey" xsi:type="array">

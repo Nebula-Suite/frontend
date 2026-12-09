@@ -41,7 +41,7 @@ class CategoryFormFields
 
     private const TAB_ID = 'nebula_promotions_tab';
 
-    private const PRO_NOTE = 'Available with Nebula NFT Pro.';
+    private const PRO_NOTE = 'Available with Nebula Storefront Pro.';
 
     private const PROMOTIONS_FIELDS = [
         GridSlot::ATTRIBUTE_PROMO_BLOCK,

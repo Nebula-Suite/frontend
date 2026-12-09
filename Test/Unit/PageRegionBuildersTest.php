@@ -168,7 +168,7 @@ final class PageRegionBuildersTest extends TestCase
         $logger = $this->createMock(LoggerInterface::class);
         $logger->expects($this->once())
             ->method('error')
-            ->with($this->stringContains('NFT navigation tree build failed'));
+            ->with($this->stringContains('Nebula Storefront navigation tree build failed'));
 
         $repository = $this->createStub(CategoryRepositoryInterface::class);
         $repository->method('get')->willThrowException(new \RuntimeException('root category is gone'));

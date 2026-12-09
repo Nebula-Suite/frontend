@@ -29,7 +29,7 @@
             search/compare on FPC MISS and HIT, plus add-to-cart and place-order.
             reCAPTCHA (Google), product video (YouTube) and the analytics hosts
             (Gtag/Analytics/Adwords) are whitelisted by their OWN core modules'
-            csp_whitelist.xml (merged when enabled), so NFT needs no additions.
+            csp_whitelist.xml (merged when enabled), so Nebula Storefront needs no additions.
             To roll back to report-only, set report_only 1 (admin or config).
 
             style-src hardening (P1). Same split as scripts, but styles need two

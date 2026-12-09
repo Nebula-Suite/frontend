@@ -484,7 +484,7 @@ class StorefrontHeadTest extends TestCase
      * @param array<string, string> $manifest entry => built path
      * @param array<string, list<string>> $cssPaths entry => stylesheet paths
      * @param list<string> $moduleCss asset ids of contributed module stylesheets
-     * @param list<string> $moduleNftCss asset ids of contributed NFT-specific module stylesheets
+     * @param list<string> $moduleNftCss asset ids of contributed Nebula Storefront-specific module stylesheets
      * @param list<string> $moduleJs asset ids of contributed module bundles
      * @param list<string> $fontPreloads asset ids of the active skin's preloaded fonts
      * @param string $fontStylesheet the active skin's remote font stylesheet

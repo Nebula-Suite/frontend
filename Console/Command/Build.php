@@ -78,7 +78,7 @@ class Build extends Command
 
         // 1. Compile Nebula Storefront layout JSON definitions into layout XML
         if ($application && $application->has('nebula:storefront-layout:generate')) {
-            $output->writeln('<info>Compiling NFT layout definitions...</info>');
+            $output->writeln('<info>Compiling Nebula Storefront layout definitions...</info>');
             $layoutCmd = $application->find('nebula:storefront-layout:generate');
             $layoutInput = new ArrayInput($force ? ['--force' => true] : []);
             $layoutCmd->run($layoutInput, $output);

@@ -29,7 +29,7 @@ class BfcacheHeadersTest extends TestCase
         $public = 'public, max-age=86400, s-maxage=86400';
 
         return [
-            'storable NFT page drops no-store' => [$public, self::NO_STORE, true, true, self::PATCHED],
+            'storable Nebula Storefront page drops no-store' => [$public, self::NO_STORE, true, true, self::PATCHED],
             'uncacheable page keeps no-store' => [null, self::NO_STORE, true, true, self::NO_STORE],
             'private page keeps no-store' => ['private, max-age=0', self::NO_STORE, true, true, self::NO_STORE],
             'switch off keeps no-store' => [$public, self::NO_STORE, false, true, self::NO_STORE],

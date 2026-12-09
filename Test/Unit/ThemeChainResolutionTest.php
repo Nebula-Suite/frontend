@@ -93,7 +93,7 @@ class ThemeChainResolutionTest extends TestCase
         self::assertSame(
             [self::NFT_DIR],
             $this->fallbackDirs([])->dirs(),
-            'an empty chain still resolves the NFT theme',
+            'an empty chain still resolves the Nebula Storefront theme',
         );
     }
 

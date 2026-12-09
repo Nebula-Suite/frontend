@@ -99,7 +99,7 @@ class BuildCommandTest extends TestCase
         $this->assertTrue($mockLayoutCmd->forcePassed);
         $this->assertTrue($mockStripCmd->executed);
         $display = $output->fetch();
-        $this->assertStringContainsString('Compiling NFT layout definitions...', $display);
+        $this->assertStringContainsString('Compiling Nebula Storefront layout definitions...', $display);
         $this->assertStringContainsString('Generating stripped module layout files...', $display);
         $this->assertStringContainsString('Generating Tailwind sources...', $display);
         $this->assertStringContainsString('Regenerated all artifacts. Compilation skipped.', $display);

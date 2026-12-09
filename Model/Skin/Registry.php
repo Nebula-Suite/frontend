@@ -241,7 +241,7 @@ class Registry
         $path = $moduleDir === null ? null : $moduleDir . '/view/frontend/' . ltrim($parts[1], '/');
 
         if ($path === null || !$this->file->isFile($path)) {
-            $this->logger->warning('NFT skin manifest not found for pool entry: ' . $id);
+            $this->logger->warning('Nebula Storefront skin manifest not found for pool entry: ' . $id);
             return null;
         }
 
@@ -260,12 +260,12 @@ class Registry
         try {
             $data = $this->serializer->unserialize($this->file->fileGetContents($path));
         } catch (\Throwable $e) {
-            $this->logger->warning('NFT skin manifest is not valid JSON: ' . $path, ['exception' => $e]);
+            $this->logger->warning('Nebula Storefront skin manifest is not valid JSON: ' . $path, ['exception' => $e]);
             return null;
         }
 
         if (!is_array($data) || !isset($data['key'], $data['label']) || !is_string($data['key'])) {
-            $this->logger->warning('NFT skin manifest missing key/label: ' . $path);
+            $this->logger->warning('Nebula Storefront skin manifest missing key/label: ' . $path);
             return null;
         }
 
@@ -301,7 +301,7 @@ class Registry
         $from = is_array($months) ? ($months['from'] ?? null) : null;
         $to = is_array($months) ? ($months['to'] ?? null) : null;
         if (!is_int($from) || !is_int($to) || $from < 1 || $from > 12 || $to < 1 || $to > 12) {
-            $this->logger->warning('NFT skin months need a from and to month between 1 and 12: ' . $path);
+            $this->logger->warning('Nebula Storefront skin months need a from and to month between 1 and 12: ' . $path);
             return null;
         }
 
@@ -346,7 +346,7 @@ class Registry
             }
             $family = is_array($font) && is_string($font['family'] ?? null) ? trim($font['family']) : '';
             if (!preg_match(self::FAMILY_PATTERN, $family)) {
-                $this->logger->warning(sprintf('NFT skin font "%s" has no usable family: %s', $role, $path));
+                $this->logger->warning(sprintf('Nebula Storefront skin font "%s" has no usable family: %s', $role, $path));
                 continue;
             }
             $result['roles'][$role] = [
@@ -365,7 +365,7 @@ class Registry
             if (str_starts_with($stylesheet, self::REMOTE_STYLESHEET_ORIGIN . '/')) {
                 $result['stylesheet'] = $stylesheet;
             } else {
-                $this->logger->warning('NFT skin font stylesheet is not on ' . self::REMOTE_STYLESHEET_ORIGIN . ': ' . $path);
+                $this->logger->warning('Nebula Storefront skin font stylesheet is not on ' . self::REMOTE_STYLESHEET_ORIGIN . ': ' . $path);
             }
         }
 
@@ -389,7 +389,7 @@ class Registry
             return null;
         }
         if ($font['provider'] !== self::FONT_PROVIDER) {
-            $this->logger->warning(sprintf('NFT skin font "%s" names an unknown provider: %s', $role, $path));
+            $this->logger->warning(sprintf('Nebula Storefront skin font "%s" names an unknown provider: %s', $role, $path));
             return null;
         }
 

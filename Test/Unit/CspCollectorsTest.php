@@ -104,7 +104,7 @@ final class CspCollectorsTest extends TestCase
             'resource hardening' => ['resourceHardening'],
             'vite hmr' => ['viteHmrEnabled'],
             // Built in its contributing state, which is a store view that is not on Nebula Storefront.
-            'off-NFT baseline' => ['offNftBaseline'],
+            'off-storefront baseline' => ['offNftBaseline'],
         ];
     }
 
@@ -284,7 +284,7 @@ final class CspCollectorsTest extends TestCase
         return [
             'style-src-attr' => ['styleAttr'],
             'resource hardening' => ['resourceHardening'],
-            'off-NFT baseline' => ['offNftBaseline'],
+            'off-storefront baseline' => ['offNftBaseline'],
         ];
     }
 

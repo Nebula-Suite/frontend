@@ -50,7 +50,7 @@ class Suggest implements HttpGetActionInterface
             // than a 500, because the dropdown renders both the same way. This
             // log line is the only witness that the feature is down, so it is an
             // error and it names the query that produced it.
-            $this->logger->error('NFT search suggest failed for "' . $queryText . '"', ['exception' => $e]);
+            $this->logger->error('Nebula Storefront search suggest failed for "' . $queryText . '"', ['exception' => $e]);
             $items = [];
         }
 

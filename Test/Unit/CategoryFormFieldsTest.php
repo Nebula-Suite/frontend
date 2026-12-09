@@ -208,7 +208,7 @@ class CategoryFormFieldsTest extends TestCase
 
         foreach (ProTier::CATEGORY_ATTRIBUTES as $code) {
             $this->assertTrue($fields[$code]['disabled'], $code);
-            $this->assertSame('Available with Nebula NFT Pro.', $fields[$code]['note'], $code);
+            $this->assertSame('Available with Nebula Storefront Pro.', $fields[$code]['note'], $code);
         }
         $this->assertArrayNotHasKey('nebula_bottom_block', $fields);
     }

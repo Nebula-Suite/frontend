@@ -194,7 +194,7 @@ final class CspFollowsTheThemeTest extends TestCase
         $result = $this->plugin(nft: false, storedRow: false)
             ->afterGetConfigured($this->modeManager(), new ModeConfigured(false, null));
 
-        $this->assertTrue($result->isReportOnly(), 'Magento ships report-only; NFT is why this view was not');
+        $this->assertTrue($result->isReportOnly(), 'Magento ships report-only; Nebula Storefront is why this view was not');
     }
 
     public function testTheReportUriSurvivesTheDowngrade(): void

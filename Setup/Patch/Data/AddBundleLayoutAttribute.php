@@ -38,7 +38,7 @@ class AddBundleLayoutAttribute implements DataPatchInterface, PatchRevertableInt
             'type' => 'varchar',
             'input' => 'select',
             'label' => 'Bundle Page Layout',
-            'note' => 'Leave on "Use shop setting" to follow Stores > Configuration > Nebula NFT > Catalog.',
+            'note' => 'Leave on "Use shop setting" to follow Stores > Configuration > Nebula Storefront > Catalog.',
             'source' => Source::class,
             'global' => ScopedAttributeInterface::SCOPE_STORE,
             'apply_to' => 'bundle',

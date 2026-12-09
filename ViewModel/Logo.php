@@ -24,7 +24,7 @@ use Magento\Theme\ViewModel\Block\Html\Header\LogoSizeResolver;
  * The header logo honours Magento's standard backend settings
  * (design/header/logo_*): the configured image, alt, width and height are read
  * via the native 2.4.x view models (LogoPathResolver, LogoSizeResolver) rather
- * than the deprecated header Logo block. NFT-specific extras (dark-mode logo,
+ * than the deprecated header Logo block. Nebula Storefront-specific extras (dark-mode logo,
  * footer logo enable/monochrome/source) live under nebula_storefront/logo. When no
  * image is configured the partial falls back to the store-name text wordmark,
  * so an unconfigured store looks as it did before.

@@ -1,6 +1,6 @@
 <?xml version="1.0"?>
 <!--
-    Static inline-script hashes for the NFT theme.
+    Static inline-script hashes for the Nebula Storefront theme.
 
     Inline scripts inside CACHEABLE HTML must be allowed by a static hash, not a
     per-request nonce: nonces are stripped from full-page cache and cannot be
@@ -55,7 +55,7 @@
             </values>
         </policy>
         <!--
-            The video embed hosts NFT's own markup points at.
+            The video embed hosts Nebula Storefront's own markup points at.
 
             Two places in the estate emit third-party iframes: this package's
             ViewModel/GalleryData normalises product gallery videos to youtube-nocookie.com/embed and
@@ -65,14 +65,14 @@
             They have rendered anyway, on hosts contributed by modules enabled for unrelated
             reasons: Magento_ProductVideo adds *.youtube.com and player.vimeo.com,
             Magento_PageBuilder adds *.youtube.com and *.youtube-nocookie.com. That is coverage by
-            inheritance from modules a merchant may disable, and NFT ships
+            inheritance from modules a merchant may disable, and Nebula Storefront ships
             csp/mode/storefront/report_only 0 where Magento defaults to 1, so a missing host here
             is a blocked iframe rather than a console line. The most likely module to lose is the
             one this stack exists to replace.
 
             Additive, so it changes nothing on an install that still has those modules. It is the
             difference between working by inheritance and working by declaration. The hosts belong
-            to whoever owns the storefront policy, which is NFT, so nebula-pro does not declare
+            to whoever owns the storefront policy, which is Nebula Storefront, so nebula-pro does not declare
             them.
         -->
         <policy id="frame-src">

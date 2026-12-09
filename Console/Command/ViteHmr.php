@@ -33,7 +33,7 @@ class ViteHmr extends Command
     protected function configure(): void
     {
         $this->setName('nebula:storefront:vite-hmr')
-            ->setDescription('Toggle the Vite HMR dev server for the NFT theme (developer mode only).')
+            ->setDescription('Toggle the Vite HMR dev server for the Nebula Storefront theme (developer mode only).')
             ->addOption('enable', null, InputOption::VALUE_NONE, 'Serve theme assets from the Vite dev server.')
             ->addOption('disable', null, InputOption::VALUE_NONE, 'Serve the built (hashed) assets.')
             ->addOption('show', null, InputOption::VALUE_NONE, 'Show the current HMR state.')
@@ -44,7 +44,7 @@ class ViteHmr extends Command
     {
         if ($input->getOption('enable')) {
             $this->hmr->enable($input->getOption('origin'));
-            $output->writeln("<info>NFT Vite HMR enabled</info> — serving from {$this->hmr->origin()} (developer mode only).");
+            $output->writeln("<info>Nebula Storefront Vite HMR enabled</info> — serving from {$this->hmr->origin()} (developer mode only).");
             $output->writeln('Run <comment>npm run dev</comment> in the theme web/ dir, then reload the storefront.');
 
             return Command::SUCCESS;
@@ -52,13 +52,13 @@ class ViteHmr extends Command
 
         if ($input->getOption('disable')) {
             $this->hmr->disable();
-            $output->writeln('<info>NFT Vite HMR disabled</info> — serving built assets. Run <comment>npm run build</comment>.');
+            $output->writeln('<info>Nebula Storefront Vite HMR disabled</info> — serving built assets. Run <comment>npm run build</comment>.');
 
             return Command::SUCCESS;
         }
 
         $state = $this->hmr->isEnabled() ? "enabled ({$this->hmr->origin()})" : 'disabled';
-        $output->writeln("NFT Vite HMR: <comment>{$state}</comment>");
+        $output->writeln("Nebula Storefront Vite HMR: <comment>{$state}</comment>");
 
         return Command::SUCCESS;
     }

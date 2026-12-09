@@ -36,7 +36,7 @@ class ReCaptcha implements ArgumentInterface
 {
     public const TYPE_V3 = 'recaptcha_v3';
 
-    /** Magento form ids for the NFT-themed host forms (recaptcha_frontend/type_for/<id>). */
+    /** Magento form ids for the Nebula Storefront-themed host forms (recaptcha_frontend/type_for/<id>). */
     public const FORM_CONTACT = 'contact';
     public const FORM_CUSTOMER_CREATE = 'customer_create';
     public const FORM_CUSTOMER_LOGIN = 'customer_login';

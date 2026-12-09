@@ -93,7 +93,7 @@ class Assets extends Template
             // watched and the output may differ from production anyway.
             if ($this->_appState->getMode() === State::MODE_DEVELOPER) {
                 $this->_logger->warning(sprintf(
-                    "NFT: Vite entry '%s' did not resolve to a built asset — no <script> emitted. "
+                    "Nebula Storefront: Vite entry '%s' did not resolve to a built asset — no <script> emitted. "
                     . 'Check the entry name against web/dist/.vite/manifest.json, or build the theme '
                     . '(`npm run build` in packages/magento2-theme-storefront/web).',
                     $entry
@@ -194,7 +194,7 @@ class Assets extends Template
 
     /**
      * <link> tags for every module stylesheet (view/frontend/web/css/module.css), then for every
-     * NFT-specific one (view/frontend/web/css/nft.css), so a module's Nebula Storefront rules follow its own
+     * Nebula Storefront-specific one (view/frontend/web/css/nft.css), so a module's Nebula Storefront rules follow its own
      * Luma-facing ones. Both are emitted before the theme bundle so the theme's own rules win a tie.
      *
      * Served by Magento's static pipeline rather than the Vite build, so a module styles

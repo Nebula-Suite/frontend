@@ -24,7 +24,7 @@
         <plugin name="nebula_storefront_noindex_not_found" type="Nebula\StorefrontCore\Plugin\Result\NoindexNotFound"/>
     </type>
     <!--
-        T-05: NFT's enforce mode is NFT's, not the installation's. `etc/config.xml` ships
+        T-05: Nebula Storefront's enforce mode is Nebula Storefront's, not the installation's. `etc/config.xml` ships
         `csp/mode/storefront/report_only 0` at `<default>` scope, which reaches every store
         view; this hands report-only back on a view running another theme, unless the
         merchant has stored a value of their own at any scope, in which case their choice
