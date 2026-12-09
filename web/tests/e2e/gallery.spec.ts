@@ -1,6 +1,6 @@
 import type { Page } from '@playwright/test';
 
-import { test, expect, readNftState } from './fixtures';
+import { test, expect, readStorefrontState } from './fixtures';
 
 /**
  * PDP gallery layout: the thumbnail rail is server
@@ -17,13 +17,13 @@ import { test, expect, readNftState } from './fixtures';
  *
  *   php <nebula-frontend>/dev/seed-gallery-test-data.php <shop root>
  *
- * Layout specific tests run for the layout named in `NFT_GALLERY_LAYOUT` (default
+ * Layout specific tests run for the layout named in `STOREFRONT_GALLERY_LAYOUT` (default
  * `rail`), which must match the store's `nebula_storefront/components/gallery_variant`.
  * The stacked layouts (`stack`, `stack-index`, `grid`, `hero-grid`, steps 5 to 7 of #504) have no
  * thumbnail rail, so the rail and navigation tests skip for them.
  */
-const PATH = process.env.NFT_GALLERY_PATH || '/nft-gallery-many.html';
-const LAYOUT = process.env.NFT_GALLERY_LAYOUT || 'rail';
+const PATH = process.env.STOREFRONT_GALLERY_PATH || '/nft-gallery-many.html';
+const LAYOUT = process.env.STOREFRONT_GALLERY_LAYOUT || 'rail';
 const MIN_THUMBS = 6;
 const STACKED = ['stack', 'stack-index', 'grid', 'hero-grid'].includes(LAYOUT);
 
@@ -83,7 +83,7 @@ test.describe('server-rendered thumbnails', () => {
 
 test.describe('desktop rail', () => {
     test.use({ viewport: { width: 1440, height: 900 } });
-    test.skip(LAYOUT !== 'rail', 'NFT_GALLERY_LAYOUT is not rail');
+    test.skip(LAYOUT !== 'rail', 'STOREFRONT_GALLERY_LAYOUT is not rail');
 
     test('stays within the main image and scrolls to the last thumbnail', async ({ page }) => {
         await page.goto(PATH);
@@ -105,7 +105,7 @@ test.describe('desktop rail', () => {
 
 test.describe('thumbs-below layout', () => {
     test.use({ viewport: { width: 1440, height: 900 } });
-    test.skip(LAYOUT !== 'thumbs-below', 'NFT_GALLERY_LAYOUT is not thumbs-below');
+    test.skip(LAYOUT !== 'thumbs-below', 'STOREFRONT_GALLERY_LAYOUT is not thumbs-below');
 
     test('puts the thumbnail row under a full width main image on a two column page', async ({ page }) => {
         await page.goto(PATH);
@@ -130,7 +130,7 @@ test.describe('thumbs-below layout', () => {
 
 test.describe('stacked layouts at 1440px', () => {
     test.use({ viewport: { width: 1440, height: 900 } });
-    test.skip(!STACKED, 'NFT_GALLERY_LAYOUT is not a stacked layout');
+    test.skip(!STACKED, 'STOREFRONT_GALLERY_LAYOUT is not a stacked layout');
 
     test('lays every slide out at once beside a sticky info column', async ({ page }) => {
         await openGallery(page);
@@ -214,7 +214,7 @@ test.describe('stacked layouts at 1440px', () => {
 
 test.describe('stack-index layout at 1440px', () => {
     test.use({ viewport: { width: 1440, height: 900 } });
-    test.skip(LAYOUT !== 'stack-index', 'NFT_GALLERY_LAYOUT is not stack-index');
+    test.skip(LAYOUT !== 'stack-index', 'STOREFRONT_GALLERY_LAYOUT is not stack-index');
 
     /**
      * Index of the one thumbnail carrying aria-current, or -1 when not exactly one does.
@@ -306,7 +306,7 @@ test.describe('stack-index layout at 1440px', () => {
 
 test.describe('stacked layouts at 390px', () => {
     test.use({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true });
-    test.skip(!STACKED, 'NFT_GALLERY_LAYOUT is not a stacked layout');
+    test.skip(!STACKED, 'STOREFRONT_GALLERY_LAYOUT is not a stacked layout');
 
     test('are a swipe track with a counter instead of thumbnails', async ({ page }) => {
         await openGallery(page);
@@ -434,7 +434,7 @@ for (const viewport of [
             await page.locator('.gallery-frame .gallery-nav--prev').click();
             await expect(thumbs.nth(count - 1)).toHaveAttribute('data-active');
             await expectSlideInView(page, count - 1);
-            expect((await readNftState(page)).scriptCsp).toEqual([]);
+            expect((await readStorefrontState(page)).scriptCsp).toEqual([]);
         });
 
         test('arrow keys on the stage step through the images', async ({ page }) => {
@@ -617,7 +617,7 @@ test.describe('screen reader semantics', () => {
         await expect(slides.nth(0)).toHaveAttribute('inert', /.*/);
         await expect(slides.nth(1)).not.toHaveAttribute('inert', /.*/);
         await expect(live).toHaveText(`Image 2 of ${count}`);
-        expect((await readNftState(page)).scriptCsp).toEqual([]);
+        expect((await readStorefrontState(page)).scriptCsp).toEqual([]);
     });
 
     test('without JavaScript no slide is inert', async ({ browser }) => {
@@ -654,7 +654,7 @@ async function expectPagerAt(page: Page, index: number, count: number): Promise<
 }
 
 test.describe('slider layout', () => {
-    test.skip(LAYOUT !== 'slider', 'NFT_GALLERY_LAYOUT is not slider');
+    test.skip(LAYOUT !== 'slider', 'STOREFRONT_GALLERY_LAYOUT is not slider');
 
     test.describe('at 1440px', () => {
         test.use({ viewport: { width: 1440, height: 900 } });
@@ -698,7 +698,7 @@ test.describe('slider layout', () => {
             const dialog = page.locator('dialog.lightbox');
             await expect(dialog).toBeVisible();
             await expect(dialog.locator('p')).toHaveText(`2 of ${count}`);
-            expect((await readNftState(page)).scriptCsp).toEqual([]);
+            expect((await readStorefrontState(page)).scriptCsp).toEqual([]);
         });
 
         test('the dots are one tab stop, and arrow keys move focus and the slide', async ({ page }) => {

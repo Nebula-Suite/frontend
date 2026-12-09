@@ -4,12 +4,12 @@ type View = { base: string; marker: string };
 
 /**
  * One entry per store view: its URL base ("/" or "/nl/") and text unique to the
- * CMS no-route page assigned to that view. Set NFT_404_VIEWS to a JSON array.
+ * CMS no-route page assigned to that view. Set STOREFRONT_404_VIEWS to a JSON array.
  */
-const VIEWS: View[] = JSON.parse(process.env.NFT_404_VIEWS ?? '[]');
+const VIEWS: View[] = JSON.parse(process.env.STOREFRONT_404_VIEWS ?? '[]');
 
 test.describe('CMS 404 page', () => {
-  test.skip(VIEWS.length === 0, 'NFT_404_VIEWS not set');
+  test.skip(VIEWS.length === 0, 'STOREFRONT_404_VIEWS not set');
 
   for (const view of VIEWS) {
     test(`${view.base} serves its own 404 content, noindex, on repeat`, async ({ request }) => {

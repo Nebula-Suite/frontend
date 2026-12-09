@@ -20,7 +20,7 @@ declare global {
      * depend on the `alpinejs` package, and the first thing a module author would hit is a
      * version mismatch between their Alpine and ours over a global they do not own.
      */
-    interface NftAlpine {
+    interface StorefrontAlpine {
         readonly version: string;
         /** Register a component factory, by the name markup gives `x-data`. */
         data(name: string, callback: (...args: never[]) => object): void;
@@ -37,7 +37,7 @@ declare global {
          * order, and which side of the core bundle you land on is not yours to decide. Inside
          * the listener it is always there: the event is what `Alpine.start()` dispatches.
          */
-        Alpine: NftAlpine;
+        Alpine: StorefrontAlpine;
     }
 
     /**
@@ -45,7 +45,7 @@ declare global {
      * dispatch on every change to the selection, a cleared choice included. It bubbles from the
      * options element, so a listener on `window` hears every product on the page.
      */
-    interface NftConfigurableSelectionChangedDetail {
+    interface StorefrontConfigurableSelectionChangedDetail {
         /** The configurable (parent) product; null when the page did not supply it. */
         productId: string | null;
         /** The attribute the shopper changed; null when the selection came from the URL. */
@@ -61,7 +61,7 @@ declare global {
      * back/forward cache. Listen to it to refresh private data the header sections do not cover.
      * The versions differ when the visitor posted something (a cart change, a login) since.
      */
-    interface NftBfcacheRestoreDetail {
+    interface StorefrontBfcacheRestoreDetail {
         /** The private content version this page last saw. */
         previousVersion: string;
         /** The private content version now. */
@@ -69,12 +69,12 @@ declare global {
     }
 
     interface WindowEventMap {
-        'nft-configurable-selection-changed': CustomEvent<NftConfigurableSelectionChangedDetail>;
-        'nft-bfcache-restore': CustomEvent<NftBfcacheRestoreDetail>;
+        'nft-configurable-selection-changed': CustomEvent<StorefrontConfigurableSelectionChangedDetail>;
+        'nft-bfcache-restore': CustomEvent<StorefrontBfcacheRestoreDetail>;
     }
 
     /** One line item in the cart section. */
-    interface NftCartItem {
+    interface StorefrontCartItem {
         item_id: number;
         product_name: string;
         qty: number;
@@ -83,18 +83,18 @@ declare global {
         /** Only what the header actually renders; Magento sends more. */
         product_image: { src: string; alt: string };
         /** Added by a module that labels cart lines (Nebula Pro product labels); absent otherwise. */
-        labels?: NftCartItemLabel[];
+        labels?: StorefrontCartItemLabel[];
     }
 
     /** One label on a cart line: an image when `image` is set, else `text` styled by `class`. */
-    interface NftCartItemLabel {
+    interface StorefrontCartItemLabel {
         text: string;
         class: string;
         image: string;
     }
 
     /** One line item in the wishlist section. */
-    interface NftWishlistItem {
+    interface StorefrontWishlistItem {
         product_id: number;
         product_name: string;
         product_url: string;
@@ -115,41 +115,41 @@ declare global {
      * is a compile error, and that `items` narrows to a known element type instead of `any[]` —
      * which is where the old `Record<string, unknown>` quietly became an implicit cast.
      */
-    interface NftCartSection {
+    interface StorefrontCartSection {
         summary_count?: number | string;
         subtotal?: string;
-        items?: NftCartItem[];
+        items?: StorefrontCartItem[];
     }
 
-    interface NftCustomerSection {
+    interface StorefrontCustomerSection {
         firstname?: string;
         fullname?: string;
         email?: string;
     }
 
-    interface NftWishlistSection {
+    interface StorefrontWishlistSection {
         counter?: string;
-        items?: NftWishlistItem[];
+        items?: StorefrontWishlistItem[];
     }
 
-    interface NftCompareProductsSection {
+    interface StorefrontCompareProductsSection {
         count?: number | string;
         listUrl?: string;
         items?: unknown[];
     }
 
     /** Section name → its shape. The names are Magento's, hyphen and all. */
-    interface NftCustomerDataSections {
-        cart: NftCartSection;
-        customer: NftCustomerSection;
-        wishlist: NftWishlistSection;
-        'compare-products': NftCompareProductsSection;
+    interface StorefrontCustomerDataSections {
+        cart: StorefrontCartSection;
+        customer: StorefrontCustomerSection;
+        wishlist: StorefrontWishlistSection;
+        'compare-products': StorefrontCompareProductsSection;
     }
 
     /** The customerData store (web/ts/store/customer-data.ts) as seen by components. */
     interface CustomerDataStore {
         /** A known section, typed. */
-        get<K extends keyof NftCustomerDataSections>(section: K): NftCustomerDataSections[K];
+        get<K extends keyof StorefrontCustomerDataSections>(section: K): StorefrontCustomerDataSections[K];
         /** Any other section Magento ships, or a module's own. */
         get(section: string): Record<string, unknown>;
         /** Refetch the named sections (all header sections when omitted). */

@@ -1,6 +1,6 @@
 import type { Page } from '@playwright/test';
 
-import { test, expect, readNftState } from './fixtures';
+import { test, expect, readStorefrontState } from './fixtures';
 
 /**
  * PDP gallery `showcase` layout: media type tabs and a
@@ -13,7 +13,7 @@ import { test, expect, readNftState } from './fixtures';
  *
  *   php <nebula-frontend>/dev/seed-gallery-test-data.php <shop root>
  */
-const PATH = process.env.NFT_GALLERY_SHOWCASE_PATH || '/nft-gallery-showcase.html';
+const PATH = process.env.STOREFRONT_GALLERY_SHOWCASE_PATH || '/nft-gallery-showcase.html';
 
 /**
  * Loads the showcase product, waits for Alpine and reads the spin frame URLs from
@@ -78,7 +78,7 @@ test.describe('showcase gallery', () => {
         await expect(page.locator('.gallery-spin > [role="slider"]')).toBeVisible();
         await expect(page.locator('.gallery-spin img')).toHaveAttribute('src', frames[0]);
         await expect.poll(() => frames.filter((url) => requested.includes(url)).length).toBe(frames.length);
-        expect((await readNftState(page)).scriptCsp).toEqual([]);
+        expect((await readStorefrontState(page)).scriptCsp).toEqual([]);
     });
 
     test('dragging and the arrow keys turn the product, wrapping both ways', async ({ page }) => {
@@ -166,7 +166,7 @@ test.describe('showcase hover zoom, desktop mouse', () => {
         await expect(pane).toBeVisible();
         await page.waitForLoadState('networkidle');
         expect(requested.filter((url) => url === full), 'full size requested again on the second hover').toHaveLength(1);
-        expect((await readNftState(page)).scriptCsp).toEqual([]);
+        expect((await readStorefrontState(page)).scriptCsp).toEqual([]);
     });
 });
 
@@ -201,7 +201,7 @@ test.describe('showcase focal point', () => {
             await expect(media.nth(1)).toHaveCSS('object-position', '80% 30%');
             await expect(media.nth(1)).toHaveCSS('object-fit', 'cover');
             await expect(media.nth(1)).toHaveAttribute('alt', 'Photo 2');
-            expect((await readNftState(page)).csp).toEqual([]);
+            expect((await readStorefrontState(page)).csp).toEqual([]);
         });
     }
 });

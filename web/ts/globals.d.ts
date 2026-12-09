@@ -5,7 +5,7 @@
  *
  * `window.Alpine`, `AlpineComponent<T>`, `AlpineMagics` and `CustomerDataStore` are NOT here:
  * they are the published surface an extension is typed against, and they live in
- * `web/types/nft.d.ts` so a module author can copy one file that has no dependencies. Declaring
+ * `web/types/storefront.d.ts` so a module author can copy one file that has no dependencies. Declaring
  * them in both places would be two definitions free to drift, and the drift would be invisible
  * from inside the theme, where only this copy is ever loaded.
  *

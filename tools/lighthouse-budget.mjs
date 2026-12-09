@@ -18,7 +18,7 @@
  * workflow and is the owner's call. A gate nobody schedules is a script, so the
  * release procedure is the schedule until CI takes it.
  *
- * Store resolution mirrors the Playwright configs: NFT_BASE_URL, else ask the
+ * Store resolution mirrors the Playwright configs: STOREFRONT_BASE_URL, else ask the
  * Magento install this checkout sits in. No literal fallback.
  *
  * Usage:  node tools/lighthouse-budget.mjs [--runs N] [--json]
@@ -49,13 +49,14 @@ const RUNS = Math.max(1, Number(args[args.indexOf('--runs') + 1]) || 1);
 const JSON_OUT = args.includes('--json');
 
 /**
- * The storefront URL: NFT_BASE_URL, else the install this checkout sits in
+ * The storefront URL: STOREFRONT_BASE_URL, else the install this checkout sits in
  * (a JS port of tests/magento.ts#storeBaseUrl — tools run under plain node).
  *
  * @returns {string|null}
  */
 function storeBaseUrl() {
-  if (process.env.NFT_BASE_URL) return process.env.NFT_BASE_URL.replace(/\/$/, '');
+  const configured = process.env.STOREFRONT_BASE_URL || process.env.NFT_BASE_URL;
+  if (configured) return configured.replace(/\/$/, '');
 
   let dir = process.cwd();
   for (let i = 0; i < 8; i++) {
@@ -95,7 +96,7 @@ function median(values) {
 
 const base = storeBaseUrl();
 if (!base) {
-  console.error('lighthouse-budget: no store. Set NFT_BASE_URL or run inside a Magento install.');
+  console.error('lighthouse-budget: no store. Set STOREFRONT_BASE_URL or run inside a Magento install.');
   process.exit(2);
 }
 
@@ -108,7 +109,7 @@ const results = [];
 let failed = false;
 try {
   for (const [name, budget] of Object.entries(BUDGETS.pages)) {
-    const override = process.env[`NFT_${name.toUpperCase()}_PATH`];
+    const override = process.env[`STOREFRONT_${name.toUpperCase()}_PATH`] ?? process.env[`NFT_${name.toUpperCase()}_PATH`];
     const url = base + (override || budget.path);
 
     const lcpRuns = [];
@@ -123,7 +124,7 @@ try {
       const loadError = run.lhr.runtimeError;
       if (loadError) {
         console.error(
-          `lighthouse-budget: ${url} failed to load (${loadError.message}), set NFT_${name.toUpperCase()}_PATH`
+          `lighthouse-budget: ${url} failed to load (${loadError.message}), set STOREFRONT_${name.toUpperCase()}_PATH`
         );
         failed = true;
         break;

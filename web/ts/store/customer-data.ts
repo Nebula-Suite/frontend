@@ -61,10 +61,10 @@ interface ReloadOptions {
 
 /**
  * What the store IS. What components see is the published `CustomerDataStore` in
- * `web/types/nft.d.ts`, whose `get()` is typed per section name.
+ * `web/types/storefront.d.ts`, whose `get()` is typed per section name.
  *
  * The two are deliberately not one type. The published one overloads `get` so a reader gets
- * `NftCartSection` rather than a bag of `unknown`, and an object literal cannot satisfy an
+ * `StorefrontCartSection` rather than a bag of `unknown`, and an object literal cannot satisfy an
  * overloaded signature without a cast — which is the thing this type work exists to remove. So the
  * writer's view stays loose, the reader's view is precise, and `tests/unit/section-bags.spec.ts`
  * asserts the fields the header actually reads are the fields this store actually writes. That test

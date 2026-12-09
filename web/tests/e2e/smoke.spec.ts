@@ -1,6 +1,6 @@
 import type { Page } from '@playwright/test';
 
-import { test, expect, readNftState } from './fixtures';
+import { test, expect, readStorefrontState } from './fixtures';
 
 /**
  * Smoke suite: the storefront's most critical pages must boot the Alpine (CSP
@@ -62,7 +62,7 @@ const STOCK_MARKERS = [
  * absolute assertions — one shell, no stock markers — against a store on the child-theme
  * fixture, which is exactly where the doubled shell historically reappeared.
  */
-const NFT_THEME = process.env.SMOKE_THEME || 'Nebula/Storefront';
+const STOREFRONT_THEME = process.env.SMOKE_THEME || 'Nebula/Storefront';
 let themesSeen: string[] | null = null;
 
 async function themesOf(page: Page): Promise<string[]> {
@@ -89,10 +89,10 @@ test.beforeEach(async ({ page }) => {
   ).not.toHaveLength(0);
   expect(
     themesSeen,
-    `this store is serving ${themesSeen.join(', ')}, not ${NFT_THEME}. Every assertion in this ` +
+    `this store is serving ${themesSeen.join(', ')}, not ${STOREFRONT_THEME}. Every assertion in this ` +
       `suite is about an ABSENCE and would pass against any non-Luma theme, so the whole file is ` +
       `failed rather than allowed to report green about the wrong store.`
-  ).toContain(NFT_THEME);
+  ).toContain(STOREFRONT_THEME);
 });
 
 for (const p of PAGES) {
@@ -125,10 +125,10 @@ for (const p of PAGES) {
     // Alpine.start() fires on DOMContentLoaded; wait until at least one
     // [x-data] root is actually initialized rather than a fixed sleep.
     await expect
-      .poll(async () => (await readNftState(page)).xdataInited, { timeout: 10_000 })
+      .poll(async () => (await readStorefrontState(page)).xdataInited, { timeout: 10_000 })
       .toBeGreaterThan(0);
 
-    const state = await readNftState(page);
+    const state = await readStorefrontState(page);
 
     expect(state.alpine, 'Alpine global should be present').toBe(true);
     expect(

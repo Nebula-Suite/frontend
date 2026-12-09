@@ -112,10 +112,10 @@ $writeConfig = static function (string $path, string $value) use ($configWriter)
 $reinit = static fn () => $om->get(\Magento\Framework\App\Config\ReinitableConfigInterface::class)->reinit();
 
 /**
- * The store view the suite browses, from NFT_E2E_STORE; 0 means the default scope is under test.
+ * The store view the suite browses, from STOREFRONT_E2E_STORE; 0 means the default scope is under test.
  * A demo store view carries its own variant row, which beats anything written at default scope.
  */
-$storeCode = (string) getenv('NFT_E2E_STORE');
+$storeCode = (string) (getenv('STOREFRONT_E2E_STORE') ?: getenv('NFT_E2E_STORE'));
 $storeId = $storeCode !== '' ? (int) $om->get(\Magento\Store\Model\StoreManagerInterface::class)->getStore($storeCode)->getId() : 0;
 $connection = $om->get(\Magento\Framework\App\ResourceConnection::class)->getConnection();
 $configTable = $connection->getTableName('core_config_data');

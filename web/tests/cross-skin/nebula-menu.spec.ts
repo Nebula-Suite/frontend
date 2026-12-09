@@ -64,7 +64,7 @@ const seedScript = fileURLToPath(new URL('../../../dev/seed-nebula-menu.php', im
 function php(args: string[]): string {
   return execFileSync('php', [seedScript, root!, ...args], {
     encoding: 'utf8',
-    env: { ...process.env, NFT_E2E_STORE: storeCode },
+    env: { ...process.env, STOREFRONT_E2E_STORE: storeCode },
   }).trim();
 }
 

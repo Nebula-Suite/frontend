@@ -33,7 +33,7 @@ let product: { path: string; name: string } | undefined;
 async function shopProduct(page: Page): Promise<{ path: string; name: string }> {
   if (product) return product;
   const path = await findPdp(page.request);
-  expect(path, "no product page with an add-to-cart form on the home page; set NFT_PDP").not.toBeNull();
+  expect(path, "no product page with an add-to-cart form on the home page; set STOREFRONT_PDP").not.toBeNull();
   await page.goto(path!, { waitUntil: "domcontentloaded" });
   const name = (await page.locator("h1").first().innerText()).trim();
   product = { path: path!, name };

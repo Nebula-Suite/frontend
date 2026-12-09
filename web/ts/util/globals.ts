@@ -8,7 +8,7 @@
  * customerData store (store-change reconciliation) and, later, cookie-consent and
  * locale-aware formatting.
  */
-export interface NftI18n {
+export interface StorefrontI18n {
     addedToCart: string;
     addToCartFailed: string;
     cartUpdateFailed: string;
@@ -16,7 +16,7 @@ export interface NftI18n {
     trackingUnavailable: string;
 }
 
-export interface NftCookieConfig {
+export interface StorefrontCookieConfig {
     domain: string;
     path: string;
     lifetime: number;
@@ -27,7 +27,7 @@ export interface NftCookieConfig {
  * Nebula Find's popover contract. Nebula_Find adds the key only while
  * Find is enabled for the store; its absence means "keep the classic dropdown".
  */
-export interface NftFindConfig {
+export interface StorefrontFindConfig {
     url: string;
     /** Terms, categories and popular terms answer from this length. */
     minChars: number;
@@ -45,7 +45,7 @@ export interface NftFindConfig {
     productColumns: number;
 }
 
-export interface NftGlobals {
+export interface StorefrontGlobals {
     baseUrl: string;
     /** Search-suggestion endpoint (nft/search/suggest), built server-side. */
     suggestUrl: string;
@@ -59,16 +59,16 @@ export interface NftGlobals {
     isLoggedIn: boolean;
     /** Refresh private content when a page comes back from the back/forward cache. */
     bfcacheRestore: boolean;
-    cookie: NftCookieConfig;
+    cookie: StorefrontCookieConfig;
     /** sections.xml: action route => the private-content sections a POST to it invalidates. */
     sectionInvalidation: Record<string, string[]>;
     /** Server-translated UI strings (T-27); English only as a missing-island fallback. */
-    i18n: NftI18n;
+    i18n: StorefrontI18n;
     /** Present only while Nebula Find is enabled for the store. */
-    find?: NftFindConfig;
+    find?: StorefrontFindConfig;
 }
 
-const FALLBACK: NftGlobals = {
+const FALLBACK: StorefrontGlobals = {
     baseUrl: '/',
     suggestUrl: '/nft/search/suggest',
     storeCode: '',
@@ -90,14 +90,14 @@ const FALLBACK: NftGlobals = {
     },
 };
 
-let cached: NftGlobals | null = null;
+let cached: StorefrontGlobals | null = null;
 
 /** The parsed globals, read once and memoised. Falls back to safe defaults. */
-export function globals(): NftGlobals {
+export function globals(): StorefrontGlobals {
     if (cached) {
         return cached;
     }
-    let result: NftGlobals = FALLBACK;
+    let result: StorefrontGlobals = FALLBACK;
     const el = document.getElementById('nft-globals');
     if (el) {
         try {

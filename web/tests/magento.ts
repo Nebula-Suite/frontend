@@ -46,7 +46,7 @@ function magento(root: string, args: string[]): void {
  * values can hold `{{unsecure_base_url}}`-style placeholders, and half-resolving one would
  * hand Playwright a URL that fails somewhere less obvious.
  *
- * Returns null when there is no install to ask. Callers put `NFT_BASE_URL` ahead of this,
+ * Returns null when there is no install to ask. Callers put `STOREFRONT_BASE_URL` ahead of this,
  * so a remote store in CI needs no install at all.
  */
 export function storeBaseUrl(root: string | null = magentoRoot()): string | null {
@@ -86,12 +86,12 @@ export type Scope = { scope: 'default' | 'websites' | 'stores'; code?: string };
 const SKIN_PATH = 'nebula_storefront/skin/active';
 
 /**
- * The store under test, as a URL: `NFT_BASE_URL`, else the install's own base URL.
+ * The store under test, as a URL: `STOREFRONT_BASE_URL`, else the install's own base URL.
  *
  * @returns The URL without a trailing slash, or null when neither is known.
  */
 export function baseUrl(): string | null {
-  return process.env.NFT_BASE_URL?.replace(/\/$/, '') || storeBaseUrl();
+  return process.env.STOREFRONT_BASE_URL?.replace(/\/$/, '') || storeBaseUrl();
 }
 
 /**
@@ -287,7 +287,7 @@ export function baseSkins(root: string): string[] {
  * With an install to ask, Magento names a salable simple product: a crawl cannot see stock,
  * since an out of stock product still renders the add form. Without one, product links are
  * read from the home page and the first category pages it links to, skipping products that
- * ask for options. `NFT_PDP` overrides both for a shop whose pages list none.
+ * ask for options. `STOREFRONT_PDP` overrides both for a shop whose pages list none.
  *
  * @param request The Playwright request context.
  * @param root The Magento install, when the tests can reach it.
@@ -297,7 +297,7 @@ export async function findPdp(
   request: import('@playwright/test').APIRequestContext,
   root: string | null = magentoRoot(),
 ): Promise<string | null> {
-  if (process.env.NFT_PDP) return process.env.NFT_PDP;
+  if (process.env.STOREFRONT_PDP) return process.env.STOREFRONT_PDP;
   if (root) return salableProductPath(root);
 
   const fetched = new Map<string, string>();

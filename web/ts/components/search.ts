@@ -20,7 +20,7 @@
  * island's section map then carries `pages`, and without it the group stays empty.
  * The theme knows Find only through that key; it ships no module JS.
  */
-import { globals, type NftFindConfig } from '../util/globals';
+import { globals, type StorefrontFindConfig } from '../util/globals';
 
 const MIN_CHARS = 3;
 const DEBOUNCE_MS = 250;
@@ -81,8 +81,8 @@ export interface SearchComponent {
     onInput(): void;
     onFocus(): void;
     onKeydown(event: KeyboardEvent): void;
-    findInput(cfg: NftFindConfig): void;
-    showPopular(cfg: NftFindConfig): void;
+    findInput(cfg: StorefrontFindConfig): void;
+    showPopular(cfg: StorefrontFindConfig): void;
     setOptions(options: FindOption[], announceEmpty: boolean): void;
     setActive(index: number): void;
     section(key: FindSection): FindOption[];
@@ -96,7 +96,7 @@ export interface SearchComponent {
 }
 
 export default function search(): AlpineComponent<SearchComponent> {
-    const findConfig: NftFindConfig | undefined = globals().find;
+    const findConfig: StorefrontFindConfig | undefined = globals().find;
     let timer: ReturnType<typeof setTimeout> | undefined;
     // Request-ordering guard: abort the in-flight fetch when a newer query
     // fires, and drop any response (or abort rejection) whose generation is no
@@ -166,7 +166,7 @@ export default function search(): AlpineComponent<SearchComponent> {
     }
 
     /** Flatten Find's sectioned answer into listbox options, honouring the section switches. */
-    function toOptions(data: FindResponse, cfg: NftFindConfig): FindOption[] {
+    function toOptions(data: FindResponse, cfg: StorefrontFindConfig): FindOption[] {
         const rows: Array<Omit<FindOption, 'id' | 'index'>> = [];
         for (const key of SECTIONS) {
             const list = data[key];
@@ -301,7 +301,7 @@ export default function search(): AlpineComponent<SearchComponent> {
             this.open = this.options.length > 0;
         },
 
-        findInput(cfg: NftFindConfig) {
+        findInput(cfg: StorefrontFindConfig) {
             const q = this.query.trim();
             if (q === '') {
                 cancel();
@@ -334,7 +334,7 @@ export default function search(): AlpineComponent<SearchComponent> {
         },
 
         /** The focus state on an empty box: popular terms, fetched at most once per page view. */
-        showPopular(cfg: NftFindConfig) {
+        showPopular(cfg: StorefrontFindConfig) {
             if (!cfg.sections.popular || !available) {
                 this.setOptions([], false);
                 return;

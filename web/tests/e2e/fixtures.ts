@@ -7,7 +7,7 @@ import { test as base, type Page } from '@playwright/test';
 export type CspViolation = { directive: string; blocked: string };
 
 /** Nebula Storefront boot state snapshot read from the page after Alpine has started. */
-export type NftState = {
+export type StorefrontState = {
   alpine: boolean;
   alpineVersion: string | null;
   store: boolean;
@@ -20,7 +20,7 @@ export type NftState = {
   scriptCsp: CspViolation[];
 };
 
-type NftFixtures = {
+type StorefrontFixtures = {
   /** Uncaught page errors captured over the page's lifetime. */
   pageErrors: string[];
 };
@@ -30,7 +30,7 @@ type NftFixtures = {
  * before any page script runs (so first-paint violations are caught), and adds a
  * `pageErrors` fixture. Mirrors the proven scratchpad `verify.cjs` capture.
  */
-export const test = base.extend<NftFixtures>({
+export const test = base.extend<StorefrontFixtures>({
   page: async ({ page }, use) => {
     await page.addInitScript(() => {
       (window as unknown as { __csp: CspViolation[] }).__csp = [];
@@ -53,7 +53,7 @@ export const test = base.extend<NftFixtures>({
 export { expect } from '@playwright/test';
 
 /** Read the Nebula Storefront boot state (Alpine + CSP) from the live page. */
-export async function readNftState(page: Page): Promise<NftState> {
+export async function readStorefrontState(page: Page): Promise<StorefrontState> {
   return page.evaluate(() => {
     const w = window as unknown as {
       Alpine?: { version?: string; store?: (n: string) => unknown };

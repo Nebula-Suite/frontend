@@ -4,12 +4,12 @@ import { expect, test } from './fixtures';
  * A signed-in customer's page cache HIT is restored from the back/forward cache. Store-gated.
  *
  * Needs a full Chrome for Testing in `CHROME`, a store in production mode with the full page
- * cache on, and a customer in `NFT_CUSTOMER_EMAIL` and `NFT_CUSTOMER_PASSWORD`, see README.md.
+ * cache on, and a customer in `STOREFRONT_CUSTOMER_EMAIL` and `STOREFRONT_CUSTOMER_PASSWORD`, see README.md.
  */
-const email = process.env.NFT_CUSTOMER_EMAIL ?? '';
-const password = process.env.NFT_CUSTOMER_PASSWORD ?? '';
+const email = process.env.STOREFRONT_CUSTOMER_EMAIL ?? '';
+const password = process.env.STOREFRONT_CUSTOMER_PASSWORD ?? '';
 
-test.skip(!email || !password, 'NFT_CUSTOMER_EMAIL and NFT_CUSTOMER_PASSWORD are required');
+test.skip(!email || !password, 'STOREFRONT_CUSTOMER_EMAIL and STOREFRONT_CUSTOMER_PASSWORD are required');
 
 test.use({
   launchOptions: {

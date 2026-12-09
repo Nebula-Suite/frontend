@@ -74,12 +74,12 @@ export interface MinicartComponent {
     readonly loaded: boolean;
     readonly failed: boolean;
     readonly subtotal: string;
-    readonly items: NftCartItem[];
+    readonly items: StorefrontCartItem[];
     reveal(): void;
     retry(): void;
     productName(item: { product_name?: string }): string;
     optionLines(item: { options?: unknown }): MinicartOptionLine[];
-    itemLabels(item: { labels?: unknown }): NftCartItemLabel[];
+    itemLabels(item: { labels?: unknown }): StorefrontCartItemLabel[];
     updateQty(event: SubmitEvent): Promise<void>;
     removeItem(event: MouseEvent): Promise<void>;
     send(action: string, data: FormData): Promise<void>;
@@ -111,10 +111,10 @@ export default function minicart(): AlpineComponent<MinicartComponent> {
         },
 
         get items() {
-            // The check stays even though the type says NftCartItem[] | undefined: the value came
+            // The check stays even though the type says StorefrontCartItem[] | undefined: the value came
             // off the network or out of localStorage, and the type describes what the storefront
             // means by a cart, not what arrived. What the type changed is that this now narrows to
-            // NftCartItem[] rather than any[], so the template's item.product_name is checked.
+            // StorefrontCartItem[] rather than any[], so the template's item.product_name is checked.
             const items = this.$store.customerData.get('cart').items;
             return Array.isArray(items) ? items : [];
         },
@@ -178,7 +178,7 @@ export default function minicart(): AlpineComponent<MinicartComponent> {
          * can come from localStorage written by an older build, so nothing about its shape is trusted.
          *
          * @param {{ labels?: unknown }} item
-         * @returns {NftCartItemLabel[]}
+         * @returns {StorefrontCartItemLabel[]}
          */
         itemLabels(item) {
             const labels = Array.isArray(item.labels) ? item.labels : [];

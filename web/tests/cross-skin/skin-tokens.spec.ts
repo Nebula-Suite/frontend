@@ -45,7 +45,7 @@ type Reading = {
  */
 async function read(page: Page): Promise<Reading> {
   const pdp = await findPdp(page.request);
-  expect(pdp, "no product page with an add-to-cart form on the home page; set NFT_PDP").not.toBeNull();
+  expect(pdp, "no product page with an add-to-cart form on the home page; set STOREFRONT_PDP").not.toBeNull();
   await page.goto(pdp!, { waitUntil: "networkidle" });
   const button = page.locator(PRIMARY_BUTTON).first();
   await expect(button, `no primary button on ${pdp}`).toBeVisible();

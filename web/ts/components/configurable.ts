@@ -552,7 +552,7 @@ export default function configurable(): AlpineComponent<ConfigurableComponent> {
                 attributeId: changedId || null,
                 selected: { ...this.selected },
                 childProductId: this.simpleId,
-            } as NftConfigurableSelectionChangedDetail);
+            } as StorefrontConfigurableSelectionChangedDetail);
         },
 
         // Resolve the current selection to an image set and publish it: the PDP

@@ -1,4 +1,4 @@
-import { test, expect, readNftState } from './fixtures';
+import { test, expect, readStorefrontState } from './fixtures';
 
 /**
  * The extensibility contract, exercised end to end by a module the theme knows nothing about.
@@ -57,7 +57,7 @@ test.describe('a third-party module extends the storefront', () => {
     expect(urls.some((url) => url?.includes('Acme_AlpineProbe/css/module.css'))).toBe(true);
     expect(urls.some((url) => url?.includes('Acme_AlpineProbe/js/module.js'))).toBe(true);
 
-    const state = await readNftState(page);
+    const state = await readStorefrontState(page);
     expect(state.csp).toEqual([]);
   });
 

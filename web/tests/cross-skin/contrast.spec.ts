@@ -31,8 +31,8 @@ import {
  * no-flash head setter turns it into `.dark` on `<html>` before paint, for every skin alike.
  *
  * The skins are every base skin the install registers, so a newly installed skin package is measured
- * without an edit here. `NFT_CONTRAST_SKINS` and `NFT_CONTRAST_CAMPAIGNS` (`skin:cms-page,…`, empty for none) narrow the
- * matrix for a shop that does not carry every demo. `NFT_CONTRAST_CATEGORY` names the category path for a
+ * without an edit here. `STOREFRONT_CONTRAST_SKINS` and `STOREFRONT_CONTRAST_CAMPAIGNS` (`skin:cms-page,…`, empty for none) narrow the
+ * matrix for a shop that does not carry every demo. `STOREFRONT_CONTRAST_CATEGORY` names the category path for a
  * shop whose home page links to none. A skin or page named here that the shop cannot
  * render fails, rather than passing on a page that was never measured.
  */
@@ -53,11 +53,11 @@ function list(value: string | undefined, fallback: string): string[] {
     .filter(Boolean);
 }
 
-const SKINS = process.env.NFT_CONTRAST_SKINS !== undefined ? list(process.env.NFT_CONTRAST_SKINS, "") : root ? baseSkins(root) : [];
+const SKINS = process.env.STOREFRONT_CONTRAST_SKINS !== undefined ? list(process.env.STOREFRONT_CONTRAST_SKINS, "") : root ? baseSkins(root) : [];
 
 /** Campaign skins with the CMS page the campaign renders as its home page. */
 const CAMPAIGNS = list(
-  process.env.NFT_CONTRAST_CAMPAIGNS,
+  process.env.STOREFRONT_CONTRAST_CAMPAIGNS,
   "track-black-friday:track-home-black-friday,track-christmas:track-home-christmas",
 ).map((pair) => {
   const [skin, page] = pair.split(":");
@@ -179,7 +179,7 @@ test.describe("rendered contrast", () => {
   });
 
   test("every registered skin is in the matrix", () => {
-    expect(SKINS.length, "no skin to measure: the install registers none, or NFT_CONTRAST_SKINS is empty").toBeGreaterThan(0);
+    expect(SKINS.length, "no skin to measure: the install registers none, or STOREFRONT_CONTRAST_SKINS is empty").toBeGreaterThan(0);
   });
 
   for (const target of TARGETS) {
@@ -195,7 +195,7 @@ test.describe("rendered contrast", () => {
           fixed ??
           (name === "product"
             ? product && `/${product.replace(/^\//, "")}`
-            : (process.env.NFT_CONTRAST_CATEGORY ??
+            : (process.env.STOREFRONT_CONTRAST_CATEGORY ??
               (await categoryPath(request, store.url, product && `/${product.replace(/^\//, "")}`))));
 
         for (const mode of MODES) {

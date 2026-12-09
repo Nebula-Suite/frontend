@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Nebula\ThemeFrontendNft\Test\Unit;
+namespace Nebula\ThemeFrontendStorefront\Test\Unit;
 
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;

@@ -24,8 +24,8 @@ test.use({
 const PHONE = { width: 390, height: 844 };
 const DESKTOP = { width: 1280, height: 800 };
 const LISTING = '/catalogsearch/result/?q=bag';
-/** A category with products, for the filter drawer; `NFT_BFCACHE_CATEGORY` points it at one. */
-const CATEGORY = process.env.NFT_BFCACHE_CATEGORY ?? LISTING;
+/** A category with products, for the filter drawer; `STOREFRONT_BFCACHE_CATEGORY` points it at one. */
+const CATEGORY = process.env.STOREFRONT_BFCACHE_CATEGORY ?? LISTING;
 
 test.beforeEach(async ({ page }) => {
   await page.addInitScript(() => {

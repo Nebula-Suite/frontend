@@ -1,4 +1,5 @@
 import { defineConfig, devices } from '@playwright/test';
+import './tests/legacy-env';
 import { storeBaseUrl } from './tests/magento';
 
 /**
@@ -15,13 +16,13 @@ import { storeBaseUrl } from './tests/magento';
 /**
  * The store under test, in priority order:
  *
- *   1. `NFT_BASE_URL` — a remote store in CI, or any deliberate override.
+ *   1. `STOREFRONT_BASE_URL` — a remote store in CI, or any deliberate override.
  *   2. the base URL of whatever Magento install this checkout sits in.
  *
  * No literal fallback: a hostname committed here is one developer's machine
  * (see the smoke config for the full reasoning).
  */
-const BASE_URL = process.env.NFT_BASE_URL || storeBaseUrl() || undefined;
+const BASE_URL = process.env.STOREFRONT_BASE_URL || storeBaseUrl() || undefined;
 
 const CHROME = process.env.CHROME;
 

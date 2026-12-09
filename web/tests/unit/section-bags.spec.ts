@@ -1,7 +1,7 @@
 /**
  * The seam between what the store writes and what the header reads.
  *
- * `web/types/nft.d.ts` types the private-content sections, and the header components read fields
+ * `web/types/storefront.d.ts` types the private-content sections, and the header components read fields
  * off them. Those are two descriptions of one payload, held apart on purpose — the published
  * `CustomerDataStore` overloads `get()` per section name so a reader gets a shape rather than a bag
  * of `unknown`, and an object literal cannot satisfy an overloaded signature without a cast, which

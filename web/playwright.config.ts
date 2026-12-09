@@ -1,4 +1,5 @@
 import { defineConfig, devices } from '@playwright/test';
+import './tests/legacy-env';
 import { storeBaseUrl } from './tests/magento';
 
 /**
@@ -9,13 +10,13 @@ import { storeBaseUrl } from './tests/magento';
  * Chrome-for-Testing binary to skip `npx playwright install` (see the
  * `nft-browser-verification` workflow); unset it in CI to use Playwright's bundled
  * browser. The store is discovered from the install this checkout sits in; override it
- * with `NFT_BASE_URL`.
+ * with `STOREFRONT_BASE_URL`.
  */
 
 /**
  * The store under test, in priority order:
  *
- *   1. `NFT_BASE_URL` — a remote store in CI, or any deliberate override.
+ *   1. `STOREFRONT_BASE_URL` — a remote store in CI, or any deliberate override.
  *   2. the base URL of whatever Magento install this checkout sits in.
  *
  * No literal fallback. A hostname committed here is one developer's machine, and every
@@ -23,7 +24,7 @@ import { storeBaseUrl } from './tests/magento';
  * failure arrives dressed as a bug in whatever the suite happened to assert first.
  * Leaving `baseURL` undefined makes a run with neither say so immediately.
  */
-const BASE_URL = process.env.NFT_BASE_URL || storeBaseUrl() || undefined;
+const BASE_URL = process.env.STOREFRONT_BASE_URL || storeBaseUrl() || undefined;
 
 const CHROME = process.env.CHROME;
 
