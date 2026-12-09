@@ -98,7 +98,7 @@ final class MigrateGatewayRedirectMapTest extends TestCase
         $this->assertSame(['nebula_checkout/payment/gateway_redirect_map' => 'storefront'], $values);
     }
 
-    public function testNebulaNftBeatsSiteationNftWhateverTheRowOrder(): void
+    public function testNebulaStorefrontBeatsSiteationNftWhateverTheRowOrder(): void
     {
         foreach ([['siteation', 'nft'], ['nft', 'siteation']] as $order) {
             $rows = array_map(
