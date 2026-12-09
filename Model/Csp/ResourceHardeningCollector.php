@@ -44,7 +44,7 @@ class ResourceHardeningCollector implements PolicyCollectorInterface
      */
     public function collect(array $defaultPolicies = []): array
     {
-        if (!$this->isFrontend() || $this->activeTheme->isNft() !== true) {
+        if (!$this->isFrontend() || $this->activeTheme->isStorefront() !== true) {
             return $defaultPolicies;
         }
 

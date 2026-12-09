@@ -23,7 +23,7 @@ use Nebula\StorefrontCore\ViewModel\ThemeConfigFactory;
  */
 class StoreColours
 {
-    private const NFT_THEME = ActiveTheme::NFT;
+    private const STOREFRONT_THEME = ActiveTheme::STOREFRONT;
 
     /**
      * Mail rule => property => token. Later rules win over the LESS defaults at equal specificity.
@@ -49,7 +49,7 @@ class StoreColours
      */
     public function afterGetCssFilesContent(Filter $subject, string $result, array $files): string
     {
-        if ($result === '' || !$this->isNftMail($subject)) {
+        if ($result === '' || !$this->isStorefrontMail($subject)) {
             return $result;
         }
 
@@ -67,7 +67,7 @@ class StoreColours
      */
     public function afterCssDirective(Filter $subject, string $result): string
     {
-        if (!$this->isCommentOnly($result) || !$this->isNftMail($subject)) {
+        if (!$this->isCommentOnly($result) || !$this->isStorefrontMail($subject)) {
             return $result;
         }
 
@@ -151,14 +151,14 @@ class StoreColours
      * @param Filter $filter
      * @return bool
      */
-    private function isNftMail(Filter $filter): bool
+    private function isStorefrontMail(Filter $filter): bool
     {
         $theme = $filter->getDesignParams()['themeModel'] ?? null;
         if ($theme === null) {
             return false;
         }
         foreach ($theme->getInheritedThemes() ?: [$theme] as $ancestor) {
-            if ((string) $ancestor->getFullPath() === self::NFT_THEME) {
+            if ((string) $ancestor->getFullPath() === self::STOREFRONT_THEME) {
                 return true;
             }
         }

@@ -76,11 +76,11 @@ class FrameSrcWildcardCollectorTest extends TestCase
      * A store view on somebody else's theme keeps Magento's policy. This is Nebula Storefront's posture, not a
      * judgement about the payment module, and Nebula Storefront is the theme that claims to enforce.
      */
-    public function testAStoreViewThatIsNotNftIsLeftAlone(): void
+    public function testAStoreViewThatIsNotStorefrontIsLeftAlone(): void
     {
         $policy = $this->frameSrc(['*']);
 
-        self::assertSame([$policy], $this->collect([$policy], isNft: false));
+        self::assertSame([$policy], $this->collect([$policy], isStorefront: false));
     }
 
     public function testOutsideTheFrontendAreaNothingIsTouched(): void
@@ -105,7 +105,7 @@ class FrameSrcWildcardCollectorTest extends TestCase
      * @param list<FetchPolicy> $policies
      * @return list<\Magento\Csp\Api\Data\PolicyInterface>
      */
-    private function collect(array $policies, ?string $area = Area::AREA_FRONTEND, bool $isNft = true): array
+    private function collect(array $policies, ?string $area = Area::AREA_FRONTEND, bool $isStorefront = true): array
     {
         $state = $this->createStub(State::class);
         if ($area === null) {
@@ -115,7 +115,7 @@ class FrameSrcWildcardCollectorTest extends TestCase
         }
 
         $theme = $this->createStub(ActiveTheme::class);
-        $theme->method('isNft')->willReturn($isNft);
+        $theme->method('isStorefront')->willReturn($isStorefront);
 
         return (new FrameSrcWildcardCollector($state, $theme))->collect($policies);
     }

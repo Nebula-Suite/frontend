@@ -57,7 +57,7 @@ class StorefrontMode
         // `!== false` rather than a truthiness test: a request whose theme cannot be determined
         // keeps whatever mode was configured. Downgrading on "unknown" put every full-page-cache
         // hit into report-only, which is where most page views are.
-        if ($result->isReportOnly() || $this->activeTheme->isNft() !== false || $this->merchantHasChosen()) {
+        if ($result->isReportOnly() || $this->activeTheme->isStorefront() !== false || $this->merchantHasChosen()) {
             return $result;
         }
 

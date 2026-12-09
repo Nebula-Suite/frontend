@@ -181,7 +181,7 @@ class ListItem extends AbstractProduct implements IdentityInterface
         $bucket = $index === 0 ? 'p' : ($index < 4 ? 'e' : 'l');
 
         return [
-            'NFT_PRODUCT_LIST_ITEM',
+            'STOREFRONT_PRODUCT_LIST_ITEM',
             $product ? (int) $product->getId() : 0,
             (int) $store->getId(),
             (string) $this->appHttpContext->getValue(CustomerContext::CONTEXT_GROUP),

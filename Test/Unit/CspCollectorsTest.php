@@ -12,7 +12,7 @@ use Magento\Framework\Exception\LocalizedException;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use Nebula\StorefrontCore\Model\ActiveTheme;
-use Nebula\StorefrontCore\Model\Csp\OffNftBaselineCollector;
+use Nebula\StorefrontCore\Model\Csp\OffStorefrontBaselineCollector;
 use Nebula\StorefrontCore\Model\Csp\ResourceHardeningCollector;
 use Nebula\StorefrontCore\Model\Csp\StyleAttrCollector;
 use Nebula\StorefrontCore\Model\Csp\ViteHmrCollector;
@@ -104,7 +104,7 @@ final class CspCollectorsTest extends TestCase
             'resource hardening' => ['resourceHardening'],
             'vite hmr' => ['viteHmrEnabled'],
             // Built in its contributing state, which is a store view that is not on Nebula Storefront.
-            'off-storefront baseline' => ['offNftBaseline'],
+            'off-storefront baseline' => ['offStorefrontBaseline'],
         ];
     }
 
@@ -202,7 +202,7 @@ final class CspCollectorsTest extends TestCase
         // The T-05 defect. Luma is RequireJS and x-magento-init, both inline, and Knockout needs
         // eval. Config hardened both directives for the whole installation, so installing this
         // module broke every store view that was not Nebula Storefront's on the next cache flush.
-        $added = $this->offNftBaseline(frontend: true)->collect([]);
+        $added = $this->offStorefrontBaseline(frontend: true)->collect([]);
 
         $this->assertSame(['script-src', 'style-src'], array_map(
             static fn (PolicyInterface $p): string => $p->getId(),
@@ -227,18 +227,18 @@ final class CspCollectorsTest extends TestCase
         $this->assertFalse($style->isNoneAllowed());
     }
 
-    public function testNftsOwnStorefrontIsNotHandedThePermissiveBaseline(): void
+    public function testStorefrontsOwnStorefrontIsNotHandedThePermissiveBaseline(): void
     {
         // The other direction, and the one that would be silent: a widening collector that fired on
         // Nebula Storefront too would put 'unsafe-inline' back on the theme the strict policy was built for, and
         // nothing would look wrong. The 2026-07-12 enforce pass is what this protects.
         $existing = [new FetchPolicy('script-src', false, [], [], true)];
 
-        $this->assertSame($existing, $this->offNftBaseline(frontend: true, nft: true)->collect($existing));
+        $this->assertSame($existing, $this->offStorefrontBaseline(frontend: true, nft: true)->collect($existing));
     }
 
     #[DataProvider('nftOnlyCollectors')]
-    public function testHardeningStaysOffAStoreViewThatIsNotNfts(string $collector): void
+    public function testHardeningStaysOffAStoreViewThatIsNotStorefronts(string $collector): void
     {
         // object-src 'none' is the one that cannot be undone: FetchPolicyMerger ORs isNoneAllowed,
         // so no later collector can widen it again. It has to not be contributed in the first place.
@@ -284,7 +284,7 @@ final class CspCollectorsTest extends TestCase
         return [
             'style-src-attr' => ['styleAttr'],
             'resource hardening' => ['resourceHardening'],
-            'off-storefront baseline' => ['offNftBaseline'],
+            'off-storefront baseline' => ['offStorefrontBaseline'],
         ];
     }
 
@@ -325,18 +325,18 @@ final class CspCollectorsTest extends TestCase
         return new ResourceHardeningCollector($this->appState($frontend, $areaThrows), $this->activeTheme($nft));
     }
 
-    private function offNftBaseline(
+    private function offStorefrontBaseline(
         bool $frontend,
         bool $areaThrows = false,
         ?bool $nft = false
-    ): OffNftBaselineCollector {
-        return new OffNftBaselineCollector($this->appState($frontend, $areaThrows), $this->activeTheme($nft));
+    ): OffStorefrontBaselineCollector {
+        return new OffStorefrontBaselineCollector($this->appState($frontend, $areaThrows), $this->activeTheme($nft));
     }
 
     private function activeTheme(?bool $nft): ActiveTheme
     {
         $activeTheme = $this->createStub(ActiveTheme::class);
-        $activeTheme->method('isNft')->willReturn($nft);
+        $activeTheme->method('isStorefront')->willReturn($nft);
 
         return $activeTheme;
     }

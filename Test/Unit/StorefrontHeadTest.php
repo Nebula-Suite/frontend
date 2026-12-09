@@ -270,11 +270,11 @@ class StorefrontHeadTest extends TestCase
     }
 
     /** A module's Nebula Storefront stylesheet follows every module.css, so it can restyle what module.css sets. */
-    public function testNftStylesheetsFollowModuleStylesheets(): void
+    public function testStorefrontStylesheetsFollowModuleStylesheets(): void
     {
         $assets = $this->assets(
             moduleCss: ['Vendor_A::css/module.css', 'Vendor_B::css/module.css'],
-            moduleNftCss: ['Vendor_A::css/nft.css']
+            moduleStorefrontCss: ['Vendor_A::css/nft.css']
         );
 
         $this->assertSame(
@@ -484,7 +484,7 @@ class StorefrontHeadTest extends TestCase
      * @param array<string, string> $manifest entry => built path
      * @param array<string, list<string>> $cssPaths entry => stylesheet paths
      * @param list<string> $moduleCss asset ids of contributed module stylesheets
-     * @param list<string> $moduleNftCss asset ids of contributed Nebula Storefront-specific module stylesheets
+     * @param list<string> $moduleStorefrontCss asset ids of contributed Nebula Storefront-specific module stylesheets
      * @param list<string> $moduleJs asset ids of contributed module bundles
      * @param list<string> $fontPreloads asset ids of the active skin's preloaded fonts
      * @param string $fontStylesheet the active skin's remote font stylesheet
@@ -496,7 +496,7 @@ class StorefrontHeadTest extends TestCase
         string $mode = \Magento\Framework\App\State::MODE_PRODUCTION,
         ?\Psr\Log\LoggerInterface $logger = null,
         array $moduleCss = [],
-        array $moduleNftCss = [],
+        array $moduleStorefrontCss = [],
         array $moduleJs = [],
         array $fontPreloads = [],
         string $fontStylesheet = ''
@@ -520,8 +520,8 @@ class StorefrontHeadTest extends TestCase
         $moduleCssRegistry = $this->createStub(ModuleAssetRegistry::class);
         $moduleCssRegistry->method('assetIds')->willReturn($moduleCss);
 
-        $moduleNftCssRegistry = $this->createStub(ModuleAssetRegistry::class);
-        $moduleNftCssRegistry->method('assetIds')->willReturn($moduleNftCss);
+        $moduleStorefrontCssRegistry = $this->createStub(ModuleAssetRegistry::class);
+        $moduleStorefrontCssRegistry->method('assetIds')->willReturn($moduleStorefrontCss);
 
         $moduleJsRegistry = $this->createStub(ModuleAssetRegistry::class);
         $moduleJsRegistry->method('assetIds')->willReturn($moduleJs);
@@ -556,7 +556,7 @@ class StorefrontHeadTest extends TestCase
         $themeConfig->method('fontPreloads')->willReturn($fontPreloads);
         $themeConfig->method('fontStylesheet')->willReturn($fontStylesheet);
 
-        return new class ($context, $vite, $hmr, $moduleCssRegistry, $moduleNftCssRegistry, $moduleJsRegistry, $emitted, $themeConfig) extends Assets {
+        return new class ($context, $vite, $hmr, $moduleCssRegistry, $moduleStorefrontCssRegistry, $moduleJsRegistry, $emitted, $themeConfig) extends Assets {
             /**
              * `getViewFileUrl()` reaches through the asset repository and the whole view layer. What
              * this block decides is WHICH path to hand it, so the URL building is stood in for

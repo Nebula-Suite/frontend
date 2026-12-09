@@ -59,7 +59,7 @@ class EmailStoreColoursTest extends TestCase
         $this->assertSame(self::BASE, $this->filtered('--color-primary:#0c640d', theme: 'frontend/Vendor/Other'));
     }
 
-    public function testAChildOfNftInheritsTheColours(): void
+    public function testAChildOfStorefrontInheritsTheColours(): void
     {
         $css = $this->filtered('--color-primary:#0c640d', theme: 'frontend/Shop/Child', parent: 'frontend/Nebula/Storefront');
 

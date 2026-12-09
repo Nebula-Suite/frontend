@@ -41,7 +41,7 @@ use Magento\Framework\View\DesignInterface;
  */
 class ActiveTheme
 {
-    public const NFT = 'frontend/Nebula/Storefront';
+    public const STOREFRONT = 'frontend/Nebula/Storefront';
 
     private ?bool $resolved = null;
 
@@ -58,7 +58,7 @@ class ActiveTheme
         private readonly DesignInterface $design,
         private readonly ThemeProviderInterface $themeProvider,
         private readonly State $appState,
-        private readonly array $themePaths = [self::NFT],
+        private readonly array $themePaths = [self::STOREFRONT],
     ) {
     }
 
@@ -69,7 +69,7 @@ class ActiveTheme
      *                   null when the theme cannot be determined — not a storefront request, no
      *                   theme configured, or a configured id that resolves to nothing.
      */
-    public function isNft(): ?bool
+    public function isStorefront(): ?bool
     {
         if (!$this->asked) {
             $this->asked = true;
@@ -89,7 +89,7 @@ class ActiveTheme
      * this rather than walking parents itself, so two resolvers can never disagree about what the
      * chain is.
      *
-     * Unlike isNft() this does not require the frontend area: the chain describes the CONFIGURED
+     * Unlike isStorefront() this does not require the frontend area: the chain describes the CONFIGURED
      * storefront theme, which is a scope-config read that answers the same in admin and CLI, and
      * the admin-side consumers (the JIT compile input) need exactly that. Default scope only —
      * a multi-store install whose stores run different Nebula Storefront children resolves the default store's

@@ -77,7 +77,7 @@ class BfcacheHeaders
 
         if (
             $this->scopeConfig->isSetFlag(self::CONFIG_PATH, ScopeInterface::SCOPE_STORE)
-            && $this->activeTheme->isNft() === true
+            && $this->activeTheme->isStorefront() === true
         ) {
             $subject->setHeader('cache-control', self::ELIGIBLE, true);
         }

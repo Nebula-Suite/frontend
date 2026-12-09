@@ -32,7 +32,7 @@ use Nebula\StorefrontCore\Model\ActiveTheme;
  * area-scoped array argument replaces Magento's collector list instead of merging with it. So the
  * area is checked here.
  */
-class OffNftBaselineCollector implements PolicyCollectorInterface
+class OffStorefrontBaselineCollector implements PolicyCollectorInterface
 {
     public function __construct(
         private readonly State $appState,
@@ -46,10 +46,10 @@ class OffNftBaselineCollector implements PolicyCollectorInterface
      */
     public function collect(array $defaultPolicies = []): array
     {
-        // `=== false` and not `!isNft()`: unknown must not widen anything. Reading "I could not
+        // `=== false` and not `!isStorefront()`: unknown must not widen anything. Reading "I could not
         // tell" as "somebody else's storefront" is what handed Nebula Storefront's own cached pages
         // 'unsafe-inline' and 'unsafe-eval' back on every full-page-cache hit.
-        if (!$this->isFrontend() || $this->activeTheme->isNft() !== false) {
+        if (!$this->isFrontend() || $this->activeTheme->isStorefront() !== false) {
             return $defaultPolicies;
         }
 

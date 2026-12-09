@@ -48,8 +48,8 @@ class FallbackDirs
         }
 
         $paths = $this->activeTheme->chainPaths();
-        if (!in_array(ActiveTheme::NFT, $paths, true)) {
-            $paths[] = ActiveTheme::NFT;
+        if (!in_array(ActiveTheme::STOREFRONT, $paths, true)) {
+            $paths[] = ActiveTheme::STOREFRONT;
         }
 
         $dirs = [];

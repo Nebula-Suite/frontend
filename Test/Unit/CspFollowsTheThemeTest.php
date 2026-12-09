@@ -50,13 +50,13 @@ use Nebula\StorefrontCore\Plugin\Csp\StorefrontMode;
  */
 final class CspFollowsTheThemeTest extends TestCase
 {
-    private const NFT = 'frontend/Nebula/Storefront';
+    private const STOREFRONT = 'frontend/Nebula/Storefront';
 
     // ── ActiveTheme ──────────────────────────────────────────────────────────────────────────
 
     public function testTheThemeItselfCounts(): void
     {
-        $this->assertTrue($this->activeTheme(chain: [self::NFT])->isNft());
+        $this->assertTrue($this->activeTheme(chain: [self::STOREFRONT])->isStorefront());
     }
 
     public function testTheThemeComesFromConfigurationRatherThanTheLoadedDesign(): void
@@ -72,7 +72,7 @@ final class CspFollowsTheThemeTest extends TestCase
             ->with(Area::AREA_FRONTEND)
             ->willReturn('7');
 
-        $this->assertTrue($this->activeThemeWith($design, $this->themeProvider(7, [self::NFT]))->isNft());
+        $this->assertTrue($this->activeThemeWith($design, $this->themeProvider(7, [self::STOREFRONT]))->isStorefront());
     }
 
     public function testAThemeConfiguredByFullPathResolvesToo(): void
@@ -81,12 +81,12 @@ final class CspFollowsTheThemeTest extends TestCase
         // spellings are valid and both reach here, and reading only one of them would make the
         // other look like somebody else's storefront.
         $design = $this->createStub(DesignInterface::class);
-        $design->method('getConfigurationDesignTheme')->willReturn(self::NFT);
+        $design->method('getConfigurationDesignTheme')->willReturn(self::STOREFRONT);
 
         $provider = $this->createStub(ThemeProviderInterface::class);
-        $provider->method('getThemeByFullPath')->willReturn($this->theme(7, [self::NFT]));
+        $provider->method('getThemeByFullPath')->willReturn($this->theme(7, [self::STOREFRONT]));
 
-        $this->assertTrue($this->activeThemeWith($design, $provider)->isNft());
+        $this->assertTrue($this->activeThemeWith($design, $provider)->isStorefront());
     }
 
     public function testTheAnswerIsResolvedOnceForTheRequest(): void
@@ -95,28 +95,28 @@ final class CspFollowsTheThemeTest extends TestCase
         $design = $this->createMock(DesignInterface::class);
         $design->expects($this->once())->method('getConfigurationDesignTheme')->willReturn('7');
 
-        $activeTheme = $this->activeThemeWith($design, $this->themeProvider(7, [self::NFT]));
-        $activeTheme->isNft();
-        $activeTheme->isNft();
-        $activeTheme->isNft();
+        $activeTheme = $this->activeThemeWith($design, $this->themeProvider(7, [self::STOREFRONT]));
+        $activeTheme->isStorefront();
+        $activeTheme->isStorefront();
+        $activeTheme->isStorefront();
 
-        $this->assertTrue($activeTheme->isNft());
+        $this->assertTrue($activeTheme->isStorefront());
     }
 
-    public function testAThemeInheritingFromNftCounts(): void
+    public function testAThemeInheritingFromStorefrontCounts(): void
     {
         // A merchant who customises Nebula Storefront in admin gets a VIRTUAL theme. Its own full path is not
         // `frontend/Nebula/Storefront` — it is generated — and its parent is Nebula Storefront. Comparing the active
         // theme's own path alone would read that store as somebody else's and hand it the
         // permissive policy, on the storefront the strict one was built for.
         $this->assertTrue(
-            $this->activeTheme(chain: [self::NFT, 'frontend/Nebula/Storefront_merchant_copy'])->isNft()
+            $this->activeTheme(chain: [self::STOREFRONT, 'frontend/Nebula/Storefront_merchant_copy'])->isStorefront()
         );
     }
 
     public function testSomebodyElsesThemeDoesNot(): void
     {
-        $this->assertFalse($this->activeTheme(chain: ['frontend/Magento/blank', 'frontend/Magento/luma'])->isNft());
+        $this->assertFalse($this->activeTheme(chain: ['frontend/Magento/blank', 'frontend/Magento/luma'])->isStorefront());
     }
 
     public function testNothingConfiguredIsUnknownRatherThanSomebodyElses(): void
@@ -127,7 +127,7 @@ final class CspFollowsTheThemeTest extends TestCase
         $design = $this->createStub(DesignInterface::class);
         $design->method('getConfigurationDesignTheme')->willReturn('');
 
-        $this->assertNull($this->activeThemeWith($design, $this->createStub(ThemeProviderInterface::class))->isNft());
+        $this->assertNull($this->activeThemeWith($design, $this->createStub(ThemeProviderInterface::class))->isStorefront());
     }
 
     public function testADanglingThemeIdIsUnknownRatherThanSomebodyElses(): void
@@ -140,7 +140,7 @@ final class CspFollowsTheThemeTest extends TestCase
         $provider = $this->createStub(ThemeProviderInterface::class);
         $provider->method('getThemeById')->willReturn($this->theme(null, []));
 
-        $this->assertNull($this->activeThemeWith($design, $provider)->isNft());
+        $this->assertNull($this->activeThemeWith($design, $provider)->isStorefront());
     }
 
     public function testAThemeWithNoInheritanceChainIsStillReadByItsOwnPath(): void
@@ -150,16 +150,16 @@ final class CspFollowsTheThemeTest extends TestCase
         $theme = $this->createStub(ThemeInterface::class);
         $theme->method('getId')->willReturn(7);
         $theme->method('getInheritedThemes')->willReturn([]);
-        $theme->method('getFullPath')->willReturn(self::NFT);
+        $theme->method('getFullPath')->willReturn(self::STOREFRONT);
 
-        $this->assertTrue($this->activeThemeFor($theme)->isNft());
+        $this->assertTrue($this->activeThemeFor($theme)->isStorefront());
     }
 
     public function testTheAdminIsNotAStorefrontAtAll(): void
     {
         // Unknown rather than false, for the same reason: the admin has its own policy and nothing
         // here should reach it in either direction.
-        $this->assertNull($this->activeTheme(chain: [self::NFT], frontend: false)->isNft());
+        $this->assertNull($this->activeTheme(chain: [self::STOREFRONT], frontend: false)->isStorefront());
     }
 
     #[DataProvider('unusableDesignStates')]
@@ -172,7 +172,7 @@ final class CspFollowsTheThemeTest extends TestCase
         $design->method('getConfigurationDesignTheme')->willThrowException($failure);
 
         $this->assertNull(
-            $this->activeThemeWith($design, $this->createStub(ThemeProviderInterface::class))->isNft()
+            $this->activeThemeWith($design, $this->createStub(ThemeProviderInterface::class))->isStorefront()
         );
     }
 
@@ -189,7 +189,7 @@ final class CspFollowsTheThemeTest extends TestCase
 
     // ── The mode plugin ──────────────────────────────────────────────────────────────────────
 
-    public function testEnforceIsHandedBackAsReportOnlyOnAStoreViewThatIsNotNfts(): void
+    public function testEnforceIsHandedBackAsReportOnlyOnAStoreViewThatIsNotStorefronts(): void
     {
         $result = $this->plugin(nft: false, storedRow: false)
             ->afterGetConfigured($this->modeManager(), new ModeConfigured(false, null));
@@ -206,7 +206,7 @@ final class CspFollowsTheThemeTest extends TestCase
         $this->assertSame('https://reports.test/csp', $result->getReportUri());
     }
 
-    public function testNftsOwnStoreViewKeepsEnforcing(): void
+    public function testStorefrontsOwnStoreViewKeepsEnforcing(): void
     {
         $configured = new ModeConfigured(false, null);
 
@@ -347,7 +347,7 @@ final class CspFollowsTheThemeTest extends TestCase
     private function plugin(bool $nft, bool $storedRow, ?int $expectedQueries = null): StorefrontMode
     {
         $activeTheme = $this->createStub(ActiveTheme::class);
-        $activeTheme->method('isNft')->willReturn($nft);
+        $activeTheme->method('isStorefront')->willReturn($nft);
 
         $select = $this->createStub(Select::class);
         $select->method('from')->willReturnSelf();

@@ -9,7 +9,7 @@
         Every collector below is Nebula Storefront's opinion about Nebula Storefront's own storefront, and a module
         installs into every store view. `etc/config.xml` hardens script-src and style-src
         at `<default>` scope, which has no theme dimension, so the exception has to be made
-        at request time: OffNftBaselineCollector hands a store view on another theme its
+        at request time: OffStorefrontBaselineCollector hands a store view on another theme its
         permissive policy back, and the two hardening collectors do not contribute there at
         all. FetchPolicyMerger ORs every flag, so widening is the only direction a collector
         can move a policy — which is why config hardens and this list makes exceptions,
@@ -28,16 +28,16 @@
         <arguments>
             <argument name="collectors" xsi:type="array">
                 <!-- T-05: a store view that is not on Nebula Storefront gets Magento's script-src/style-src back. -->
-                <item name="nftOffThemeBaseline" xsi:type="object" sortOrder="40">Nebula\StorefrontCore\Model\Csp\OffNftBaselineCollector</item>
-                <item name="nftStyleSrcAttr" xsi:type="object" sortOrder="50">Nebula\StorefrontCore\Model\Csp\StyleAttrCollector</item>
+                <item name="storefrontOffThemeBaseline" xsi:type="object" sortOrder="40">Nebula\StorefrontCore\Model\Csp\OffStorefrontBaselineCollector</item>
+                <item name="storefrontStyleSrcAttr" xsi:type="object" sortOrder="50">Nebula\StorefrontCore\Model\Csp\StyleAttrCollector</item>
                 <!-- WS2: object-src 'none' (harden resource vectors, not inline styles). Frontend-area only. -->
-                <item name="nftResourceHardening" xsi:type="object" sortOrder="55">Nebula\StorefrontCore\Model\Csp\ResourceHardeningCollector</item>
+                <item name="storefrontResourceHardening" xsi:type="object" sortOrder="55">Nebula\StorefrontCore\Model\Csp\ResourceHardeningCollector</item>
                 <!-- WS1: dev-mode-only Vite HMR relaxation (dev server origin + ws:). No-op unless HMR is enabled. -->
                 <!-- After the whitelist collector (sortOrder 2), because it REWRITES what that
                      collector contributed: a bundled payment module puts a bare * on frame-src,
                      and policies with one id are merged by union, so adding cannot subtract. -->
-                <item name="nftFrameSrcWildcard" xsi:type="object" sortOrder="57">Nebula\StorefrontCore\Model\Csp\FrameSrcWildcardCollector</item>
-                <item name="nftViteHmr" xsi:type="object" sortOrder="60">Nebula\StorefrontCore\Model\Csp\ViteHmrCollector</item>
+                <item name="storefrontFrameSrcWildcard" xsi:type="object" sortOrder="57">Nebula\StorefrontCore\Model\Csp\FrameSrcWildcardCollector</item>
+                <item name="storefrontViteHmr" xsi:type="object" sortOrder="60">Nebula\StorefrontCore\Model\Csp\ViteHmrCollector</item>
             </argument>
         </arguments>
     </type>
@@ -180,16 +180,16 @@
     <type name="Magento\Framework\Console\CommandListInterface">
         <arguments>
             <argument name="commands" xsi:type="array">
-                <item name="siteationNftLayoutGenerate" xsi:type="object">Nebula\StorefrontCore\Console\Command\LayoutGenerate</item>
-                <item name="siteationNftTailwindSources" xsi:type="object">Nebula\StorefrontCore\Console\Command\TailwindSourcesGenerate</item>
+                <item name="storefrontLayoutGenerate" xsi:type="object">Nebula\StorefrontCore\Console\Command\LayoutGenerate</item>
+                <item name="storefrontTailwindSources" xsi:type="object">Nebula\StorefrontCore\Console\Command\TailwindSourcesGenerate</item>
                 <!-- One command: regenerate the generated Tailwind inputs, then compile. -->
-                <item name="siteationNftBuild" xsi:type="object">Nebula\StorefrontCore\Console\Command\Build</item>
-                <item name="siteationNftCspAudit" xsi:type="object">Nebula\CspUtilities\Console\Command\CspAudit</item>
-                <item name="siteationNftViteHmr" xsi:type="object">Nebula\StorefrontCore\Console\Command\ViteHmr</item>
+                <item name="storefrontBuild" xsi:type="object">Nebula\StorefrontCore\Console\Command\Build</item>
+                <item name="storefrontCspAudit" xsi:type="object">Nebula\CspUtilities\Console\Command\CspAudit</item>
+                <item name="storefrontViteHmr" xsi:type="object">Nebula\StorefrontCore\Console\Command\ViteHmr</item>
                 <!-- Names theme rows claiming a directory this install does not have, before
                      somebody selects one and the storefront throws about a missing parameter. -->
-                <item name="siteationNftThemeAudit" xsi:type="object">Nebula\StorefrontCore\Console\Command\ThemeAudit</item>
-                <item name="siteationNftSkinFontsDownload" xsi:type="object">Nebula\StorefrontCore\Console\Command\SkinFontsDownload</item>
+                <item name="storefrontThemeAudit" xsi:type="object">Nebula\StorefrontCore\Console\Command\ThemeAudit</item>
+                <item name="storefrontSkinFontsDownload" xsi:type="object">Nebula\StorefrontCore\Console\Command\SkinFontsDownload</item>
             </argument>
         </arguments>
     </type>
@@ -295,7 +295,7 @@
             <argument name="cacheId" xsi:type="string">nebula_storefront_module_css_registry</argument>
         </arguments>
     </virtualType>
-    <virtualType name="Nebula\StorefrontCore\Model\ModuleAsset\NftCssRegistry" type="Nebula\StorefrontCore\Model\ModuleAsset\Registry">
+    <virtualType name="Nebula\StorefrontCore\Model\ModuleAsset\StorefrontCssRegistry" type="Nebula\StorefrontCore\Model\ModuleAsset\Registry">
         <arguments>
             <argument name="modulePath" xsi:type="string">view/frontend/web/css/nft.css</argument>
             <argument name="assetIdFormat" xsi:type="string">%s::css/nft.css</argument>
@@ -313,7 +313,7 @@
     <type name="Nebula\StorefrontCore\Block\Assets">
         <arguments>
             <argument name="moduleCss" xsi:type="object">Nebula\StorefrontCore\Model\ModuleAsset\CssRegistry</argument>
-            <argument name="moduleNftCss" xsi:type="object">Nebula\StorefrontCore\Model\ModuleAsset\NftCssRegistry</argument>
+            <argument name="moduleStorefrontCss" xsi:type="object">Nebula\StorefrontCore\Model\ModuleAsset\StorefrontCssRegistry</argument>
             <argument name="moduleJs" xsi:type="object">Nebula\StorefrontCore\Model\ModuleAsset\JsRegistry</argument>
         </arguments>
     </type>

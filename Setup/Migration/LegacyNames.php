@@ -7,8 +7,7 @@ namespace Nebula\StorefrontCore\Setup\Migration;
 /**
  * The names the storefront modules carried before the storefront rename (nebula-frontend#175).
  *
- * Kept in one place, outside the reach of dev/rename-storefront-modules.sh, so a rerun of
- * that script cannot rewrite the old names the upgrade path has to look for.
+ * Kept in one place so a bulk rename cannot rewrite the old names the upgrade path has to look for.
  */
 final class LegacyNames
 {

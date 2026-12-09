@@ -45,7 +45,7 @@ final class StorefrontThemeClaimTest extends TestCase
     private const THEME_FULL_PATH = 'frontend/Nebula/Storefront';
     private const XML_PATH_THEME_ID = 'design/theme/theme_id';
     private const XML_PATH_CLAIMED = 'nebula_storefront/setup/default_theme_claimed';
-    private const NFT_THEME_ID = 7;
+    private const STOREFRONT_THEME_ID = 7;
 
     // ── The slot, which is the fix ───────────────────────────────────────────────────────────
 
@@ -150,11 +150,11 @@ final class StorefrontThemeClaimTest extends TestCase
         $this->claim($tooEarly, $writer, $this->scopeConfig(claimed: false, currentThemeId: null));
         $this->assertSame([], $saved, 'Nothing decided, so nothing written and nothing spent');
 
-        $registered = $this->themeProvider($this->theme(self::NFT_THEME_ID));
+        $registered = $this->themeProvider($this->theme(self::STOREFRONT_THEME_ID));
         $this->claim($registered, $writer, $this->scopeConfig(claimed: false, currentThemeId: null));
 
         $this->assertSame(
-            [self::XML_PATH_THEME_ID => (string) self::NFT_THEME_ID, self::XML_PATH_CLAIMED => '1'],
+            [self::XML_PATH_THEME_ID => (string) self::STOREFRONT_THEME_ID, self::XML_PATH_CLAIMED => '1'],
             $saved,
             'The second upgrade claims the storefront and records that it did'
         );
@@ -187,7 +187,7 @@ final class StorefrontThemeClaimTest extends TestCase
             ->with(self::XML_PATH_CLAIMED, '1', ScopeConfigInterface::SCOPE_TYPE_DEFAULT, 0);
 
         $this->claim(
-            $this->themeProvider($this->theme(self::NFT_THEME_ID), $this->theme(9, 'frontend/Acme/Shop')),
+            $this->themeProvider($this->theme(self::STOREFRONT_THEME_ID), $this->theme(9, 'frontend/Acme/Shop')),
             $writer,
             $this->scopeConfig(claimed: false, currentThemeId: '9')
         );
@@ -201,7 +201,7 @@ final class StorefrontThemeClaimTest extends TestCase
      * @param string $resolvedFullPath the full path that theme resolves to
      */
     #[DataProvider('unclaimedStorefronts')]
-    public function testAnUnclaimedStorefrontIsTakenForNft(
+    public function testAnUnclaimedStorefrontIsTakenForStorefront(
         ?string $currentThemeId,
         ?int $resolvedId,
         string $resolvedFullPath
@@ -213,13 +213,13 @@ final class StorefrontThemeClaimTest extends TestCase
                 $this->assertSame(ScopeConfigInterface::SCOPE_TYPE_DEFAULT, $scope);
                 $this->assertSame(0, $scopeId);
                 $this->assertSame(
-                    $path === self::XML_PATH_THEME_ID ? (string) self::NFT_THEME_ID : '1',
+                    $path === self::XML_PATH_THEME_ID ? (string) self::STOREFRONT_THEME_ID : '1',
                     $value
                 );
             });
 
         $this->claim(
-            $this->themeProvider($this->theme(self::NFT_THEME_ID), $this->theme($resolvedId, $resolvedFullPath)),
+            $this->themeProvider($this->theme(self::STOREFRONT_THEME_ID), $this->theme($resolvedId, $resolvedFullPath)),
             $writer,
             $this->scopeConfig(claimed: false, currentThemeId: $currentThemeId)
         );
@@ -248,13 +248,13 @@ final class StorefrontThemeClaimTest extends TestCase
         );
     }
 
-    public function testAStorefrontAlreadyOnNftIsNotRewritten(): void
+    public function testAStorefrontAlreadyOnStorefrontIsNotRewritten(): void
     {
         // Nebula Storefront is not in the replaceable list, so an install that was fixed by hand in admin before
         // this shipped is a no-op rather than a redundant write.
         $this->assertStorefrontSurvives(
-            currentTheme: $this->theme(self::NFT_THEME_ID),
-            currentThemeId: (string) self::NFT_THEME_ID
+            currentTheme: $this->theme(self::STOREFRONT_THEME_ID),
+            currentThemeId: (string) self::STOREFRONT_THEME_ID
         );
     }
 
@@ -269,7 +269,7 @@ final class StorefrontThemeClaimTest extends TestCase
         );
 
         $this->claim(
-            $this->themeProvider($this->theme(self::NFT_THEME_ID), $currentTheme),
+            $this->themeProvider($this->theme(self::STOREFRONT_THEME_ID), $currentTheme),
             $writer,
             $this->scopeConfig(claimed: false, currentThemeId: $currentThemeId)
         );

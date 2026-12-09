@@ -99,7 +99,7 @@ final class StorefrontConfigReadersTest extends TestCase
         $this->assertTrue((new CatalogConfig($scopeConfig))->$method());
     }
 
-    public function testCoreProductListSwatchSwitchHidesCardSwatchesWhateverNftSays(): void
+    public function testCoreProductListSwatchSwitchHidesCardSwatchesWhateverStorefrontSays(): void
     {
         $scopeConfig = $this->createStub(ScopeConfigInterface::class);
         $scopeConfig->method('isSetFlag')->willReturnMap([

@@ -34,7 +34,7 @@ use Nebula\StorefrontCore\Model\Variant\Registry as VariantRegistry;
  */
 class ThemeChainResolutionTest extends TestCase
 {
-    private const NFT_DIR = '/design/frontend/Nebula/Storefront';
+    private const STOREFRONT_DIR = '/design/frontend/Nebula/Storefront';
     private const CHILD = 'frontend/MyVendor/nft-child';
     private const CHILD_DIR = '/design/frontend/MyVendor/nft-child';
 
@@ -50,9 +50,9 @@ class ThemeChainResolutionTest extends TestCase
 
     public function testTheChainIsMostSpecificFirst(): void
     {
-        $active = $this->activeTheme([ActiveTheme::NFT, self::CHILD]);
+        $active = $this->activeTheme([ActiveTheme::STOREFRONT, self::CHILD]);
 
-        self::assertSame([self::CHILD, ActiveTheme::NFT], $active->chainPaths());
+        self::assertSame([self::CHILD, ActiveTheme::STOREFRONT], $active->chainPaths());
     }
 
     public function testNoConfiguredThemeIsAnEmptyChain(): void
@@ -70,28 +70,28 @@ class ThemeChainResolutionTest extends TestCase
     }
 
     /**
-     * Unlike isNft(), the chain answers in admin and CLI: the JIT compile input is resolved on
+     * Unlike isStorefront(), the chain answers in admin and CLI: the JIT compile input is resolved on
      * admin renders, and the configured storefront theme is a scope-config read that does not
      * need a storefront request.
      */
     public function testTheChainResolvesOffTheFrontendToo(): void
     {
-        $active = $this->activeTheme([ActiveTheme::NFT, self::CHILD], frontend: false);
+        $active = $this->activeTheme([ActiveTheme::STOREFRONT, self::CHILD], frontend: false);
 
-        self::assertSame([self::CHILD, ActiveTheme::NFT], $active->chainPaths());
+        self::assertSame([self::CHILD, ActiveTheme::STOREFRONT], $active->chainPaths());
     }
 
     // ── FallbackDirs ────────────────────────────────────────────────────────────────────────
 
-    public function testTheNftThemeIsTheFloorOfEveryChain(): void
+    public function testTheStorefrontThemeIsTheFloorOfEveryChain(): void
     {
         self::assertSame(
-            [self::CHILD_DIR, self::NFT_DIR],
-            $this->fallbackDirs([self::CHILD, ActiveTheme::NFT])->dirs(),
+            [self::CHILD_DIR, self::STOREFRONT_DIR],
+            $this->fallbackDirs([self::CHILD, ActiveTheme::STOREFRONT])->dirs(),
             'chain dirs, most specific first',
         );
         self::assertSame(
-            [self::NFT_DIR],
+            [self::STOREFRONT_DIR],
             $this->fallbackDirs([])->dirs(),
             'an empty chain still resolves the Nebula Storefront theme',
         );
@@ -100,16 +100,16 @@ class ThemeChainResolutionTest extends TestCase
     /** A chain entry with no directory on disk (a virtual admin-customised theme) contributes nothing. */
     public function testAnUnregisteredChainEntryIsSkipped(): void
     {
-        $dirs = $this->fallbackDirs(['frontend/MyVendor/virtual', ActiveTheme::NFT]);
+        $dirs = $this->fallbackDirs(['frontend/MyVendor/virtual', ActiveTheme::STOREFRONT]);
 
-        self::assertSame([self::NFT_DIR], $dirs->dirs());
+        self::assertSame([self::STOREFRONT_DIR], $dirs->dirs());
     }
 
     public function testFirstWithPrefersTheMostSpecificOwner(): void
     {
         $dirs = $this->fallbackDirs(
-            [self::CHILD, ActiveTheme::NFT],
-            files: [self::CHILD_DIR . '/web/dist/.vite/manifest.json', self::NFT_DIR . '/web/dist/.vite/manifest.json'],
+            [self::CHILD, ActiveTheme::STOREFRONT],
+            files: [self::CHILD_DIR . '/web/dist/.vite/manifest.json', self::STOREFRONT_DIR . '/web/dist/.vite/manifest.json'],
         );
 
         self::assertSame(self::CHILD_DIR, $dirs->firstWith('web/dist/.vite/manifest.json'));
@@ -118,16 +118,16 @@ class ThemeChainResolutionTest extends TestCase
     public function testFirstWithFallsBackToTheParent(): void
     {
         $dirs = $this->fallbackDirs(
-            [self::CHILD, ActiveTheme::NFT],
-            files: [self::NFT_DIR . '/web/dist/.vite/manifest.json'],
+            [self::CHILD, ActiveTheme::STOREFRONT],
+            files: [self::STOREFRONT_DIR . '/web/dist/.vite/manifest.json'],
         );
 
-        self::assertSame(self::NFT_DIR, $dirs->firstWith('web/dist/.vite/manifest.json'));
+        self::assertSame(self::STOREFRONT_DIR, $dirs->firstWith('web/dist/.vite/manifest.json'));
     }
 
     public function testTwoChainsHaveTwoFingerprints(): void
     {
-        $child = $this->fallbackDirs([self::CHILD, ActiveTheme::NFT]);
+        $child = $this->fallbackDirs([self::CHILD, ActiveTheme::STOREFRONT]);
         $bare = $this->fallbackDirs([]);
 
         self::assertNotSame($bare->fingerprint(), $child->fingerprint());
@@ -138,7 +138,7 @@ class ThemeChainResolutionTest extends TestCase
     public function testAChildAddsAHeaderVariantWithoutTouchingTheParent(): void
     {
         $registry = $this->variantRegistry([
-            self::NFT_DIR => ['header' => ['clean' => ['key' => 'clean', 'label' => 'Clean']]],
+            self::STOREFRONT_DIR => ['header' => ['clean' => ['key' => 'clean', 'label' => 'Clean']]],
             self::CHILD_DIR => ['header' => ['branded' => ['key' => 'branded', 'label' => 'Branded']]],
         ]);
 
@@ -148,7 +148,7 @@ class ThemeChainResolutionTest extends TestCase
     public function testAChildOverridesASkinItRedeclaresAndInheritsTheRest(): void
     {
         $registry = $this->skinRegistry([
-            self::NFT_DIR => [
+            self::STOREFRONT_DIR => [
                 'default' => ['key' => 'default', 'label' => 'Default'],
                 'midnight' => ['key' => 'midnight', 'label' => 'Midnight'],
             ],
@@ -163,7 +163,7 @@ class ThemeChainResolutionTest extends TestCase
 
     public function testTheCacheIdCarriesTheChainFingerprint(): void
     {
-        $this->skinRegistry([self::NFT_DIR => []])->all();
+        $this->skinRegistry([self::STOREFRONT_DIR => []])->all();
 
         self::assertCount(1, $this->cacheSaves);
         $fingerprint = $this->fallbackDirsUsed->fingerprint();
@@ -218,7 +218,7 @@ class ThemeChainResolutionTest extends TestCase
                 }
 
                 return match ($name) {
-                    ActiveTheme::NFT => self::NFT_DIR,
+                    ActiveTheme::STOREFRONT => self::STOREFRONT_DIR,
                     self::CHILD => self::CHILD_DIR,
                     default => null,
                 };
@@ -261,7 +261,7 @@ class ThemeChainResolutionTest extends TestCase
      */
     private function themeTree(array $tree, string $subPath, bool $nested): array
     {
-        $chain = array_keys($tree) === [self::NFT_DIR] ? [] : [self::CHILD, ActiveTheme::NFT];
+        $chain = array_keys($tree) === [self::STOREFRONT_DIR] ? [] : [self::CHILD, ActiveTheme::STOREFRONT];
 
         $roots = [];
         foreach ($tree as $dir => $content) {
@@ -336,7 +336,7 @@ class ThemeChainResolutionTest extends TestCase
                 }
 
                 return match ($name) {
-                    ActiveTheme::NFT => self::NFT_DIR,
+                    ActiveTheme::STOREFRONT => self::STOREFRONT_DIR,
                     self::CHILD => self::CHILD_DIR,
                     default => null,
                 };

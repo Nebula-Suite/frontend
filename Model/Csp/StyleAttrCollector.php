@@ -48,7 +48,7 @@ class StyleAttrCollector implements PolicyCollectorInterface
             return $defaultPolicies;
         }
 
-        if ($this->activeTheme->isNft() !== true) {
+        if ($this->activeTheme->isStorefront() !== true) {
             return $defaultPolicies;
         }
 

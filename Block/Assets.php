@@ -47,7 +47,7 @@ class Assets extends Template
         private readonly ViteManifest $viteManifest,
         private readonly ViteHmr $hmr,
         private readonly ModuleAssetRegistry $moduleCss,
-        private readonly ModuleAssetRegistry $moduleNftCss,
+        private readonly ModuleAssetRegistry $moduleStorefrontCss,
         private readonly ModuleAssetRegistry $moduleJs,
         private readonly EmittedStylesheets $emitted,
         private readonly ThemeConfig $themeConfig,
@@ -204,7 +204,7 @@ class Assets extends Template
     public function moduleStylesheets(): string
     {
         $tags = '';
-        foreach ([...$this->moduleCss->assetIds(), ...$this->moduleNftCss->assetIds()] as $assetId) {
+        foreach ([...$this->moduleCss->assetIds(), ...$this->moduleStorefrontCss->assetIds()] as $assetId) {
             $tags .= '<link rel="stylesheet" href="' . $this->escapeUrl($this->getViewFileUrl($assetId)) . '">';
         }
 

@@ -43,7 +43,7 @@ use Nebula\StorefrontCore\Model\Theme\FallbackDirs;
  *
  *   <type name="Nebula\StorefrontCore\Model\Skin\Registry">
  *       <arguments><argument name="skins" xsi:type="array">
- *           <item name="studio" xsi:type="string">Vendor_NftSkinStudio::skins/studio.json</item>
+ *           <item name="studio" xsi:type="string">Vendor_StorefrontSkinStudio::skins/studio.json</item>
  *       </argument></arguments>
  *   </type>
  *

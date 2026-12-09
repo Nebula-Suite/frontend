@@ -44,11 +44,11 @@ class BfcacheHeadersTest extends TestCase
         ?string $before,
         string $coreSets,
         bool $enabled,
-        ?bool $isNft,
+        ?bool $isStorefront,
         string $expected
     ): void {
         $response = $this->response($before);
-        $plugin = $this->plugin($enabled, $isNft);
+        $plugin = $this->plugin($enabled, $isStorefront);
 
         $plugin->beforeSetNoCacheHeaders($response);
         $response->setHeader('cache-control', $coreSets, true);
@@ -120,15 +120,15 @@ class BfcacheHeadersTest extends TestCase
 
     /**
      * @param bool $enabled
-     * @param bool|null $isNft
+     * @param bool|null $isStorefront
      * @return BfcacheHeaders
      */
-    private function plugin(bool $enabled, ?bool $isNft): BfcacheHeaders
+    private function plugin(bool $enabled, ?bool $isStorefront): BfcacheHeaders
     {
         $config = $this->createStub(ScopeConfigInterface::class);
         $config->method('isSetFlag')->willReturn($enabled);
         $theme = $this->createStub(ActiveTheme::class);
-        $theme->method('isNft')->willReturn($isNft);
+        $theme->method('isStorefront')->willReturn($isStorefront);
 
         return new BfcacheHeaders($config, $theme);
     }
