@@ -54,7 +54,7 @@ installed standalone from a public registry.
 
 ## Docs
 
-- Report site: `docs/nft-v2/`
+- Developer docs: [`docs/developer/`](../../docs/developer/index.md)
 
 ## License
 
