@@ -15,7 +15,7 @@
 $images = $block->getData('images') ?: [];
 $count = count($images);
 $productName = (string) $block->getData('product_name');
-$sizes = (string) ($block->getData('sizes') ?: '(min-width: 72rem) min(calc((100vw - 7rem) / 2), 584px), (min-width: 30rem) calc(100vw - 3rem), calc(100vw - 2rem)');
+$sizes = (string) ($block->getData('sizes') ?: '(min-width: 68rem) min(calc((100vw - 7rem) / 2), 584px), (min-width: 64rem) calc(100vw - 4rem), (min-width: 30rem) calc(100vw - 3rem), calc(100vw - 2rem)');
 $playIcon = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>';
 ?>
 <?php foreach ($images as $i => $image) : ?>

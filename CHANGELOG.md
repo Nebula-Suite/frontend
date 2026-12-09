@@ -15,6 +15,8 @@ Versions move in **lockstep** across every package in the NFT stack.
 
 ### Added
 
+- **A theme can set the PDP gallery `sizes` from layout XML (nebula-frontend#220).** Give the gallery block a `sizes` argument and it wins over the layout manifest, so a child theme that widens the media column can announce its real slot width. The default also follows the grid now: the two column split starts at 68rem (the 64rem container plus page padding), not 72rem, and a 64rem to 68rem stacked page uses `100vw - 4rem`.
+
 - **Hooks beside the new password fields on the account edit form.** `customer_account_edit` has two containers, `customer.edit.password.before` and `customer.edit.password.after`, rendered above New Password and below Confirm New Password. A module can place a note there (for example that saving a new password signs the customer out) without overriding `form/edit.phtml`. As with any module block on NFT, list it under `keptBlocks` for `customer_account_edit.xml` or the layout strip drops it (see docs/developer/extending/from-a-module.md, Placing your own markup). Both show only while Change Password is ticked; empty containers add no markup.
 
 - **Item thumbnails in the grouped product table.** Each row under "Items in this set" shows a small photo (the item's small image, then its thumbnail, then the placeholder), lazy loaded at 48 by 48 pixels with the item name as alt text. Quantity inputs and add to cart are unchanged.
