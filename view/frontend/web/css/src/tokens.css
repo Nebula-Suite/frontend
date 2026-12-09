@@ -8,9 +8,9 @@
  * needs zero markup change, and a merchant re-themes by overriding a token.
  *
  * Bridge to the shared token contract: each token reads the storefront contract
- * variable (the NFT theme emits --color-* / --radius-* / --size-* as light-dark()
+ * variable (the Nebula Storefront theme emits --color-* / --radius-* / --size-* as light-dark()
  * values; WS4 will generalise these from neutral JSON) and falls back to a literal
- * only when that contract is absent. So on NFT it tracks the store (light/dark +
+ * only when that contract is absent. So on Nebula Storefront it tracks the store (light/dark +
  * admin brand override + future runtime re-skin); standalone on any theme it still
  * renders from the fallbacks.
  *
@@ -24,7 +24,7 @@
     /* surfaces & text */
     --checkout-bg:            var(--color-bg, #f7f7f0);
     --checkout-surface:       var(--color-surface, #ffffff);
-    /* translucent muted wash — matches the NFT summary card / option hover */
+    /* translucent muted wash — matches the Nebula Storefront summary card / option hover */
     --checkout-surface-muted: color-mix(in oklab, var(--color-muted, #64748b) 10%, transparent);
     --checkout-fg:            var(--color-fg, #111827);
     --checkout-muted:         var(--color-muted, #4b5563);

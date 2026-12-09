@@ -1,7 +1,7 @@
 # Nebula_Checkout
 ![Nebula Theme](https://img.shields.io/badge/Nebula-Theme-0E6B68) ![Free](https://img.shields.io/badge/Edition-Free-1C6B45)
 
-A **standalone, theme-agnostic** native Alpine checkout for Magento 2, extracted from the Nebula NFT
+A **standalone, theme-agnostic** native Alpine checkout for Magento 2, extracted from the Nebula Storefront
 stack. Single-page checkout (Shipping → Payment) over Magento **service contracts** via same-origin JSON
 controllers, `form_key` + checkout session, quote read server-side, reCAPTCHA-capable. The UI is
 **CSS-framework-agnostic**: semantic classes + design tokens, with a hand-authored default skin or a Fylgja
@@ -40,7 +40,7 @@ feature to the theme. This module reunites the feature and makes it installable 
 | Styling | semantic classes + `tokens.css`, swappable skin | remove hard Tailwind lock-in; Fylgja-ready |
 
 > **Fully standalone:** the module has **no Siteation dependency**, it requires only Magento modules and
-> ships its own view models, JS bundle, and CSS skin. It installs on any theme (NFT, stock, Luma-family, a
+> ships its own view models, JS bundle, and CSS skin. It installs on any theme (Nebula Storefront, stock, Luma-family, a
 > foreign Hyvä theme). The four view models were briefly reused from `nft-core` during extraction; they are
 > now owned here (trimmed to the checkout's needs) so the repo is self-contained and distributable.
 
@@ -107,7 +107,7 @@ shared nft-core view models.
 3. **[done]** Moved `checkout_index_index.xml` + `onepage.phtml` into the module. The layout is
    theme-agnostic: `<referenceBlock name="checkout.root" remove="true"/>` strips the stock KO checkout on
    any theme, the native block is renamed `checkout.native` (no collision), and `etc/di.xml` opts the file
-   out of the layout strip (else the strip would delete our block on NFT). Theme copies removed.
+   out of the layout strip (else the strip would delete our block on Nebula Storefront). Theme copies removed.
    Verified in a real browser (add-to-cart → `/checkout` 200): native `x-data="nftCheckout"` renders, step
    indicator present, `dist/nft-checkout.js` loads, **no KO leak** (`checkoutProvider` absent), Alpine
    mounts with no JS errors.
@@ -129,7 +129,7 @@ shared nft-core view models.
    → payment), CSP clean, no JS errors.
 6. **[done]** Per-store rollout toggle `nebula_checkout/general/active` (system.xml + config.xml default on
    + `Model\Config`): native block gated by `ifconfig`; when off, `Plugin\DisableKnockoutCheckout` restores the
-   stock KO checkout (no-op on NFT). Framework-free `web/js/watchdog.js` reveals a reload fallback (+ hides the
+   stock KO checkout (no-op on Nebula Storefront). Framework-free `web/js/watchdog.js` reveals a reload fallback (+ hides the
    inert form) if `window.__nftCheckoutBooted` is unset after 8s. Verified: normal boot / killed bundle /
    toggle-off all behave.
 7. Theme keeps only token overrides. (The theme layout/template were already removed in step 3; nft-core no
@@ -138,7 +138,7 @@ shared nft-core view models.
 ## Verify (per step)
 - After step 2: the four `nft/checkout/*` endpoints return byte-identical JSON to today.
 - After step 5: swap default skin ↔ Fylgja skin with **zero** `.phtml` changes; checkout still works.
-- End-to-end: guest + logged-in (NL) order placement on **NFT and a stock/Luma theme**, coupon
+- End-to-end: guest + logged-in (NL) order placement on **Nebula Storefront and a stock/Luma theme**, coupon
   apply/remove, reCAPTCHA v3 enforced, CSP enforce with no violations, and `composer require` with **no**
   `npm build` yields a working checkout.
 

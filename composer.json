@@ -1,6 +1,6 @@
 {
     "name": "nebula/magento2-checkout",
-    "description": "Standalone, theme-agnostic Alpine checkout for Magento 2 (extracted from the Nebula NFT stack). Native single-page checkout over Magento service contracts; CSS-framework-agnostic UI (semantic classes + design tokens, default or Fylgja skin).",
+    "description": "Standalone, theme-agnostic Alpine checkout for Magento 2 (extracted from the Nebula Storefront stack). Native single-page checkout over Magento service contracts; CSS-framework-agnostic UI (semantic classes + design tokens, default or Fylgja skin).",
     "type": "magento2-module",
     "license": ["OSL-3.0", "AFL-3.0"],
     "config": {
@@ -22,7 +22,7 @@
     "suggest": {
         "magento/module-re-captcha-ui": "Enables reCAPTCHA v3 protection on place-order (resolved at runtime, no hard dependency).",
         "mollie/magento2": "Enables the built-in Mollie post-order redirect resolver (self-suppresses when absent).",
-        "nebula/magento2-layout-strip": "On NFT themes, keeps the checkout layout from being stripped (this module and nft-core register the opt-out; not needed on stock/Luma themes)."
+        "nebula/magento2-layout-strip": "On Nebula Storefront themes, keeps the checkout layout from being stripped (this module and nft-core register the opt-out; not needed on stock/Luma themes)."
     },
     "autoload": {
         "files": [

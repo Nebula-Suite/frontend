@@ -6,7 +6,7 @@
  * a valid production skin per the CSS-framework-agnostic decision. The Fylgja skin
  * (checkout.fylgja.css) is a drop-in alternate scaffold that reuses this exact contract.
  *
- * Layered: rules sit in `@layer components` and tokens in `theme`, using the NFT theme's
+ * Layered: rules sit in `@layer components` and tokens in `theme`, using the Nebula Storefront theme's
  * layer names. The statement below declares the order when this sheet loads on its own.
  * Selectors stay single-class `.c-*` to keep override cost low (a theme overrides with 0,2,0
  * or a later sheet). Flat selectors only (no native nesting) so the cssnano build ships the

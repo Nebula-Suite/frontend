@@ -3,7 +3,7 @@ import type { Alpine } from 'alpinejs';
 declare global {
     interface Window {
         /**
-         * The Alpine instance. Optional: a host theme (e.g. NFT's nft-core bundle)
+         * The Alpine instance. Optional: a host theme (e.g. Nebula Storefront's nft-core bundle)
          * may already own it, or this module self-boots its own @alpinejs/csp.
          */
         Alpine?: Alpine;

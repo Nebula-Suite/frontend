@@ -12,7 +12,7 @@ use Nebula\Checkout\Model\Config;
  * root so it can't render alongside the native one — the per-store rollout
  * fallback path.
  *
- * On the NFT theme this plugin never runs: the layout strip already drops
+ * On the Nebula Storefront theme this plugin never runs: the layout strip already drops
  * `checkout.root`, so the block does not exist. It matters on a stock/Luma-family
  * theme where the KO checkout is present: active → this blanks it (native takes
  * over); inactive → it renders normally (stock checkout, the safe fallback).

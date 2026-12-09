@@ -8,7 +8,7 @@
  * nebula_checkout/success/active is on, or delegates to the theme's default
  * success template when off (a store-config choice).
  *
- * On a layout strip theme (e.g. NFT) this file is opted OUT of the strip via
+ * On a layout strip theme (e.g. Nebula Storefront) this file is opted OUT of the strip via
  * etc/di.xml so its block survives — the theme no longer re-adds its own success
  * block.
  */

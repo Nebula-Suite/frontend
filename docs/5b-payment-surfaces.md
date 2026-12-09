@@ -56,7 +56,7 @@ source. This is the one surface that wants a *small, additive* core hook (a ship
 
 ### 6. Multishipping
 A genuinely distinct flow (multiple addresses per item), not the single-page checkout. Keep Magento's
-multishipping (the NFT theme already has native multishipping templates) as a separate route, or build a
+multishipping (the Nebula Storefront theme already has native multishipping templates) as a separate route, or build a
 native multi-address flow later. Out of scope for the single-page module; link to it from the cart.
 
 ## Component hooks (the one small core addition these need)

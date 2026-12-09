@@ -61,7 +61,7 @@ with no build.
 
 ### Layers
 
-Tokens sit in `@layer theme` and the skin rules in `@layer components`, matching the NFT theme's layer
+Tokens sit in `@layer theme` and the skin rules in `@layer components`, matching the Nebula Storefront theme's layer
 names. Each sheet declares the order (`properties, theme, base, nft-prose, components, utilities`) so it also
 works when loaded on its own. A host theme's unlayered rules beat the skin; layered ones follow the order.
 

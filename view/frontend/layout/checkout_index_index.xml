@@ -7,7 +7,7 @@
  * legacy KnockoutJS/RequireJS checkout. This layout is designed to work on ANY
  * theme, with or without Nebula_LayoutStrip:
  *
- *  - On a layout strip theme (e.g. NFT) the stock Magento_Checkout
+ *  - On a layout strip theme (e.g. Nebula Storefront) the stock Magento_Checkout
  *    `checkout_index_index.xml` is stripped (its KO `checkout.root` block dropped),
  *    and THIS file is opted OUT of the strip (excludedFiles, declared in nft-core)
  *    so its own block survives. The `remove` below is then a harmless no-op.
