@@ -12,7 +12,7 @@
             </group>
         </section>
         <section id="nebula_storefront" translate="label" type="text" sortOrder="15" showInDefault="1" showInWebsite="1" showInStore="1">
-            <label>Nebula Frontend Theme (NFT)</label>
+            <label>Nebula Storefront</label>
             <!-- Attach to our own declared tab. Referencing an optional package's tab
                  (e.g. qoliber_nebula) fatals the whole admin System Config page when that
                  package is absent: Structure::getTabs() synthesises a tab with no id and

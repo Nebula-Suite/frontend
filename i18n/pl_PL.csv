@@ -108,7 +108,7 @@
 "— Skin default —","— Domyślna skórka —"
 "Nebula","Nebula"
 "Shown for every missing URL, with a 404 status and noindex. Free has no CMS translation: make one page per language and set each store view to its own page (Store View scope).","Wyświetlana dla każdego brakującego adresu URL, ze statusem 404 i noindex. Wersja Free nie ma tłumaczeń CMS: proszę utworzyć jedną stronę na język i ustawić każdy widok sklepu na jego własną stronę (zakres Widok sklepu)."
-"Nebula Frontend Theme (NFT)","Nebula Frontend Theme (NFT)"
+"Nebula Storefront","Nebula Storefront"
 "Skin","Skórka"
 "A skin re-themes the whole storefront store-scoped with no rebuild: it applies design-token overrides (colours, radii, shadows), component-variant defaults, and feature flags. Skins are discovered from the theme's Magento_Theme/templates/skins/*.json manifests. An explicit brand colour or component choice below still overrides the skin. To reorder the groups, re-declare their sortOrder in your own module's system.xml, sequenced after Nebula_StorefrontCore and Nebula_StorefrontPro.","Skórka nadaje całej witrynie sklepu nowy wygląd dla danego sklepu, bez przebudowy: stosuje nadpisania tokenów projektu (kolory, promienie, cienie), domyślne ustawienia wariantów komponentów i flagi funkcji. Skórki są wykrywane z manifestów Magento_Theme/templates/skins/*.json motywu. Jawnie wybrany kolor marki lub komponent poniżej nadal nadpisuje skórkę. Aby zmienić kolejność grup, proszę ponownie zadeklarować ich sortOrder w system.xml własnego modułu, sekwencjonowanego po Nebula_StorefrontCore i Nebula_StorefrontPro."
 "Active Skin","Aktywna skórka"

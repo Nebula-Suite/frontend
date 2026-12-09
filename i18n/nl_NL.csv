@@ -108,7 +108,7 @@
 "— Skin default —","— Standaard van de skin —"
 "Nebula","Nebula"
 "Shown for every missing URL, with a 404 status and noindex. Free has no CMS translation: make one page per language and set each store view to its own page (Store View scope).","Wordt getoond voor elke ontbrekende URL, met een 404-status en noindex. Free heeft geen CMS-vertaling: maak per taal één pagina en stel elke winkelweergave in op zijn eigen pagina (bereik Winkelweergave)."
-"Nebula Frontend Theme (NFT)","Nebula Frontend Theme (NFT)"
+"Nebula Storefront","Nebula Storefront"
 "Skin","Skin"
 "A skin re-themes the whole storefront store-scoped with no rebuild: it applies design-token overrides (colours, radii, shadows), component-variant defaults, and feature flags. Skins are discovered from the theme's Magento_Theme/templates/skins/*.json manifests. An explicit brand colour or component choice below still overrides the skin. To reorder the groups, re-declare their sortOrder in your own module's system.xml, sequenced after Nebula_StorefrontCore and Nebula_StorefrontPro.","Een skin geeft de hele storefront per winkel een nieuwe stijl, zonder rebuild: de skin past design-token overrides toe (kleuren, radii, schaduwen), standaardwaarden voor componentvarianten en feature flags. Skins worden gevonden via de manifesten Magento_Theme/templates/skins/*.json van het thema. Een expliciete merkkleur of componentkeuze hieronder overschrijft de skin nog steeds. Wil je de groepen anders ordenen? Declareer hun sortOrder opnieuw in de system.xml van je eigen module, gesequenced na Nebula_StorefrontCore en Nebula_StorefrontPro."
 "Active Skin","Actieve skin"

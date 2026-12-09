@@ -7,7 +7,7 @@ namespace Nebula\StorefrontCore\Model\Font;
 use Magento\Framework\App\Config\ScopeConfigInterface;
 
 /**
- * Turns the font fields of Stores > Configuration > Nebula Frontend Theme > Appearance into
+ * Turns the font fields of Stores > Configuration > Nebula Storefront > Appearance into
  * fylgja/fonts-provider families, one per role whose family name is filled in.
  */
 class FontSettings

@@ -10,7 +10,7 @@ use Nebula\StorefrontCore\Model\Token\Definition;
 use Nebula\StorefrontCore\Model\Token\TokenList;
 
 /**
- * Adds the "Design Tokens" group to Stores › Configuration › Nebula Frontend Theme, one field per
+ * Adds the "Design Tokens" group to Stores › Configuration › Nebula Storefront, one field per
  * token in `TokenList` that is kept under `nebula_storefront/tokens/`. A new token needs no system.xml.
  */
 class TokenFields
