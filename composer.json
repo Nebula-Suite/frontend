@@ -1,6 +1,6 @@
 {
     "name": "nebula/magento2-storefront-stack",
-    "description": "Metapackage that installs the NFT storefront theme stack.",
+    "description": "Metapackage that installs the Nebula Storefront theme stack.",
     "type": "metapackage",
     "license": [
         "OSL-3.0",

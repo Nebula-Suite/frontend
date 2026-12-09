@@ -1,13 +1,13 @@
-# Nebula NFT Stack
+# Nebula Storefront Stack
 ![Nebula Theme](https://img.shields.io/badge/Nebula-Theme-0E6B68) ![Free](https://img.shields.io/badge/Edition-Free-1C6B45)
 
-Metapackage and install entrypoint that requires the NFT runtime packages (core module, frontend theme, and supporting utilities).
+Metapackage and install entrypoint that requires the Nebula Storefront runtime packages (core module, frontend theme, and supporting utilities).
 
-Part of the Nebula NFT theme stack.
+Part of the Nebula Storefront theme stack.
 
 ## Install
 
-Consumed via a Composer path repository as part of the NFT theme stack; it is not
+Consumed via a Composer path repository as part of the Nebula Storefront theme stack; it is not
 installed standalone from a public registry.
 
 ## Docs
