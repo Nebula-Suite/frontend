@@ -12,11 +12,11 @@ use Magento\Framework\App\State;
 use Nebula\StorefrontCore\Model\ActiveTheme;
 
 /**
- * Removes a bare `*` host from `frame-src` on an NFT storefront.
+ * Removes a bare `*` host from `frame-src` on a Nebula Storefront shop.
  *
  * `paypal/module-braintree-core` declares `<value id="all_potential_frame" type="host">*</value>`
  * in its own `csp_whitelist.xml`. One wildcard makes every other host in that directive decoration:
- * the page may frame anything. NFT ships `csp/mode/storefront/report_only 0` against Magento's
+ * the page may frame anything. Nebula Storefront ships `csp/mode/storefront/report_only 0` against Magento's
  * default of `1`, and accepts a real cost for enforcing — an undeclared host is a broken feature
  * rather than a console line — so paying that on `script-src` and `style-src` while `frame-src`
  * permits everything is not a coherent posture.
@@ -37,8 +37,8 @@ use Nebula\StorefrontCore\Model\ActiveTheme;
  * shopper's own bank refusing, with nothing naming CSP. That one needs real 3DS flows before
  * anybody touches it, and it is recorded as a known limitation rather than fixed quietly.
  *
- * Frontend area and NFT store views only, like its siblings here: a store view on somebody else's
- * theme keeps Magento's policy, because this is NFT's posture rather than a judgement about
+ * Frontend area and Nebula Storefront store views only, like its siblings here: a store view on somebody else's
+ * theme keeps Magento's policy, because this is Nebula Storefront's posture rather than a judgement about
  * Braintree.
  */
 class FrameSrcWildcardCollector implements PolicyCollectorInterface

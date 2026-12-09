@@ -22,7 +22,7 @@ use Nebula\StorefrontCore\Model\ActiveTheme;
  * while injected <style> elements stay blocked.
  *
  * Registered globally (etc/di.xml) so it merges with Magento's base collectors,
- * but only contributes on an NFT storefront: the admin keeps its own policy, and a
+ * but only contributes on a Nebula Storefront shop: the admin keeps its own policy, and a
  * store view on another theme keeps Magento's, where style-src covers attributes
  * because nothing has split style-src-attr out of it. See docs/nft-csp-posture.html.
  */

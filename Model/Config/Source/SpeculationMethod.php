@@ -7,7 +7,7 @@ namespace Nebula\StorefrontCore\Model\Config\Source;
 use Magento\Framework\Data\OptionSourceInterface;
 
 /**
- * Speculation Rules method options (Stores > Config > Nebula NFT > Performance).
+ * Speculation Rules method options (Stores > Config > Nebula Storefront > Performance).
  */
 class SpeculationMethod implements OptionSourceInterface
 {

@@ -11,7 +11,7 @@ use Magento\Store\Model\ScopeInterface;
 /**
  * Copy above the sign in form: an optional eyebrow, the heading and an optional lead line.
  *
- * Read from Stores > Configuration > Nebula NFT > Sign In Page. The submit button keeps its own
+ * Read from Stores > Configuration > Nebula Storefront > Sign In Page. The submit button keeps its own
  * "Sign In" label, so a shop can retitle the page without relabelling the button.
  */
 class LoginForm implements ArgumentInterface

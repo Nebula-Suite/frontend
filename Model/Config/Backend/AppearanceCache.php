@@ -8,7 +8,7 @@ use Magento\Framework\App\Cache\Type\Block as BlockCache;
 use Magento\Framework\App\Config\Value;
 
 /**
- * Config backend for the NFT appearance switchers (active skin, brand colours, component variants).
+ * Config backend for the Nebula Storefront appearance switchers (active skin, brand colours, component variants).
  *
  * These values are resolved at render time and baked into the Full-Page-Cached storefront shell
  * (the skin stylesheet <link> in root.phtml, the inline --token overrides in theme-head.phtml, the

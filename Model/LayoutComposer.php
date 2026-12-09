@@ -10,7 +10,7 @@ namespace Nebula\StorefrontCore\Model;
  * A definition is a small JSON tree of blocks grouped into containers. The
  * output is standard Magento layout (page_configuration), so it merges with the
  * framework and third party layout, and the layout cache covers it at runtime.
- * This keeps NFT owned page composition authorable in JSON without a parallel
+ * This keeps Nebula Storefront owned page composition authorable in JSON without a parallel
  * rendering engine.
  *
  * Definition shape:

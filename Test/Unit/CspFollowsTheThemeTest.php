@@ -24,7 +24,7 @@ use Nebula\StorefrontCore\Plugin\Csp\StorefrontMode;
  * The question `etc/config.xml` cannot ask: which theme is this store view running?
  *
  * A `<default>` block is the fallback for every store view in the installation. It has a scope
- * dimension and no theme dimension, so NFT's strict `script-src`, its strict `style-src` and its
+ * dimension and no theme dimension, so Nebula Storefront's strict `script-src`, its strict `style-src` and its
  * enforce mode reached store views running Luma, Hyvä or anything else, and broke them on the next
  * cache flush. Nothing errors on this side: the policy is a header, and the damage is in a browser
  * console on a page nobody in the office loads.
@@ -36,13 +36,13 @@ use Nebula\StorefrontCore\Plugin\Csp\StorefrontMode;
  * opposite directions — two harden, one widens back, one downgrades the mode — so "I could not
  * tell" has to be distinguishable from a definite answer or one of them does the unsafe thing
  * silently. It did: `ActiveTheme` read the theme off the loaded design, which is not loaded when
- * full-page cache answers the request, so **every cache hit** reported "not NFT" for NFT's own
+ * full-page cache answers the request, so **every cache hit** reported "not Nebula Storefront" for Nebula Storefront's own
  * storefront and got `'unsafe-inline' 'unsafe-eval'` back in report-only. It survived a batch of
  * verification because every measurement was taken straight after a cache flush, which is always a
  * miss. The theme now comes from configuration, and unknown means nobody acts.
  *
- * The mode plugin carries the second half of the same lesson. NFT ships enforce where Magento ships
- * report-only, so on a store view NFT does not own it steps back — but only when nobody has said
+ * The mode plugin carries the second half of the same lesson. Nebula Storefront ships enforce where Magento ships
+ * report-only, so on a store view Nebula Storefront does not own it steps back — but only when nobody has said
  * otherwise. `ScopeConfigInterface` merges `config.xml` defaults with stored rows and returns one
  * value, so a shipped default is indistinguishable from a merchant's decision at that call site.
  * That is exactly how the variant engine shipped a dead branch for eight weeks. The plugin asks a
@@ -62,7 +62,7 @@ final class CspFollowsTheThemeTest extends TestCase
     public function testTheThemeComesFromConfigurationRatherThanTheLoadedDesign(): void
     {
         // The whole point. `getDesignTheme()` needs Area::load('design'), which does not happen when
-        // full-page cache answers the request, so anything reading it decided NFT's own cached pages
+        // full-page cache answers the request, so anything reading it decided Nebula Storefront's own cached pages
         // belonged to somebody else. `getConfigurationDesignTheme()` is a scope-config read and is
         // available whether or not a single template rendered.
         $design = $this->createMock(DesignInterface::class);
@@ -105,8 +105,8 @@ final class CspFollowsTheThemeTest extends TestCase
 
     public function testAThemeInheritingFromNftCounts(): void
     {
-        // A merchant who customises NFT in admin gets a VIRTUAL theme. Its own full path is not
-        // `frontend/Nebula/Storefront` — it is generated — and its parent is NFT. Comparing the active
+        // A merchant who customises Nebula Storefront in admin gets a VIRTUAL theme. Its own full path is not
+        // `frontend/Nebula/Storefront` — it is generated — and its parent is Nebula Storefront. Comparing the active
         // theme's own path alone would read that store as somebody else's and hand it the
         // permissive policy, on the storefront the strict one was built for.
         $this->assertTrue(
@@ -146,7 +146,7 @@ final class CspFollowsTheThemeTest extends TestCase
     public function testAThemeWithNoInheritanceChainIsStillReadByItsOwnPath(): void
     {
         // getInheritedThemes() answers an empty array on an unloaded theme, and reading that as
-        // "not NFT" would silently hand NFT's own storefront the permissive policy.
+        // "not Nebula Storefront" would silently hand Nebula Storefront's own storefront the permissive policy.
         $theme = $this->createStub(ThemeInterface::class);
         $theme->method('getId')->willReturn(7);
         $theme->method('getInheritedThemes')->willReturn([]);
@@ -218,7 +218,7 @@ final class CspFollowsTheThemeTest extends TestCase
 
     public function testAStoredValueMeansSomebodyChoseAndTheChoiceStands(): void
     {
-        // A row at any scope, however it was set. This is the only thing separating NFT's shipped
+        // A row at any scope, however it was set. This is the only thing separating Nebula Storefront's shipped
         // default from a merchant's decision, because scope config returns the same value for both.
         $configured = new ModeConfigured(false, null);
 
@@ -251,7 +251,7 @@ final class CspFollowsTheThemeTest extends TestCase
     public function testNoRowReadsAsNoOpinionRatherThanAsAnEmptyString(): void
     {
         // fetchOne() is declared as returning string and answers false when there is no row, so a
-        // comparison against '' would read "nobody chose" as "somebody chose" and NFT would keep
+        // comparison against '' would read "nobody chose" as "somebody chose" and Nebula Storefront would keep
         // enforcing its policy on a storefront it does not own. The cast is what covers both
         // spellings, and it is the same trap a neighbouring package deleted a branch over.
         $result = $this->plugin(nft: false, storedRow: false)

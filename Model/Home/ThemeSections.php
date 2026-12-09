@@ -11,7 +11,7 @@ use Nebula\StorefrontCore\Model\Edition;
 /**
  * Whether the home page keeps the demo hero, features strip and promo of the default skin.
  *
- * The shop setting under Stores > Configuration > Nebula > Nebula Frontend Theme (NFT) > Home Page
+ * The shop setting under Stores > Configuration > Nebula > Nebula Storefront > Home Page
  * picks one of three modes: show them, hide them, or hide them only when the home page holds
  * builder content. The builder mode needs the Content Builder, so it is the default on Pro only;
  * on Free it reads as show. An unset or unknown value reads as the edition's default.
@@ -69,7 +69,7 @@ class ThemeSections
      * Whether stored content is a non-empty Nebula Content builder tree.
      *
      * Reads the envelope `{"_nebula":"content","tree":[...]}` directly rather than
-     * through the builder module, because NFT must render without it installed.
+     * through the builder module, because Nebula Storefront must render without it installed.
      *
      * @param string|null $content
      * @return bool

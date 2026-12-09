@@ -12,10 +12,10 @@ use Nebula\StorefrontCore\Model\ActiveTheme;
 /**
  * The theme source directories a "from the theme" file lookup falls back through (T-06).
  *
- * Ordered most specific first — the configured storefront theme, then its parents — with the NFT
+ * Ordered most specific first — the configured storefront theme, then its parents — with the Nebula Storefront
  * theme guaranteed last. The guarantee is what keeps every consumer's old behaviour as the floor:
- * on a stock install the chain IS the NFT theme, off the storefront (no usable configured theme)
- * the chain is empty and only the NFT entry remains, and in both cases a consumer that used to
+ * on a stock install the chain IS the Nebula Storefront theme, off the storefront (no usable configured theme)
+ * the chain is empty and only the Nebula Storefront entry remains, and in both cases a consumer that used to
  * resolve the hardcoded theme path resolves exactly the same directory. Only a child-theme
  * install sees anything new: its own directory, searched first.
  *
@@ -37,7 +37,7 @@ class FallbackDirs
     }
 
     /**
-     * Absolute theme directories, most specific first, NFT last, deduplicated.
+     * Absolute theme directories, most specific first, Nebula Storefront last, deduplicated.
      *
      * @return list<string>
      */

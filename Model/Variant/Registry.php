@@ -14,7 +14,7 @@ use Nebula\StorefrontCore\Model\Theme\FallbackDirs;
 
 /**
  * Runtime registry of component variants (header/menu/footer/...), discovered
- * from co-located JSON manifests in the NFT theme, plus any a module registers
+ * from co-located JSON manifests in the Nebula Storefront theme, plus any a module registers
  * through the `variants` DI argument. A manifest lives next to its variant template at
  * theme: Magento_Theme/templates/variants/<type>/<key>.json and is the single
  * source of truth for which variants exist and their metadata. See

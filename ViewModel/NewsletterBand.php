@@ -11,7 +11,7 @@ use Magento\Store\Model\ScopeInterface;
 /**
  * The full-width newsletter band above the footer: whether it renders, and its copy.
  *
- * Read from Stores > Configuration > Nebula NFT > Newsletter Band. Off by default. An empty copy
+ * Read from Stores > Configuration > Nebula Storefront > Newsletter Band. Off by default. An empty copy
  * field returns '', and the template falls back to its own translated default.
  */
 class NewsletterBand implements ArgumentInterface

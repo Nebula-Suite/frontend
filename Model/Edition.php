@@ -7,7 +7,7 @@ namespace Nebula\StorefrontCore\Model;
 use Magento\Framework\Module\Manager;
 
 /**
- * Which edition of the NFT storefront this install runs.
+ * Which edition of Nebula Storefront this install runs.
  *
  * Pro is present when Nebula_StorefrontPro is enabled; the Pro metapackage requires it. There is no
  * licence check and no per feature module test: one marker, so every seam asks the same question.

@@ -12,12 +12,12 @@ use Magento\ReCaptchaUi\Model\IsCaptchaEnabledInterface;
 use Magento\ReCaptchaUi\Model\UiConfigResolverInterface;
 
 /**
- * reCAPTCHA resolution for the NFT theme.
+ * reCAPTCHA resolution for the Nebula Storefront theme.
  *
  * The base-layout reset strips Magento's Knockout reCAPTCHA widget (data-bind /
  * <!-- ko --> / text/x-magento-init) and its UI-component-injected api.js, so a
  * protected form would post without a token and the backend validator would
- * reject it. NFT re-adds bot protection with a no-RequireJS shim: this view
+ * reject it. Nebula Storefront re-adds bot protection with a no-RequireJS shim: this view
  * model resolves, per form, whether reCAPTCHA is on, its type and site key, and
  * the host template renders a hidden g-recaptcha-response input plus data-attrs.
  * The core shim (recaptcha.ts) lazy-loads Google api.js on first interaction and
@@ -69,7 +69,7 @@ class ReCaptcha implements ArgumentInterface
 
     /**
      * True only when the form is enabled AND configured for reCAPTCHA v3 — the
-     * one type the NFT no-RequireJS shim handles. Host templates gate the shim
+     * one type the Nebula Storefront no-RequireJS shim handles. Host templates gate the shim
      * wiring on this (not on isEnabled), so a form mis-set to 'invisible' or the
      * v2 checkbox does not silently render a v3-only shim that would fail.
      * v2-invisible support is a documented follow-up (see t4-cluster-captcha.md).
@@ -80,7 +80,7 @@ class ReCaptcha implements ArgumentInterface
     }
 
     /**
-     * Attributes that make a form a protected one for the NFT shim (recaptcha.ts), escaped, with a
+     * Attributes that make a form a protected one for the Nebula Storefront shim (recaptcha.ts), escaped, with a
      * leading space; empty unless the form is on for v3.
      *
      * @param string $formId one of the FORM_ constants

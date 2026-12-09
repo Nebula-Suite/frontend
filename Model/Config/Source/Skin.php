@@ -10,7 +10,7 @@ use Nebula\StorefrontCore\Model\Skin\Registry;
 
 /**
  * Skin option source for the admin select (Stores > Configuration > Siteation
- * NFT > Skin). Reads the available skins from the JSON-manifest skin Registry.
+ * Nebula Storefront > Skin). Reads the available skins from the JSON-manifest skin Registry.
  * A leading empty option stores no choice, which ThemeConfig resolves to the
  * manifest flagged `default`; ThemeConfig also validates a stored key against
  * the Registry so a stale value degrades to the theme's own tokens.css.

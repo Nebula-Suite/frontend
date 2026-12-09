@@ -15,7 +15,7 @@ use Nebula\StorefrontCore\Model\Category\GridSlot;
 /**
  * The CMS block a category page shows after the product grid and pagination, on every page.
  *
- * The shop setting (Nebula NFT > Catalog > Category Bottom Block) is empty, so off, by default.
+ * The shop setting (Nebula Storefront > Catalog > Category Bottom Block) is empty, so off, by default.
  * A category overrides it with `nebula_bottom_block` (a block identifier, or NONE to hide it); an
  * empty value inherits from the parent category, then the shop setting, so subcategories show
  * their department's block.

@@ -117,7 +117,7 @@ class SwatchData implements ArgumentInterface
      * Swatch values for the options core left out of jsonSwatchConfig.
      *
      * Core only sends swatches for options an allowed (in stock) child carries, but jsonConfig
-     * lists every option, and NFT renders a sold-out one as unavailable. Without its own swatch
+     * lists every option, and Nebula Storefront renders a sold-out one as unavailable. Without its own swatch
      * it would fall back to a text chip among colour dots.
      *
      * Rows come back raw, so an image path is turned into a URL here, as core does for the

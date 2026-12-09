@@ -13,10 +13,10 @@ use Symfony\Component\Console\Input\InputOption;
 use Symfony\Component\Console\Output\OutputInterface;
 
 /**
- * Option B: compile NFT JSON page definitions into Magento layout XML.
+ * Option B: compile Nebula Storefront JSON page definitions into Magento layout XML.
  *
  * Reads the module's view/frontend/nft-layout/<handle>.json and writes the
- * compiled layout into the NFT theme's <module>/layout/<handle>.xml, which
+ * compiled layout into the Nebula Storefront theme's <module>/layout/<handle>.xml, which
  * Magento merges normally. It must target the theme, not the module: the base
  * layout reset strips blocks from every module base layout (including ours), but
  * theme layout files are left intact. Run after editing a definition (the build

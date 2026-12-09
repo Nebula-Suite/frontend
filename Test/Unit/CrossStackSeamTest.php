@@ -24,7 +24,7 @@ use ReflectionNamedType;
  *
  *   ViewModel/OrderPages.php     -> Nebula\Checkout\ViewModel\OrderItemOptions::lines()
  *
- * There is no Composer dependency in either direction, by design — NFT must render
+ * There is no Composer dependency in either direction, by design — Nebula Storefront must render
  * without Qoliber packages, and Nebula must not require a storefront theme. The
  * cost of that design is that **nothing at install time will ever tell you these
  * have broken.** Rename the method, add a required parameter, move the class, and
@@ -54,7 +54,7 @@ use ReflectionNamedType;
  * WHY IT SKIPS
  *
  * When Nebula is absent the seam cannot be wrong — the guard's false branch is the
- * supported configuration. So each case skips, which keeps a standalone NFT clone
+ * supported configuration. So each case skips, which keeps a standalone Nebula Storefront clone
  * and its CI green and honest. In the combined dev install (this repo inside a
  * Magento that also has the Nebula packages) the same test asserts for real. The
  * host autoloader that makes that possible is registered by dev/phpunit-bootstrap.php.

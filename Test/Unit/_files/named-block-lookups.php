@@ -1,7 +1,7 @@
 <?php
 
 /**
- * Blocks core code looks up by name on NFT pages, which the literal scan in NamedBlockLookupsTest
+ * Blocks core code looks up by name on Nebula Storefront pages, which the literal scan in NamedBlockLookupsTest
  * cannot find. Key: block name. Value: the lookup that needs it.
  */
 

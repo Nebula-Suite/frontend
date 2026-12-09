@@ -16,7 +16,7 @@ use Magento\Store\Model\StoreManagerInterface;
  * Merchant "Login as Customer" impersonation notice bar.
  *
  * The base-layout reset strips the vendor notice (Knockout: data-bind scope +
- * text/x-magento-init), so NFT re-renders it server-side. Whether the current
+ * text/x-magento-init), so Nebula Storefront re-renders it server-side. Whether the current
  * session is an impersonation session is a server-side signal:
  * GetLoggedAsCustomerAdminIdInterface::execute() returns the admin id (0 when
  * not impersonating). The notice block renders nothing for normal/anonymous

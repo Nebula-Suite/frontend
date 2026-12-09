@@ -16,7 +16,7 @@ use Magento\Framework\View\Element\Block\ArgumentInterface;
  * Customer\Model\Url::getRegisterUrl() where it points, so a module that closes registration with a
  * plugin (as Magento's B2B does) hides it too. A layout argument on the login block overrides
  * either one without a template override: `create_account_visible` (boolean) and
- * `create_account_route` (route path, such as `account-request/index/index`). On the NFT theme
+ * `create_account_route` (route path, such as `account-request/index/index`). On the Nebula Storefront theme
  * the layout strip drops those arguments unless the module keeps `customer_form_login` for its
  * customer_account_login.xml in StripRules keptBlocks.
  */

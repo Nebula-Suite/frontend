@@ -14,7 +14,7 @@ use PHPUnit\Framework\TestCase;
  *
  * A by-name lookup that finds nothing returns an empty string, so the page renders without
  * the output and nothing errors. The clean-room strip (#754) dropped
- * `product.price.render.default` from `Magento_Catalog`'s base `default.xml`, and no NFT shop
+ * `product.price.render.default` from `Magento_Catalog`'s base `default.xml`, and no Nebula Storefront shop
  * showed a price until #812. StockLayoutDropsTest cannot see that shape: it checks instructions
  * on blocks the theme declares, and reads frontend files only.
  *
@@ -96,7 +96,7 @@ final class NamedBlockLookupsTest extends TestCase
     }
 
     /**
-     * Block names looked up literally in NFT code, plus the core lookups listed with their reason.
+     * Block names looked up literally in Nebula Storefront code, plus the core lookups listed with their reason.
      *
      * @return array<string, string> block name => where it is looked up
      */

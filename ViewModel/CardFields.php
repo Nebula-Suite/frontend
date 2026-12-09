@@ -13,8 +13,8 @@ use Nebula\StorefrontCore\Model\Product\AttributeText;
 
 /**
  * Optional attribute lines on a product card: a size line and a badge over the image, each off until the
- * merchant names an attribute under Stores > Configuration > Nebula NFT > Catalog. The brand above the name
- * and the chips below it come from the registered CardFieldProviderInterface providers (NFT Pro registers both).
+ * merchant names an attribute under Stores > Configuration > Nebula Storefront > Catalog. The brand above the name
+ * and the chips below it come from the registered CardFieldProviderInterface providers (Nebula Storefront Pro registers both).
  *
  * Listing collections select these attributes through Plugin\Catalog\CardFieldAttributes, so the
  * card reads values the collection already loaded.

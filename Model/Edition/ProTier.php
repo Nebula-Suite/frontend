@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace Nebula\StorefrontCore\Model\Edition;
 
 /**
- * The single list of what the NFT storefront sells as Pro: config paths, variants, category
+ * The single list of what Nebula Storefront sells as Pro: config paths, variants, category
  * attributes and individual option values. Anything not listed is Free.
  *
  * Moving a feature between tiers is an edit here. The list is the Free side of every Pro seam:

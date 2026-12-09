@@ -269,7 +269,7 @@ class StorefrontHeadTest extends TestCase
         );
     }
 
-    /** A module's NFT stylesheet follows every module.css, so it can restyle what module.css sets. */
+    /** A module's Nebula Storefront stylesheet follows every module.css, so it can restyle what module.css sets. */
     public function testNftStylesheetsFollowModuleStylesheets(): void
     {
         $assets = $this->assets(

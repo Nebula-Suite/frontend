@@ -27,7 +27,7 @@
     <type name="Magento\Csp\Model\CompositePolicyCollector">
         <arguments>
             <argument name="collectors" xsi:type="array">
-                <!-- T-05: a store view that is not on NFT gets Magento's script-src/style-src back. -->
+                <!-- T-05: a store view that is not on Nebula Storefront gets Magento's script-src/style-src back. -->
                 <item name="nftOffThemeBaseline" xsi:type="object" sortOrder="40">Nebula\StorefrontCore\Model\Csp\OffNftBaselineCollector</item>
                 <item name="nftStyleSrcAttr" xsi:type="object" sortOrder="50">Nebula\StorefrontCore\Model\Csp\StyleAttrCollector</item>
                 <!-- WS2: object-src 'none' (harden resource vectors, not inline styles). Frontend-area only. -->
@@ -353,7 +353,7 @@
             <argument name="fontGenerator" xsi:type="object">Nebula\StorefrontCore\Model\Font\FontGenerator</argument>
         </arguments>
     </type>
-    <!-- Layout A only. NFT Pro prefers its resolver for layouts B and C. -->
+    <!-- Layout A only. Nebula Storefront Pro prefers its resolver for layouts B and C. -->
     <preference for="Nebula\StorefrontCore\Model\BundleLayoutInterface"
                 type="Nebula\StorefrontCore\Model\BundleLayout"/>
     <!--

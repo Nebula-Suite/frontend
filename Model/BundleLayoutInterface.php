@@ -10,7 +10,7 @@ use Magento\Framework\View\Element\Block\ArgumentInterface;
 /**
  * Which bundle page layout a bundle product renders: A, B or C.
  *
- * Free renders layout A only. NFT Pro registers the resolver that reads the product's own
+ * Free renders layout A only. Nebula Storefront Pro registers the resolver that reads the product's own
  * choice and the shop setting.
  */
 interface BundleLayoutInterface extends ArgumentInterface

@@ -13,7 +13,7 @@ use Nebula\StorefrontCore\Model\Product\HeadingProviderInterface;
 
 /**
  * The product page heading around the name: the brand line above it and the availability text, read from
- * the settings under Stores > Configuration > Nebula NFT > Catalog. The eyebrow and key facts come from the
+ * the settings under Stores > Configuration > Nebula Storefront > Catalog. The eyebrow and key facts come from the
  * heading provider (`HeadingProviderInterface`).
  */
 class ProductHeading implements ArgumentInterface

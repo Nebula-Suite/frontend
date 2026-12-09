@@ -13,7 +13,7 @@ use Nebula\StorefrontCore\Model\Token\RootCss;
 /**
  * Renders the theme <head> additions (the :root custom-property <style> + dark-mode
  * no-flash setter). Rendered directly from root.phtml via createBlock(), not
- * through a layout container: the NFT base-layout reset strips the standard
+ * through a layout container: the Nebula Storefront base-layout reset strips the standard
  * head.additional container (it lives in a module layout file), so a dedicated
  * block with ThemeConfig injected is the reliable way to reach the <head>.
  */

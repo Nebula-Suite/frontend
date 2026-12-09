@@ -9,9 +9,9 @@ use Magento\Framework\View\Element\Block\ArgumentInterface;
 use Magento\Store\Model\ScopeInterface;
 
 /**
- * Storefront catalog presentation toggles for the NFT theme.
+ * Storefront catalog presentation toggles for the Nebula Storefront theme.
  *
- * Backs the admin settings under Stores > Configuration > Nebula NFT >
+ * Backs the admin settings under Stores > Configuration > Nebula Storefront >
  * Catalog. Bound to the layered navigation and product list blocks so the
  * templates stay free of scope config plumbing.
  */
@@ -40,7 +40,7 @@ class CatalogConfig implements ArgumentInterface
 
     /**
      * Render colour swatches on product cards in the grid. Core's "Show Swatches in Product List"
-     * switch turns them off for every theme, so NFT's own toggle can only narrow it.
+     * switch turns them off for every theme, so Nebula Storefront's own toggle can only narrow it.
      */
     public function showCardSwatches(): bool
     {
@@ -55,7 +55,7 @@ class CatalogConfig implements ArgumentInterface
 
     /**
      * Whether any card affordance is shown. When false the whole card stays a
-     * single link (the original NFT behaviour).
+     * single link (the original Nebula Storefront behaviour).
      */
     public function cardHasAffordances(): bool
     {

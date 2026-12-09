@@ -22,7 +22,7 @@ use Nebula\StorefrontCore\ViewModel\ThemeConfig;
  *     to :root[data-nft-skin="key"] and stay inert under any other skin. Omitted when
  *     no skin resolves.
  *   - data-nft-flag-<name>="…" — each layout switch the active skin declares under
- *     `flags`, so a skin picks an NFT layout option by name instead of shipping CSS.
+ *     `flags`, so a skin picks a Nebula Storefront layout option by name instead of shipping CSS.
  *
  * The skin and brand-colour custom properties are NOT set here. They used to ride a
  * style="" attribute on <html>, about 120 declarations on one element. They now

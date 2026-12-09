@@ -7,7 +7,7 @@ namespace Nebula\StorefrontCore\Model\Config\Source;
 use Magento\Framework\Data\OptionSourceInterface;
 
 /**
- * Background style options for header and footer in NFT theme.
+ * Background style options for header and footer in Nebula Storefront theme.
  */
 class HeaderFooterBg implements OptionSourceInterface
 {

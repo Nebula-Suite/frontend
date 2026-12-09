@@ -44,7 +44,7 @@ use Nebula\StorefrontCore\Model\Dev\ViteHmr;
  *
  * **Contributing on somebody else's storefront.** `etc/config.xml` hardens script-src and style-src
  * at `<default>` scope, which is the fallback for every store view in the installation and carries
- * no theme dimension, so a multi-store install got NFT's policy on its Luma views as well. Three of
+ * no theme dimension, so a multi-store install got Nebula Storefront's policy on its Luma views as well. Three of
  * these four now ask which theme is rendering, and each is asserted in both answers.
  */
 final class CspCollectorsTest extends TestCase
@@ -103,7 +103,7 @@ final class CspCollectorsTest extends TestCase
             'style-src-attr' => ['styleAttr'],
             'resource hardening' => ['resourceHardening'],
             'vite hmr' => ['viteHmrEnabled'],
-            // Built in its contributing state, which is a store view that is not on NFT.
+            // Built in its contributing state, which is a store view that is not on Nebula Storefront.
             'off-NFT baseline' => ['offNftBaseline'],
         ];
     }
@@ -201,7 +201,7 @@ final class CspCollectorsTest extends TestCase
     {
         // The T-05 defect. Luma is RequireJS and x-magento-init, both inline, and Knockout needs
         // eval. Config hardened both directives for the whole installation, so installing this
-        // module broke every store view that was not NFT's on the next cache flush.
+        // module broke every store view that was not Nebula Storefront's on the next cache flush.
         $added = $this->offNftBaseline(frontend: true)->collect([]);
 
         $this->assertSame(['script-src', 'style-src'], array_map(
@@ -230,7 +230,7 @@ final class CspCollectorsTest extends TestCase
     public function testNftsOwnStorefrontIsNotHandedThePermissiveBaseline(): void
     {
         // The other direction, and the one that would be silent: a widening collector that fired on
-        // NFT too would put 'unsafe-inline' back on the theme the strict policy was built for, and
+        // Nebula Storefront too would put 'unsafe-inline' back on the theme the strict policy was built for, and
         // nothing would look wrong. The 2026-07-12 enforce pass is what this protects.
         $existing = [new FetchPolicy('script-src', false, [], [], true)];
 
@@ -266,7 +266,7 @@ final class CspCollectorsTest extends TestCase
         // Full-page cache answers most requests without rendering anything, and the theme was read
         // off the loaded design, which is not loaded then. Every cache hit therefore looked like
         // somebody else's storefront: the hardening went away and `'unsafe-inline'` and
-        // `'unsafe-eval'` came back, on NFT's own pages. Unknown now means nobody acts, in either
+        // `'unsafe-eval'` came back, on Nebula Storefront's own pages. Unknown now means nobody acts, in either
         // direction, so the shipped policy is what survives a question we cannot answer.
         $existing = [new FetchPolicy('script-src', false, [], [], true)];
 

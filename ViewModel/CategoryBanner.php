@@ -10,13 +10,13 @@ use Magento\Framework\ObjectManagerInterface;
 use Magento\Framework\View\Element\Block\ArgumentInterface;
 
 /**
- * Category banner image for the NFT category page. Renders the category's `image` attribute as a
+ * Category banner image for the Nebula Storefront category page. Renders the category's `image` attribute as a
  * full-width hero strip, cover-cropped to a wide aspect around the asset's focal point (so the subject
  * stays in frame) and served as webp/avif.
  *
  * Optimisation is an optional, soft dependency on Nebula_Image: when the module is present the
  * banner is resized/cropped/optimised; without it the raw category image URL is returned unchanged, so
- * NFT renders the same banner with or without Nebula installed.
+ * Nebula Storefront renders the same banner with or without Nebula installed.
  */
 class CategoryBanner implements ArgumentInterface
 {

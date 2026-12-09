@@ -13,7 +13,7 @@ use Magento\Framework\View\Element\Block\ArgumentInterface;
  *
  * A Nebula Menu Manager item can carry an image and a badge (NebulaMenuMapper); those render with
  * the `.nft-menu-*` classes of Nebula_StorefrontPro's module.css, which only a shop with Menu Manager
- * loads. NFT's own category tree has neither, so on it every method returns the plain markup.
+ * loads. Nebula Storefront's own category tree has neither, so on it every method returns the plain markup.
  */
 class MenuEntry implements ArgumentInterface
 {
@@ -26,7 +26,7 @@ class MenuEntry implements ArgumentInterface
      * Whether a node points anywhere.
      *
      * A Nebula `label` node is authored with no target on purpose: it is the type for a heading
-     * that only opens a dropdown. NFT's own category tree always has a URL.
+     * that only opens a dropdown. Nebula Storefront's own category tree always has a URL.
      *
      * @param array<string, mixed> $node
      * @return bool

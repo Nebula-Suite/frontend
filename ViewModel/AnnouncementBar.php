@@ -11,7 +11,7 @@ use Magento\Store\Model\ScopeInterface;
 /**
  * Layout of the announcement bar above the header (the Siteation StoreInfo Header USPs).
  *
- * Read from Stores > Configuration > Nebula NFT > Announcement Bar. An unset or unknown value
+ * Read from Stores > Configuration > Nebula Storefront > Announcement Bar. An unset or unknown value
  * falls back to center, so a shop that never touches the setting keeps today's bar.
  */
 class AnnouncementBar implements ArgumentInterface

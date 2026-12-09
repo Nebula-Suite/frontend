@@ -17,7 +17,7 @@ use Symfony\Component\Process\Process;
 
 /**
  * One command that regenerates the theme's generated inputs, stripped module layout files,
- * NFT layout definitions, and then compiles it.
+ * Nebula Storefront layout definitions, and then compiles it.
  *
  * Generation needs a booted Magento — module discovery goes through `ComponentRegistrar`
  * and layout metadata — and compilation needs Node. This command orchestrates the full
@@ -76,7 +76,7 @@ class Build extends Command
         $force = (bool) $input->getOption('force');
         $application = $this->getApplication();
 
-        // 1. Compile NFT layout JSON definitions into layout XML
+        // 1. Compile Nebula Storefront layout JSON definitions into layout XML
         if ($application && $application->has('nebula:storefront-layout:generate')) {
             $output->writeln('<info>Compiling NFT layout definitions...</info>');
             $layoutCmd = $application->find('nebula:storefront-layout:generate');

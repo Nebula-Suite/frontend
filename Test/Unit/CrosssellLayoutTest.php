@@ -7,7 +7,7 @@ namespace Nebula\StorefrontCore\Test\Unit;
 use PHPUnit\Framework\TestCase;
 
 /**
- * The cart cross-sell block the NFT theme declares must obey the same switch as core's.
+ * The cart cross-sell block the Nebula Storefront theme declares must obey the same switch as core's.
  *
  * Core gates `checkout.cart.crosssell` with `ifconfig="checkout/cart/crosssell_enabled"` ("Show
  * Cross-sell Items in the Shopping Cart"). The theme declares its own block under that name, so

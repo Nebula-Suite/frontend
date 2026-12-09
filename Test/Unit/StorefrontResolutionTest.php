@@ -19,7 +19,7 @@ use Nebula\StorefrontCore\Model\Theme\FallbackDirs;
 use Nebula\StorefrontCore\ViewModel\Assets\ViteManifest;
 
 /**
- * The two lookups every NFT page makes before it can render anything: which files the build
+ * The two lookups every Nebula Storefront page makes before it can render anything: which files the build
  * produced, and which skin the store is wearing.
  *
  * Both fail the same way — silently, and to a page that still returns 200. A manifest that cannot be
@@ -538,7 +538,7 @@ class StorefrontResolutionTest extends TestCase
     }
 
     /**
-     * A real FallbackDirs over a bare chain (no configured storefront theme), so the NFT
+     * A real FallbackDirs over a bare chain (no configured storefront theme), so the Nebula Storefront
      * fallback is the whole chain and the consumer resolves exactly the one directory it
      * always did.
      */

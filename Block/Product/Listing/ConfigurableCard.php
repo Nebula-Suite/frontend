@@ -11,7 +11,7 @@ use Magento\Swatches\Block\Product\Renderer\Configurable;
  *
  * Magento's Listing\Configurable strips variant images from the listing config
  * and reloads them through an AJAX media callback (driven by swatch-renderer.js).
- * NFT does the same, but with its own eval-free callback: getJsonConfig() omits
+ * Nebula Storefront does the same, but with its own eval-free callback: getJsonConfig() omits
  * the (large) per-variant images map from the inline island, and the theme's
  * nftConfigurable component fetches it lazily from Controller\Product\Media the
  * first time a swatch is used (see getImagesConfig()). On a typical category page

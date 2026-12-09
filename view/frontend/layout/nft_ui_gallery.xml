@@ -1,7 +1,7 @@
 <?xml version="1.0"?>
 <!--
 /**
- * Nebula NFT — developer mode component gallery (nft/ui/gallery), see Controller\Ui\Gallery.
+ * Nebula Storefront — developer mode component gallery (nft/ui/gallery), see Controller\Ui\Gallery.
  */
 -->
 <page xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"

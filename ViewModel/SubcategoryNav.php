@@ -15,7 +15,7 @@ use Psr\Log\LoggerInterface;
 /**
  * The child categories a category page shows as image cards above the product grid.
  *
- * The shop setting (Nebula NFT > Catalog > Subcategory Nav) is off by default. A category overrides it
+ * The shop setting (Nebula Storefront > Catalog > Subcategory Nav) is off by default. A category overrides it
  * with `nebula_subcategory_nav` (SHOW, HIDE, or empty to follow the shop). Only active children that
  * are in the menu are listed, in menu order; a child without an image still gets a card.
  */

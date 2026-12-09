@@ -146,7 +146,7 @@ class StoreColours
     }
 
     /**
-     * Only mails rendered in an NFT theme (or a child of it) get the NFT colours.
+     * Only mails rendered in a Nebula Storefront theme (or a child of it) get the Nebula Storefront colours.
      *
      * @param Filter $filter
      * @return bool

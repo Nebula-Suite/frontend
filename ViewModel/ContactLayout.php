@@ -10,7 +10,7 @@ use Magento\Framework\App\Config\ScopeConfigInterface;
  * The contact page as a split form page (story block `nft_contact_story` by default), plus the
  * form's own copy: an optional eyebrow, the heading, the intro under it and the submit button label.
  *
- * Read from Stores > Configuration > Nebula NFT > Contact Page.
+ * Read from Stores > Configuration > Nebula Storefront > Contact Page.
  */
 class ContactLayout extends SplitFormPage
 {

@@ -10,7 +10,7 @@ use PHPUnit\Framework\TestCase;
 /**
  * The product page highlights, profile, band, category eyebrow and key facts are Pro.
  * Free leaves them out of both of its layout paths (theme XML and the
- * generated NFT layout JSON) and answers the heading seam with its own null provider, so no Pro class is
+ * generated Nebula Storefront layout JSON) and answers the heading seam with its own null provider, so no Pro class is
  * needed to render the product page.
  */
 final class PdpMerchandisingTierTest extends TestCase

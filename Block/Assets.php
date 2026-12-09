@@ -194,7 +194,7 @@ class Assets extends Template
 
     /**
      * <link> tags for every module stylesheet (view/frontend/web/css/module.css), then for every
-     * NFT-specific one (view/frontend/web/css/nft.css), so a module's NFT rules follow its own
+     * NFT-specific one (view/frontend/web/css/nft.css), so a module's Nebula Storefront rules follow its own
      * Luma-facing ones. Both are emitted before the theme bundle so the theme's own rules win a tie.
      *
      * Served by Magento's static pipeline rather than the Vite build, so a module styles

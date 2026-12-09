@@ -650,7 +650,7 @@ class LayoutAndVariantsTest extends TestCase
             }
         );
 
-        // A real FallbackDirs over a bare chain: no configured storefront theme, so the NFT
+        // A real FallbackDirs over a bare chain: no configured storefront theme, so the Nebula Storefront
         // fallback is the whole chain and the registry reads exactly the one directory it
         // always did.
         $activeTheme = $this->createStub(ActiveTheme::class);

@@ -14,10 +14,10 @@ use Nebula\StorefrontCore\Model\Csp\FrameSrcWildcardCollector;
 
 /**
  * A bundled payment module puts a bare `*` on `frame-src`, which makes every other host in that
- * directive decoration. This removes it on an NFT storefront and must do nothing else.
+ * directive decoration. This removes it on a Nebula Storefront shop and must do nothing else.
  *
  * The assertions that matter are the ones about what it leaves alone: the other hosts, the other
- * directives, and every store view that is not NFT's.
+ * directives, and every store view that is not Nebula Storefront's.
  */
 class FrameSrcWildcardCollectorTest extends TestCase
 {
@@ -73,8 +73,8 @@ class FrameSrcWildcardCollectorTest extends TestCase
     }
 
     /**
-     * A store view on somebody else's theme keeps Magento's policy. This is NFT's posture, not a
-     * judgement about the payment module, and NFT is the theme that claims to enforce.
+     * A store view on somebody else's theme keeps Magento's policy. This is Nebula Storefront's posture, not a
+     * judgement about the payment module, and Nebula Storefront is the theme that claims to enforce.
      */
     public function testAStoreViewThatIsNotNftIsLeftAlone(): void
     {

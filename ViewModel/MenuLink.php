@@ -12,7 +12,7 @@ use Magento\Store\Model\ScopeInterface;
 /**
  * The one extra link every menu variant draws after its categories.
  *
- * Read from Stores > Configuration > Nebula NFT > Menu Link. Text and link are empty by default
+ * Read from Stores > Configuration > Nebula Storefront > Menu Link. Text and link are empty by default
  * and the link renders only when both are set, so a shop that sets neither keeps its menu.
  */
 class MenuLink implements ArgumentInterface

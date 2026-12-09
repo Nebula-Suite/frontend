@@ -15,7 +15,7 @@ use Nebula\StorefrontCore\Model\Theme\FallbackDirs;
 
 /**
  * Runtime registry of theme "skins", discovered from co-located JSON manifests
- * in the NFT theme at Magento_Theme/templates/skins/<key>.json, plus any a module
+ * in the Nebula Storefront theme at Magento_Theme/templates/skins/<key>.json, plus any a module
  * registers through the `skins` DI argument. A skin is a set of
  * design-token overrides, per-component variant selections and feature flags on top
  * of the theme's one stylesheet, so a merchant can restyle the storefront
@@ -165,7 +165,7 @@ class Registry
         }
 
         // The chain fingerprint is part of the id, and dropping it would not be an optimisation:
-        // two stores can resolve through different theme chains (one on NFT, one on a child), and
+        // two stores can resolve through different theme chains (one on Nebula Storefront, one on a child), and
         // a chain-blind id lets whichever store warms the cache first hand its skins to the other
         // — cross-store, silent, and only on a cache hit (T-06).
         // The module pool joins the id for the same reason: DI is per area and per install state.

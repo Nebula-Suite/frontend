@@ -16,7 +16,7 @@ use Nebula\StorefrontCore\ViewModel\SubcategoryNav;
  * its slot there. The rows are kept for an admin without the overview, which draws them per field.
  *
  * Nebula's form engine draws the schematic from generic rows (`heading`, `tiles`, `cards`, `band`,
- * `media`) and knows nothing about these fields; the placement is NFT's to describe. Without
+ * `media`) and knows nothing about these fields; the placement is Nebula Storefront's to describe. Without
  * Nebula's admin installed nothing resolves and this never runs.
  */
 class CategoryFieldPlacements

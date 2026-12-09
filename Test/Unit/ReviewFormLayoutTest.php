@@ -8,7 +8,7 @@ use PHPUnit\Framework\TestCase;
 
 /**
  * The review form template decides on the disclosure through the catalog_config argument, so
- * both layout paths (theme XML and the generated NFT layout JSON) must hand it to the block.
+ * both layout paths (theme XML and the generated Nebula Storefront layout JSON) must hand it to the block.
  */
 final class ReviewFormLayoutTest extends TestCase
 {

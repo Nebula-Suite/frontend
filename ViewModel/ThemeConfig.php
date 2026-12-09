@@ -19,8 +19,8 @@ use Nebula\StorefrontCore\Model\Token\TokenValues;
 use Nebula\StorefrontCore\Model\Variant\Registry;
 
 /**
- * Storefront appearance settings for the NFT theme: brand colours and colour
- * mode. Backs Stores > Configuration > Nebula NFT > Appearance.
+ * Storefront appearance settings for the Nebula Storefront theme: brand colours and colour
+ * mode. Backs Stores > Configuration > Nebula Storefront > Appearance.
  *
  * Brand colours are injected at runtime as CSS custom properties in root.phtml,
  * so the whole site (which styles via var(--color-primary) etc.) restyles with

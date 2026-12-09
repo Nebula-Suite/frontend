@@ -13,9 +13,9 @@ use Magento\Quote\Model\Quote;
 use Magento\Store\Model\ScopeInterface;
 
 /**
- * Cart page presentation settings for the NFT theme.
+ * Cart page presentation settings for the Nebula Storefront theme.
  *
- * Backs the admin settings under Stores > Configuration > Nebula NFT > Cart.
+ * Backs the admin settings under Stores > Configuration > Nebula Storefront > Cart.
  */
 class CartConfig implements ArgumentInterface
 {

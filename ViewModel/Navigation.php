@@ -13,7 +13,7 @@ use Psr\Log\LoggerInterface;
 /**
  * Builds the storefront top navigation category tree for the active store.
  *
- * First NFT view model. View models implement ArgumentInterface and are bound
+ * First Nebula Storefront view model. View models implement ArgumentInterface and are bound
  * to blocks via layout XML <argument xsi:type="object">. They hold no request
  * state and expose typed, render ready data to phtml.
  */

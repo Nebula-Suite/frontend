@@ -12,7 +12,7 @@ use Magento\Store\Model\ScopeInterface;
  * The copy of the mobile menu's default slot blocks: a heading above the menu, and a call to
  * action pinned below it.
  *
- * Read from Stores > Configuration > Nebula NFT > Mobile Menu. Every value is empty by default and
+ * Read from Stores > Configuration > Nebula Storefront > Mobile Menu. Every value is empty by default and
  * an empty value renders nothing, so a shop that sets none draws the drawer it always did.
  */
 class MobileMenu implements ArgumentInterface

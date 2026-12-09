@@ -7,7 +7,7 @@ namespace Nebula\StorefrontCore\ViewModel;
 use Magento\Framework\View\Element\Block\ArgumentInterface;
 
 /**
- * Inline SVG icon provider for the NFT theme and the Nebula UI components.
+ * Inline SVG icon provider for the Nebula Storefront theme and the Nebula UI components.
  *
  * Replaces the Nebula UI library's icon view model: templates call
  * $icons->render('cart', 'h-6 w-6') and get an inline <svg> (no icon font, no

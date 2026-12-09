@@ -14,7 +14,7 @@ use Magento\Framework\View\Element\Template;
  * files and the chips in one place. The swatch templates put properties() on each swatch group
  * through CustomProperties; .c-swatch reads them. Templates obtain it with
  * $block->getLayout()->createBlock(SwatchSize::class), as the layered navigation block has no
- * NFT view models wired.
+ * Nebula Storefront view models wired.
  */
 class SwatchSize extends Template
 {

@@ -12,7 +12,7 @@ use Nebula\StorefrontCore\Model\Search\ProductSuggestions;
 use Psr\Log\LoggerInterface;
 
 /**
- * Nebula NFT — header search suggestions (nft/search/suggest?q=...).
+ * Nebula Storefront — header search suggestions (nft/search/suggest?q=...).
  *
  * The dropdown used to post a `products` query straight to /graphql. Shops block
  * that route as containment for CVE-2026-75650, which killed the one storefront

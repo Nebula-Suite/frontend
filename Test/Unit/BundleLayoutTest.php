@@ -19,7 +19,7 @@ require_once __DIR__ . '/_files/generated-code.php';
 
 /**
  * The Free side of the bundle page layouts: layout A only, while the setting, the per-product
- * field and its attribute stay in Free. NFT Pro's resolver is tested in nft-pro.
+ * field and its attribute stay in Free. Nebula Storefront Pro's resolver is tested in nft-pro.
  *
  * The attribute half guards the admin field: it must only appear on bundle products, be editable
  * per store view, and live in the existing Design group so a simple product never grows an empty

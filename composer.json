@@ -1,6 +1,6 @@
 {
     "name": "nebula/magento2-storefront-core",
-    "description": "Companion module for the Nebula NFT frontend theme: view models, DI, layout strip wiring.",
+    "description": "Companion module for the Nebula Storefront theme: view models, DI, layout strip wiring.",
     "type": "magento2-module",
     "license": [
         "OSL-3.0",

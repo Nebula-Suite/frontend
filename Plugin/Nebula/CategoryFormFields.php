@@ -15,7 +15,7 @@ use Nebula\StorefrontCore\Model\Category\PdpBandAttribute;
 use Nebula\StorefrontCore\ViewModel\SubcategoryNav;
 
 /**
- * Puts NFT's category attributes on Nebula's category form, in one Promotions tab after the Content
+ * Puts Nebula Storefront's category attributes on Nebula's category form, in one Promotions tab after the Content
  * tab: the Category hero slot for Pro's launcher, the product grid promo and tile fields, the product
  * page band and gallery, and the subcategory nav. Each slot that has a storefront spot carries a
  * schematic of it. Fields Magento ships stay where they are. Another module adds its own fields to a

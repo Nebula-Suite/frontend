@@ -17,7 +17,7 @@ use Nebula\StorefrontCore\Setup\Migration\ThemeCodeRename;
 use Nebula\StorefrontCore\Setup\RecurringData;
 
 /**
- * Claiming the storefront for NFT, and the ordering that made the old version a no-op.
+ * Claiming the storefront for Nebula Storefront, and the ordering that made the old version a no-op.
  *
  * The mechanism this file exists for is **when** the claim runs, not what it decides. Until
  * 2026-09-10 the claim was a data patch. Magento registers themes in `Magento_Theme`'s recurring
@@ -250,7 +250,7 @@ final class StorefrontThemeClaimTest extends TestCase
 
     public function testAStorefrontAlreadyOnNftIsNotRewritten(): void
     {
-        // NFT is not in the replaceable list, so an install that was fixed by hand in admin before
+        // Nebula Storefront is not in the replaceable list, so an install that was fixed by hand in admin before
         // this shipped is a no-op rather than a redundant write.
         $this->assertStorefrontSurvives(
             currentTheme: $this->theme(self::NFT_THEME_ID),

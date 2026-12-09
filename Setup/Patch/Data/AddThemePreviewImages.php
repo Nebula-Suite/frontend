@@ -13,7 +13,7 @@ use Magento\Framework\Setup\Patch\DataPatchInterface;
 use Nebula\StorefrontCore\Setup\Migration\LegacyNames;
 
 /**
- * Gives the Nebula NFT themes their preview image on shops that registered them before the
+ * Gives the Nebula Storefront themes their preview image on shops that registered them before the
  * themes shipped media/preview.jpg.
  *
  * Magento copies a theme's preview only when it first registers the theme row, so those shops

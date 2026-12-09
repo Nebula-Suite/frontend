@@ -9,7 +9,7 @@ use Nebula\StorefrontCore\Plugin\Nebula\CategoryFieldPlacements;
 use PHPUnit\Framework\TestCase;
 
 /**
- * Every NFT category content field tells Nebula's form where it lands on the storefront.
+ * Every Nebula Storefront category content field tells Nebula's form where it lands on the storefront.
  */
 class CategoryFieldPlacementsTest extends TestCase
 {

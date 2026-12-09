@@ -13,7 +13,7 @@ use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 
 /**
- * Storable NFT pages lose `no-store`; everything else keeps what core set.
+ * Storable Nebula Storefront pages lose `no-store`; everything else keeps what core set.
  */
 class BfcacheHeadersTest extends TestCase
 {

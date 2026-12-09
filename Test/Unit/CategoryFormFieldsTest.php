@@ -13,7 +13,7 @@ use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 
 /**
- * NFT's category fields on every view of Nebula's category form.
+ * Nebula Storefront's category fields on every view of Nebula's category form.
  */
 class CategoryFormFieldsTest extends TestCase
 {

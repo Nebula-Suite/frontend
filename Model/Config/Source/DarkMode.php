@@ -7,7 +7,7 @@ namespace Nebula\StorefrontCore\Model\Config\Source;
 use Magento\Framework\Data\OptionSourceInterface;
 
 /**
- * Default colour-mode options for the NFT theme appearance config.
+ * Default colour-mode options for the Nebula Storefront theme appearance config.
  */
 class DarkMode implements OptionSourceInterface
 {

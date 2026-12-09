@@ -16,10 +16,10 @@ use Magento\Sales\Api\OrderRepositoryInterface;
 use Psr\Log\LoggerInterface;
 
 /**
- * Nebula NFT — cancels a customer order.
+ * Nebula Storefront — cancels a customer order.
  *
  * The stock cancel UI submitted a GraphQL `cancelOrder` mutation from a Knockout
- * modal (both removed by the NFT reset / native-first rule). This first-class
+ * modal (both removed by the Nebula Storefront reset / native-first rule). This first-class
  * endpoint reproduces the logged-in resolver's path server-side: verify the
  * order belongs to the session customer, re-check it is cancellable
  * (OrderCancellationUi\ViewModel\Config — config gate + order state), validate

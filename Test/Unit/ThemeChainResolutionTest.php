@@ -26,7 +26,7 @@ use Nebula\StorefrontCore\Model\Variant\Registry as VariantRegistry;
  * The old resolution asked the ComponentRegistrar for `frontend/Nebula/Storefront` by name, so a
  * child theme inherited every Magento behaviour (templates, layout, static files) and NONE of
  * this stack's own (manifest, skins, variants, compile input). What is pinned here is the chain:
- * ActiveTheme walks it once, FallbackDirs turns it into directories with the NFT theme as the
+ * ActiveTheme walks it once, FallbackDirs turns it into directories with the Nebula Storefront theme as the
  * guaranteed floor, and the registries merge across it so a child adds and overrides without
  * touching the parent. The cache id carrying the chain fingerprint is asserted too, because that
  * is the piece a cleanup would delete first: without it, whichever store warms the cache hands

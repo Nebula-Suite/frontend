@@ -11,7 +11,7 @@ use Symfony\Component\Console\Input\InputOption;
 use Symfony\Component\Console\Output\OutputInterface;
 
 /**
- * Toggle the Vite HMR dev server for the NFT theme.
+ * Toggle the Vite HMR dev server for the Nebula Storefront theme.
  *
  *   bin/magento nebula:storefront:vite-hmr --enable [--origin=http://localhost:5173]
  *   bin/magento nebula:storefront:vite-hmr --disable

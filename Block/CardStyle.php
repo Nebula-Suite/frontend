@@ -22,7 +22,7 @@ use Nebula\StorefrontCore\ViewModel\ThemeConfig;
  * (product/list.phtml and the catalog-widget grid.phtml) ask this block for the
  * active card's wrapper class and apply it to the card `<li>`. Both templates
  * obtain it with $block->getLayout()->createBlock(CardStyle::class), so the
- * catalog-widget block (which has no NFT view models wired) can use it too.
+ * catalog-widget block (which has no Nebula Storefront view models wired) can use it too.
  *
  * The stored key is validated against the registry; an unknown/missing value
  * falls back to the registry default, and an empty registry falls back to the

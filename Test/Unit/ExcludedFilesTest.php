@@ -9,7 +9,7 @@ use PHPUnit\Framework\TestCase;
 /**
  * `excludedFiles` is keyed by module name, and a key that matches no module is ignored without
  * a word: the layout strip then strips that module's layout and the page renders as if it were
- * absent. That is how a module rename took the passkey login button off every NFT storefront. The
+ * absent. That is how a module rename took the passkey login button off every Nebula Storefront. The
  * list names packages this repo does not depend on, so the declaration is the only thing to assert.
  */
 class ExcludedFilesTest extends TestCase

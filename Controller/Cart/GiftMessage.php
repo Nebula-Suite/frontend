@@ -14,11 +14,11 @@ use Magento\GiftMessage\Model\GiftMessageManager;
 use Psr\Log\LoggerInterface;
 
 /**
- * Nebula NFT — saves the cart's order-level gift message.
+ * Nebula Storefront — saves the cart's order-level gift message.
  *
- * The stock cart gift message saved through Knockout -> REST, which the NFT
+ * The stock cart gift message saved through Knockout -> REST, which the Nebula Storefront
  * base-layout reset removed along with the cart's KO blocks. This first-class
- * endpoint lets the NFT cart's native gift-options form post the message; it
+ * endpoint lets the Nebula Storefront cart's native gift-options form post the message; it
  * reads the legacy `giftmessage[quote][<id>]` field names and hands them to the
  * vendor GiftMessageManager (which persists the gift_message row and links it
  * to the quote), then redirects back to the cart.

@@ -12,14 +12,14 @@ use Magento\Framework\App\State;
 use Nebula\StorefrontCore\Model\ActiveTheme;
 
 /**
- * Storefront CSP resource-directive hardening (WS2). The NFT posture keeps inline
+ * Storefront CSP resource-directive hardening (WS2). The Nebula Storefront posture keeps inline
  * *styles* allowed (style-src-attr 'unsafe-inline') because CSS custom properties
  * are how components are themed — inline styles cannot execute script. The real
  * risk lives in what resources a document can pull, so we harden *those* vectors
  * instead: object-src 'none' blocks <object>/<embed>/<applet> (a classic
  * injection/exfiltration surface the theme never uses).
  *
- * NFT store views only. `object-src 'none'` is the one directive here that cannot be
+ * Nebula Storefront store views only. `object-src 'none'` is the one directive here that cannot be
  * taken back: FetchPolicyMerger ORs `isNoneAllowed`, so no later collector can widen
  * it again. A store view on somebody else's theme must therefore never receive it.
  *

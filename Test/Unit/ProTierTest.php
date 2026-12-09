@@ -112,7 +112,7 @@ final class ProTierTest extends TestCase
     }
 
     /**
-     * The real registry over the NFT theme alone, as a Free install has it.
+     * The real registry over the Nebula Storefront theme alone, as a Free install has it.
      *
      * @return VariantRegistry
      */

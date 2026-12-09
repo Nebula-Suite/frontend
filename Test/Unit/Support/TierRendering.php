@@ -33,7 +33,7 @@ use Psr\Log\LoggerInterface;
  *     $html = $this->renderTemplate($themeConfig->variantTemplate('header', $key), $data);
  *     $this->assertStringContainsString($this->tierExpect('header-classic', 'header-centered'), $html);
  *
- * Templates resolve the way the storefront resolves them for the NFT theme: a theme override
+ * Templates resolve the way the storefront resolves them for the Nebula Storefront theme: a theme override
  * first, then the module's view/frontend/templates. Partials a template renders through
  * `Nebula\StorefrontCore\Block\Partial` are rendered too, down to $depth levels, and below that left
  * as an HTML comment naming the template, so a test only has to feed the templates it asserts on.
@@ -82,7 +82,7 @@ trait TierRendering
     }
 
     /**
-     * The NFT theme package root.
+     * The Nebula Storefront theme package root.
      *
      * @return string
      */

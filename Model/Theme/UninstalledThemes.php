@@ -25,7 +25,7 @@ use Magento\Theme\Model\ResourceModel\Theme\CollectionFactory;
  * A virtual theme Magento creates itself is not listed: `createVirtualTheme()` leaves `theme_path`
  * null, so it claims no directory. That does not make it usable. Its static files are served under
  * `_theme<id>`, which the static resource handler rejects, so the storefront renders unstyled
- * (measured on 2.4.9). NFT skins are not virtual themes. The shape listed here
+ * (measured on 2.4.9). Nebula Storefront skins are not virtual themes. The shape listed here
  * is a row with a path and no files, which Magento manufactures itself:
  * `Theme\Registration::checkPhysicalThemes()` takes a PHYSICAL theme whose files have vanished and
  * flips its type to virtual, touching nothing else, so the path stays behind.

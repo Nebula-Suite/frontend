@@ -7,7 +7,7 @@ namespace Nebula\StorefrontCore\Model\Config\Backend;
 use Magento\Config\Model\Config\Backend\Image as MagentoImage;
 
 /**
- * Backend model for NFT config images stored under the field's own upload_dir. Identical to
+ * Backend model for Nebula Storefront config images stored under the field's own upload_dir. Identical to
  * Magento's config image backend but also accepts webp and avif.
  */
 class Image extends MagentoImage

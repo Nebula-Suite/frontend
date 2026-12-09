@@ -11,7 +11,7 @@ use Nebula\StorefrontCore\ViewModel\GuestSectionSnapshot;
 /**
  * Renders the default private-content section-data island for the customerData
  * Alpine store. Created directly from root.phtml via createBlock() (like
- * ThemeHead): the NFT base-layout reset strips module layout blocks, so a
+ * ThemeHead): the Nebula Storefront base-layout reset strips module layout blocks, so a
  * dedicated block with the view model injected is the reliable way to emit this
  * just before the core bundle at the end of <body>.
  */

@@ -11,10 +11,10 @@ use Magento\Framework\View\Design\ThemeInterface;
 use Magento\Framework\View\DesignInterface;
 
 /**
- * Whether the storefront being served right now is running the NFT theme.
+ * Whether the storefront being served right now is running the Nebula Storefront theme.
  *
  * A Magento installation can carry several store views on several themes, and a module installs
- * into all of them at once. Everything this package does to the page is NFT's business and nobody
+ * into all of them at once. Everything this package does to the page is Nebula Storefront's business and nobody
  * else's, so anything with a store-wide reach has to ask this question first. `etc/config.xml`
  * cannot: a `<default>` block is the fallback for every store view in the installation and has no
  * theme dimension at all.
@@ -27,15 +27,15 @@ use Magento\Framework\View\DesignInterface;
  *
  * **It resolves the theme from configuration, not from the loaded design, and that is the fix.**
  * `getDesignTheme()` needs `Area::load('design')`, which does not happen when full-page cache
- * answers the request: PHP never renders the page. So on a **cache hit** it reported "not NFT" for
- * NFT's own storefront, and the CSP callers duly widened `script-src` back to `'unsafe-inline'
+ * answers the request: PHP never renders the page. So on a **cache hit** it reported "not Nebula Storefront" for
+ * Nebula Storefront's own storefront, and the CSP callers duly widened `script-src` back to `'unsafe-inline'
  * 'unsafe-eval'` and dropped the policy to report-only. That is the majority of page views, and it
  * was invisible because every measurement was taken straight after a cache flush, which is always a
  * miss. `getConfigurationDesignTheme()` is a scope-config read of `design/theme/theme_id`, which is
  * available whether or not anything rendered.
  *
  * The comparison walks the whole inheritance chain rather than the theme's own path, because a
- * merchant who customises NFT in admin gets a **virtual** theme whose own full path is not
+ * merchant who customises Nebula Storefront in admin gets a **virtual** theme whose own full path is not
  * `frontend/Nebula/Storefront` and whose parent is. Comparing the theme alone would read that store as
  * somebody else's and hand it the permissive policy.
  */
@@ -51,7 +51,7 @@ class ActiveTheme
     private ?array $chain = null;
 
     /**
-     * @param string[] $themePaths theme full paths that count as NFT, including any child theme
+     * @param string[] $themePaths theme full paths that count as Nebula Storefront, including any child theme
      *                             a distribution wants treated as the same storefront
      */
     public function __construct(
@@ -63,9 +63,9 @@ class ActiveTheme
     }
 
     /**
-     * Whether this is a storefront request served by NFT or by a theme that inherits from it.
+     * Whether this is a storefront request served by Nebula Storefront or by a theme that inherits from it.
      *
-     * @return bool|null true when it is NFT's, false when it is definitely somebody else's, and
+     * @return bool|null true when it is Nebula Storefront's, false when it is definitely somebody else's, and
      *                   null when the theme cannot be determined — not a storefront request, no
      *                   theme configured, or a configured id that resolves to nothing.
      */
@@ -92,7 +92,7 @@ class ActiveTheme
      * Unlike isNft() this does not require the frontend area: the chain describes the CONFIGURED
      * storefront theme, which is a scope-config read that answers the same in admin and CLI, and
      * the admin-side consumers (the JIT compile input) need exactly that. Default scope only —
-     * a multi-store install whose stores run different NFT children resolves the default store's
+     * a multi-store install whose stores run different Nebula Storefront children resolves the default store's
      * chain here, which is the pre-existing posture of every consumer this replaces.
      *
      * @return list<string>

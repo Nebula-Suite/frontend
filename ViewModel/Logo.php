@@ -18,7 +18,7 @@ use Magento\Theme\ViewModel\Block\Html\Header\LogoPathResolver;
 use Magento\Theme\ViewModel\Block\Html\Header\LogoSizeResolver;
 
 /**
- * Single source of truth for the store logo across the NFT shell (header and
+ * Single source of truth for the store logo across the Nebula Storefront shell (header and
  * footer variants), rendered by partials/logo.phtml. See proposals/07-logo.md.
  *
  * The header logo honours Magento's standard backend settings
@@ -192,7 +192,7 @@ class Logo implements ArgumentInterface
     /**
      * Route a raster logo URL through the Nebula image optimiser (resize + webp/avif) when the module
      * is present; otherwise (or for svg/ico, or on any failure) return the original URL unchanged.
-     * Optional, soft dependency: NFT renders the same logo without Nebula_Image installed.
+     * Optional, soft dependency: Nebula Storefront renders the same logo without Nebula_Image installed.
      */
     private function optimise(string $url, string $path): string
     {

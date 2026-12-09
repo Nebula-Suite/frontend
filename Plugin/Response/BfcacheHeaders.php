@@ -11,7 +11,7 @@ use Nebula\StorefrontCore\Model\ActiveTheme;
 use Nebula\StorefrontCore\Plugin\PageCache\MarkCacheHit;
 
 /**
- * Lets NFT pages the full page cache may store into the browser's back/forward cache.
+ * Lets Nebula Storefront pages the full page cache may store into the browser's back/forward cache.
  *
  * The built-in full page cache calls `setNoCacheHeaders()` on every page it stores, and core
  * answers with `no-store`, which bars the page from the back/forward cache. Magento's own fix
@@ -20,8 +20,8 @@ use Nebula\StorefrontCore\Plugin\PageCache\MarkCacheHit;
  *
  * It only rewrites a header core just set with `no-store`, so on a Magento that already carries
  * the fix it finds nothing to change and stays out of the way. Uncacheable pages (cart,
- * checkout, account) never had a public `s-maxage` and keep `no-store`. Limited to NFT
- * storefronts because NFT's `bfcache.ts` refreshes the private state a restored page shows;
+ * checkout, account) never had a public `s-maxage` and keep `no-store`. Limited to Nebula Storefront
+ * storefronts because Nebula Storefront's `bfcache.ts` refreshes the private state a restored page shows;
  * Luma and Hyvä do not.
  */
 class BfcacheHeaders
@@ -56,7 +56,7 @@ class BfcacheHeaders
     }
 
     /**
-     * Drop `no-store` from a storable page on an NFT storefront that has the switch on.
+     * Drop `no-store` from a storable page on a Nebula Storefront shop that has the switch on.
      *
      * @param Http $subject
      * @param mixed $result
