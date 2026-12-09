@@ -1,6 +1,6 @@
 <?xml version="1.0"?>
 <!--
-    Survive the layout strip (used by the NFT theme) so this bridge's checkout layout
+    Survive the layout strip (used by the Nebula Storefront theme) so this bridge's checkout layout
     is NOT stripped along with the rest of the storefront layout. Mirrors how the
     checkout module's own layout is excluded (see nft-core). This is the strip module's
     documented self-registration pattern; it is inert on any theme the strip does not
