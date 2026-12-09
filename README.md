@@ -34,21 +34,21 @@ feature to the theme. This module reunites the feature and makes it installable 
 | Module name / namespace | `Nebula_Checkout` / `Nebula\Checkout\` |, |
 | Composer package | `nebula/magento2-checkout` | sits beside the other `siteation/magento2-*` packages |
 | Route | **joins** the existing `nft` route, keeps `nft/checkout/*` paths | the compiled Alpine bundle hardcodes those endpoints; no breakage during extraction |
-| View models | the module ships its **own** `Price`, `ProductImage`, `Directory`, `ReCaptcha` (`ViewModel/`) | zero Siteation dependency, installs on any theme with just Magento (they were briefly reused from nft-core; now owned, trimmed to what checkout needs) |
-| reCAPTCHA / Mollie / layout strip | runtime-guarded, **not** required/sequenced | module installs cleanly without them; the layout strip opt-outs are strings in `di.xml` (checkout page in nft-core, success page here), inert where the strip is absent |
+| View models | the module ships its **own** `Price`, `ProductImage`, `Directory`, `ReCaptcha` (`ViewModel/`) | zero Siteation dependency, installs on any theme with just Magento (they were briefly reused from storefront-core; now owned, trimmed to what checkout needs) |
+| reCAPTCHA / Mollie / layout strip | runtime-guarded, **not** required/sequenced | module installs cleanly without them; the layout strip opt-outs are strings in `di.xml` (checkout page in storefront-core, success page here), inert where the strip is absent |
 | Frontend build | **module owns it** (own esbuild), ship prebuilt `checkout.js` | drop-in install with no theme Node build |
 | Styling | semantic classes + `tokens.css`, swappable skin | remove hard Tailwind lock-in; Fylgja-ready |
 
 > **Fully standalone:** the module has **no Siteation dependency**, it requires only Magento modules and
 > ships its own view models, JS bundle, and CSS skin. It installs on any theme (Nebula Storefront, stock, Luma-family, a
-> foreign Hyvä theme). The four view models were briefly reused from `nft-core` during extraction; they are
+> foreign Hyvä theme). The four view models were briefly reused from `storefront-core` during extraction; they are
 > now owned here (trimmed to the checkout's needs) so the repo is self-contained and distributable.
 
 ---
 
 ## Port map: what moves here, from where
 
-### PHP: MOVE from `nft-core` (checkout-specific, already theme-independent → low risk)
+### PHP: MOVE from `storefront-core` (checkout-specific, already theme-independent → low risk)
 
 | Source (`magento2-storefront-core/`) | Destination (`Nebula\Checkout\`) |
 |---|---|
@@ -63,9 +63,9 @@ feature to the theme. This module reunites the feature and makes it installable 
 
 On move: change namespace `Nebula\StorefrontCore\` → `Nebula\Checkout\` for these classes.
 
-### View models: OWNED (follow-up: dropped the nft-core dep)
+### View models: OWNED (follow-up: dropped the storefront-core dep)
 `ViewModel/{Price,ProductImage,Directory,ReCaptcha}.php`, the module ships its own (trimmed) copies, so it
-has no `nft-core` dependency. nft-core keeps its own broader versions for the ~10 other surfaces that use
+has no `storefront-core` dependency. storefront-core keeps its own broader versions for the ~10 other surfaces that use
 them; the two are independent.
 
 ### Config: MOVE / SPLIT
@@ -73,10 +73,10 @@ them; the two are independent.
 | Item | Action |
 |---|---|
 | `etc/frontend/di.xml` → `PaymentInformation` `redirectResolvers` (mollie) | move to this module's `etc/frontend/di.xml` (re-point to `Nebula\Checkout\...`) |
-| `etc/frontend/di.xml` → `HeaderManager` speculation-rules | **stays** in nft-core (not checkout) |
+| `etc/frontend/di.xml` → `HeaderManager` speculation-rules | **stays** in storefront-core (not checkout) |
 | `etc/adminhtml/system.xml` → `nebula_storefront/checkout/gateway_redirect_map` | move the checkout field group here (keep config path or migrate, see below) |
 | `etc/acl.xml`, `etc/csp_whitelist.xml`, `etc/config.xml` CSP | checkout needs **nothing** moved, CSP posture is site-wide and inherited; the checkout is already inline-script-free |
-| `etc/frontend/routes.xml` (`nft/cart/giftMessage`) | **stays** in nft-core; this module joins the `nft` route (done) |
+| `etc/frontend/routes.xml` (`nft/cart/giftMessage`) | **stays** in storefront-core; this module joins the `nft` route (done) |
 
 > `gateway_redirect_map` config-path: keep `nebula_storefront/checkout/gateway_redirect_map` for a zero-migration
 > move, or switch to `nebula_checkout/general/gateway_redirect_map` with a data patch. Decide at move time.
@@ -91,17 +91,17 @@ them; the two are independent.
 | Tailwind classes in the template | replaced by the semantic-class + `tokens.css` contract |
 
 The block-injecting layout will reference `Nebula\Checkout\Block\Checkout` and keep injecting the
-shared nft-core view models.
+shared storefront-core view models.
 
 ---
 
 ## Remaining steps (from the plan)
 
 1. **[done]** module skeleton, route, tree, token contract.
-2. **[done]** Moved the checkout PHP (table above); namespaces + nft-core references updated; added this
+2. **[done]** Moved the checkout PHP (table above); namespaces + storefront-core references updated; added this
    module's `etc/frontend/di.xml` (redirect resolvers), `etc/adminhtml/system.xml` (config path
    `nebula_checkout/payment/gateway_redirect_map`), `etc/acl.xml`, and a data patch migrating the old
-   `nebula_nft/checkout/*` value. Old copies removed from nft-core; theme layout/template repointed.
+   `nebula_nft/checkout/*` value. Old copies removed from storefront-core; theme layout/template repointed.
    Verified: DI graph resolves in the frontend area (incl. injected Mollie resolver), data patch recorded,
    `/checkout` 302s to cart, `/nft/checkout/*` route resolves.
 3. **[done]** Moved `checkout_index_index.xml` + `onepage.phtml` into the module. The layout is
@@ -132,7 +132,7 @@ shared nft-core view models.
    stock KO checkout (no-op on Nebula Storefront). Framework-free `web/js/watchdog.js` reveals a reload fallback (+ hides the
    inert form) if `window.__nftCheckoutBooted` is unset after 8s. Verified: normal boot / killed bundle /
    toggle-off all behave.
-7. Theme keeps only token overrides. (The theme layout/template were already removed in step 3; nft-core no
+7. Theme keeps only token overrides. (The theme layout/template were already removed in step 3; storefront-core no
    longer references checkout. Any residual theme-token defaults stay in the theme.)
 
 ## Verify (per step)
