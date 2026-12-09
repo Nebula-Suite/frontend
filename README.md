@@ -29,7 +29,7 @@ Once a Magento release carries the fix, the plugin finds nothing to change and s
 
 ## Docs
 
-- Report site: `docs/nft-v2/`
+- Developer docs: [`docs/developer/`](../../docs/developer/index.md)
 
 ## License
 
