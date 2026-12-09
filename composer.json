@@ -11,6 +11,7 @@
         "nebula/magento2-storefront-core": "^1.0",
         "nebula/magento2-checkout": "^1.0",
         "nebula/magento2-theme-storefront": "^1.0",
+        "nebula/module-product-label-storefront": "^1.4",
         "siteation/magento2-storeinfo": "^4.0",
         "siteation/magento2-storeinfo-menus": "^2.0",
         "siteation/magento2-storeinfo-usps": "^2.1"

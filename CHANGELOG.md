@@ -9,6 +9,10 @@ Versions move in **lockstep** across every package in the NFT stack.
 
 ## [Unreleased]
 
+### Added
+
+- **The storefront stack now requires `nebula/module-product-label-storefront`,** so every storefront shop gets product labels.
+
 ## [1.2.0]
 
 No changes in this package. The version moves in lockstep with the stack.
