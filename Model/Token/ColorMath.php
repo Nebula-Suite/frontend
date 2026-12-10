@@ -123,7 +123,10 @@ final class ColorMath
     {
         $parts = self::lightDarkParts($color);
         if ($parts !== null) {
-            return 'light-dark(' . self::contrast($parts['light']) . ', ' . self::contrast($parts['dark']) . ')';
+            $light = self::contrast($parts['light']);
+            $dark = self::contrast($parts['dark']);
+
+            return $light === $dark ? $light : "light-dark({$light}, {$dark})";
         }
 
         $luminance = self::luminance($color);
@@ -226,6 +229,114 @@ final class ColorMath
         }
 
         return (max($a, $b) + 0.05) / (min($a, $b) + 0.05);
+    }
+
+    /**
+     * A dark mode version of a brand colour: same hue and chroma, lightness raised in oklch until
+     * the colour reaches the ratio against every given dark background. A colour that already
+     * passes is returned unchanged.
+     *
+     * @param string $color
+     * @param list<string> $backgrounds hex dark backgrounds the colour is painted on
+     * @param float $minRatio
+     * @return string|null null when the colour is not a hex colour or no lightness reaches the ratio
+     */
+    public static function deriveDark(string $color, array $backgrounds, float $minRatio = 3.0): ?string
+    {
+        $rgb = self::hexToRgb($color);
+        if ($rgb === null || $backgrounds === []) {
+            return null;
+        }
+
+        $passes = static function (string $candidate) use ($backgrounds, $minRatio): bool {
+            foreach ($backgrounds as $background) {
+                $ratio = self::contrastRatio($candidate, $background);
+                if ($ratio === null || $ratio < $minRatio) {
+                    return false;
+                }
+            }
+
+            return true;
+        };
+        $hex = self::rgbToHex($rgb);
+        if ($passes($hex)) {
+            return $hex;
+        }
+
+        [$lightness, $chroma, $hue] = self::rgbToOklch($rgb);
+        for ($step = 1; $step <= 60; $step++) {
+            $candidate = self::oklchToHex(min(1.0, $lightness + $step * 0.01), $chroma, $hue);
+            if ($passes($candidate)) {
+                return $candidate;
+            }
+        }
+
+        return null;
+    }
+
+    /**
+     * @param array{0:int,1:int,2:int} $rgb
+     * @return string
+     */
+    private static function rgbToHex(array $rgb): string
+    {
+        return sprintf('#%02x%02x%02x', ...$rgb);
+    }
+
+    /**
+     * @param array{0:int,1:int,2:int} $rgb
+     * @return array{0:float,1:float,2:float} lightness 0 to 1, chroma, hue in degrees
+     */
+    private static function rgbToOklch(array $rgb): array
+    {
+        [$r, $g, $b] = array_map(static function (int $value): float {
+            $channel = $value / 255;
+            return $channel <= 0.04045 ? $channel / 12.92 : (($channel + 0.055) / 1.055) ** 2.4;
+        }, $rgb);
+        $l = (0.4122214708 * $r + 0.5363325363 * $g + 0.0514459929 * $b) ** (1 / 3);
+        $m = (0.2119034982 * $r + 0.6806995451 * $g + 0.1073969566 * $b) ** (1 / 3);
+        $s = (0.0883024619 * $r + 0.2817188376 * $g + 0.6299787005 * $b) ** (1 / 3);
+        $lab = [
+            0.2104542553 * $l + 0.7936177850 * $m - 0.0040720468 * $s,
+            1.9779984951 * $l - 2.4285922050 * $m + 0.4505937099 * $s,
+            0.0259040371 * $l + 0.7827717662 * $m - 0.8086757660 * $s,
+        ];
+
+        return [$lab[0], hypot($lab[1], $lab[2]), fmod(rad2deg(atan2($lab[2], $lab[1])) + 360, 360)];
+    }
+
+    /**
+     * An oklch colour as hex. Out of gamut colours lose chroma, never lightness or hue.
+     *
+     * @param float $lightness
+     * @param float $chroma
+     * @param float $hue degrees
+     * @return string
+     */
+    private static function oklchToHex(float $lightness, float $chroma, float $hue): string
+    {
+        for ($try = 0; $try < 40; $try++) {
+            $a = $chroma * cos(deg2rad($hue));
+            $b = $chroma * sin(deg2rad($hue));
+            $l = ($lightness + 0.3963377774 * $a + 0.2158037573 * $b) ** 3;
+            $m = ($lightness - 0.1055613458 * $a - 0.0638541728 * $b) ** 3;
+            $s = ($lightness - 0.0894841775 * $a - 1.2914855480 * $b) ** 3;
+            $linear = [
+                4.0767416621 * $l - 3.3077115913 * $m + 0.2309699292 * $s,
+                -1.2684380046 * $l + 2.6097574011 * $m - 0.3413193965 * $s,
+                -0.0041960863 * $l - 0.7034186147 * $m + 1.7076147010 * $s,
+            ];
+            if (min($linear) >= -0.0005 && max($linear) <= 1.0005) {
+                break;
+            }
+            $chroma *= 0.95;
+        }
+
+        return self::rgbToHex(array_map(static function (float $value): int {
+            $value = max(0.0, min(1.0, $value));
+            $encoded = $value <= 0.0031308 ? 12.92 * $value : 1.055 * $value ** (1 / 2.4) - 0.055;
+            return (int) round($encoded * 255);
+        }, $linear));
     }
 
     /**

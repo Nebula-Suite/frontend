@@ -22,11 +22,79 @@ class TokenValuesTest extends TestCase
         self::assertSame([], $this->values([]));
     }
 
+    public function testADarkRedPrimaryGetsALighterDarkModeColourThatPassesThreeToOne(): void
+    {
+        $values = $this->values(['nebula_storefront/appearance/primary_color' => '#7a1f4d']);
+
+        $parts = ColorMath::lightDarkParts($values['color-primary']);
+        self::assertNotNull($parts);
+        self::assertSame('#7a1f4d', $parts['light']);
+        self::assertGreaterThanOrEqual(3.0, ColorMath::contrastRatio($parts['dark'], '#111827'));
+        self::assertGreaterThanOrEqual(3.0, ColorMath::contrastRatio($parts['dark'], '#0b0f19'));
+        self::assertSame('#ffffff', $values['color-on-primary']);
+    }
+
+    public function testAColourThatAlreadyPassesKeepsOneValueForBothModes(): void
+    {
+        $values = $this->values(['nebula_storefront/appearance/primary_color' => '#f472b6']);
+
+        self::assertSame('#f472b6', $values['color-primary']);
+    }
+
+    public function testAnExplicitLightDarkPairIsNeverDerived(): void
+    {
+        $values = $this->values(['nebula_storefront/appearance/primary_color' => 'light-dark(#7a1f4d, #7a1f4d)']);
+
+        self::assertSame('light-dark(#7a1f4d, #7a1f4d)', $values['color-primary']);
+    }
+
+    public function testASkinsOwnPairWinsOverTheDerivation(): void
+    {
+        $scopeConfig = $this->createStub(ScopeConfigInterface::class);
+        $scopeConfig->method('getValue')->willReturnCallback(
+            static fn (string $path): mixed => $path === 'nebula_storefront/appearance/primary_color' ? '#7a1f4d' : null
+        );
+
+        $values = (new TokenValues($scopeConfig, new TokenList()))
+            ->values(['color-primary' => 'light-dark(#4f46e5, #7a74f2)']);
+
+        self::assertSame('light-dark(#7a1f4d, #7a74f2)', $values['color-primary']);
+    }
+
+    public function testAColourThatCannotBeMeasuredIsLeftAsItIs(): void
+    {
+        $values = $this->values(['nebula_storefront/appearance/primary_color' => 'oklch(30% 0.1 10)']);
+
+        self::assertSame('oklch(30% 0.1 10)', $values['color-primary']);
+    }
+
+    /**
+     * @return array<string, array{0: string}>
+     */
+    public static function brandColourProvider(): array
+    {
+        return [
+            'dark red' => ['#7a1f4d'], 'navy' => ['#0b1f4d'], 'black' => ['#000000'], 'dark green' => ['#0c640d'],
+            'brown' => ['#4a2c10'], 'indigo' => ['#4f46e5'], 'teal' => ['#0f4c5c'], 'near background' => ['#111827'],
+            'pure blue' => ['#0000ff'], 'grey' => ['#444444'],
+        ];
+    }
+
+    #[DataProvider('brandColourProvider')]
+    public function testEveryDerivedDarkColourReachesThreeToOneOnBothDarkSurfaces(string $brand): void
+    {
+        $dark = ColorMath::deriveDark($brand, ['#0b0f19', '#111827']);
+
+        self::assertNotNull($dark);
+        self::assertGreaterThanOrEqual(3.0, ColorMath::contrastRatio($dark, '#0b0f19'));
+        self::assertGreaterThanOrEqual(3.0, ColorMath::contrastRatio($dark, '#111827'));
+    }
+
     public function testTheBrandColoursKeepTheirOnColourAndLightDarkWrapping(): void
     {
         self::assertSame(
             [
-                'color-primary' => '#0c640d',
+                'color-primary' => 'light-dark(#0c640d, #257623)',
                 'color-on-primary' => '#ffffff',
                 'color-bg' => 'light-dark(#656148, #0b0f19)',
             ],

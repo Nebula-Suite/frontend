@@ -56,6 +56,9 @@ class TokenValues
                 $defaults = ColorMath::lightDarkParts($base[$name] ?? '') ?? $definition->lightDark;
                 $value = ColorMath::wrapLightDark($value, $defaults['dark']);
             }
+            if ($definition->deriveDark) {
+                $value = $this->withDerivedDark($name, $value, $raw, $base);
+            }
             $values[$name] = $value;
 
             if ($definition->withOnColor) {
@@ -67,6 +70,41 @@ class TokenValues
         }
 
         return $values;
+    }
+
+    /**
+     * A single brand colour becomes `light-dark(colour, derived)`, so it keeps 3:1 on dark surfaces.
+     * A `light-dark()` value, or a skin that already pairs the token, keeps its own dark half.
+     *
+     * @param string $name
+     * @param string $value checked value
+     * @param array<string, string> $raw
+     * @param array<string, string> $base
+     * @return string
+     */
+    private function withDerivedDark(string $name, string $value, array $raw, array $base): string
+    {
+        if (ColorMath::lightDarkParts($value) !== null) {
+            return $value;
+        }
+        $skinPair = ColorMath::lightDarkParts($base[$name] ?? '');
+        if ($skinPair !== null) {
+            return ColorMath::wrapLightDark($value, $skinPair['dark']);
+        }
+
+        $backgrounds = [];
+        foreach (['color-bg', 'color-surface'] as $surface) {
+            $definition = $this->tokenList->get($surface);
+            $pair = ColorMath::lightDarkParts((string) ($raw[$surface] ?? ''))
+                ?? ColorMath::lightDarkParts($base[$surface] ?? '')
+                ?? $definition?->lightDark;
+            if ($pair !== null) {
+                $backgrounds[] = $pair['dark'];
+            }
+        }
+        $dark = ColorMath::deriveDark($value, $backgrounds);
+
+        return $dark === null || strcasecmp($dark, $value) === 0 ? $value : "light-dark({$value}, {$dark})";
     }
 
     /**

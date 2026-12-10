@@ -17,6 +17,7 @@ class TokenList
             'type' => Definition::TYPE_COLOR,
             'configPath' => 'nebula_storefront/appearance/primary_color',
             'withOnColor' => true,
+            'deriveDark' => true,
             'sortOrder' => 10,
         ],
         'color-secondary' => [
@@ -24,6 +25,7 @@ class TokenList
             'type' => Definition::TYPE_COLOR,
             'configPath' => 'nebula_storefront/appearance/secondary_color',
             'withOnColor' => true,
+            'deriveDark' => true,
             'sortOrder' => 20,
         ],
         'color-tertiary' => [
@@ -31,6 +33,7 @@ class TokenList
             'type' => Definition::TYPE_COLOR,
             'configPath' => 'nebula_storefront/appearance/tertiary_color',
             'withOnColor' => true,
+            'deriveDark' => true,
             'sortOrder' => 30,
         ],
         'color-bg' => [
@@ -159,7 +162,8 @@ class TokenList
                 : null,
             (string) ($spec['group'] ?? 'colors'),
             (int) ($spec['sortOrder'] ?? 1000),
-            (string) ($spec['comment'] ?? '')
+            (string) ($spec['comment'] ?? ''),
+            (bool) ($spec['deriveDark'] ?? false)
         );
     }
 }

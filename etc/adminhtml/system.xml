@@ -44,7 +44,7 @@
                 <label>Appearance</label>
                 <field id="primary_color" translate="label comment" type="text" sortOrder="10" showInDefault="1" showInWebsite="1" showInStore="1">
                     <label>Primary Brand Color</label>
-                    <comment>CSS colour for the primary brand (e.g. #1d4ed8 or oklch(46% 0.2 265)). Hover/active tints and the readable text colour on top are derived automatically. Leave blank to use the theme default.</comment>
+                    <comment>CSS colour for the primary brand (e.g. #1d4ed8 or oklch(46% 0.2 265)). Hover/active tints and the readable text colour on top are derived automatically. A hex colour that is too dark for dark mode gets a lighter dark mode version; to set both modes yourself, enter light-dark(#light, #dark). Leave blank to use the theme default.</comment>
                     <backend_model>Nebula\StorefrontCore\Model\Config\Backend\TokenValue</backend_model>
                 </field>
                 <field id="secondary_color" translate="label comment" type="text" sortOrder="20" showInDefault="1" showInWebsite="1" showInStore="1">

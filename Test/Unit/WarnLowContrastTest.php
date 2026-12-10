@@ -57,6 +57,22 @@ class WarnLowContrastTest extends TestCase
         $this->observer($messages, ['--color-fg' => '#000000', '--color-muted' => '#000000', '--color-surface' => '#ffffff'] + self::SKIN)->execute($this->event());
     }
 
+    public function testABrandColourTooDarkForDarkModeWarnsAtThreeToOne(): void
+    {
+        $messages = $this->createMock(ManagerInterface::class);
+        $messages->expects(self::once())->method('addWarningMessage')->with(
+            self::callback(static fn (string $text): bool => str_contains($text, 'Primary colour on surfaces (1:1, dark mode)'))
+        );
+
+        $this->observer($messages, [
+            '--color-fg' => '#000000',
+            '--color-muted' => '#000000',
+            '--color-primary' => 'light-dark(#1d4ed8, #101020)',
+            '--color-surface' => 'light-dark(#ffffff, #111827)',
+            '--color-bg' => '#ffffff',
+        ] + self::SKIN)->execute($this->event());
+    }
+
     /**
      * @return Observer
      */

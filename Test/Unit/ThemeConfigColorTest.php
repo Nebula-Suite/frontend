@@ -7,6 +7,7 @@ namespace Nebula\StorefrontCore\Test\Unit;
 use Magento\Framework\App\Config\ScopeConfigInterface;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
+use Nebula\StorefrontCore\Model\Token\ColorMath;
 use Nebula\StorefrontCore\ViewModel\ThemeConfig;
 
 /**
@@ -47,7 +48,7 @@ class ThemeConfigColorTest extends TestCase
     {
         $declarations = $this->declarationsFor($configured);
 
-        $this->assertSame($expected, $declarations['--color-primary'] ?? null);
+        $this->assertSame($expected, self::lightHalf($declarations['--color-primary'] ?? null));
     }
 
     /**
@@ -77,7 +78,7 @@ class ThemeConfigColorTest extends TestCase
     #[DataProvider('alreadyValidProvider')]
     public function testAColourThatIsAlreadyValidIsLeftAlone(string $configured): void
     {
-        $this->assertSame($configured, $this->declarationsFor($configured)['--color-primary'] ?? null);
+        $this->assertSame($configured, self::lightHalf($this->declarationsFor($configured)['--color-primary'] ?? null, $configured));
     }
 
     /**
@@ -256,9 +257,9 @@ class ThemeConfigColorTest extends TestCase
     {
         $declarations = $this->declarationsFor('0C640D', '527BCB', 'ED9702');
 
-        $this->assertSame('#0C640D', $declarations['--color-primary'] ?? null);
-        $this->assertSame('#527BCB', $declarations['--color-secondary'] ?? null);
-        $this->assertSame('#ED9702', $declarations['--color-tertiary'] ?? null);
+        $this->assertSame('#0C640D', self::lightHalf($declarations['--color-primary'] ?? null));
+        $this->assertSame('#527BCB', self::lightHalf($declarations['--color-secondary'] ?? null));
+        $this->assertSame('#ED9702', self::lightHalf($declarations['--color-tertiary'] ?? null));
     }
 
     public function testBackgroundColorAndSurfaceColorAreEmittedWithLightDarkFallback(): void
@@ -340,6 +341,21 @@ class ThemeConfigColorTest extends TestCase
 
         $this->assertSame('bg-surface', $themeConfig->headerBgClass());
         $this->assertSame('bg-surface', $themeConfig->footerBgClass());
+    }
+
+    /**
+     * The light mode half of a value, or the value itself when it is not a `light-dark()` pair.
+     *
+     * @param string|null $value
+     * @return string|null
+     */
+    private static function lightHalf(?string $value, string $configured = ''): ?string
+    {
+        if ($value === null || ColorMath::lightDarkParts($configured) !== null) {
+            return $value;
+        }
+
+        return ColorMath::lightDarkParts($value)['light'] ?? $value;
     }
 
     /**

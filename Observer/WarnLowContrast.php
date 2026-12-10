@@ -58,8 +58,7 @@ class WarnLowContrast implements ObserverInterface
 
         if ($warnings !== []) {
             $this->messageManager->addWarningMessage((string) __(
-                'Contrast is below WCAG AA (%1:1) for: %2.',
-                '4.5',
+                'Contrast is below WCAG AA (4.5:1 for text, 3:1 for brand colour fills) for: %1.',
                 implode('; ', array_keys($warnings))
             ));
         }
@@ -85,7 +84,7 @@ class WarnLowContrast implements ObserverInterface
 
         $warnings = [];
         foreach ($this->contrastCheck->check($palette) as $row) {
-            if ($row['ratio'] === null || $row['ratio'] >= ContrastCheck::MIN_RATIO) {
+            if ($row['ratio'] === null || $row['ratio'] >= $row['minimum']) {
                 continue;
             }
             $warnings[] = (string) __(
@@ -138,6 +137,8 @@ class WarnLowContrast implements ObserverInterface
             'color-on-primary|color-primary' => __('Text on Primary'),
             'color-on-secondary|color-secondary' => __('Text on Secondary'),
             'color-on-tertiary|color-tertiary' => __('Text on Tertiary'),
+            'color-primary|color-bg' => __('Primary colour on the page background'),
+            'color-primary|color-surface' => __('Primary colour on surfaces'),
             default => __('A colour pair'),
         };
     }

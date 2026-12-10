@@ -602,8 +602,8 @@ class ThemeConfigSkinTest extends TestCase
 
         $declarations = explode(';', $config->cssVarDeclarations());
 
-        $this->assertSame('#0c640d', $config->rootVariables()['color-primary']);
-        $this->assertContains('--color-primary:#0c640d', $declarations);
+        $this->assertSame('light-dark(#0c640d, #257623)', $config->rootVariables()['color-primary']);
+        $this->assertContains('--color-primary:light-dark(#0c640d, #257623)', $declarations);
         $this->assertNotContains('--color-primary:#ff0000', $declarations);
     }
 

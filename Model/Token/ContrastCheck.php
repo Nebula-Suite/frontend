@@ -11,6 +11,9 @@ class ContrastCheck
 {
     public const MIN_RATIO = 4.5;
 
+    /** WCAG 1.4.11, for fills and borders that are not text. */
+    public const MIN_RATIO_NON_TEXT = 3.0;
+
     public const MODES = ['light', 'dark'];
 
     /**
@@ -26,6 +29,14 @@ class ContrastCheck
         ['color-on-tertiary', 'color-tertiary'],
     ];
 
+    /**
+     * Brand colour => surface it is painted on, held to MIN_RATIO_NON_TEXT.
+     */
+    public const NON_TEXT_PAIRS = [
+        ['color-primary', 'color-bg'],
+        ['color-primary', 'color-surface'],
+    ];
+
     private const MAX_DEPTH = 8;
 
     public function __construct(
@@ -38,12 +49,19 @@ class ContrastCheck
      * (oklch(), color-mix()), so the pair could not be measured.
      *
      * @param array<string, string> $palette custom properties, `name => value` without `--`
-     * @return list<array{foreground: string, background: string, mode: string, ratio: float|null}>
+     * @return list<array{foreground: string, background: string, mode: string, ratio: float|null, minimum: float}>
      */
     public function check(array $palette): array
     {
         $rows = [];
-        foreach (self::PAIRS as [$foreground, $background]) {
+        $pairs = [];
+        foreach (self::PAIRS as $pair) {
+            $pairs[] = [...$pair, self::MIN_RATIO];
+        }
+        foreach (self::NON_TEXT_PAIRS as $pair) {
+            $pairs[] = [...$pair, self::MIN_RATIO_NON_TEXT];
+        }
+        foreach ($pairs as [$foreground, $background, $minimum]) {
             foreach (self::MODES as $mode) {
                 $fg = $this->resolve($foreground, $mode, $palette);
                 $bg = $this->resolve($background, $mode, $palette);
@@ -51,6 +69,7 @@ class ContrastCheck
                     'foreground' => $foreground,
                     'background' => $background,
                     'mode' => $mode,
+                    'minimum' => $minimum,
                     'ratio' => $fg === null || $bg === null ? null : ColorMath::contrastRatio($fg, $bg),
                 ];
             }

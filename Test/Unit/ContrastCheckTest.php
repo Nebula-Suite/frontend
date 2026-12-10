@@ -27,7 +27,7 @@ class ContrastCheckTest extends TestCase
 
     public function testEveryPairIsMeasuredInBothModes(): void
     {
-        $this->assertCount(count(ContrastCheck::PAIRS) * 2, $this->ratios([]));
+        $this->assertCount((count(ContrastCheck::PAIRS) + count(ContrastCheck::NON_TEXT_PAIRS)) * 2, $this->ratios([]));
     }
 
     public function testLightDarkPicksTheHalfForEachMode(): void
