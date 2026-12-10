@@ -20,7 +20,8 @@
  * form of check boxes (`[data-nft-filter-form]`). Each option group is a fieldset carrying its
  * request var; `formUrl()` writes the ticks into the current URL the way Find's FilterState does
  * (`color=49,52`, ascending, no page var), so every request is the URL a link would have had and
- * the page cache keeps working. The drawer's `data-apply-desktop` / `-mobile` say when a tick
+ * the page cache keeps working. A single changed box uses its own server link instead when that
+ * link leaves the page's path (see pendingUrl()). The drawer's `data-apply-desktop` / `-mobile` say when a tick
  * applies:
  *
  *  - instant: the change reloads in place at once, as a link did.
@@ -277,6 +278,28 @@ export function formUrl(form: HTMLFormElement, base: string = window.location.hr
     return url.href;
 }
 
+/**
+ * The URL to request for the pending ticks. When exactly one box changed and the server's link for
+ * it (`data-href`) leaves this page's path, that link: Find Pro writes filters into the category
+ * path, which formUrl() cannot, and on such a page the selection is not in the query string at all.
+ * Otherwise, Find Free included, formUrl().
+ *
+ * @param {HTMLFormElement} form the drawer's filter form
+ * @returns {string} the URL a link for this selection would have had
+ */
+export function pendingUrl(form: HTMLFormElement): string {
+    const changed = Array.from(form.querySelectorAll<HTMLInputElement>('input[type=checkbox], input[type=radio]'))
+        .filter((input) => input.checked !== input.defaultChecked);
+    const href = changed.length === 1 && !rangeChanged(form) ? changed[0].dataset.href : undefined;
+    if (href) {
+        const target = new URL(href, window.location.href);
+        if (target.origin === window.location.origin && target.pathname !== window.location.pathname) {
+            return target.href;
+        }
+    }
+    return formUrl(form);
+}
+
 const formOf = (): HTMLFormElement | null => document.querySelector<HTMLFormElement>(`${FILTERS} ${FORM}`);
 
 /**
@@ -449,7 +472,7 @@ const runPreview = async (form: HTMLFormElement, url: string): Promise<void> => 
     previewController = own;
     try {
         const page = await fetchPage(url, own.signal);
-        if (own.signal.aborted || formUrl(form) !== url) {
+        if (own.signal.aborted || pendingUrl(form) !== url) {
             return;
         }
         preview = { url, doc: page.doc };
@@ -465,7 +488,7 @@ const queuePreview = (form: HTMLFormElement): void => {
     previewController?.abort();
     preview = null;
     document.querySelector(FILTERS)?.toggleAttribute('data-nft-pending', isDirty(form));
-    const url = formUrl(form);
+    const url = pendingUrl(form);
     previewTimer = setTimeout(() => void runPreview(form, url), PREVIEW_DELAY);
 };
 
@@ -496,7 +519,7 @@ const onChange = (event: Event): void => {
     }
     showSelected((input as HTMLInputElement).closest(GROUP)!);
     if (applyMode() === 'instant') {
-        reload(formUrl(form), input as Element);
+        reload(pendingUrl(form), input as Element);
     } else {
         picks.push(input as HTMLInputElement);
         const group = (input as HTMLInputElement).closest<HTMLElement>(GROUP);
@@ -526,7 +549,7 @@ const onSubmit = (event: SubmitEvent): void => {
     if (!isDirty(form)) {
         return;
     }
-    const url = formUrl(form);
+    const url = pendingUrl(form);
     const ready = preview?.url === url ? preview.doc : undefined;
     void load(url, true, drawer ? null : event.submitter, ready).then(() => {
         // From the phone drawer the shopper lands on the new list, heading focused.

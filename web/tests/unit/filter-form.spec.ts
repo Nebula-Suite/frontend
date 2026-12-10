@@ -4,7 +4,7 @@
  * while a debounced preview refreshes the counts, the chips and "Show N products".
  */
 import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
-import initFilters, { formUrl } from '../../ts/components/filters';
+import initFilters, { formUrl, pendingUrl } from '../../ts/components/filters';
 
 interface Page {
     count: number;
@@ -13,13 +13,16 @@ interface Page {
     counts?: Record<string, number>;
     chips?: string[];
     cap?: number;
+    /** Option id => the server's toggle link (`data-href`). */
+    hrefs?: Record<string, string>;
 }
 
-const box = (value: string, { checked = [], counts = {} }: Page): string => {
+const box = (value: string, { checked = [], counts = {}, hrefs = {} }: Page): string => {
     const n = counts[value] ?? 5;
     return `<li><label class="nft-filter-option">
         <input type="checkbox" id="color-${value}" name="find_filter[color][]" value="${value}"
             aria-label="C${value}, ${n} products" data-zero-label="C${value}, 0 products"
+            ${hrefs[value] ? `data-href="${hrefs[value]}"` : ''}
             ${checked.includes(value) ? 'checked' : ''}${n > 0 || checked.includes(value) ? '' : ' aria-disabled="true"'}>
         <span data-nft-label>C${value}</span>
         <span aria-hidden="true" data-nft-count>${n}</span>
@@ -103,6 +106,37 @@ describe('formUrl', () => {
         (document.getElementById('color-49') as HTMLInputElement).checked = false;
         (document.getElementById('color-52') as HTMLInputElement).checked = false;
         expect(formUrl(form())).toBe(`${location.origin}/shop.html?size=3`);
+    });
+});
+
+describe('pendingUrl', () => {
+    const hrefs = { '49': '/shop/color-red.html', '52': '/shop/color-blue.html', '7': '/shop.html?q=red+shirt&color=7' };
+
+    it("takes a single box's own link when it leaves the page's path", () => {
+        document.body.innerHTML = page({ count: 12, hrefs });
+        (document.getElementById('color-49') as HTMLInputElement).checked = true;
+        expect(pendingUrl(form())).toBe(`${location.origin}/shop/color-red.html`);
+    });
+
+    it('keeps formUrl when the link stays on this path, as Find Free writes it', () => {
+        document.body.innerHTML = page({ count: 12, hrefs });
+        (document.getElementById('color-7') as HTMLInputElement).checked = true;
+        expect(pendingUrl(form())).toBe(formUrl(form()));
+    });
+
+    it('keeps formUrl when more than one box changed', () => {
+        document.body.innerHTML = page({ count: 12, hrefs });
+        (document.getElementById('color-49') as HTMLInputElement).checked = true;
+        (document.getElementById('color-52') as HTMLInputElement).checked = true;
+        expect(pendingUrl(form())).toBe(formUrl(form()));
+    });
+
+    it('unticks a filter that sits in the path, which formUrl cannot see', () => {
+        history.replaceState(null, '', '/shop/color-red.html');
+        document.body.innerHTML = page({ count: 12, checked: ['49'], hrefs: { '49': '/shop.html' } });
+        (document.getElementById('color-49') as HTMLInputElement).checked = false;
+        expect(formUrl(form())).toBe(`${location.origin}/shop/color-red.html`);
+        expect(pendingUrl(form())).toBe(`${location.origin}/shop.html`);
     });
 });
 

@@ -176,6 +176,8 @@ $position = 0;
                 <label class="nft-filter-option">
                     <input type="<?= $single ? 'radio' : 'checkbox' ?>"
                            name="<?= $escaper->escapeHtmlAttr($fieldName) ?>" value="<?= $escaper->escapeHtmlAttr($optionId) ?>"
+                           <?php if (!$single) :
+?>data-href="<?= $escaper->escapeUrl($filterUrls->getToggleUrl($filter, $optionId)) ?>"<?php endif; ?>
                            <?php if ($showCount) :
 ?>aria-label="<?= $escaper->escapeHtmlAttr($countName($count)) ?>"
                            data-zero-label="<?= $escaper->escapeHtmlAttr($countName(0)) ?>"<?php endif; ?>

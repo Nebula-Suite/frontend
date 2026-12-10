@@ -132,6 +132,8 @@ $capHintId = $atCap || $capMax > 0 ? 'nft-filter-cap-' . $swatchData['attribute_
                     <input type="<?= $single ? 'radio' : 'checkbox' ?>" class="sr-only"
                            name="<?= $escaper->escapeHtmlAttr($fieldName) ?>" value="<?= $escaper->escapeHtmlAttr((string) $option) ?>"
                            aria-label="<?= $escaper->escapeHtmlAttr($optionLabel) ?>"
+                           <?php if (!$single) :
+?>data-href="<?= $escaper->escapeUrl($link) ?>"<?php endif; ?>
                            <?= $selected ? 'checked' : '' ?><?= $disabled ? ' aria-disabled="true"' : '' ?>
                            <?php if ($capped) :
 ?>disabled aria-describedby="<?= $escaper->escapeHtmlAttr($capHintId) ?>"<?php endif; ?>>

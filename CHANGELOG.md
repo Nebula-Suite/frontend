@@ -13,6 +13,10 @@ Versions move in **lockstep** across every package in the NFT stack.
 
 - **Theme code renamed (nebula-frontend#175 part 3).** `Nebula/Nft` is now `Nebula/Storefront`, titled "Nebula Storefront". A child theme must declare `<parent>Nebula/Storefront</parent>`. See the `Nebula_StorefrontCore` changelog for the upgrade.
 
+### Fixed
+
+- **A filter tick on a path filter page goes straight to its link (Nebula-Suite/nebula-pro#99).** Each filter check box carries the server's toggle link as `data-href`. When exactly one box changed and that link leaves the page's path, the partial reload requests it instead of the query URL `formUrl()` writes, so with Find Pro's filters in the category path a tick costs no redirect, and unticking a filter that sits in the path removes it. Find Free writes links on the same path, so nothing changes there. Radios, ranges and several ticks before Apply keep `formUrl()`.
+
 ### Added
 
 - **A theme can set the PDP gallery `sizes` from layout XML (nebula-frontend#220).** Give the gallery block a `sizes` argument and it wins over the layout manifest, so a child theme that widens the media column can announce its real slot width. The default also follows the grid now: the two column split starts at 68rem (the 64rem container plus page padding), not 72rem, and a 64rem to 68rem stacked page uses `100vw - 4rem`.
