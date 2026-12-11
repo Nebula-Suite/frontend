@@ -115,7 +115,7 @@
 
     /* ---- Media ----------------------------------------------------------------- */
     .cms-content :is(img, video, iframe) { max-inline-size: 100%; block-size: auto; }
-    .cms-content img { border-radius: var(--radius-surface, 0.5rem); }
+    .cms-content img:not(.nebula-banner-img) { border-radius: var(--radius-surface, 0.5rem); }
     .cms-content figure { margin-inline: 0; }
     .cms-content figcaption { font-size: 0.875rem; color: var(--color-muted); margin-block-start: 0.5rem; }
 
