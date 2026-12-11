@@ -52,7 +52,7 @@ $link = method_exists($block, 'getCategoryLink') ? $block->getCategoryLink() : n
             <?php endif; ?>
         </div>
     <?php endif; ?>
-    <ol role="list" class="auto-grid mbs-4 gap-y-10 gap-x-6 max-col-size-42">
+    <ol role="list" class="nft-grid nft-grid-strip mbs-4">
         <?php // Card index well past the first row: linked products sit below the fold, so they load lazily. ?>
         <?php $cardIndex = 100; ?>
         <?php foreach ($items as $linked) : ?>

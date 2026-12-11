@@ -91,6 +91,14 @@
     /* Side padding of the page frame: header bands, main containers and the footer. */
     --page-gutter: 1rem;
 
+    /* Card grid primitive (components/grid.css). max-cols defaults to no cap; skins set tokens only. */
+    --grid-card-min: 12.5rem;
+    --grid-gap: 1.5rem;
+    --grid-row-gap: 2.5rem;
+    --grid-max-cols: 100;
+    --grid-tile-min: 9rem;
+    --grid-tile-max-cols: 6;
+
     /* One seed per status; @fylgja/toast derives background, text and border from it. */
     --color-success: #16a34a;
     --color-warning: #f09e2e;

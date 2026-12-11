@@ -106,7 +106,7 @@ $renderTile = static function () use ($tileHtml, $tileSlot, $tileRowPinned, $til
         <h2 class="sr-only" tabindex="-1" data-nft-list-heading><?= $escaper->escapeHtml(__('Products')) ?></h2>
         <?= $block->getToolbarHtml() ?>
 
-        <ol role="list" class="auto-grid mbs-6 gap-y-10 gap-x-6 max-col-size-42">
+        <ol role="list" class="nft-grid mbs-6">
             <?php $cardIndex = 0; ?>
             <?php if ($tileRowPinned && $tileAfterCard === 0) : ?>
                 <?= /* @noEscape */ $renderTile() ?>

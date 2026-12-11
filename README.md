@@ -18,7 +18,7 @@ Nebula Storefront theme stack.
   values and component defaults, not the CSS.
 - **CSP-safe by default**: a CSP-safe Alpine build under a strict, enforced `script-src 'self'`
   (FPC-safe inline-script hashing).
-- **Modern CSS**: container queries, `subgrid`, intrinsic `auto-grid`, logical properties, and
+- **Modern CSS**: container queries, `subgrid`, an intrinsic card grid primitive, logical properties, and
   a small set of reusable token-driven UI components.
 
 See the **developer + merchant docs** in `docs/` at the monorepo root for the full picture.

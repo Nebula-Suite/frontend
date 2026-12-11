@@ -29,13 +29,6 @@
 
 @layer components {
 
-    /* Generic listing grids are <ol>; Fylgja's .auto-grid sets the grid but not the list reset. */
-    ol.auto-grid {
-        list-style: none;
-        margin: 0;
-        padding: 0;
-    }
-
     /* Sticky footer on short pages. */
     .page-wrapper {
         display: flex;

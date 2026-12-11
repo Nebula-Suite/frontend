@@ -23,6 +23,7 @@
 @import "@fylgja/toast/index.css" layer(components);
 @import "@fylgja/form-extend/field-error.css" layer(components);
 
+@import "./components/grid.css" layer(components);
 @import "./components/pager.css" layer(components);
 @import "./components/nav.css" layer(components);
 @import "./components/nav-bare.css" layer(utilities);
