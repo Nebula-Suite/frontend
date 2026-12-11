@@ -12,6 +12,12 @@
 @source "./cms-safelist.txt";
 
 /*
+ * Classes Nebula Pro storefront templates use. A shop installs this bundle prebuilt, so a Pro-only
+ * utility compiles nowhere else; Pro CI fails when a Pro template needs one this file lacks.
+ */
+@source "./pro-classes.txt";
+
+/*
  * Template classes harvested by `bin/magento nebula:storefront-tailwind:sources`, so classes in
  * templates outside web/ compile.
  */
