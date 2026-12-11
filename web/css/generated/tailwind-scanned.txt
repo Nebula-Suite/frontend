@@ -6,7 +6,7 @@
 # Regenerate after editing template class lists, then rebuild the theme CSS.
 # 
 # inputs-scope: theme-only
-# inputs-sha256: 47423f37e62db2a92350a7a6882f5160b62e7eb7b1d4c77e00369c1d473c0eea
+# inputs-sha256: 33f0ce8614b9a920666ed2fef15d8059572ae769be536578b302c530e7b4b19e
 # 
 -hint
 -lightbox
@@ -134,7 +134,6 @@ arrivals,
 arrow-right
 aspect-[16/5]
 aspect-[4/5]
-auto-grid
 avatar
 backdrop:bg-black/40
 badge
@@ -457,7 +456,6 @@ gap-x-4
 gap-x-5
 gap-x-6
 gap-y-1
-gap-y-10
 gap-y-2
 gap-y-3
 gift-fields
@@ -550,7 +548,6 @@ login[password]
 login[username]
 m-0
 mage-messages
-max-col-size-42
 max-h-10
 max-h-9
 max-w-7xl
@@ -659,7 +656,9 @@ nft-filters-form
 nft-filters-head
 nft-gallery-
 nft-globals
+nft-grid
 nft-grid-promo
+nft-grid-strip
 nft-grid-tile
 nft-grid-tile--stack
 nft-header-compact
