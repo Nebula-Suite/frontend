@@ -73,3 +73,28 @@
     font-weight: var(--font-weight-medium);
     color: var(--color-error);
 }
+
+:is(.nft-grid, [data-nft-rv-grid], [data-nft-rc-grid], .nebula-product-slider-track) > li.card {
+    container: product-card / inline-size;
+}
+
+@container product-card (max-width: 12rem) {
+    .card-name {
+        margin-block-start: calc(var(--spacing) * 2);
+    }
+
+    .card-swatches {
+        gap: var(--spacing);
+        margin-block-start: calc(var(--spacing) * 2);
+    }
+
+    .card-action {
+        padding-block-start: calc(var(--spacing) * 3);
+    }
+
+    .card .card-action .btn.--primary {
+        padding-inline: var(--card-btn-px-narrow, 0.5rem);
+        font-size: var(--card-btn-font-size-narrow, var(--text-xs));
+        line-height: var(--card-btn-line-height-narrow, var(--text-xs--line-height));
+    }
+}

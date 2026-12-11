@@ -17,6 +17,8 @@ Versions move in **lockstep** across every package in the NFT stack.
 
 - **One card grid primitive (nebula-frontend#254).** Category listing, search, the catalog products widget, related, upsell, same category, cart cross-sell, recently viewed and recently compared all use `nft-grid` (`components/grid.css`) instead of `auto-grid` and per-component `repeat()` rules. The column count follows from the narrowest card and a cap, with no breakpoints. New tokens: `--grid-card-min` (12.5rem), `--grid-gap` (1.5rem), `--grid-row-gap` (2.5rem), `--grid-max-cols` (no cap), `--grid-tile-min` (9rem) and `--grid-tile-max-cols` (6, subcategory cards). Product strips (`nft-grid-strip`) cap at 4. Recently viewed and recently compared strips now show one column below about 416px, where they showed two up to 30rem.
 
+- **Product card internals follow the card's own width (nebula-frontend#260).** A product card in a grid, strip or slider is now a container (`container: product-card / inline-size`). Below 12rem of inner card width (inside any skin padding and border) the name, swatch and add to cart spacing tighten and the button text drops to the small size, whatever the viewport. Skins can set `--card-btn-px-narrow`, `--card-btn-font-size-narrow` and `--card-btn-line-height-narrow`. Cards with more than 12rem inside look as before, which keeps every card of a 224px grid column unchanged in both bundled skins.
+
 - **Theme code renamed (nebula-frontend#175 part 3).** `Nebula/Nft` is now `Nebula/Storefront`, titled "Nebula Storefront". A child theme must declare `<parent>Nebula/Storefront</parent>`. See the `Nebula_StorefrontCore` changelog for the upgrade.
 
 ### Fixed
