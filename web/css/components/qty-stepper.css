@@ -55,6 +55,7 @@
     padding-inline: 0.25rem;
     border: 0;
     border-inline: 1px solid var(--color-control-border);
+    border-radius: 0;
     background: transparent;
     color: var(--color-fg);
     font: inherit;

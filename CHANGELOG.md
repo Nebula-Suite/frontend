@@ -24,6 +24,7 @@ Versions move in **lockstep** across every package in the NFT stack.
 ### Fixed
 
 - **Split hero banner image is square on Free shops (nebula-frontend#252).** `.cms-content img` gave the full bleed `.nebula-banner-img` the content image radius, so the image looked rounded next to its square text panel. The rule now skips banner media; content images keep the surface radius. Pro already reset it.
+- **Square inner corners in the qty stepper (Nebula-Suite/nebula-frontend#269).** The number field inside `.qty-stepper` (product page, bundle option cards, cart) kept the base input radius and showed small rounded corners against its divider lines. It now has no radius of its own; the stepper's outer border keeps `--radius-control`.
 - **A filter tick on a path filter page goes straight to its link (Nebula-Suite/nebula-pro#99).** Each filter check box carries the server's toggle link as `data-href`. When exactly one box changed and that link leaves the page's path, the partial reload requests it instead of the query URL `formUrl()` writes, so with Find Pro's filters in the category path a tick costs no redirect, and unticking a filter that sits in the path removes it. Find Free writes links on the same path, so nothing changes there. Radios, ranges and several ticks before Apply keep `formUrl()`.
 
 ### Added
