@@ -115,8 +115,10 @@
     outline: 2px solid var(--ring-focus);
     outline-offset: 2px;
 }
-/* A fixed single choice is disabled too, but it is chosen, not unavailable. */
-.bundle-card:has(> input:disabled:not([data-fixed-choice])) { cursor: not-allowed; opacity: 0.6; border-color: var(--color-border); }
+/* A fixed single choice is disabled too, but it is chosen, not unavailable. Only the
+ * picture dims, so the name, price and stock line keep their contrast. */
+.bundle-card:has(> input:disabled:not([data-fixed-choice])) { cursor: not-allowed; border-color: var(--color-border); }
+.bundle-card:has(> input:disabled:not([data-fixed-choice])) > .bundle-card-thumb { opacity: 0.45; filter: grayscale(1); }
 
 /* Visually hidden, still focusable and still announced. */
 .bundle-card > input {
@@ -180,6 +182,8 @@
 }
 .bundle-option > [data-bundle-qty][hidden] { display: none; }
 .bundle-option > [data-bundle-qty] > label { font-size: 0.875rem; color: var(--color-muted); }
+.bundle-option > [data-bundle-qty] > .qty-stepper { --qty-btn-size: 2.75rem; }
+.bundle-option > [data-bundle-qty] > .qty-stepper > button { min-block-size: 2.75rem; }
 
 /* ---- Shared pieces of the summary, hero, steps and slim bar ------------- */
 .bundle-total { font-size: 1.75rem; font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
@@ -343,6 +347,23 @@
     .c-pdp--bundle-a .bundle-add { padding-inline: 1rem; }
     .c-pdp--bundle-a .bundle-set .bundle-links { display: none; }
     .c-pdp--bundle-a .bundle-links.--info { display: flex; }
+}
+
+/* Phone: each card becomes a row, so a long name gets the full line instead of a third of it. */
+@media (width < 30rem) {
+    .bundle-option > .bundle-cards { grid-template-columns: minmax(0, 1fr); gap: 0.5rem; }
+    .bundle-card {
+        display: grid;
+        grid-template-columns: 3rem minmax(0, 1fr) auto;
+        align-items: center;
+        column-gap: 0.75rem;
+        row-gap: 0.125rem;
+        padding: 0.5rem 0.75rem;
+    }
+    .bundle-card > .bundle-card-thumb { grid-row: 1 / span 3; inline-size: 3rem; margin: 0; font-size: 1rem; }
+    .bundle-card > :is(strong, small) { grid-column: 2; }
+    .bundle-card > [data-price] { grid-column: 3; grid-row: 1; white-space: nowrap; }
+    .bundle-card > svg { inset-block: auto 0.5rem; inset-inline: auto 0.75rem; inline-size: 1.125rem; block-size: 1.125rem; padding: 0.1875rem; }
 }
 
 /* Reserve the fixed bar's height so it never covers the last card or the footer,
