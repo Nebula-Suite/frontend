@@ -5,7 +5,7 @@
  * Rendered as the `product_type_options` child of product.info, inside the PDP
  * add-to-cart form. Each saleable row posts a qty as super_group[<id>]; the
  * single qty input is omitted by view.phtml for grouped products. Out-of-stock
- * rows show a label. No legacy JS (the vendor product-ids-resolver /
+ * rows show a label, low stock rows an "Only N left" line under the name. No legacy JS (the vendor product-ids-resolver /
  * groupedProduct x-magento-init and qty validators are dropped; qty inputs post
  * natively).
  *
@@ -24,6 +24,10 @@ $tierPrices = $block->getParentBlock() ? $block->getParentBlock()->getData('tier
 $qtyVm = $block->getParentBlock() ? $block->getParentBlock()->getData('qty_view_model') : null;
 /** @var \Nebula\StorefrontCore\ViewModel\ProductImage|null $imageVm */
 $imageVm = $block->getParentBlock() ? $block->getParentBlock()->getData('product_image') : null;
+/** @var \Nebula\StorefrontCore\ViewModel\SwatchData|null $swatchData */
+$swatchData = $block->getParentBlock() ? $block->getParentBlock()->getData('swatch_data') : null;
+$stockable = array_filter($items, static fn ($item) => $item->isSaleable());
+$lowStock = $swatchData && count($stockable) ? $swatchData->lowStockMap($stockable) : [];
 ?>
 <div class="grouped-items">
     <h2><?= $escaper->escapeHtml(__('Items in this set')) ?></h2>
@@ -45,7 +49,7 @@ $imageVm = $block->getParentBlock() ? $block->getParentBlock()->getData('product
             </thead>
             <tbody>
                 <?php foreach ($items as $item) : ?>
-                    <tr>
+                    <tr<?= $saleable && !$item->isSaleable() ? ' data-sold-out' : '' ?>>
                         <?php if ($imageVm) : ?>
                             <?php
                             $thumb2x = $imageVm->urlWithImageAttributes($item, 'grouped_item_thumbnail');
@@ -58,7 +62,12 @@ $imageVm = $block->getParentBlock() ? $block->getParentBlock()->getData('product
                                      width="48" height="48" loading="lazy" decoding="async">
                             </td>
                         <?php endif; ?>
-                        <td><?= $escaper->escapeHtml($item->getName()) ?></td>
+                        <td>
+                            <?= $escaper->escapeHtml($item->getName()) ?>
+                            <?php if (isset($lowStock[$item->getId()])) : ?>
+                                <small data-stock="low"><?= $escaper->escapeHtml($lowStock[$item->getId()]) ?></small>
+                            <?php endif; ?>
+                        </td>
                         <?php if ($showPrice) : ?>
                             <td>
                                 <?php if ($block->getCanShowProductPrice($item)) : ?>
@@ -75,11 +84,17 @@ $imageVm = $block->getParentBlock() ? $block->getParentBlock()->getData('product
                                     <label class="sr-only" for="super-group-<?= (int) $item->getId() ?>">
                                         <?= $escaper->escapeHtml(__('Qty')) ?>
                                     </label>
-                                    <input type="number" id="super-group-<?= (int) $item->getId() ?>"
-                                           name="super_group[<?= (int) $item->getId() ?>]"
-                                           value="<?= $escaper->escapeHtmlAttr((string) (float) $item->getQty()) ?>" min="0"
-                                           step="<?= $qtyVm && $qtyVm->isDecimal($item) ? 'any' : '1' ?>"
-                                           class="c-input">
+                                    <?php $decimal = $qtyVm && $qtyVm->isDecimal($item); ?>
+                                    <div class="qty-stepper --touch">
+                                        <button type="button" data-qty-step="-1"
+                                                aria-label="<?= $escaper->escapeHtmlAttr(__('Decrease quantity')) ?>">&minus;</button>
+                                        <input type="number" id="super-group-<?= (int) $item->getId() ?>"
+                                               name="super_group[<?= (int) $item->getId() ?>]"
+                                               value="<?= $escaper->escapeHtmlAttr((string) (float) $item->getQty()) ?>" min="0"
+                                               step="<?= $decimal ? 'any' : '1' ?>" inputmode="<?= $decimal ? 'decimal' : 'numeric' ?>">
+                                        <button type="button" data-qty-step="1"
+                                                aria-label="<?= $escaper->escapeHtmlAttr(__('Increase quantity')) ?>">&plus;</button>
+                                    </div>
                                 <?php else : ?>
                                     <span data-stock="out"><?= $escaper->escapeHtml(__('Out of stock')) ?></span>
                                 <?php endif; ?>

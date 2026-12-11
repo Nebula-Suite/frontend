@@ -38,6 +38,9 @@
     outline: 2px solid var(--ring-focus);
     outline-offset: -2px;
 }
+/* 44 by 44px targets, for steppers that sit in a list of rows. */
+.qty-stepper.--touch { --qty-btn-size: 2.75rem; }
+.qty-stepper.--touch > button { min-block-size: 2.75rem; }
 .qty-stepper > button:disabled {
     opacity: 0.4;
     cursor: not-allowed;

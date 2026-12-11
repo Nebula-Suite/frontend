@@ -70,8 +70,19 @@
         background: var(--color-surface);
     }
 
-    & .c-input {
-        inline-size: calc(var(--spacing) * 20);
+    & [data-stock="low"] {
+        display: block;
+        margin-block-start: var(--spacing);
+        font-size: var(--text-xs);
+        line-height: var(--text-xs--line-height);
+        font-weight: var(--font-weight-semibold);
+        color: var(--bundle-warn);
+    }
+
+    /* Only the picture dims, so the name, price and stock line keep their contrast. */
+    & tr[data-sold-out] img {
+        opacity: 0.45;
+        filter: grayscale(1);
     }
 
     & [data-tier] {
@@ -87,5 +98,52 @@
         line-height: var(--text-xs--line-height);
         font-weight: var(--font-weight-medium);
         color: var(--color-error);
+    }
+}
+
+/* Phone: each item becomes a row, so a long name gets the full line instead of a third of it. */
+@media (width < 30rem) {
+    .grouped-items > table {
+        & > thead {
+            position: absolute;
+            inline-size: 1px;
+            block-size: 1px;
+            overflow: hidden;
+            clip-path: inset(50%);
+            white-space: nowrap;
+        }
+
+        & > tbody > tr {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) auto;
+            align-items: center;
+            column-gap: calc(var(--spacing) * 3);
+            row-gap: calc(var(--spacing) * 2);
+            padding-block: calc(var(--spacing) * 3);
+
+            & > td {
+                padding: 0;
+                border: 0;
+            }
+
+            &:has(> td > img) {
+                grid-template-columns: 3rem minmax(0, 1fr) auto;
+            }
+
+            & > td:has(> img) {
+                grid-row: 1 / span 2;
+                align-self: start;
+            }
+
+            & > td:first-child:not(:has(> img)),
+            & > td:has(> img) + td {
+                grid-column: span 2;
+            }
+
+            & > td:has(> .qty-stepper, > [data-stock="out"]) {
+                grid-column: -2;
+                justify-self: end;
+            }
+        }
     }
 }
