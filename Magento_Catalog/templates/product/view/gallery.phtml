@@ -41,13 +41,15 @@ if ($images === []) {
 $productName = (string) $product->getName();
 // Per layout settings from the manifest: `stacked` lays every slide out at two-column width,
 // `mobile: slider` drops the thumb row below it for a counter, `index` keeps the thumbs as a sticky
-// scroll spy index beside the stack, `sizes` sets the slide sizes. A `sizes` argument on the
-// gallery block in layout XML wins over the manifest, for a theme whose media column differs.
+// scroll spy index beside the stack, `sizes` sets the slide sizes. A theme whose media column
+// differs sets `sizes` as a block argument in layout XML (wins over the manifest) or as the
+// `gallery_sizes` var of Magento_Catalog in view.xml (used when the manifest has none).
 $modifiers = ($galleryVariant !== '' ? ' gallery--' . $galleryVariant : '')
     . (!empty($layout['stacked']) ? ' gallery--stacked' : '')
     . (($layout['mobile'] ?? '') === 'slider' ? ' gallery--mobile-slider' : '')
     . (!empty($layout['index']) ? ' gallery--indexed' : '');
 $sizes = (string) ($block->getData('sizes') ?: (is_string($layout['sizes'] ?? null) ? $layout['sizes'] : ''))
+    ?: (string) $block->getVar('gallery_sizes', 'Magento_Catalog')
     ?: '(min-width: 68rem) min(calc((100vw - 7rem) / 2), 584px), (min-width: 64rem) calc(100vw - 4rem), (min-width: 30rem) calc(100vw - 3rem), calc(100vw - 2rem)';
 $partial = $block->getLayout()->createBlock(\Nebula\StorefrontCore\Block\Partial::class);
 $count = count($images);

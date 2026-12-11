@@ -9,6 +9,10 @@ Versions move in **lockstep** across every package in the NFT stack.
 
 ## [Unreleased]
 
+### Added
+
+- **A theme can set the PDP gallery `sizes` from view.xml.** Declare a `gallery_sizes` var in `<vars module="Magento_Catalog">`. It applies when neither a `sizes` layout argument nor the active variant manifest sets one, so no template override is needed. See Set the gallery image sizes in the child theme guide.
+
 ### Changed
 
 - **Theme code renamed (nebula-frontend#175 part 3).** `Nebula/Nft` is now `Nebula/Storefront`, titled "Nebula Storefront". A child theme must declare `<parent>Nebula/Storefront</parent>`. See the `Nebula_StorefrontCore` changelog for the upgrade.
