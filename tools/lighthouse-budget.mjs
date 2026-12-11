@@ -55,7 +55,7 @@ const JSON_OUT = args.includes('--json');
  * @returns {string|null}
  */
 function storeBaseUrl() {
-  const configured = process.env.STOREFRONT_BASE_URL || process.env.NFT_BASE_URL;
+  const configured = process.env.STOREFRONT_BASE_URL;
   if (configured) return configured.replace(/\/$/, '');
 
   let dir = process.cwd();
