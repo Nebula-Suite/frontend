@@ -6,7 +6,7 @@
 # Regenerate after editing template class lists, then rebuild the theme CSS.
 # 
 # inputs-scope: theme-only
-# inputs-sha256: d6224d61faa4c1599dde7bcb72461a72b00d635787b50e9797b21caf5cbdf8c5
+# inputs-sha256: 38aed6e483fbd8a8967d8866bf78bd78c3fd8ea4681ff27252ad0397627183ca
 # 
 -hint
 -lightbox
@@ -253,11 +253,14 @@ card-action
 card-body
 card-brand
 card-chips
+card-head
 card-labels
 card-labels-row
 card-link
+card-meta
 card-name
 card-notice
+card-options
 card-price
 card-size
 card-swatches
@@ -657,6 +660,7 @@ nft-filters-head
 nft-gallery-
 nft-globals
 nft-grid
+nft-grid-aligned
 nft-grid-promo
 nft-grid-strip
 nft-grid-tile
