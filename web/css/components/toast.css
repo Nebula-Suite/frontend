@@ -40,3 +40,11 @@
         inline-size: min(26rem, calc(100% - 2rem));
     }
 }
+/* Layout B bundle page: the hero Add to Cart scrolls under the top toast. Below 64rem the slim
+ * buy bar owns the foot of the screen (10rem, see buy-bar.css), so toasts sit just above it. */
+@media (max-width: 63.99rem) {
+    body:has([data-bundle-layout="b"]) .nft-toasts {
+        inset-block: auto calc(10rem + env(safe-area-inset-bottom, 0px));
+        max-block-size: calc(100dvh - 15rem);
+    }
+}
