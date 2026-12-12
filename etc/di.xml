@@ -356,6 +356,9 @@
     <!-- Layout A only. Nebula Storefront Pro prefers its resolver for layouts B and C. -->
     <preference for="Nebula\StorefrontCore\Model\BundleLayoutInterface"
                 type="Nebula\StorefrontCore\Model\BundleLayout"/>
+    <!-- Picture cards for every option. Nebula Storefront Pro prefers its resolver for the per option views. -->
+    <preference for="Nebula\StorefrontCore\Model\BundleOptionViewInterface"
+                type="Nebula\StorefrontCore\Model\BundleOptionView"/>
     <!--
         Split form pages beyond Contact (which has its own ContactLayout for the form copy). Each
         reads nebula_storefront/<group>/layout and story_block; the Story Block note links the page's
