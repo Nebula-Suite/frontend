@@ -13,6 +13,8 @@
  * block. Layout C sets `steps`: the options render as the step flow (nft-core
  * ui/step-flow.phtml), every step in full without JS; nftBundleOptions restates the
  * ticks as choices are made. The last step links to the buy bar (#bundle-buy).
+ * `option_view` (BundleOptionViewInterface) names the steps template, so Pro can
+ * render them one at a time from the same data.
  *
  * @var \Magento\Bundle\Block\Catalog\Product\View\Type\Bundle $block
  * @var \Magento\Framework\Escaper $escaper
@@ -29,6 +31,9 @@ $bundleData = $block->getData('bundle_data')
     ?: ($block->getLayout()->getBlock('product.info') ? $block->getLayout()->getBlock('product.info')->getData('bundle_data') : null);
 /** @var \Nebula\StorefrontCore\ViewModel\Icons|null $icons */
 $icons = $block->getData('icons');
+/** @var \Nebula\StorefrontCore\Model\BundleOptionViewInterface|null $optionView */
+$optionView = $block->getData('option_view');
+$stepsTemplate = $optionView ? $optionView->stepsTemplate() : \Nebula\StorefrontCore\Model\BundleOptionViewInterface::STEPS_TEMPLATE;
 $flow = [];
 if ($steps && $bundleData) {
     foreach ($options as $option) {
@@ -40,6 +45,7 @@ if ($steps && $bundleData) {
             'title' => (string) $option->getTitle(),
             'state' => $flow ? 'todo' : 'current',
             'note' => $bundleData->optionRule((string) $option->getType(), (bool) $option->getRequired()),
+            'required' => (bool) $option->getRequired(),
             'html' => $block->getOptionHtml($option),
         ];
     }
@@ -50,7 +56,7 @@ $partial = $block->getLayout()->createBlock(\Nebula\StorefrontCore\Block\Partial
     <div class="bundle">
         <div class="bundle-options">
             <?php if ($flow) : ?>
-                <?= /* @noEscape */ $partial->render('Nebula_StorefrontCore::ui/step-flow.phtml', [
+                <?= /* @noEscape */ $partial->render($stepsTemplate, [
                     'steps' => $flow,
                     'id' => 'bundle-steps',
                     'label' => __('Choose your set'),

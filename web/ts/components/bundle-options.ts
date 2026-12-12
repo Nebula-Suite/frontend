@@ -376,6 +376,11 @@ export default function bundleOptions(): AlpineComponent<BundleComponent> {
             }
             ev?.preventDefault();
             const first = missing[0];
+            // A closed step (Pro's one-at-a-time steps) cannot take focus until it opens.
+            const step = first.closest('details');
+            if (step) {
+                step.open = true;
+            }
             const input = first.querySelector<HTMLInputElement>('input[data-selection]:not(:disabled)');
             (input ?? first).focus();
             first.scrollIntoView?.({ block: 'center', behavior: 'smooth' });
