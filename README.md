@@ -148,4 +148,4 @@ Free and open source under the dual [OSL 3.0](https://opensource.org/license/osl
 
 ## Source
 
-This repository is a read only mirror, generated from [`packages/magento2-checkout`](https://github.com/Nebula-Suite/nebula-frontend/tree/main/packages/magento2-checkout). Open changes and issues there.
+This repository is a read only mirror, generated from [`packages/magento2-checkout`](https://github.com/Nebula-Suite/nebula-storefront/tree/main/packages/magento2-checkout). Open changes and issues there.
