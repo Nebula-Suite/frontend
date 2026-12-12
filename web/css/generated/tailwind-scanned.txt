@@ -6,7 +6,7 @@
 # Regenerate after editing template class lists, then rebuild the theme CSS.
 # 
 # inputs-scope: theme-only
-# inputs-sha256: 38aed6e483fbd8a8967d8866bf78bd78c3fd8ea4681ff27252ad0397627183ca
+# inputs-sha256: 6c71a3afce8f77fbd2c4511c38d4a97368cb64acf95c3b0ff048fc2bbb0ed037
 # 
 -hint
 -lightbox
@@ -21,7 +21,6 @@ Customer
 Grand
 JSON-LD,
 Magento_Bundle::catalog/product/view/type/bundle/option/card-option.phtml
-Magento_Bundle::catalog/product/view/type/bundle/option/cards.phtml
 Magento_Catalog::partials/add-to-cart-form.phtml
 Magento_Catalog::partials/card-fields.phtml
 Magento_Catalog::partials/card-labels-inline.phtml
@@ -83,7 +82,6 @@ Nebula_StorefrontCore::images/variants/header/classic.png
 Nebula_StorefrontCore::images/variants/header/compact.png
 Nebula_StorefrontCore::images/variants/menu/inline.png
 Nebula_StorefrontCore::ui/buy-bar.phtml
-Nebula_StorefrontCore::ui/step-flow.phtml
 Ship
 Siteation_StoreInfo::head/schema.phtml
 Siteation_StoreInfo::images/socials.svg
