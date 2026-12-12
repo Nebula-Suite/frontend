@@ -182,7 +182,7 @@ jobs:
           app-id: ${{ secrets.SUITE_APP_ID }}
           private-key: ${{ secrets.SUITE_APP_KEY }}
           owner: Nebula-Suite
-          repositories: nebula-sample,nebula-admin,nebula-frontend,magento2-seed,nebula-dev-tools
+          repositories: nebula-sample,nebula-admin,nebula-storefront,magento2-seed,nebula-dev-tools
 
       - name: Check out nebula-sample
         uses: actions/checkout@v4
@@ -202,14 +202,14 @@ jobs:
           persist-credentials: false
           path: src/nebula-admin
 
-      - name: Check out nebula-frontend
+      - name: Check out nebula-storefront
         uses: actions/checkout@v4
         with:
-          repository: Nebula-Suite/nebula-frontend
+          repository: Nebula-Suite/nebula-storefront
           ref: main
           token: ${{ steps.suite.outputs.token }}
           persist-credentials: false
-          path: src/nebula-frontend
+          path: src/nebula-storefront
 
       - name: Check out magento2-seed
         uses: actions/checkout@v4
