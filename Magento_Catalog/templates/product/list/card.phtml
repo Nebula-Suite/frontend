@@ -75,6 +75,7 @@ $priorityImg = $cardIndex === 0;
         <?php // No affordances: the entire card (image, name, price) is one link. ?>
         <?php $cardImg = $block->getImage($_product, $imageDisplayArea); ?>
         <a href="<?= $escaper->escapeUrl($productUrl) ?>" class="card-body">
+            <div class="card-head">
             <?= /* @noEscape */ $partial->render('Magento_Catalog::partials/card-media.phtml', [
                 'image_url' => $cardImg->getImageUrl(),
                 'srcset'    => (string) $cardImg->getData('srcset'),
@@ -89,12 +90,15 @@ $priorityImg = $cardIndex === 0;
             <?= /* @noEscape */ $brandHtml ?>
             <h2 class="card-name"><?= $escaper->escapeHtml($_product->getName()) ?></h2>
             <?= /* @noEscape */ $nameLabelsHtml ?>
-            <?= /* @noEscape */ $detailsHtml ?>
-            <div class="card-price">
-                <?= /* @noEscape */ $block->getProductPrice($_product) ?>
             </div>
-            <?= /* @noEscape */ $priceLabelsHtml ?>
-            <?= /* @noEscape */ $stockLineHtml ?>
+            <div class="card-meta">
+                <?= /* @noEscape */ $detailsHtml ?>
+                <div class="card-price">
+                    <?= /* @noEscape */ $block->getProductPrice($_product) ?>
+                </div>
+                <?= /* @noEscape */ $priceLabelsHtml ?>
+                <?= /* @noEscape */ $stockLineHtml ?>
+            </div>
         </a>
 
     <?php elseif ($interactiveCard) : ?>
@@ -129,20 +133,24 @@ $priorityImg = $cardIndex === 0;
                 <h2 class="card-name"><?= $escaper->escapeHtml($_product->getName()) ?></h2>
                 <?= /* @noEscape */ $nameLabelsHtml ?>
             </a>
-            <?= /* @noEscape */ $detailsHtml ?>
-            <div class="card-price">
-                <?= /* @noEscape */ $block->getProductPrice($_product) ?>
+            <div class="card-meta">
+                <?= /* @noEscape */ $detailsHtml ?>
+                <div class="card-price">
+                    <?= /* @noEscape */ $block->getProductPrice($_product) ?>
+                </div>
+                <?= /* @noEscape */ $priceLabelsHtml ?>
+                <?= /* @noEscape */ $stockLineHtml ?>
             </div>
-            <?= /* @noEscape */ $priceLabelsHtml ?>
-            <?= /* @noEscape */ $stockLineHtml ?>
 
-            <?php foreach ($cardSwatchAttributes as $attr) : ?>
-                <?= /* @noEscape */ $partial->render('Magento_Catalog::partials/swatch-group.phtml', [
-                    'attr'       => $attr,
-                    'size'       => 'card',
-                    'product_id' => (int) $_product->getId(),
-                ]) ?>
-            <?php endforeach; ?>
+            <div class="card-options">
+                <?php foreach ($cardSwatchAttributes as $attr) : ?>
+                    <?= /* @noEscape */ $partial->render('Magento_Catalog::partials/swatch-group.phtml', [
+                        'attr'       => $attr,
+                        'size'       => 'card',
+                        'product_id' => (int) $_product->getId(),
+                    ]) ?>
+                <?php endforeach; ?>
+            </div>
 
             <?php // The notice sits in the button's top padding so showing it never shifts the button out of row alignment. ?>
             <div class="card-action">
@@ -177,12 +185,14 @@ $priorityImg = $cardIndex === 0;
             <h2 class="card-name"><?= $escaper->escapeHtml($_product->getName()) ?></h2>
             <?= /* @noEscape */ $nameLabelsHtml ?>
         </a>
-        <?= /* @noEscape */ $detailsHtml ?>
-        <div class="card-price">
-            <?= /* @noEscape */ $block->getProductPrice($_product) ?>
+        <div class="card-meta">
+            <?= /* @noEscape */ $detailsHtml ?>
+            <div class="card-price">
+                <?= /* @noEscape */ $block->getProductPrice($_product) ?>
+            </div>
+            <?= /* @noEscape */ $priceLabelsHtml ?>
+            <?= /* @noEscape */ $stockLineHtml ?>
         </div>
-        <?= /* @noEscape */ $priceLabelsHtml ?>
-        <?= /* @noEscape */ $stockLineHtml ?>
 
         <?php if (!$isConfigurable && $showButtons && $_product->isSaleable()) : ?>
             <?php // Simple saleable product: add to cart from the grid via AJAX. ?>
@@ -195,6 +205,7 @@ $priorityImg = $cardIndex === 0;
             </div>
         <?php else : ?>
             <?php if ($showSwatches) : ?>
+                <div class="card-options">
                 <?php foreach (($listingSwatches ? $listingSwatches->forProduct($_product) : []) as $group) : ?>
                     <div class="card-swatches"<?= /* @noEscape */ CustomProperties::attribute($swatchSize) ?> aria-label="<?= $escaper->escapeHtmlAttr($group['label']) ?>">
                         <?php foreach ($group['options'] as $option) : ?>
@@ -213,6 +224,7 @@ $priorityImg = $cardIndex === 0;
                         <?php endforeach; ?>
                     </div>
                 <?php endforeach; ?>
+                </div>
             <?php endif; ?>
             <?php if ($showButtons) : ?>
                 <div class="card-action">

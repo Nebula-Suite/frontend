@@ -1,9 +1,10 @@
 /*
  * The one theme stylesheet. The layer statement must precede every import: a later
  * statement can only append names, and nft-prose has to sit above base and below the
- * class-based layers so a class on an element beats a prose default.
+ * class-based layers so a class on an element beats a prose default. nft-aligned sits above
+ * utilities because the card li carries variant utilities (flex) that must not win over its subgrid.
  */
-@layer properties, theme, base, nft-prose, components, utilities;
+@layer properties, theme, base, nft-prose, components, utilities, nft-aligned;
 
 @import "@fylgja/tailwindcss/index.css";
 @import "@fylgja/tailwindcss/btn.css" layer(components);
@@ -46,6 +47,7 @@
 @import "./components/card.css" layer(components);
 @import "./components/usps.css" layer(components);
 @import "./components/product-card.css" layer(components);
+@import "./components/product-card-aligned.css" layer(nft-aligned);
 @import "./components/input-group.css" layer(components);
 @import "./components/toast.css" layer(components);
 @import "./components/newsletter-band.css" layer(components);
