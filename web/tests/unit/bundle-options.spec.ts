@@ -5,7 +5,7 @@
  * not only the first. Added with the configurator: the required count, the qty field that follows
  * the chosen selection, the refused submit, and the add-to-cart button's aria-disabled state.
  */
-import { beforeEach, describe, expect, it } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import bundleOptions from '../../ts/components/bundle-options';
 
 const selections = {
@@ -229,11 +229,101 @@ describe('required options', () => {
         expect(event.defaultPrevented).toBe(false);
     });
 
-    it('lets a complete configuration submit', () => {
+});
+
+describe('add to cart without leaving the page', () => {
+    let posts: Array<{ url: string; body: FormData }>;
+    let dispatched: Array<{ event: string; detail?: any }>;
+    let assign: ReturnType<typeof vi.fn>;
+
+    /** Stub fetch: the add POST answers `add`, the messages section answers `messages`. */
+    function serve(add: { ok?: boolean; json?: unknown }, messages: unknown[] = []) {
+        posts = [];
+        vi.stubGlobal('fetch', vi.fn((url: string, init?: RequestInit) => {
+            if (init?.method === 'POST') {
+                posts.push({ url, body: init.body as FormData });
+                return Promise.resolve({
+                    ok: add.ok ?? true,
+                    json: () => (add.json === undefined ? Promise.reject(new SyntaxError('empty')) : Promise.resolve(add.json)),
+                } as Response);
+            }
+            return Promise.resolve({ ok: true, json: () => Promise.resolve({ messages: { messages } }) } as Response);
+        }));
+    }
+
+    function submitComplete() {
         const c = mount(option(1, 'single', true, radio(1, '10', true)));
+        dispatched = [];
+        c.$dispatch = (event: string, detail?: unknown) => dispatched.push({ event, detail });
+        const form = document.querySelector('form')!;
         const event = new Event('submit', { cancelable: true });
-        c.validateSubmit(event);
-        expect(event.defaultPrevented).toBe(false);
+        form.addEventListener('submit', (e) => c.validateSubmit(e), { once: true });
+        form.dispatchEvent(event);
+        return { c, event };
+    }
+
+    beforeEach(() => {
+        assign = vi.fn();
+        vi.stubGlobal('location', { ...window.location, href: 'http://shop.test/set.html', assign });
+    });
+    afterEach(() => {
+        vi.unstubAllGlobals();
+    });
+
+    it('posts the choices and refreshes the cart on success', async () => {
+        serve({ json: {} });
+        const { c, event } = submitComplete();
+        expect(event.defaultPrevented).toBe(true);
+        await vi.waitFor(() => expect(c.submitting).toBe(false));
+        expect(posts[0].body.get('bundle_option[1]')).toBe('10');
+        expect(dispatched.map((d) => d.event)).toEqual(['nft-cart-updated']);
+        expect(assign).not.toHaveBeenCalled();
+    });
+
+    it('keeps the page and shows the reason when the add is refused', async () => {
+        serve({ json: { backUrl: 'http://shop.test/set.html' } }, [
+            { type: 'error', text: 'The requested qty is not available' },
+        ]);
+        const { c } = submitComplete();
+        await vi.waitFor(() => expect(c.submitting).toBe(false));
+        expect(dispatched).toEqual([
+            { event: 'nft-message', detail: { type: 'error', text: 'The requested qty is not available' } },
+        ]);
+        expect(assign).not.toHaveBeenCalled();
+        expect(input('10').checked).toBe(true);
+    });
+
+    it('follows a redirect to the cart page', async () => {
+        serve({ json: { backUrl: 'http://shop.test/checkout/cart/' } });
+        const { c } = submitComplete();
+        await vi.waitFor(() => expect(c.submitting).toBe(false));
+        expect(assign).toHaveBeenCalledWith('http://shop.test/checkout/cart/');
+    });
+
+    it('says the add failed on an HTTP error', async () => {
+        serve({ ok: false });
+        const { c } = submitComplete();
+        await vi.waitFor(() => expect(c.submitting).toBe(false));
+        expect(dispatched.map((d) => d.detail?.type)).toEqual(['error']);
+        expect(dispatched.map((d) => d.event)).not.toContain('nft-cart-updated');
+    });
+});
+
+describe('a required choice in a closed step', () => {
+    it('opens the step of the first invalid control only', () => {
+        mount(
+            `<details name="f" id="s1"><summary>One</summary>${option(1, 'single', true, radio(1, '10'))}</details>`
+            + `<details name="f" id="s2"><summary>Two</summary>${option(2, 'single', true, radio(2, '20'))}</details>`
+        );
+        input('10').required = true;
+        input('20').required = true;
+        const invalid: Event[] = [];
+        document.addEventListener('invalid', (e) => invalid.push(e), true);
+        document.querySelector('form')!.checkValidity();
+        expect((document.getElementById('s1') as HTMLDetailsElement).open).toBe(true);
+        expect((document.getElementById('s2') as HTMLDetailsElement).open).toBe(false);
+        // The second is cancelled, so the browser does not report it as unfocusable.
+        expect(invalid.map((e) => e.defaultPrevented)).toEqual([false, true]);
     });
 });
 

@@ -12,6 +12,11 @@
  * Submitting with a required option unanswered is refused and focus moves to the
  * first such option; native `required` already covers the single-choice ones.
  *
+ * Add to cart posts the form with fetch, so a refused add (not enough stock, a
+ * missing choice the server caught) keeps every choice on the page. Magento
+ * answers a refused ajax add with 200 and a backUrl, the reason left in the
+ * session, so the messages section is read to tell a refusal from success.
+ *
  * Layout B adds a hero card ([data-bundle-hero]) and a slim bar that shows once
  * that card has scrolled up out of view (heroOut). The bar's qty field
  * ([data-qty-mirror]) posts nothing; it and the real `qty` field copy each other.
@@ -26,6 +31,7 @@
  */
 import { formatPrice, PriceFormat } from '../util/price';
 import { readConfig } from '../util/config';
+import { globals } from '../util/globals';
 import type { CustomOptionsPriceDetail } from './custom-options';
 
 interface BundleSelection {
@@ -75,6 +81,8 @@ export interface BundleComponent {
     heroOut: boolean;
     /** Surcharge of the custom options filled in (nftCustomOptions). */
     optionsDelta: number;
+    /** An add to cart request is in flight. */
+    submitting: boolean;
     init(): void;
     recompute(): void;
     reseedQty(fieldset: HTMLElement): void;
@@ -95,6 +103,13 @@ export interface BundleComponent {
     chosenText(set: HTMLElement): string;
     syncTicks(): void;
     validateSubmit(event?: Event): void;
+    addToCart(form: HTMLFormElement, submitter: HTMLElement | null): Promise<void>;
+    openInvalidStep(event: Event): void;
+}
+
+interface SessionMessage {
+    type?: string;
+    text?: string;
 }
 
 /**
@@ -141,6 +156,45 @@ function addButtonsOf(form: HTMLFormElement | null): HTMLButtonElement[] {
     );
 }
 
+/**
+ * Whether a URL is the cart page, where Magento sends the shopper after a successful add when
+ * "redirect to cart" is on.
+ *
+ * @param {string} url
+ * @returns {boolean}
+ */
+function isCartUrl(url: string): boolean {
+    const path = (href: string): string =>
+        new URL(href, window.location.href).pathname.replace(/\/(index\/?)?$/, '').replace(/\/$/, '');
+    try {
+        return path(url) === path(globals().baseUrl + 'checkout/cart');
+    } catch {
+        return false;
+    }
+}
+
+/**
+ * Drain the session messages a refused add left behind.
+ *
+ * @returns {Promise<SessionMessage[]>}
+ */
+async function sessionMessages(): Promise<SessionMessage[]> {
+    try {
+        const res = await fetch(globals().baseUrl + 'customer/section/load/?sections=messages', {
+            headers: { 'X-Requested-With': 'XMLHttpRequest' },
+            credentials: 'same-origin',
+        });
+        if (!res.ok) {
+            return [];
+        }
+        const data = (await res.json()) as { messages?: { messages?: SessionMessage[] } };
+        const list = data?.messages?.messages;
+        return Array.isArray(list) ? list.filter((m) => m && m.text) : [];
+    } catch {
+        return [];
+    }
+}
+
 export default function bundleOptions(): AlpineComponent<BundleComponent> {
     return {
         config: {},
@@ -153,6 +207,7 @@ export default function bundleOptions(): AlpineComponent<BundleComponent> {
         names: [],
         heroOut: false,
         optionsDelta: 0,
+        submitting: false,
 
         init() {
             // CSP build: x-data is a bare name, so the config (emitted by
@@ -177,6 +232,7 @@ export default function bundleOptions(): AlpineComponent<BundleComponent> {
                 this.recompute();
             });
             this.watchHero();
+            this.$root.addEventListener('invalid', (event) => this.openInvalidStep(event), true);
             this.$root.addEventListener('nft-options-price', (e) => {
                 this.optionsDelta = (e as CustomEvent<CustomOptionsPriceDetail>).detail?.delta || 0;
             });
@@ -362,19 +418,44 @@ export default function bundleOptions(): AlpineComponent<BundleComponent> {
             return this.isComplete ? this.config.i18n?.complete || 'All required choices made' : '';
         },
 
+        // A required radio inside a closed Pro step cannot take the browser's focus, so the
+        // browser refuses the submit with only a console error. Open the step of the first
+        // invalid control; the steps share one name, so the others stay closed and their
+        // invalid events are cancelled, which keeps the browser from reporting them.
+        openInvalidStep(event) {
+            const control = event.target as HTMLInputElement | null;
+            const step = control?.closest('details');
+            if (!control || !step || step.open) {
+                return;
+            }
+            const first = Array.from(control.form?.elements ?? []).find(
+                (el) => (el as HTMLInputElement).validity && !(el as HTMLInputElement).validity.valid
+            );
+            if (control === first) {
+                step.open = true;
+            } else {
+                event.preventDefault();
+            }
+        },
+
         // Native `required` covers a single-choice option; a required multi-choice
         // option has no native rule, so the check and the focus move happen here.
         validateSubmit(event?: Event) {
             const ev = event ?? (this.$event as Event | undefined);
+            const submitter = (ev as SubmitEvent | undefined)?.submitter ?? null;
             // Saving to the wishlist submits this form too, and an unfinished choice may be saved.
-            if ((ev as SubmitEvent | undefined)?.submitter?.hasAttribute('formnovalidate')) {
-                return;
-            }
-            const missing = this.unanswered();
-            if (missing.length === 0) {
+            if (submitter?.hasAttribute('formnovalidate')) {
                 return;
             }
             ev?.preventDefault();
+            const missing = this.unanswered();
+            if (missing.length === 0) {
+                const form = ev?.target;
+                if (form instanceof HTMLFormElement) {
+                    void this.addToCart(form, submitter);
+                }
+                return;
+            }
             const first = missing[0];
             // A closed step (Pro's one-at-a-time steps) cannot take focus until it opens.
             const step = first.closest('details');
@@ -384,6 +465,60 @@ export default function bundleOptions(): AlpineComponent<BundleComponent> {
             const input = first.querySelector<HTMLInputElement>('input[data-selection]:not(:disabled)');
             (input ?? first).focus();
             first.scrollIntoView?.({ block: 'center', behavior: 'smooth' });
+        },
+
+        async addToCart(form, submitter) {
+            if (this.submitting) {
+                return;
+            }
+            const fail = (text = globals().i18n.addToCartFailed) =>
+                this.$dispatch('nft-message', { type: 'error', text });
+            // The submitter's own name/value and the fields joined by their form attribute post too.
+            const data = submitter ? new FormData(form, submitter) : new FormData(form);
+            const buttons = addButtonsOf(form);
+            this.submitting = true;
+            buttons.forEach((button) => button.setAttribute('aria-busy', 'true'));
+            try {
+                const res = await fetch(form.action, {
+                    method: 'POST',
+                    headers: { 'X-Requested-With': 'XMLHttpRequest' },
+                    credentials: 'same-origin',
+                    body: data,
+                });
+                if (!res.ok) {
+                    fail();
+                    return;
+                }
+                let json: { backUrl?: string } = {};
+                try {
+                    json = await res.json();
+                } catch {
+                    // Empty or non-JSON body: the add went through.
+                }
+                if (json?.backUrl) {
+                    if (isCartUrl(json.backUrl)) {
+                        window.location.assign(json.backUrl);
+                        return;
+                    }
+                    const messages = await sessionMessages();
+                    if (!messages.length) {
+                        window.location.assign(json.backUrl);
+                        return;
+                    }
+                    // Any message here is the reason the add was refused (an error, or a notice
+                    // when the product still needs a choice): show it and keep the page as is.
+                    messages.forEach((m) =>
+                        this.$dispatch('nft-message', { type: m.type || 'error', text: m.text })
+                    );
+                    return;
+                }
+                this.$dispatch('nft-cart-updated');
+            } catch {
+                fail();
+            } finally {
+                this.submitting = false;
+                buttons.forEach((button) => button.removeAttribute('aria-busy'));
+            }
         },
     };
 }
