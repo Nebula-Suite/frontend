@@ -116,7 +116,7 @@ $name = static fn (int $sid): string => match ($kind) {
               // server ignores it for a selection whose qty is fixed. ?>
         <div data-bundle-qty<?= $canChangeQty ? '' : ' hidden' ?>>
             <label for="<?= $escaper->escapeHtmlAttr($qtyId) ?>"><?= $escaper->escapeHtml(__('Quantity')) ?></label>
-            <div class="qty-stepper">
+            <div class="qty-stepper --touch">
                 <button type="button" data-qty-step="-1"
                         aria-label="<?= $escaper->escapeHtmlAttr(__('Decrease quantity')) ?>">&minus;</button>
                 <input type="number" id="<?= $escaper->escapeHtmlAttr($qtyId) ?>" name="bundle_option_qty[<?= $oid ?>]"

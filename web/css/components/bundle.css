@@ -182,8 +182,6 @@
 }
 .bundle-option > [data-bundle-qty][hidden] { display: none; }
 .bundle-option > [data-bundle-qty] > label { font-size: 0.875rem; color: var(--color-muted); }
-.bundle-option > [data-bundle-qty] > .qty-stepper { --qty-btn-size: 2.75rem; }
-.bundle-option > [data-bundle-qty] > .qty-stepper > button { min-block-size: 2.75rem; }
 
 /* ---- Shared pieces of the summary, hero, steps and slim bar ------------- */
 .bundle-total { font-size: 1.75rem; font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
