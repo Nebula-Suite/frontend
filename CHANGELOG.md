@@ -9,6 +9,12 @@ Versions move in **lockstep** across every package in the NFT stack.
 
 ## [Unreleased]
 
+## [1.3.0] - 2026-12-13
+
+### Changed
+
+- Version moves with the rest of the storefront stack. No code change.
+
 ## [1.2.0]
 
 No changes in this package. The version moves in lockstep with the stack.
