@@ -9,6 +9,8 @@ Versions move in **lockstep** across every package in the NFT stack.
 
 ## [Unreleased]
 
+## [1.3.0] - 2026-12-13
+
 ### Fixed
 
 - The config section migration no longer overwrites a value already stored under the new path.
