@@ -9,6 +9,8 @@ Versions move in **lockstep** across every package in the NFT stack.
 
 ## [Unreleased]
 
+## [1.3.0] - 2026-12-13
+
 ### Changed
 
 - **Subcategory cards follow the theme grid tokens (nebula-frontend#254).** From 768px the cards use `--grid-tile-min` (9rem) and cap at `--grid-tile-max-cols` (6), so a skin changes both through tokens. Below 768px the horizontal scroller is unchanged.
