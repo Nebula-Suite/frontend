@@ -9,6 +9,8 @@ Versions move in **lockstep** across every package in the NFT stack.
 
 ## [Unreleased]
 
+## [1.3.0] - 2026-12-13
+
 ### Added
 
 - **A theme can set the PDP gallery `sizes` from view.xml.** Declare a `gallery_sizes` var in `<vars module="Magento_Catalog">`. It applies when neither a `sizes` layout argument nor the active variant manifest sets one, so no template override is needed. See Set the gallery image sizes in the child theme guide.
