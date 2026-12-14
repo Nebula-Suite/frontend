@@ -70,7 +70,7 @@
         </nebula_richsnippets>
         <nebula_sitemap_robots>
             <general>
-                <enabled>0</enabled>
+                <enabled>1</enabled>
             </general>
             <hreflang>
                 <scope>website</scope>
@@ -126,6 +126,11 @@
                 <filter_params>price,cat,product_list_order,product_list_dir,product_list_mode,product_list_limit</filter_params>
             </robots_txt>
         </nebula_sitemap_robots>
+        <sitemap>
+            <search_engines>
+                <submission_robots>1</submission_robots>
+            </search_engines>
+        </sitemap>
     
     </default>
 

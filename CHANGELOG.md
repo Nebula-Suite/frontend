@@ -2,6 +2,10 @@
 
 ## 1.0.0 (unreleased)
 
+- Sitemap and robots extensions are on by default (`nebula_sitemap_robots/general/enabled` is `1`),
+  and robots.txt lists each store view's generated sitemap (`sitemap/search_engines/submission_robots`
+  is `1`). A fresh install used to serve an empty robots.txt and no hreflang until both were switched
+  on. A shop that saved `0` keeps `0`. A shop with one store view prints no hreflang.
 - `/.well-known/ard.json` serves an Agentic Resource Discovery manifest per store view (#63), so
   the Lighthouse Agentic Browsing audit "ARD manifest is valid" passes. One entry describes the
   store inline: name, summary, URL, locale, currency, indexable top categories, XML sitemaps and

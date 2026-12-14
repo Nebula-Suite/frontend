@@ -17,7 +17,7 @@ Stores > Configuration > Nebula > Sitemap & Robots (`nebula_sitemap_robots/*`, A
 
 | Path | Scope | Default | Meaning |
 | --- | --- | --- | --- |
-| `general/enabled` | store | `0` | Master switch for every Nebula extension of the sitemap and robots output |
+| `general/enabled` | store | `1` | Master switch for every Nebula extension of the sitemap and robots output |
 | `hreflang/scope` | website | `website` | `website` links the store views of one website, `global` links all of them |
 | `hreflang/x_default_store` | website | empty | Store view id used as x-default; empty means the website's default store view |
 | `html_sitemap/enabled` | store | `0` | The HTML sitemap page (also needs `general/enabled`) |

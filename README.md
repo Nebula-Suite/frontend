@@ -15,6 +15,8 @@ page: [docs/precedence.md](docs/precedence.md).
 It needs the free Nebula admin (`nebula/admin`) and no Nebula Pro package. With Nebula Canonical
 and Hreflang (Pro) installed, its bridge feeds the same hreflang set to the sitemap.
 
+The sitemap and robots extensions (hreflang, robots.txt presets, sitemap alternates) are on by default, and robots.txt lists each store view's generated sitemap. Switch them off under Stores > Configuration > Nebula > Sitemap & Robots. A shop with one store view prints no hreflang.
+
 ## Install
 
 ```sh
