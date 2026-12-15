@@ -1,0 +1,37 @@
+<!--@subject {{trans "How do you like your order from %store_name?" store_name=$store.frontend_name}} @-->
+<!--@vars {
+"var customer_name":"Customer Name",
+"var order_increment_id":"Order Id",
+"var products":"Products to review (each has name and url)",
+"var optout_url":"Opt Out URL",
+"var store.frontend_name":"Store Frontend Name"
+} @-->
+{{template config_path="design/email/header_template"}}
+
+<table>
+    <tr class="email-intro">
+        <td>
+            <p class="greeting">{{trans "%name," name=$customer_name}}</p>
+            <p>{{trans "Thank you for your order #%increment_id from %store_name. Would you share how you like it? Your review helps other customers choose." increment_id=$order_increment_id store_name=$store.frontend_name}}</p>
+        </td>
+    </tr>
+    <tr class="email-information">
+        <td>
+            <table class="email-items">
+                {{for product in products}}
+                <tr>
+                    <td><a href="{{var product.url}}">{{var product.name}}</a></td>
+                    <td><a href="{{var product.url}}">{{trans "Write a review"}}</a></td>
+                </tr>
+                {{/for}}
+            </table>
+        </td>
+    </tr>
+    <tr>
+        <td>
+            <p><small>{{trans 'Do not want these emails? <a href="%optout_url">Opt out</a>.' optout_url=$optout_url |raw}}</small></p>
+        </td>
+    </tr>
+</table>
+
+{{template config_path="design/email/footer_template"}}

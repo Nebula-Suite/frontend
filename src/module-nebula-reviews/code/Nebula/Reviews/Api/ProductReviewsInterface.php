@@ -1,0 +1,23 @@
+<?php
+
+declare(strict_types=1);
+
+namespace Nebula\Reviews\Api;
+
+/**
+ * A product's approved reviews with this module's data: the author display name and the verified
+ * buyer flag. The author is the nickname, or "Name at Company" when a B2B company member wrote it.
+ *
+ * The seam other modules read, so none of them has to know this module's tables. The bridge in
+ * nebula/module-seo (nebula/module-seo-reviews-bridge) feeds it into the Product JSON-LD.
+ * Only approved reviews, newest first. Ratings are on a 1 to 5 scale.
+ */
+interface ProductReviewsInterface
+{
+    /**
+     * The newest approved reviews, at most $limit. `rating` is null for a review without a rating.
+     *
+     * @return list<array{author: string, date: string, title: string, body: string, rating: float|null, verified: bool}>
+     */
+    public function getApproved(int $productId, int $storeId, int $limit): array;
+}

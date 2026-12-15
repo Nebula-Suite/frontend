@@ -1,0 +1,38 @@
+{
+    "name": "nebula/module-reviews-dev-harness",
+    "description": "This repository's tool harness: installs nebula/dev-tools and its binaries, isolated from the package's runtime deps.",
+    "type": "project",
+    "license": [
+        "OSL-3.0",
+        "AFL-3.0"
+    ],
+    "_comment": [
+        "A separate composer project, not require-dev in the root manifest, for the same reason as",
+        "the module-nebula-rich-snippets harness: the package is installed into a Magento root and",
+        "must not grow a vendor/ of its own. A sibling nebula-dev-tools checkout wins through the",
+        "path entry; a bare CI clone falls through to the VCS entry, which the Suite GitHub App",
+        "token reaches (see .github/workflows/ci.yml)."
+    ],
+    "repositories": [
+        {
+            "type": "path",
+            "url": "../../nebula-dev-tools*",
+            "options": { "symlink": true }
+        },
+        {
+            "type": "vcs",
+            "url": "https://github.com/Nebula-Suite/nebula-dev-tools.git"
+        }
+    ],
+    "require": {
+        "php": "~8.3.0 || ~8.4.0 || ~8.5.0",
+        "nebula/dev-tools": "@dev"
+    },
+    "minimum-stability": "dev",
+    "prefer-stable": true,
+    "config": {
+        "allow-plugins": {
+            "dealerdirect/phpcodesniffer-composer-installer": true
+        }
+    }
+}

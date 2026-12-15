@@ -1,0 +1,14 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:framework:Event/etc/events.xsd">
+    <!-- Login required: a review without a customer is never stored from the storefront. -->
+    <event name="review_save_before">
+        <observer name="nebula_reviews_reject_guest" instance="Nebula\Reviews\Observer\RejectGuestReview"/>
+        <!-- After the global ParentRule, so the product is the parent. -->
+        <observer name="nebula_reviews_company_rule" instance="Nebula\Reviews\Observer\CompanyRule"/>
+    </event>
+    <!-- After the global observers, so a review the company rule refuses never gets photos. -->
+    <event name="review_save_after">
+        <observer name="nebula_reviews_save_photos" instance="Nebula\Reviews\Observer\SavePhotos"/>
+    </event>
+</config>

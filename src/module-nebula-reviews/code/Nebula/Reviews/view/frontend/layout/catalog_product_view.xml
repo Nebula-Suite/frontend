@@ -1,0 +1,34 @@
+<?xml version="1.0"?>
+<!--
+  NFT's product page review list (block product.info.product_additional_data, declared in the NFT
+  theme's catalog_product_view.xml) with the verified buyer badge and photos, and NFT's review form
+  (product.review.form) with the photo upload. The template is set through an
+  action, which runs after the block exists, so it wins over the theme's template attribute
+  whatever order the layout files merge in. On a theme without that block nothing happens.
+-->
+<page xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+      xsi:noNamespaceSchemaLocation="urn:magento:framework:View/Layout/etc/page_configuration.xsd">
+    <head>
+        <css src="Nebula_Reviews::css/reviews.css"/>
+    </head>
+    <body>
+        <referenceBlock name="product.info.product_additional_data">
+            <arguments>
+                <argument name="nebula_verified_badge" xsi:type="object">Nebula\Reviews\ViewModel\VerifiedBadge</argument>
+                <argument name="nebula_review_photos" xsi:type="object">Nebula\Reviews\ViewModel\ReviewPhotos</argument>
+            </arguments>
+            <action method="setTemplate">
+                <argument name="template" xsi:type="string">Nebula_Reviews::product/view/list.phtml</argument>
+            </action>
+        </referenceBlock>
+        <referenceBlock name="product.review.form">
+            <arguments>
+                <argument name="nebula_verified_badge" xsi:type="object">Nebula\Reviews\ViewModel\VerifiedBadge</argument>
+                <argument name="nebula_review_photos" xsi:type="object">Nebula\Reviews\ViewModel\ReviewPhotos</argument>
+            </arguments>
+            <action method="setTemplate">
+                <argument name="template" xsi:type="string">Nebula_Reviews::form.phtml</argument>
+            </action>
+        </referenceBlock>
+    </body>
+</page>

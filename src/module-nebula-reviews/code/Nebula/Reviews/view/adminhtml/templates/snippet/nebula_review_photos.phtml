@@ -1,0 +1,57 @@
+<?php
+
+declare(strict_types=1);
+
+/**
+ * Snippet: nebula_review_photos (form fieldset renderer)
+ *
+ * The customer's photos on the admin review form. Each photo posts its id in `nebula_photo_ids[]`
+ * so the save knows which photos were on screen; a ticked box adds it to `nebula_photo_rejected[]`.
+ *
+ * @var \Magento\Framework\View\Element\Template $block
+ * @var \Magento\Framework\Escaper $escaper
+ */
+
+$viewModel = $block->getData('view_model');
+if (!$viewModel instanceof \Nebula\Reviews\ViewModel\Admin\ReviewPhotos) {
+    throw new \RuntimeException(
+        'Nebula snippet "nebula_review_photos": view_model was not injected '
+        . '(expected \Nebula\Reviews\ViewModel\Admin\ReviewPhotos). Check the SnippetViewModelRegistry binding.'
+    );
+}
+
+$formBlock = $block->getData('form_block');
+$reviewId = $formBlock ? (int) $formBlock->getEntityId() : 0;
+$photos = $viewModel->getPhotos($reviewId);
+?>
+<div class="px-6 py-4">
+    <?php if ($photos === []) : ?>
+        <p class="text-sm text-gray-600"><?= $escaper->escapeHtml(__('This review has no photos.')) ?></p>
+    <?php else : ?>
+        <p class="mb-4 text-sm text-gray-600">
+            <?= $escaper->escapeHtml(__('Photos show on the product page only while the review is Approved. Reject a photo to hide it and keep the review.')) ?>
+        </p>
+        <ul class="flex flex-wrap gap-4">
+            <?php foreach ($photos as $index => $photo) : ?>
+                <?php $checkboxId = 'nebula-review-photo-reject-' . (int) $photo['id']; ?>
+                <li class="w-40">
+                    <input type="hidden" name="<?= $escaper->escapeHtmlAttr($viewModel->shownField()) ?>" value="<?= (int) $photo['id'] ?>">
+                    <a href="<?= $escaper->escapeUrl($photo['full']) ?>" target="_blank" rel="noopener" class="block">
+                        <img src="<?= $escaper->escapeUrl($photo['thumb']) ?>"
+                             alt="<?= $escaper->escapeHtmlAttr(__('Photo %1, open full size', $index + 1)) ?>"
+                             loading="lazy"
+                             class="h-40 w-40 rounded border border-gray-200 object-cover<?= $photo['rejected'] ? ' opacity-50' : '' ?>">
+                    </a>
+                    <label for="<?= $escaper->escapeHtmlAttr($checkboxId) ?>" class="mt-2 flex items-center gap-2 text-sm text-gray-700">
+                        <input type="checkbox"
+                               id="<?= $escaper->escapeHtmlAttr($checkboxId) ?>"
+                               name="<?= $escaper->escapeHtmlAttr($viewModel->rejectedField()) ?>"
+                               value="<?= (int) $photo['id'] ?>"
+                               <?= $photo['rejected'] ? 'checked' : '' ?>>
+                        <?= $escaper->escapeHtml(__('Reject this photo')) ?>
+                    </label>
+                </li>
+            <?php endforeach; ?>
+        </ul>
+    <?php endif; ?>
+</div>

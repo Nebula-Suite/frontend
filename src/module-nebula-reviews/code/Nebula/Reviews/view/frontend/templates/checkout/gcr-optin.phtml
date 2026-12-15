@@ -1,0 +1,29 @@
+<?php
+
+declare(strict_types=1);
+
+use Magento\Framework\Escaper;
+use Magento\Framework\View\Element\Template;
+use Nebula\Reviews\ViewModel\GoogleCustomerReviews;
+
+/**
+ * Google Customer Reviews opt-in. The data sits in a JSON island and our own script loads Google's.
+ * With the cookie consent module on, the script tag is inert until Marketing is granted.
+ *
+ * @var Template $block
+ * @var Escaper $escaper
+ * @var GoogleCustomerReviews $viewModel
+ */
+$viewModel = $block->getData('view_model');
+if (!$viewModel->getOptIn()) {
+    return;
+}
+$src = $block->getViewFileUrl('Nebula_Reviews::js/gcr-optin.js');
+$category = $viewModel->getConsentCategory();
+?>
+<script type="application/json" data-nebula-gcr><?= /* @noEscape */ $viewModel->getOptInJson() ?></script>
+<?php if ($category !== null) : ?>
+<script type="text/plain" data-nebula-consent="<?= $escaper->escapeHtmlAttr($category) ?>" data-src="<?= $escaper->escapeUrl($src) ?>" data-attr-defer></script>
+<?php else : ?>
+<script src="<?= $escaper->escapeUrl($src) ?>" defer></script>
+<?php endif; ?>

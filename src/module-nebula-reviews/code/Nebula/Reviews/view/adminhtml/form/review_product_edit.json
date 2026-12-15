@@ -1,0 +1,24 @@
+{
+  "fieldsets": {
+    "shop_reply": {
+      "label": "Shop Reply",
+      "position": 15,
+      "open": true,
+      "fields": {
+        "shop_reply": {
+          "label": "Public reply from the shop",
+          "type": "textarea",
+          "required": false,
+          "position": 10
+        }
+      }
+    },
+    "photos": {
+      "label": "Photos",
+      "position": 16,
+      "open": true,
+      "renderer": "snippet.nebula_review_photos",
+      "fields": {}
+    }
+  }
+}

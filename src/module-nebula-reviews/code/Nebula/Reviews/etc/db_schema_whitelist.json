@@ -1,0 +1,73 @@
+{
+    "nebula_review": {
+        "column": {
+            "review_id": true,
+            "is_verified": true,
+            "order_id": true,
+            "shop_reply": true,
+            "shop_reply_at": true,
+            "company_id": true,
+            "company_name": true,
+            "company_product_id": true
+        },
+        "index": {
+            "NEBULA_REVIEW_IS_VERIFIED": true,
+            "NEBULA_REVIEW_COMPANY_ID": true
+        },
+        "constraint": {
+            "PRIMARY": true,
+            "NEBULA_REVIEW_COMPANY_ID_COMPANY_PRODUCT_ID": true,
+            "NEBULA_REVIEW_REVIEW_ID_REVIEW_REVIEW_ID": true
+        }
+    },
+    "nebula_review_request": {
+        "column": {
+            "request_id": true,
+            "order_id": true,
+            "store_id": true,
+            "status": true,
+            "due_at": true,
+            "sent_at": true,
+            "recipients": true,
+            "reason": true,
+            "created_at": true
+        },
+        "index": {
+            "NEBULA_REVIEW_REQUEST_STATUS_DUE_AT": true
+        },
+        "constraint": {
+            "PRIMARY": true,
+            "NEBULA_REVIEW_REQUEST_ORDER_ID": true,
+            "NEBULA_REVIEW_REQUEST_ORDER_ID_SALES_ORDER_ENTITY_ID": true
+        }
+    },
+    "nebula_review_optout": {
+        "column": {
+            "email": true,
+            "created_at": true
+        },
+        "constraint": {
+            "PRIMARY": true
+        }
+    },
+    "nebula_review_photo": {
+        "column": {
+            "photo_id": true,
+            "review_id": true,
+            "token": true,
+            "width": true,
+            "height": true,
+            "position": true,
+            "is_rejected": true,
+            "created_at": true
+        },
+        "index": {
+            "NEBULA_REVIEW_PHOTO_REVIEW_ID": true
+        },
+        "constraint": {
+            "PRIMARY": true,
+            "NEBULA_REVIEW_PHOTO_TOKEN": true,
+            "NEBULA_REVIEW_PHOTO_REVIEW_ID_REVIEW_REVIEW_ID": true
+        }
+    }
+}

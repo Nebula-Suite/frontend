@@ -1,0 +1,92 @@
+{
+  "id": "nebula_reviews_request_listing",
+  "acl": "Nebula_Reviews::requests",
+  "dataSource": {
+    "provider": "grid.collection",
+    "config": {
+      "collection": "nebula_reviews_request.collection"
+    }
+  },
+  "settings": {
+    "pageSize": 50,
+    "pageSizes": [20, 50, 100, 200],
+    "defaultSort": {
+      "field": "due_at",
+      "direction": "desc"
+    },
+    "massActionIdField": "request_id",
+    "massActions": [
+      {
+        "id": "resend",
+        "label": "Send Again",
+        "url": "nebula_reviews/request/massResend",
+        "confirm": "Queue the selected requests to be sent again? Customers who opted out still get nothing."
+      }
+    ]
+  },
+  "columns": {
+    "increment_id": {
+      "label": "Order",
+      "type": "text",
+      "sortable": true,
+      "filter": "text",
+      "searchable": true,
+      "hideable": false,
+      "position": 10
+    },
+    "status": {
+      "label": "Status",
+      "type": "badge",
+      "sortable": true,
+      "filter": "select",
+      "filterOptionsSource": "nebula.reviews.request_status",
+      "options": {
+        "pending": {"label": "Pending", "class": "info"},
+        "sent": {"label": "Sent", "class": "success"},
+        "skipped": {"label": "Skipped", "class": "neutral"},
+        "failed": {"label": "Failed", "class": "error"}
+      },
+      "position": 20
+    },
+    "store_id": {
+      "label": "Store View",
+      "type": "select",
+      "hideBelow": "lg",
+      "sortable": true,
+      "filter": "select",
+      "filterOptionsSource": "magento.store.system",
+      "position": 30
+    },
+    "due_at": {
+      "label": "Due",
+      "type": "date",
+      "sortable": true,
+      "filter": "date",
+      "position": 40
+    },
+    "sent_at": {
+      "label": "Sent",
+      "type": "date",
+      "hideBelow": "md",
+      "sortable": true,
+      "filter": "date",
+      "position": 50
+    },
+    "recipients": {
+      "label": "Recipients",
+      "type": "text",
+      "hideBelow": "lg",
+      "sortable": false,
+      "filter": "text",
+      "position": 60
+    },
+    "reason": {
+      "label": "Reason",
+      "type": "text",
+      "hideBelow": "lg",
+      "sortable": false,
+      "filter": "text",
+      "position": 70
+    }
+  }
+}

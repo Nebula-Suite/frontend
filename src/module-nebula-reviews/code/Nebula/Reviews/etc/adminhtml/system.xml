@@ -1,0 +1,137 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Config:etc/system_file.xsd">
+    <system>
+        <section id="nebula_reviews" translate="label" sortOrder="510" showInDefault="1" showInWebsite="1"
+                 showInStore="1">
+            <label>Reviews</label>
+            <tab>catalog</tab>
+            <resource>Magento_Review::reviews_all</resource>
+            <group id="request" translate="label comment" sortOrder="10" showInDefault="1" showInWebsite="1"
+                   showInStore="1">
+                <label>Review Request Email</label>
+                <comment>One email per order, a set number of days after its first shipment, linking to each product the customer has not reviewed yet.</comment>
+                <field id="enabled" translate="label comment" type="select" sortOrder="10" showInDefault="1"
+                       showInWebsite="1" showInStore="1">
+                    <label>Queue Review Requests</label>
+                    <comment>Shipments from now on are queued. Earlier orders are not.</comment>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                </field>
+                <field id="consent" translate="label comment" type="select" sortOrder="20" showInDefault="1"
+                       showInWebsite="1" showInStore="1">
+                    <label>Customers Agreed to Review Request Emails</label>
+                    <comment>Only set to Yes when your privacy terms cover this email. No email is sent while this is No.</comment>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                    <depends>
+                        <field id="enabled">1</field>
+                    </depends>
+                </field>
+                <field id="delay_days" translate="label" type="text" sortOrder="30" showInDefault="1"
+                       showInWebsite="1" showInStore="1">
+                    <label>Days After First Shipment</label>
+                    <validate>required-entry validate-digits</validate>
+                    <depends>
+                        <field id="enabled">1</field>
+                    </depends>
+                </field>
+                <field id="template" translate="label" type="select" sortOrder="40" showInDefault="1"
+                       showInWebsite="1" showInStore="1">
+                    <label>Email Template</label>
+                    <source_model>Magento\Config\Model\Config\Source\Email\Template</source_model>
+                    <depends>
+                        <field id="enabled">1</field>
+                    </depends>
+                </field>
+                <field id="identity" translate="label" type="select" sortOrder="50" showInDefault="1"
+                       showInWebsite="1" showInStore="1">
+                    <label>Email Sender</label>
+                    <source_model>Magento\Config\Model\Config\Source\Email\Identity</source_model>
+                    <depends>
+                        <field id="enabled">1</field>
+                    </depends>
+                </field>
+            </group>
+            <group id="gcr" translate="label comment" sortOrder="20" showInDefault="1" showInWebsite="1"
+                   showInStore="1">
+                <label>Google Customer Reviews</label>
+                <comment>Shows Google's survey opt-in on the order success page, for seller ratings. With Nebula Cookie Consent on, it waits until the customer accepts Marketing cookies. The seller rating never goes into product structured data.</comment>
+                <field id="enabled" translate="label" type="select" sortOrder="10" showInDefault="1"
+                       showInWebsite="1" showInStore="1">
+                    <label>Show Survey Opt-in</label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                </field>
+                <field id="merchant_id" translate="label comment" type="text" sortOrder="20" showInDefault="1"
+                       showInWebsite="1" showInStore="1">
+                    <label>Merchant Center ID</label>
+                    <comment>The number at the top of Google Merchant Center. Nothing shows while it is empty.</comment>
+                    <validate>validate-digits</validate>
+                    <depends>
+                        <field id="enabled">1</field>
+                    </depends>
+                </field>
+                <field id="language" translate="label" type="select" sortOrder="30" showInDefault="1"
+                       showInWebsite="1" showInStore="1">
+                    <label>Survey Language</label>
+                    <source_model>Nebula\Reviews\Model\Config\Source\GcrLanguage</source_model>
+                    <depends>
+                        <field id="enabled">1</field>
+                    </depends>
+                </field>
+                <field id="position" translate="label" type="select" sortOrder="40" showInDefault="1"
+                       showInWebsite="1" showInStore="1">
+                    <label>Opt-in Position</label>
+                    <source_model>Nebula\Reviews\Model\Config\Source\GcrPosition</source_model>
+                    <depends>
+                        <field id="enabled">1</field>
+                    </depends>
+                </field>
+                <field id="delivery_days" translate="label comment" type="text" sortOrder="50" showInDefault="1"
+                       showInWebsite="1" showInStore="1">
+                    <label>Estimated Delivery (Days After Order)</label>
+                    <comment>Google sends the survey after this date.</comment>
+                    <validate>required-entry validate-digits</validate>
+                    <depends>
+                        <field id="enabled">1</field>
+                    </depends>
+                </field>
+            </group>
+            <group id="photos" translate="label comment" sortOrder="30" showInDefault="1" showInWebsite="1"
+                   showInStore="1">
+                <label>Review Photos</label>
+                <comment>Lets customers add photos to a review on the product page. Photos are checked, resized and stripped of camera and location data, and show only once the review is Approved. Photos are stored in var/ on the server, so a shop on several web servers needs a shared var/ directory.</comment>
+                <field id="enabled" translate="label comment" type="select" sortOrder="10" showInDefault="1"
+                       showInWebsite="1" showInStore="1">
+                    <label>Allow Photos on Reviews</label>
+                    <comment>Switching this off stops new uploads. Photos already approved stay visible.</comment>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                </field>
+                <field id="max_count" translate="label comment" type="text" sortOrder="20" showInDefault="1"
+                       showInWebsite="1" showInStore="1">
+                    <label>Photos per Review</label>
+                    <comment>At most 10.</comment>
+                    <validate>required-entry validate-digits validate-digits-range digits-range-1-10</validate>
+                    <depends>
+                        <field id="enabled">1</field>
+                    </depends>
+                </field>
+                <field id="max_size_mb" translate="label comment" type="text" sortOrder="30" showInDefault="1"
+                       showInWebsite="1" showInStore="1">
+                    <label>Largest Photo (MB)</label>
+                    <comment>At most 20. JPEG, PNG and WebP are accepted.</comment>
+                    <validate>required-entry validate-digits validate-digits-range digits-range-1-20</validate>
+                    <depends>
+                        <field id="enabled">1</field>
+                    </depends>
+                </field>
+                <field id="privacy_text" translate="label comment" type="textarea" sortOrder="40" showInDefault="1"
+                       showInWebsite="1" showInStore="1">
+                    <label>Text Under the Photo Field</label>
+                    <comment>Leave empty for the built in text about approval, consent and removed location data.</comment>
+                    <depends>
+                        <field id="enabled">1</field>
+                    </depends>
+                </field>
+            </group>
+        </section>
+    </system>
+</config>

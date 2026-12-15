@@ -1,0 +1,91 @@
+<?xml version="1.0"?>
+<schema xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:framework:Setup/Declaration/Schema/etc/schema.xsd">
+    <table name="nebula_review" resource="default" engine="innodb"
+           comment="Nebula Reviews: verified buyer flag and shop reply per Magento review">
+        <column xsi:type="bigint" name="review_id" unsigned="true" nullable="false" comment="Review ID"/>
+        <column xsi:type="smallint" name="is_verified" unsigned="true" nullable="false" default="0"
+                comment="Author bought the product (or a variant of it)"/>
+        <column xsi:type="int" name="order_id" unsigned="true" nullable="true" comment="Order that verified it"/>
+        <column xsi:type="text" name="shop_reply" nullable="true" comment="Public reply by the shop"/>
+        <column xsi:type="timestamp" name="shop_reply_at" nullable="true" comment="Reply saved at"/>
+        <column xsi:type="int" name="company_id" unsigned="true" nullable="true"
+                comment="Nebula B2B company of the author at submit"/>
+        <column xsi:type="varchar" name="company_name" length="255" nullable="true"
+                comment="Company name at submit, never rewritten"/>
+        <column xsi:type="int" name="company_product_id" unsigned="true" nullable="true"
+                comment="Product the company reviewed, unique per company"/>
+        <constraint xsi:type="primary" referenceId="PRIMARY">
+            <column name="review_id"/>
+        </constraint>
+        <constraint xsi:type="unique" referenceId="NEBULA_REVIEW_COMPANY_ID_COMPANY_PRODUCT_ID">
+            <column name="company_id"/>
+            <column name="company_product_id"/>
+        </constraint>
+        <constraint xsi:type="foreign" referenceId="NEBULA_REVIEW_REVIEW_ID_REVIEW_REVIEW_ID"
+                    table="nebula_review" column="review_id" referenceTable="review"
+                    referenceColumn="review_id" onDelete="CASCADE"/>
+        <index referenceId="NEBULA_REVIEW_IS_VERIFIED" indexType="btree">
+            <column name="is_verified"/>
+        </index>
+    </table>
+    <table name="nebula_review_request" resource="default" engine="innodb"
+           comment="Nebula Reviews: review request email queue, one row per order">
+        <column xsi:type="int" name="request_id" unsigned="true" nullable="false" identity="true" comment="Request ID"/>
+        <column xsi:type="int" name="order_id" unsigned="true" nullable="false" comment="Order ID"/>
+        <column xsi:type="smallint" name="store_id" unsigned="true" nullable="false" comment="Store view of the order"/>
+        <column xsi:type="varchar" name="status" length="16" nullable="false" default="pending"
+                comment="pending, sent, skipped or failed"/>
+        <column xsi:type="timestamp" name="due_at" nullable="false" comment="First shipment plus the delay"/>
+        <column xsi:type="timestamp" name="sent_at" nullable="true" comment="Last send"/>
+        <column xsi:type="varchar" name="recipients" length="1024" nullable="true" comment="Addresses mailed"/>
+        <column xsi:type="varchar" name="reason" length="1024" nullable="true" comment="Skip reason or send error"/>
+        <column xsi:type="timestamp" name="created_at" nullable="false" default="CURRENT_TIMESTAMP" comment="Queued at"/>
+        <constraint xsi:type="primary" referenceId="PRIMARY">
+            <column name="request_id"/>
+        </constraint>
+        <constraint xsi:type="unique" referenceId="NEBULA_REVIEW_REQUEST_ORDER_ID">
+            <column name="order_id"/>
+        </constraint>
+        <constraint xsi:type="foreign" referenceId="NEBULA_REVIEW_REQUEST_ORDER_ID_SALES_ORDER_ENTITY_ID"
+                    table="nebula_review_request" column="order_id" referenceTable="sales_order"
+                    referenceColumn="entity_id" onDelete="CASCADE"/>
+        <index referenceId="NEBULA_REVIEW_REQUEST_STATUS_DUE_AT" indexType="btree">
+            <column name="status"/>
+            <column name="due_at"/>
+        </index>
+    </table>
+    <table name="nebula_review_optout" resource="default" engine="innodb"
+           comment="Nebula Reviews: addresses that opted out of review request emails">
+        <column xsi:type="varchar" name="email" length="255" nullable="false" comment="Lowercased address"/>
+        <column xsi:type="timestamp" name="created_at" nullable="false" default="CURRENT_TIMESTAMP" comment="Opted out at"/>
+        <constraint xsi:type="primary" referenceId="PRIMARY">
+            <column name="email"/>
+        </constraint>
+    </table>
+    <table name="nebula_review_photo" resource="default" engine="innodb"
+           comment="Nebula Reviews: photos a customer added to a review, stored under var/">
+        <column xsi:type="int" name="photo_id" unsigned="true" nullable="false" identity="true" comment="Photo ID"/>
+        <column xsi:type="bigint" name="review_id" unsigned="true" nullable="false" comment="Review ID"/>
+        <column xsi:type="varchar" name="token" length="32" nullable="false"
+                comment="Random file name and URL key, never derived from the upload"/>
+        <column xsi:type="smallint" name="width" unsigned="true" nullable="false" comment="Stored width in px"/>
+        <column xsi:type="smallint" name="height" unsigned="true" nullable="false" comment="Stored height in px"/>
+        <column xsi:type="smallint" name="position" unsigned="true" nullable="false" default="0" comment="Order on the review"/>
+        <column xsi:type="smallint" name="is_rejected" unsigned="true" nullable="false" default="0"
+                comment="Hidden by the shop, also on an approved review"/>
+        <column xsi:type="timestamp" name="created_at" nullable="false" default="CURRENT_TIMESTAMP" comment="Uploaded at"/>
+        <constraint xsi:type="primary" referenceId="PRIMARY">
+            <column name="photo_id"/>
+        </constraint>
+        <constraint xsi:type="unique" referenceId="NEBULA_REVIEW_PHOTO_TOKEN">
+            <column name="token"/>
+        </constraint>
+        <constraint xsi:type="foreign" referenceId="NEBULA_REVIEW_PHOTO_REVIEW_ID_REVIEW_REVIEW_ID"
+                    table="nebula_review_photo" column="review_id" referenceTable="review"
+                    referenceColumn="review_id" onDelete="CASCADE"/>
+        <index referenceId="NEBULA_REVIEW_PHOTO_REVIEW_ID" indexType="btree">
+            <column name="review_id"/>
+        </index>
+    </table>
+</schema>

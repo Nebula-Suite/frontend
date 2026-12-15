@@ -1,0 +1,19 @@
+<?xml version="1.0"?>
+<!-- Google Customer Reviews: platform.js and the survey opt-in frame, on the checkout success page. -->
+<csp_whitelist xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+               xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Csp:etc/csp_whitelist.xsd">
+    <policies>
+        <policy id="script-src">
+            <values>
+                <value id="nebula_reviews_gcr_apis" type="host">https://apis.google.com</value>
+                <value id="nebula_reviews_gcr_gstatic" type="host">https://www.gstatic.com</value>
+            </values>
+        </policy>
+        <policy id="frame-src">
+            <values>
+                <value id="nebula_reviews_gcr_frame" type="host">https://www.google.com</value>
+                <value id="nebula_reviews_gcr_apis_frame" type="host">https://apis.google.com</value>
+            </values>
+        </policy>
+    </policies>
+</csp_whitelist>
