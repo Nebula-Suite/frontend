@@ -1,0 +1,79 @@
+<?xml version="1.0"?>
+<!--
+    The business's physical locations, printed as `location` on the home page Organization (README,
+    "Locations"). One row per location, linked to the store views it shows on; store_id 0 is every
+    store view. opening_hours is JSON per day (Mo..Su => opens, closes); a missing day is closed.
+-->
+<schema xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:framework:Setup/Declaration/Schema/etc/schema.xsd">
+    <table name="nebula_richsnippets_location" resource="default" engine="innodb"
+           comment="Nebula Rich Snippets Locations">
+        <column xsi:type="int" name="location_id" unsigned="true" nullable="false" identity="true" comment="Location ID"/>
+        <column xsi:type="smallint" name="is_active" unsigned="true" nullable="false" default="1" comment="Is Active"/>
+        <column xsi:type="varchar" name="name" nullable="false" length="128" comment="Name"/>
+        <column xsi:type="varchar" name="business_type" nullable="false" length="32" default=""
+                comment="LocalBusiness Subtype, Empty Is LocalBusiness"/>
+        <column xsi:type="varchar" name="street" nullable="false" length="255" default="" comment="Street and Number"/>
+        <column xsi:type="varchar" name="postcode" nullable="false" length="16" default="" comment="Postcode"/>
+        <column xsi:type="varchar" name="city" nullable="false" length="128" default="" comment="City"/>
+        <column xsi:type="varchar" name="region" nullable="false" length="128" default="" comment="Region"/>
+        <column xsi:type="varchar" name="country_id" nullable="false" length="2" default="" comment="Country (ISO 3166-1 alpha-2)"/>
+        <column xsi:type="varchar" name="telephone" nullable="false" length="30" default="" comment="Telephone"/>
+        <column xsi:type="varchar" name="email" nullable="false" length="254" default="" comment="E-mail"/>
+        <column xsi:type="decimal" name="latitude" scale="7" precision="10" unsigned="false" nullable="true" comment="Latitude"/>
+        <column xsi:type="decimal" name="longitude" scale="7" precision="10" unsigned="false" nullable="true" comment="Longitude"/>
+        <column xsi:type="text" name="opening_hours" nullable="true" comment="Opening Hours (JSON, Mo..Su opens and closes)"/>
+        <column xsi:type="int" name="sort_order" unsigned="false" nullable="false" default="0" comment="Sort Order"/>
+        <column xsi:type="timestamp" name="created_at" on_update="false" nullable="false" default="CURRENT_TIMESTAMP"
+                comment="Creation Time"/>
+        <column xsi:type="timestamp" name="updated_at" on_update="true" nullable="false" default="CURRENT_TIMESTAMP"
+                comment="Update Time"/>
+        <constraint xsi:type="primary" referenceId="PRIMARY">
+            <column name="location_id"/>
+        </constraint>
+        <index referenceId="NEBULA_RICHSNIPPETS_LOCATION_IS_ACTIVE_SORT_ORDER" indexType="btree">
+            <column name="is_active"/>
+            <column name="sort_order"/>
+        </index>
+    </table>
+    <table name="nebula_richsnippets_location_store" resource="default" engine="innodb"
+           comment="Nebula Rich Snippets Location To Store View">
+        <column xsi:type="int" name="location_id" unsigned="true" nullable="false" comment="Location ID"/>
+        <column xsi:type="smallint" name="store_id" unsigned="true" nullable="false" comment="Store View ID, 0 Is All"/>
+        <constraint xsi:type="primary" referenceId="PRIMARY">
+            <column name="location_id"/>
+            <column name="store_id"/>
+        </constraint>
+        <constraint xsi:type="foreign" referenceId="NEBULA_RICHSNIPPETS_LOCATION_STORE_LOCATION_ID"
+                    table="nebula_richsnippets_location_store" column="location_id"
+                    referenceTable="nebula_richsnippets_location" referenceColumn="location_id" onDelete="CASCADE"/>
+        <constraint xsi:type="foreign" referenceId="NEBULA_RICHSNIPPETS_LOCATION_STORE_STORE_ID_STORE_STORE_ID"
+                    table="nebula_richsnippets_location_store" column="store_id"
+                    referenceTable="store" referenceColumn="store_id" onDelete="CASCADE"/>
+        <index referenceId="NEBULA_RICHSNIPPETS_LOCATION_STORE_STORE_ID" indexType="btree">
+            <column name="store_id"/>
+        </index>
+    </table>
+    <table name="nebula_sitemap_robots_status" resource="default" engine="innodb"
+           comment="Result of the last generation per sitemap record">
+        <column xsi:type="int" name="sitemap_id" unsigned="true" nullable="false" identity="false"
+                comment="Sitemap ID"/>
+        <column xsi:type="int" name="url_count" unsigned="true" nullable="false" default="0"
+                comment="URLs written in the last successful run"/>
+        <column xsi:type="smallint" name="hreflang_enabled" unsigned="true" nullable="false" default="0"
+                comment="Hreflang alternates were on in the last run"/>
+        <column xsi:type="timestamp" name="generated_at" nullable="true"
+                comment="Last successful run"/>
+        <column xsi:type="text" name="last_error" nullable="true" comment="Message of the last failed run"/>
+        <constraint xsi:type="primary" referenceId="PRIMARY">
+            <column name="sitemap_id"/>
+        </constraint>
+        <constraint xsi:type="foreign" referenceId="NEBULA_SITEMAP_ROBOTS_STATUS_SITEMAP_ID_SITEMAP_SITEMAP_ID"
+                    table="nebula_sitemap_robots_status" column="sitemap_id"
+                    referenceTable="sitemap" referenceColumn="sitemap_id" onDelete="CASCADE"/>
+    </table>
+    <table name="cms_page">
+        <column xsi:type="varchar" name="nebula_robots" nullable="true" length="32"
+                comment="Nebula Sitemap Robots: robots meta, null for the page type default"/>
+    </table>
+</schema>

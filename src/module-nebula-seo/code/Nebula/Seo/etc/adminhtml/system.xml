@@ -1,0 +1,310 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Config:etc/system_file.xsd">
+    <system>
+        <section id="nebula_sitemap_robots" translate="label" type="text" sortOrder="45"
+                 showInDefault="1" showInWebsite="1" showInStore="1">
+            <label>Sitemap &amp; Robots</label>
+            <tab>nebula</tab>
+            <resource>Nebula_Core::config</resource>
+            <group id="general" translate="label" type="text" sortOrder="10" showInDefault="1"
+                showInWebsite="1" showInStore="1">
+                <label>General</label>
+                <field id="enabled" translate="label comment" type="select" sortOrder="10" showInDefault="1"
+                    showInWebsite="1" showInStore="1">
+                    <label>Enable Sitemap &amp; Robots</label>
+                    <comment>Adds the Nebula extensions to the core XML sitemap and robots output. When off, core Magento_Sitemap and Magento_Robots work exactly as before.</comment>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                </field>
+            </group>
+            <group id="hreflang" translate="label" type="text" sortOrder="20" showInDefault="1"
+                showInWebsite="1" showInStore="0">
+                <label>Hreflang Alternates</label>
+                <comment>Used when Nebula Canonical &amp; Hreflang is not installed. With it installed, its own settings decide the alternates, so the page head and the sitemap always agree.</comment>
+                <field id="scope" translate="label comment" type="select" sortOrder="10" showInDefault="1"
+                    showInWebsite="1" showInStore="0">
+                    <label>Link Store Views Across</label>
+                    <comment>Which store views count as translations of each other.</comment>
+                    <source_model>Nebula\Seo\SitemapRobots\Model\Config\Source\Scope</source_model>
+                </field>
+                <field id="x_default_store" translate="label comment" type="select" sortOrder="20" showInDefault="1"
+                    showInWebsite="1" showInStore="0">
+                    <label>x-default Store View</label>
+                    <comment>The store view searchers get when no language matches. Empty uses the website's default store view.</comment>
+                    <source_model>Nebula\Seo\SitemapRobots\Model\Config\Source\StoreView</source_model>
+                </field>
+                <field id="self_canonical_only" translate="label comment" type="select" sortOrder="30" showInDefault="1"
+                    showInWebsite="1" showInStore="0">
+                    <label>Only on Self Canonical URLs</label>
+                    <comment>Print hreflang in the page head only when the URL is its own canonical, so a later page or a filtered listing carries none.</comment>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                </field>
+            </group>
+            <group id="robots_meta" translate="label comment" type="text" sortOrder="40" showInDefault="1"
+                showInWebsite="1" showInStore="1">
+                <label>Default Robots Meta</label>
+                <comment>The robots meta tag per page type. Empty keeps the store default from Content &gt; Design &gt; Configuration. Pages that set their own robots value keep it, such as filtered category pages and 404 pages.</comment>
+                <field id="product" translate="label" type="select" sortOrder="10" showInDefault="1"
+                    showInWebsite="1" showInStore="1">
+                    <label>Product Pages</label>
+                    <source_model>Nebula\Seo\SitemapRobots\Model\Config\Source\Robots</source_model>
+                </field>
+                <field id="category" translate="label" type="select" sortOrder="20" showInDefault="1"
+                    showInWebsite="1" showInStore="1">
+                    <label>Category Pages</label>
+                    <source_model>Nebula\Seo\SitemapRobots\Model\Config\Source\Robots</source_model>
+                </field>
+                <field id="cms_page" translate="label" type="select" sortOrder="30" showInDefault="1"
+                    showInWebsite="1" showInStore="1">
+                    <label>CMS Pages</label>
+                    <source_model>Nebula\Seo\SitemapRobots\Model\Config\Source\Robots</source_model>
+                </field>
+            </group>
+            <group id="search" translate="label" type="text" sortOrder="45" showInDefault="1"
+                showInWebsite="1" showInStore="1">
+                <label>Search Results</label>
+                <field id="noindex" translate="label comment" type="select" sortOrder="10" showInDefault="1"
+                    showInWebsite="1" showInStore="1">
+                    <label>Noindex Search Results</label>
+                    <comment>Search results pages print NOINDEX,FOLLOW, so crawlers follow the product links without indexing the result pages. Works with the master switch off too.</comment>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                </field>
+            </group>
+            <group id="filter" translate="label" type="text" sortOrder="47" showInDefault="1"
+                showInWebsite="1" showInStore="1">
+                <label>Layered Navigation Filters</label>
+                <field id="keep_indexable" translate="label comment" type="multiselect" sortOrder="10"
+                    showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                    <label>Keep Indexable</label>
+                    <comment>Category and search pages filtered by any layered navigation attribute print NOINDEX,FOLLOW. Pages filtered only by the attributes selected here keep their own robots value. Works with the master switch off too.</comment>
+                    <source_model>Nebula\Seo\SitemapRobots\Model\Config\Source\FilterableAttribute</source_model>
+                    <can_be_empty>1</can_be_empty>
+                </field>
+            </group>
+            <group id="html_sitemap" translate="label comment" type="text" sortOrder="50" showInDefault="1"
+                showInWebsite="1" showInStore="1">
+                <label>HTML Sitemap</label>
+                <comment>A storefront page that lists the categories and CMS pages of the store view. It needs the master switch above as well.</comment>
+                <field id="enabled" translate="label" type="select" sortOrder="10" showInDefault="1"
+                    showInWebsite="1" showInStore="1">
+                    <label>Enable HTML Sitemap</label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                </field>
+                <field id="url_key" translate="label comment" type="text" sortOrder="20" showInDefault="1"
+                    showInWebsite="1" showInStore="1">
+                    <label>URL Key</label>
+                    <comment>The page path after the store's base URL, for example "sitemap". It takes precedence over a CMS page or URL rewrite with the same path while the page is enabled.</comment>
+                    <validate>required-entry validate-identifier</validate>
+                    <depends>
+                        <field id="enabled">1</field>
+                    </depends>
+                </field>
+                <field id="category_depth" translate="label comment" type="text" sortOrder="30" showInDefault="1"
+                    showInWebsite="1" showInStore="1">
+                    <label>Category Levels</label>
+                    <comment>How many levels below the root category are listed. 0 lists no categories.</comment>
+                    <validate>required-entry validate-digits</validate>
+                    <depends>
+                        <field id="enabled">1</field>
+                    </depends>
+                </field>
+            </group>
+            <group id="llms_txt" translate="label comment" type="text" sortOrder="60" showInDefault="1"
+                showInWebsite="1" showInStore="1">
+                <label>AI: llms.txt</label>
+                <comment>Serves /llms.txt, a markdown summary of the store view with links to its indexable categories and CMS pages, in the llmstxt.org format. Search engines ignore this file (Google Search does not read it) and no AI vendor states that it reads it, so it does not help rankings.</comment>
+                <field id="enabled" translate="label comment" type="select" sortOrder="10" showInDefault="1"
+                    showInWebsite="1" showInStore="1">
+                    <label>Enable llms.txt</label>
+                    <comment>Off, /llms.txt answers 404 as before. Works with the master switch off too.</comment>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                </field>
+                <field id="summary" translate="label comment" type="textarea" sortOrder="20" showInDefault="1"
+                    showInWebsite="1" showInStore="1">
+                    <label>Summary</label>
+                    <comment>One or two sentences about the shop, printed under the store name. Empty uses the Organization description of the rich snippets settings.</comment>
+                    <depends>
+                        <field id="enabled">1</field>
+                    </depends>
+                </field>
+                <field id="pages" translate="label comment" type="multiselect" sortOrder="30" showInDefault="1"
+                    showInWebsite="1" showInStore="1">
+                    <label>Store Information Pages</label>
+                    <comment>CMS pages listed under their own heading, such as shipping, returns, contact and about us. The other CMS pages go under Optional. Pages set to NOINDEX are left out.</comment>
+                    <source_model>Magento\Cms\Model\Config\Source\Page</source_model>
+                    <can_be_empty>1</can_be_empty>
+                    <depends>
+                        <field id="enabled">1</field>
+                    </depends>
+                </field>
+            </group>
+            <group id="ard" translate="label comment" type="text" sortOrder="61" showInDefault="1"
+                showInWebsite="1" showInStore="1">
+                <label>AI: Agent Manifest (ard.json)</label>
+                <comment>Serves /.well-known/ard.json, an Agentic Resource Discovery manifest that describes the store view to AI agents: name, summary, URL, locale, currency, top categories, XML sitemaps and llms.txt. Lighthouse checks it under Agentic Browsing. No search engine or AI vendor states that it reads it, so it does not help rankings.</comment>
+                <field id="enabled" translate="label comment" type="select" sortOrder="10" showInDefault="1"
+                    showInWebsite="1" showInStore="1">
+                    <label>Enable ard.json</label>
+                    <comment>Off, /.well-known/ard.json answers 404 as before. Works with the master switch off too. The summary comes from the llms.txt settings.</comment>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                </field>
+                <field id="queries" translate="label comment" type="textarea" sortOrder="20" showInDefault="1"
+                    showInWebsite="1" showInStore="1">
+                    <label>Sample Questions</label>
+                    <comment>Two to five questions shoppers ask that this shop answers, one per line. Fewer than two are topped up from the store name and top categories.</comment>
+                    <depends>
+                        <field id="enabled">1</field>
+                    </depends>
+                </field>
+            </group>
+            <group id="robots_txt" translate="label comment" type="text" sortOrder="30" showInDefault="1"
+                showInWebsite="1" showInStore="0">
+                <label>robots.txt</label>
+                <comment>Presets added after the custom instructions in Content > Design > Configuration > Search Engine Robots. They apply per website while Sitemap &amp; Robots is enabled for the website.</comment>
+                <field id="block_ai_training" translate="label comment" type="select" sortOrder="10" showInDefault="1"
+                    showInWebsite="1" showInStore="0">
+                    <label>Block AI Training Crawlers</label>
+                    <comment>Disallows the whole shop for GPTBot, ClaudeBot, CCBot, Google-Extended, Applebot-Extended and the other training crawlers, plus the shared __usage_ai-training group. ChatGPT, Claude and Perplexity search and answers can still read the shop. Google AI Overviews and AI Mode follow Googlebot, not Google-Extended, so blocking Google-Extended keeps the shop in AI Overviews.</comment>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                </field>
+                <field id="ai_bot_oai_searchbot" translate="label comment" type="select" sortOrder="11" showInDefault="1"
+                    showInWebsite="1" showInStore="0">
+                    <label>OAI-SearchBot (OpenAI)</label>
+                    <comment>Answer and search bot. Disallow removes the shop from that vendor's AI search.</comment>
+                    <source_model>Nebula\Seo\SitemapRobots\Model\Config\Source\AiBotPolicy</source_model>
+                </field>
+                <field id="ai_bot_claude_searchbot" translate="label comment" type="select" sortOrder="12" showInDefault="1"
+                    showInWebsite="1" showInStore="0">
+                    <label>Claude-SearchBot (Anthropic)</label>
+                    <comment>Answer and search bot. Disallow removes the shop from that vendor's AI search.</comment>
+                    <source_model>Nebula\Seo\SitemapRobots\Model\Config\Source\AiBotPolicy</source_model>
+                </field>
+                <field id="ai_bot_perplexitybot" translate="label comment" type="select" sortOrder="13" showInDefault="1"
+                    showInWebsite="1" showInStore="0">
+                    <label>PerplexityBot (Perplexity)</label>
+                    <comment>Answer and search bot. Disallow removes the shop from that vendor's AI search.</comment>
+                    <source_model>Nebula\Seo\SitemapRobots\Model\Config\Source\AiBotPolicy</source_model>
+                </field>
+                <field id="ai_bot_meta_webindexer" translate="label comment" type="select" sortOrder="14" showInDefault="1"
+                    showInWebsite="1" showInStore="0">
+                    <label>meta-webindexer (Meta)</label>
+                    <comment>Answer and search bot. Disallow removes the shop from that vendor's AI search.</comment>
+                    <source_model>Nebula\Seo\SitemapRobots\Model\Config\Source\AiBotPolicy</source_model>
+                </field>
+                <field id="ai_bot_amzn_searchbot" translate="label comment" type="select" sortOrder="15" showInDefault="1"
+                    showInWebsite="1" showInStore="0">
+                    <label>Amzn-SearchBot (Amazon)</label>
+                    <comment>Answer and search bot. Disallow removes the shop from that vendor's AI search.</comment>
+                    <source_model>Nebula\Seo\SitemapRobots\Model\Config\Source\AiBotPolicy</source_model>
+                </field>
+                <field id="ai_bot_chatgpt_user" translate="label comment" type="select" sortOrder="16" showInDefault="1"
+                    showInWebsite="1" showInStore="0">
+                    <label>ChatGPT-User (OpenAI)</label>
+                    <comment>Fetches a page when a visitor asks an assistant. The vendor may ignore robots.txt for it.</comment>
+                    <source_model>Nebula\Seo\SitemapRobots\Model\Config\Source\AiBotPolicy</source_model>
+                </field>
+                <field id="ai_bot_claude_user" translate="label comment" type="select" sortOrder="17" showInDefault="1"
+                    showInWebsite="1" showInStore="0">
+                    <label>Claude-User (Anthropic)</label>
+                    <comment>Fetches a page when a visitor asks an assistant. The vendor may ignore robots.txt for it.</comment>
+                    <source_model>Nebula\Seo\SitemapRobots\Model\Config\Source\AiBotPolicy</source_model>
+                </field>
+                <field id="ai_bot_perplexity_user" translate="label comment" type="select" sortOrder="18" showInDefault="1"
+                    showInWebsite="1" showInStore="0">
+                    <label>Perplexity-User (Perplexity)</label>
+                    <comment>Fetches a page when a visitor asks an assistant. The vendor may ignore robots.txt for it.</comment>
+                    <source_model>Nebula\Seo\SitemapRobots\Model\Config\Source\AiBotPolicy</source_model>
+                </field>
+                <field id="ai_bot_meta_externalfetcher" translate="label comment" type="select" sortOrder="19" showInDefault="1"
+                    showInWebsite="1" showInStore="0">
+                    <label>meta-externalfetcher (Meta)</label>
+                    <comment>Fetches a page when a visitor asks an assistant. The vendor may ignore robots.txt for it.</comment>
+                    <source_model>Nebula\Seo\SitemapRobots\Model\Config\Source\AiBotPolicy</source_model>
+                </field>
+                <field id="ai_bot_amzn_user" translate="label comment" type="select" sortOrder="20" showInDefault="1"
+                    showInWebsite="1" showInStore="0">
+                    <label>Amzn-User (Amazon)</label>
+                    <comment>Fetches a page when a visitor asks an assistant. The vendor may ignore robots.txt for it.</comment>
+                    <source_model>Nebula\Seo\SitemapRobots\Model\Config\Source\AiBotPolicy</source_model>
+                </field>
+                <field id="ai_bot_gptbot" translate="label comment" type="select" sortOrder="21" showInDefault="1"
+                    showInWebsite="1" showInStore="0">
+                    <label>GPTBot (OpenAI)</label>
+                    <comment>Training crawler. Follow group uses Block AI Training Crawlers. Allow gives the bot its own group, which replaces the rules for all crawlers for that bot.</comment>
+                    <source_model>Nebula\Seo\SitemapRobots\Model\Config\Source\AiBotPolicy</source_model>
+                </field>
+                <field id="ai_bot_claudebot" translate="label comment" type="select" sortOrder="22" showInDefault="1"
+                    showInWebsite="1" showInStore="0">
+                    <label>ClaudeBot (Anthropic)</label>
+                    <comment>Training crawler. Follow group uses Block AI Training Crawlers. Allow gives the bot its own group, which replaces the rules for all crawlers for that bot.</comment>
+                    <source_model>Nebula\Seo\SitemapRobots\Model\Config\Source\AiBotPolicy</source_model>
+                </field>
+                <field id="ai_bot_ccbot" translate="label comment" type="select" sortOrder="23" showInDefault="1"
+                    showInWebsite="1" showInStore="0">
+                    <label>CCBot (Common Crawl)</label>
+                    <comment>Training crawler. Follow group uses Block AI Training Crawlers. Allow gives the bot its own group, which replaces the rules for all crawlers for that bot.</comment>
+                    <source_model>Nebula\Seo\SitemapRobots\Model\Config\Source\AiBotPolicy</source_model>
+                </field>
+                <field id="ai_bot_google_extended" translate="label comment" type="select" sortOrder="24" showInDefault="1"
+                    showInWebsite="1" showInStore="0">
+                    <label>Google-Extended (Google)</label>
+                    <comment>Training crawler. Follow group uses Block AI Training Crawlers. Allow gives the bot its own group, which replaces the rules for all crawlers for that bot.</comment>
+                    <source_model>Nebula\Seo\SitemapRobots\Model\Config\Source\AiBotPolicy</source_model>
+                </field>
+                <field id="ai_bot_applebot_extended" translate="label comment" type="select" sortOrder="25" showInDefault="1"
+                    showInWebsite="1" showInStore="0">
+                    <label>Applebot-Extended (Apple)</label>
+                    <comment>Training crawler. Follow group uses Block AI Training Crawlers. Allow gives the bot its own group, which replaces the rules for all crawlers for that bot.</comment>
+                    <source_model>Nebula\Seo\SitemapRobots\Model\Config\Source\AiBotPolicy</source_model>
+                </field>
+                <field id="ai_bot_meta_externalagent" translate="label comment" type="select" sortOrder="26" showInDefault="1"
+                    showInWebsite="1" showInStore="0">
+                    <label>meta-externalagent (Meta)</label>
+                    <comment>Training crawler. Follow group uses Block AI Training Crawlers. Allow gives the bot its own group, which replaces the rules for all crawlers for that bot.</comment>
+                    <source_model>Nebula\Seo\SitemapRobots\Model\Config\Source\AiBotPolicy</source_model>
+                </field>
+                <field id="ai_bot_amazonbot" translate="label comment" type="select" sortOrder="27" showInDefault="1"
+                    showInWebsite="1" showInStore="0">
+                    <label>Amazonbot (Amazon)</label>
+                    <comment>Training crawler. Follow group uses Block AI Training Crawlers. Allow gives the bot its own group, which replaces the rules for all crawlers for that bot.</comment>
+                    <source_model>Nebula\Seo\SitemapRobots\Model\Config\Source\AiBotPolicy</source_model>
+                </field>
+                <field id="ai_bot_bytespider" translate="label comment" type="select" sortOrder="28" showInDefault="1"
+                    showInWebsite="1" showInStore="0">
+                    <label>Bytespider (ByteDance)</label>
+                    <comment>Training crawler. Follow group uses Block AI Training Crawlers. Allow gives the bot its own group, which replaces the rules for all crawlers for that bot.</comment>
+                    <source_model>Nebula\Seo\SitemapRobots\Model\Config\Source\AiBotPolicy</source_model>
+                </field>
+                <field id="disallow_private" translate="label comment" type="select" sortOrder="40" showInDefault="1"
+                    showInWebsite="1" showInStore="0">
+                    <label>Disallow Checkout, Account, Search and Filter URLs</label>
+                    <comment>Keeps crawlers out of /checkout/, /customer/, the search results and URLs with the filter parameters below.</comment>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                </field>
+                <field id="filter_params" translate="label comment" type="textarea" sortOrder="50" showInDefault="1"
+                    showInWebsite="1" showInStore="0">
+                    <label>Filter Parameters</label>
+                    <comment>Extra query parameters, such as sorting and page size, separated by commas or new lines. Each becomes Disallow: /*?parameter= and Disallow: /*&amp;parameter= lines. Filterable attributes and cat are added automatically, except those listed under Layered Navigation Filters > Keep Indexable.</comment>
+                    <depends>
+                        <field id="disallow_private">1</field>
+                    </depends>
+                </field>
+                <field id="preview" translate="label" type="label" sortOrder="60" showInDefault="1"
+                    showInWebsite="1" showInStore="0">
+                    <label>Preview</label>
+                    <frontend_model>Nebula\Seo\SitemapRobots\Block\Adminhtml\System\Config\RobotsPreview</frontend_model>
+                </field>
+            </group>
+        </section>
+        <section id="catalog">
+            <group id="seo">
+                <field id="category_canonical_tag">
+                    <comment model="Nebula\Seo\Canonical\Model\Config\CoreCanonicalComment"/>
+                </field>
+                <field id="product_canonical_tag">
+                    <comment model="Nebula\Seo\Canonical\Model\Config\CoreCanonicalComment"/>
+                </field>
+            </group>
+        </section>
+    </system>
+</config>

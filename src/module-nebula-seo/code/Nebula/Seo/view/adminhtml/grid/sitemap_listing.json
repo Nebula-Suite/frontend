@@ -1,0 +1,40 @@
+{
+  "columns": {
+    "url_count": {
+      "label": "URLs",
+      "type": "text",
+      "sortable": true,
+      "filter": false,
+      "sortIndex": "nebula_status.url_count",
+      "position": 52
+    },
+    "hreflang_enabled": {
+      "label": "Hreflang",
+      "type": "badge",
+      "sortable": true,
+      "filter": false,
+      "sortIndex": "nebula_status.hreflang_enabled",
+      "options": {
+        "1": { "label": "On", "class": "success" },
+        "0": { "label": "Off", "class": "neutral" }
+      },
+      "position": 54
+    },
+    "last_error": {
+      "label": "Last error",
+      "type": "text",
+      "sortable": false,
+      "filter": false,
+      "position": 56
+    },
+    "actions": {
+      "actions": [
+        {
+          "id": "generate",
+          "label": "Generate now",
+          "url": "adminhtml/sitemap/generate/sitemap_id/{{sitemap_id}}"
+        }
+      ]
+    }
+  }
+}

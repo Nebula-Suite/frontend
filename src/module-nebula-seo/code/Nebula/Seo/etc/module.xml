@@ -1,0 +1,28 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:framework:Module/etc/module.xsd">
+    <!-- Nebula_Cms is soft: the FAQ component is only offered where it runs the block editor.
+         No Nebula Pro module here on purpose: Canonical & Hreflang is optional. -->
+    <module name="Nebula_Seo">
+        <sequence>
+            <module name="Magento_Catalog"/>
+            <module name="Magento_Cms"/>
+            <module name="Magento_Config"/>
+            <module name="Magento_Directory"/>
+            <module name="Magento_Review"/>
+            <module name="Magento_Store"/>
+            <module name="Magento_Theme"/>
+            <module name="Nebula_Component"/>
+            <module name="Nebula_Cms"/>
+            <module name="Nebula_Form"/>
+            <module name="Nebula_Grid"/>
+            <module name="Nebula_LandingPage"/>
+            <module name="Magento_Eav"/>
+            <module name="Magento_UrlRewrite"/>
+            <module name="Magento_Sitemap"/>
+            <module name="Magento_Robots"/>
+            <module name="Nebula_Core"/>
+            <module name="Nebula_Theme"/>
+        </sequence>
+    </module>
+</config>

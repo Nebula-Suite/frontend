@@ -1,0 +1,38 @@
+{
+  "id": "catalog_product_edit",
+  "layout": [
+    {
+      "id": "tabs",
+      "children": [
+        {
+          "id": "seo_tab",
+          "children": [
+            {
+              "id": "seo_row",
+              "children": [
+                {
+                  "id": "seo_fields_column",
+                  "children": [
+                    {
+                      "id": "nebula_robots_section",
+                      "type": "section",
+                      "label": "Robots",
+                      "children": [
+                        {
+                          "type": "fields",
+                          "fields": [
+                            "nebula_robots"
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

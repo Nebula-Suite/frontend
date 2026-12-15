@@ -1,0 +1,46 @@
+/* HTML sitemap page (Nebula_SitemapRobots). Tokens only, no colour of its own: a skin restyles it. */
+.nebula-sitemap {
+    /* Width and centring come from the theme's `container` class on the element. */
+    padding: 3rem 1rem;
+}
+/* The gutters the Contact page uses, so the title lines up with the header. */
+@media (min-width: 40rem) {
+    .nebula-sitemap {
+        padding-inline: 1.5rem;
+    }
+}
+.nebula-sitemap__title {
+    font-size: var(--page-title-size, 1.5rem);
+    line-height: var(--page-title-line-height, 2rem);
+    font-weight: var(--page-title-weight, 700);
+    letter-spacing: var(--page-title-letter-spacing, -0.025em);
+    text-transform: var(--page-title-transform, none);
+    color: var(--color-fg);
+}
+.nebula-sitemap__section {
+    margin-block-start: 2rem;
+}
+.nebula-sitemap__heading {
+    font-size: 1.125rem;
+    line-height: 1.75rem;
+    font-weight: 600;
+    color: var(--color-fg);
+}
+/* The indent is what shows the category nesting; logical, so RTL needs nothing extra. */
+.nebula-sitemap__list {
+    list-style: disc;
+    margin-block-start: 0.5rem;
+    padding-inline-start: 1.5rem;
+    color: var(--color-muted);
+}
+.nebula-sitemap__list li {
+    margin-block: 0.25rem;
+}
+.nebula-sitemap__list a {
+    color: var(--color-fg);
+    text-decoration: underline;
+    text-underline-offset: 0.15em;
+}
+.nebula-sitemap__list a:hover {
+    color: var(--color-accent);
+}

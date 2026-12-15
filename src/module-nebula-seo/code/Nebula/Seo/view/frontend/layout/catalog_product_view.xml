@@ -1,0 +1,31 @@
+<?xml version="1.0"?>
+<!--
+    Product page: BreadcrumbList and Product.
+    The NFT theme prints its own itemscope Product microdata, which doubles our JSON-LD Product.
+    schema_microdata=false is the switch NFT's product/view.phtml provides; only false turns it off.
+    In before.body.end because the layout strip removes head.additional on NFT (Google reads
+    JSON-LD in the body too). The block is kept through keptBlocks in etc/di.xml.
+-->
+<page xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+      xsi:noNamespaceSchemaLocation="urn:magento:framework:View/Layout/etc/page_configuration.xsd">
+    <body>
+        <referenceBlock name="product.info">
+            <arguments>
+                <argument name="schema_microdata" xsi:type="boolean">false</argument>
+            </arguments>
+        </referenceBlock>
+        <referenceContainer name="before.body.end">
+            <block class="Magento\Framework\View\Element\Template"
+                   name="nebula.richsnippets.product"
+                   template="Nebula_Seo::jsonld.phtml">
+                <arguments>
+                    <argument name="json_ld" xsi:type="object">Nebula\Seo\RichSnippets\ViewModel\JsonLd</argument>
+                    <argument name="schemas" xsi:type="array">
+                        <item name="breadcrumbs" xsi:type="string">breadcrumbs</item>
+                        <item name="product" xsi:type="string">product</item>
+                    </argument>
+                </arguments>
+            </block>
+        </referenceContainer>
+    </body>
+</page>

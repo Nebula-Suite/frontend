@@ -1,0 +1,63 @@
+{
+    "name": "nebula/module-seo",
+    "description": "Nebula SEO: server side schema.org JSON-LD, Open Graph, sitemap hreflang, robots per entity and robots.txt presets for Nebula NFT storefronts, on core Magento_Sitemap and Magento_Robots. Standalone, no Nebula Pro dependency. Replaces nebula/module-rich-snippets and nebula/module-sitemap-robots.",
+    "type": "magento2-component",
+    "license": [
+        "OSL-3.0",
+        "AFL-3.0"
+    ],
+    "authors": [
+        {
+            "name": "Qoliber",
+            "homepage": "https://qoliber.com"
+        },
+        {
+            "name": "Siteation",
+            "homepage": "https://siteation.dev"
+        }
+    ],
+    "require": {
+        "php": "~8.3.0 || ~8.4.0 || ~8.5.0",
+        "magento/framework": "~103.0.9",
+        "magento/module-backend": "^102.0",
+        "magento/module-catalog": "^104.0",
+        "magento/module-cms": "^104.0",
+        "magento/module-config": "^101.2",
+        "magento/module-customer": "^103.0",
+        "magento/module-directory": "^100.4",
+        "magento/module-eav": "^102.1",
+        "magento/module-review": "^100.4",
+        "magento/module-robots": "^101.1",
+        "magento/module-sitemap": "^100.4",
+        "magento/module-store": "^101.1",
+        "magento/module-theme": "^101.1",
+        "magento/module-url-rewrite": "^102.0",
+        "nebula/admin": "^1.1.0"
+    },
+    "replace": {
+        "nebula/module-rich-snippets": "self.version",
+        "nebula/module-sitemap-robots": "self.version"
+    },
+    "suggest": {
+        "magento/module-bundle": "Bundle selections as isRelatedTo on the bundle Product",
+        "magento/module-configurable-product": "Configurables as a ProductGroup with hasVariant",
+        "magento/module-grouped-product": "Grouped items as isRelatedTo on the grouped Product",
+        "nebula/magento2-layout-strip": "Keeps the JSON-LD blocks on NFT storefronts through keptBlocks",
+        "nebula/module-nebula-cms": "Offers the FAQ block editor component, whose questions print as FAQPage",
+        "siteation/magento2-storeinfo": "Adds opening hours and social links, which the Organization node reads from its config"
+    },
+    "autoload": {
+        "psr-4": {
+            "Nebula\\Seo\\": "code/Nebula/Seo/",
+            "Nebula\\SitemapRobots\\": "code/Nebula/SitemapRobots/"
+        },
+        "files": [
+            "registration.php"
+        ]
+    },
+    "extra": {
+        "branch-alias": {
+            "dev-main": "1.0.x-dev"
+        }
+    }
+}

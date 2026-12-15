@@ -1,0 +1,133 @@
+<?php
+
+declare(strict_types=1);
+
+/**
+ * Shipping detail rows on the settings form, one per country. Alpine holds the rows because they are
+ * added and removed in place; the component registers as one model and serializes them as a single
+ * JSON string under `product_shipping_details`, which ScopedSettings cleans again on save. No row at
+ * all inherits.
+ *
+ * @var \Magento\Framework\View\Element\Template $block
+ * @var \Magento\Framework\Escaper $escaper
+ */
+
+use Nebula\Seo\RichSnippets\Model\ScopedSettings;
+use Nebula\Seo\RichSnippets\Model\ShippingDetails;
+
+$record = $block->getData('record');
+$stored = is_array($record) ? (string) ($record[ScopedSettings::SHIPPING_DETAILS] ?? '') : '';
+$days = static fn (int $value): string => $value >= 0 ? (string) $value : '';
+$rows = array_map(
+    static fn (array $row): array => [
+        'country' => $row['country'],
+        'rate' => $row['rate'],
+        'handling_min' => $days($row['handling_min']),
+        'handling_max' => $days($row['handling_max']),
+        'transit_min' => $days($row['transit_min']),
+        'transit_max' => $days($row['transit_max']),
+    ],
+    ShippingDetails::rows($stored)
+);
+$dayFields = [
+    'handling_min' => __('Handling days, from'),
+    'handling_max' => __('Handling days, to'),
+    'transit_min' => __('Transit days, from'),
+    'transit_max' => __('Transit days, to'),
+];
+$config = [
+    'modelKey' => 'section:' . ScopedSettings::SHIPPING_DETAILS,
+    'name' => ScopedSettings::SHIPPING_DETAILS,
+    'rows' => $rows,
+    'maxRows' => ShippingDetails::MAX_ROWS,
+    'maxRate' => ShippingDetails::MAX_RATE,
+    'maxDays' => ShippingDetails::MAX_DAYS,
+    'messages' => [
+        'incomplete' => (string) __('Every shipping row needs a country code and a rate (0 for free shipping, up to two decimals). Days are whole numbers from 0 to 99. Remove the rows you do not need.'),
+        'duplicate' => (string) __('Each country can have one shipping row. Remove the second row for the same country.'),
+    ],
+];
+?>
+<div class="nebula-fieldset__body space-y-3"
+     x-data="{
+        config: <?= $escaper->escapeHtmlAttr((string) json_encode($config, JSON_HEX_APOS | JSON_HEX_QUOT)) ?>,
+        rows: [],
+        error: '',
+        init() {
+            this.rows = this.config.rows.map((row) => ({ ...row }));
+            Alpine.store('nebulaModels')?.register(this.config.modelKey, this);
+        },
+        destroy() {
+            Alpine.store('nebulaModels')?.unregister(this.config.modelKey);
+        },
+        add() {
+            this.rows.push({ country: '', rate: '', handling_min: '', handling_max: '', transit_min: '', transit_max: '' });
+            this.$nextTick(() => this.$refs.list.lastElementChild?.querySelector('input')?.focus());
+        },
+        remove(index) {
+            this.rows.splice(index, 1);
+        },
+        filled() {
+            return this.rows.filter((row) => Object.values(row).some((value) => String(value).trim() !== ''));
+        },
+        complete(row) {
+            const rate = String(row.rate).trim().replace(',', '.');
+            const days = ['handling_min', 'handling_max', 'transit_min', 'transit_max'].map((key) => String(row[key]).trim());
+            return /^[A-Za-z]{2}$/.test(row.country.trim())
+                && /^[0-9]{1,5}([.][0-9]{1,2})?$/.test(rate) && +rate <= this.config.maxRate
+                && days.every((value) => value === '' || (/^[0-9]+$/.test(value) && +value <= this.config.maxDays));
+        },
+        validate() {
+            const rows = this.filled();
+            const countries = rows.map((row) => row.country.trim().toUpperCase());
+            const complete = rows.every((row) => this.complete(row));
+            const unique = new Set(countries).size === countries.length;
+            this.error = !complete ? this.config.messages.incomplete : (unique ? '' : this.config.messages.duplicate);
+            return complete && unique;
+        },
+        serialize() {
+            return [{ name: this.config.name, value: JSON.stringify(this.filled()) }];
+        }
+     }">
+    <p class="nebula-form-row__note"><?= $escaper->escapeHtml((string) __(
+        'Printed as shippingDetails on the product Offer, one row per country the shop ships to. Country: the two letter code, such as NL or BE. Rate: what one order to that country pays for shipping at checkout, including the carrier handling fee, in the base currency; 0 only when the checkout charges nothing. Handling days: from order to hand-over to the carrier. Transit days: with the carrier. Leave days empty to state none. No shipping rows on a store view: the Default Values apply.'
+    )) ?></p>
+    <ol x-ref="list" class="space-y-3">
+        <template x-for="(row, index) in rows" :key="index">
+            <li>
+                <fieldset class="grid grid-cols-2 gap-3">
+                    <legend class="nebula-stack-label"
+                            x-text="'<?= $escaper->escapeJs((string) __('Shipping row')) ?> ' + (index + 1)"></legend>
+                    <label class="nebula-stack-label">
+                        <?= $escaper->escapeHtml((string) __('Country')) ?>
+                        <input type="text" class="nebula-control" x-model="row.country" maxlength="2"
+                               autocapitalize="characters" placeholder="NL">
+                    </label>
+                    <label class="nebula-stack-label">
+                        <?= $escaper->escapeHtml((string) __('Shipping rate')) ?>
+                        <input type="text" class="nebula-control" x-model="row.rate" maxlength="8"
+                               inputmode="decimal" placeholder="4.95">
+                    </label>
+                    <?php foreach ($dayFields as $key => $label) : ?>
+                        <label class="nebula-stack-label">
+                            <?= $escaper->escapeHtml((string) $label) ?>
+                            <input type="number" class="nebula-control" x-model="row.<?= $escaper->escapeHtmlAttr($key) ?>"
+                                   min="0" max="<?= (int) ShippingDetails::MAX_DAYS ?>" step="1" inputmode="numeric">
+                        </label>
+                    <?php endforeach; ?>
+                    <div class="flex items-end">
+                        <button type="button" class="nebula-btn nebula-btn--ghost nebula-btn--xs" @click="remove(index)"
+                                :aria-label="'<?= $escaper->escapeJs((string) __('Remove shipping row')) ?> ' + (index + 1)">
+                            <?= $escaper->escapeHtml((string) __('Remove')) ?>
+                        </button>
+                    </div>
+                </fieldset>
+            </li>
+        </template>
+    </ol>
+    <p class="nebula-field-error-msg" role="alert" x-show="error" x-text="error"></p>
+    <button type="button" class="nebula-btn nebula-btn--soft nebula-btn--xs" @click="add()"
+            x-show="rows.length < config.maxRows">
+        <?= $escaper->escapeHtml((string) __('Add shipping row')) ?>
+    </button>
+</div>

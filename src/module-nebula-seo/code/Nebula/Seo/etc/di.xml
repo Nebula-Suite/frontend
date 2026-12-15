@@ -1,0 +1,285 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:framework:ObjectManager/etc/config.xsd">
+    <!-- Where the Organization and WebSite nodes get the store's details. Prefer your own to change the source. -->
+    <preference for="Nebula\Seo\RichSnippets\Api\StoreDetailsInterface"
+                type="Nebula\Seo\RichSnippets\Model\StoreDetails\ConfigStoreDetails"/>
+    <!-- Where the Product node gets its reviews. Prefer your own to show reviews from another provider. -->
+    <preference for="Nebula\Seo\RichSnippets\Api\ReviewSourceInterface"
+                type="Nebula\Seo\RichSnippets\Model\Reviews\NativeReviewSource"/>
+    <!-- Where the Organization's `location` list comes from. Prefer your own (a store locator) to change the source. -->
+    <preference for="Nebula\Seo\RichSnippets\Api\LocationsInterface"
+                type="Nebula\Seo\RichSnippets\Model\Locations\DbLocations"/>
+
+    <!--
+        The schema types this module can print, keyed by the code a layout block lists in its
+        `schemas` argument. Add a type: implement Model\Schema\SchemaBuilderInterface, add it here
+        under a new code, and name that code in the layout block of the page that should carry it.
+    -->
+    <type name="Nebula\Seo\RichSnippets\ViewModel\JsonLd">
+        <arguments>
+            <argument name="builders" xsi:type="array">
+                <item name="website" xsi:type="object">Nebula\Seo\RichSnippets\Model\Schema\WebSiteBuilder</item>
+                <item name="organization" xsi:type="object">Nebula\Seo\RichSnippets\Model\Schema\OrganizationBuilder</item>
+                <item name="breadcrumbs" xsi:type="object">Nebula\Seo\RichSnippets\Model\Schema\BreadcrumbListBuilder</item>
+                <item name="category" xsi:type="object">Nebula\Seo\RichSnippets\Model\Schema\CollectionPageBuilder</item>
+                <item name="product" xsi:type="object">Nebula\Seo\RichSnippets\Model\Schema\ProductBuilder</item>
+                <item name="faq" xsi:type="object">Nebula\Seo\RichSnippets\Model\Schema\FaqPageBuilder</item>
+            </argument>
+        </arguments>
+    </type>
+
+    <!-- The most gallery images the Product node lists in `image`. -->
+    <type name="Nebula\Seo\RichSnippets\Model\Schema\ProductImages">
+        <arguments>
+            <argument name="maxImages" xsi:type="number">10</argument>
+        </arguments>
+    </type>
+
+    <!--
+        The layout strip drops every module block on an NFT storefront. Keeping the blocks by name
+        lets them through, with their arguments. Strings and booleans only, so this needs no
+        dependency on Nebula_LayoutStrip, and the entries are inert on any other theme.
+    -->
+    <type name="Nebula\LayoutStrip\Model\StripRules">
+        <arguments>
+            <argument name="keptBlocks" xsi:type="array">
+                <item name="Nebula_Seo" xsi:type="array">
+                    <item name="cms_index_index.xml" xsi:type="array">
+                        <item name="nebula.richsnippets.home" xsi:type="boolean">true</item>
+                    </item>
+                    <item name="cms_page_view.xml" xsi:type="array">
+                        <item name="nebula.richsnippets.cms" xsi:type="boolean">true</item>
+                    </item>
+                    <item name="catalog_category_view.xml" xsi:type="array">
+                        <item name="nebula.richsnippets.category" xsi:type="boolean">true</item>
+                    </item>
+                    <item name="catalog_product_view.xml" xsi:type="array">
+                        <item name="product.info" xsi:type="boolean">true</item>
+                        <item name="nebula.richsnippets.product" xsi:type="boolean">true</item>
+                    </item>
+                </item>
+            </argument>
+        </arguments>
+    </type>
+
+    <!-- Global, not adminhtml: the registries are also resolved outside the adminhtml area. -->
+    <type name="Nebula\Component\Model\Registry\DataProviderRegistry">
+        <arguments>
+            <argument name="bindings" xsi:type="array">
+                <item name="nebula_richsnippets.form" xsi:type="string">Nebula\Seo\RichSnippets\Model\DataProvider\SettingsFormProvider</item>
+                <item name="nebula_richsnippets.location_form" xsi:type="string">Nebula\Seo\RichSnippets\Model\DataProvider\LocationFormProvider</item>
+            </argument>
+        </arguments>
+    </type>
+    <type name="Nebula\Component\Model\Registry\OptionSourceRegistry">
+        <arguments>
+            <argument name="bindings" xsi:type="array">
+                <item name="nebula.richsnippets.product_attribute" xsi:type="string">Nebula\Seo\RichSnippets\Model\Config\Source\ProductAttribute</item>
+                <item name="nebula.richsnippets.location_type" xsi:type="string">Nebula\Seo\RichSnippets\Model\Config\Source\LocationType</item>
+                <!-- Core's country list; Nebula binds it for grid filters only, a form select needs its own alias. -->
+                <item name="nebula.richsnippets.country" xsi:type="string">Magento\Directory\Model\Config\Source\Country</item>
+            </argument>
+        </arguments>
+    </type>
+    <type name="Nebula\Grid\Model\Registry\CollectionRegistry">
+        <arguments>
+            <argument name="bindings" xsi:type="array">
+                <item name="nebula_richsnippets.location_collection" xsi:type="string">Nebula\Seo\RichSnippets\Model\ResourceModel\Location\Grid\Collection</item>
+            </argument>
+        </arguments>
+    </type>
+    <!-- The seam resolves through the deprecated Nebula_SitemapRobots interface name, so a bridge
+         that replaces that preference (nebula-pro SitemapRobotsProBridge) still wins. The default
+         lives here, not in the shim, so the shim module can be disabled. -->
+    <preference for="Nebula\Seo\SitemapRobots\Api\HreflangAlternatesProviderInterface"
+                type="Nebula\SitemapRobots\Api\HreflangAlternatesProviderInterface"/>
+    <preference for="Nebula\SitemapRobots\Api\HreflangAlternatesProviderInterface"
+                type="Nebula\Seo\SitemapRobots\Model\Hreflang\StoreLocaleAlternatesProvider"/>
+
+    <!-- The robots pool: every robots source is a provider. Overrides run in sortOrder and the
+         first value wins; restricts can only add NOINDEX or NOFOLLOW. Add a provider here rather
+         than replacing the preference. docs/sitemap-robots.md lists the precedence. -->
+    <preference for="Nebula\Seo\SitemapRobots\Api\RobotsMetaResolverInterface"
+                type="Nebula\Seo\SitemapRobots\Model\Robots\RobotsPool"/>
+    <type name="Nebula\Seo\SitemapRobots\Model\Robots\RobotsPool">
+        <arguments>
+            <argument name="providers" xsi:type="array">
+                <item name="entity" xsi:type="array">
+                    <item name="provider" xsi:type="object">Nebula\Seo\SitemapRobots\Model\Robots\Provider\EntityProvider</item>
+                    <item name="mode" xsi:type="string">override</item>
+                    <item name="sortOrder" xsi:type="number">20</item>
+                </item>
+                <item name="store_default" xsi:type="array">
+                    <item name="provider" xsi:type="object">Nebula\Seo\SitemapRobots\Model\Robots\Provider\StoreDefaultProvider</item>
+                    <item name="mode" xsi:type="string">override</item>
+                    <item name="sortOrder" xsi:type="number">1000</item>
+                </item>
+                <item name="not_found" xsi:type="array">
+                    <item name="provider" xsi:type="object">Nebula\Seo\SitemapRobots\Model\Robots\Provider\NotFound</item>
+                    <item name="mode" xsi:type="string">restrict</item>
+                    <item name="sortOrder" xsi:type="number">10</item>
+                </item>
+                <item name="search" xsi:type="array">
+                    <item name="provider" xsi:type="object">Nebula\Seo\SitemapRobots\Model\Robots\Provider\SearchResults</item>
+                    <item name="mode" xsi:type="string">restrict</item>
+                    <item name="sortOrder" xsi:type="number">20</item>
+                </item>
+                <item name="filter" xsi:type="array">
+                    <item name="provider" xsi:type="object">Nebula\Seo\SitemapRobots\Model\Robots\Provider\FilterQuery</item>
+                    <item name="mode" xsi:type="string">restrict</item>
+                    <item name="sortOrder" xsi:type="number">30</item>
+                </item>
+            </argument>
+        </arguments>
+    </type>
+    <virtualType name="Nebula\Seo\SitemapRobots\Model\Robots\Provider\NotFound"
+                 type="Nebula\Seo\SitemapRobots\Model\Robots\Provider\ActionProvider">
+        <arguments>
+            <argument name="actions" xsi:type="array">
+                <item name="cms_noroute" xsi:type="string">cms_noroute_index</item>
+            </argument>
+            <argument name="robots" xsi:type="string">NOINDEX</argument>
+        </arguments>
+    </virtualType>
+    <virtualType name="Nebula\Seo\SitemapRobots\Model\Robots\Provider\SearchResults"
+                 type="Nebula\Seo\SitemapRobots\Model\Robots\Provider\ActionProvider">
+        <arguments>
+            <argument name="actions" xsi:type="array">
+                <item name="quick" xsi:type="string">catalogsearch_result_index</item>
+                <item name="advanced" xsi:type="string">catalogsearch_advanced_result</item>
+            </argument>
+            <argument name="robots" xsi:type="string">NOINDEX,FOLLOW</argument>
+            <argument name="configFlag" xsi:type="string">nebula_sitemap_robots/search/noindex</argument>
+        </arguments>
+    </virtualType>
+    <virtualType name="Nebula\Seo\SitemapRobots\Model\Robots\Provider\FilterQuery"
+                 type="Nebula\Seo\SitemapRobots\Model\Robots\Provider\FilterProvider">
+        <arguments>
+            <argument name="params" xsi:type="array">
+                <item name="cat" xsi:type="string">cat</item>
+            </argument>
+            <argument name="robots" xsi:type="string">NOINDEX,FOLLOW</argument>
+        </arguments>
+    </virtualType>
+    <type name="Nebula\Seo\Canonical\Model\Hreflang\SelfCanonicalRule">
+        <arguments>
+            <argument name="filter" xsi:type="object">Nebula\Seo\SitemapRobots\Model\Robots\Provider\FilterQuery</argument>
+        </arguments>
+    </type>
+    <type name="Nebula\Seo\SitemapRobots\Model\RobotsTxt\Presets">
+        <arguments>
+            <argument name="filters" xsi:type="object">Nebula\Seo\SitemapRobots\Model\Robots\Provider\FilterQuery</argument>
+        </arguments>
+    </type>
+    <type name="Nebula\Seo\SitemapRobots\Model\Robots\EntityRobotsResolver">
+        <arguments>
+            <argument name="fallback" xsi:type="object">Nebula\Seo\SitemapRobots\Model\Robots\PageTypeDefaultResolver</argument>
+        </arguments>
+    </type>
+    <type name="Nebula\Seo\SitemapRobots\Model\Robots\CurrentEntity" shared="true"/>
+
+    <!-- Indexability (#5): the sitemap drops NOINDEX entities, a hreflang module can ask the same. -->
+    <preference for="Nebula\Seo\SitemapRobots\Api\IndexabilityResolverInterface"
+                type="Nebula\Seo\SitemapRobots\Model\Robots\IndexabilityResolver"/>
+
+    <!-- Hreflang alternates in the XML sitemap. The row and the urlset header are protected
+         methods, so this is a preference; the master switch keeps core output when off. -->
+    <preference for="Magento\Sitemap\Model\Sitemap" type="Nebula\Seo\SitemapRobots\Model\Sitemap"/>
+    <preference for="Magento\Sitemap\Model\Batch\Sitemap" type="Nebula\Seo\SitemapRobots\Model\Batch\Sitemap"/>
+    <type name="Nebula\Seo\SitemapRobots\Model\Sitemap\EntityIndex" shared="true"/>
+    <type name="Magento\Sitemap\Model\ResourceModel\Catalog\Product">
+        <plugin name="nebula_sitemap_robots_record_entities"
+                type="Nebula\Seo\SitemapRobots\Plugin\Sitemap\RecordEntities"/>
+    </type>
+    <type name="Magento\Sitemap\Model\ResourceModel\Catalog\Category">
+        <plugin name="nebula_sitemap_robots_record_entities"
+                type="Nebula\Seo\SitemapRobots\Plugin\Sitemap\RecordEntities"/>
+    </type>
+    <type name="Magento\Sitemap\Model\ResourceModel\Cms\Page">
+        <plugin name="nebula_sitemap_robots_record_entities"
+                type="Nebula\Seo\SitemapRobots\Plugin\Sitemap\RecordEntities"/>
+    </type>
+    <type name="Magento\Sitemap\Model\ResourceModel\Catalog\Batch\Product">
+        <plugin name="nebula_sitemap_robots_record_entities"
+                type="Nebula\Seo\SitemapRobots\Plugin\Sitemap\RecordBatchProducts"/>
+    </type>
+
+    <!-- Mage-OS: MageOS_Seo yields head hreflang and sitemap generation where Nebula's are on (#40).
+         Inert on Magento, where the type does not exist. -->
+    <type name="MageOS\Seo\Model\Config">
+        <plugin name="nebula_seo_yield_mageos_hreflang"
+                type="Nebula\Seo\SitemapRobots\Plugin\MageOs\YieldToNebulaHreflang"/>
+    </type>
+
+    <!-- Landing pages (#25): head and sitemap alternates come from one provider. Not the seam's
+         preference, because Pro's language graph has no landing pages yet; a bridge whose
+         graph has them overrides both landingPageProvider arguments. -->
+    <type name="Nebula\Seo\SitemapRobots\Model\Sitemap\HreflangLinks">
+        <arguments>
+            <argument name="landingPageProvider" xsi:type="object">Nebula\Seo\SitemapRobots\Model\Hreflang\StoreLocaleAlternatesProvider</argument>
+        </arguments>
+    </type>
+    <type name="Nebula\Seo\SitemapRobots\Model\Hreflang\LandingPageHeadAlternates">
+        <arguments>
+            <argument name="landingPageProvider" xsi:type="object">Nebula\Seo\SitemapRobots\Model\Hreflang\StoreLocaleAlternatesProvider</argument>
+        </arguments>
+    </type>
+    <type name="Nebula\LandingPage\Model\Sitemap\ItemProvider">
+        <plugin name="nebula_seo_record_landing_pages"
+                type="Nebula\Seo\SitemapRobots\Plugin\Sitemap\RecordLandingPages"/>
+    </type>
+    <type name="Nebula\LandingPage\Model\Hreflang">
+        <plugin name="nebula_seo_shared_hreflang"
+                type="Nebula\Seo\SitemapRobots\Plugin\LandingPage\UseSharedHreflang"/>
+    </type>
+
+    <!-- CLI: bin/magento nebula:sitemap:generate, optional store option -->
+    <type name="Magento\Framework\Console\CommandListInterface">
+        <arguments>
+            <argument name="commands" xsi:type="array">
+                <item name="nebula_sitemap_generate"
+                      xsi:type="object">Nebula\Seo\SitemapRobots\Console\Command\GenerateCommand</item>
+            </argument>
+        </arguments>
+    </type>
+
+    <!-- Nebula's site map grid reads its rows from this alias; the module's collection adds the
+         last-run status (URL count, hreflang, last error) to the core one. -->
+    <type name="Nebula\Grid\Model\Registry\CollectionRegistry">
+        <arguments>
+            <argument name="bindings" xsi:type="array">
+                <item name="sitemap.collection"
+                      xsi:type="string">Nebula\Seo\SitemapRobots\Model\ResourceModel\Sitemap\Grid\Collection</item>
+            </argument>
+        </arguments>
+    </type>
+
+    <!--
+        The layout strip drops every module block on an NFT storefront. Keeping the HTML sitemap
+        block by name lets it through. Strings and booleans only, so this needs no dependency on
+        Nebula_LayoutStrip, and the entry is inert on any other theme.
+    -->
+    <type name="Nebula\LayoutStrip\Model\StripRules">
+        <arguments>
+            <argument name="keptBlocks" xsi:type="array">
+                <item name="Nebula_Seo" xsi:type="array">
+                    <item name="nebula_sitemap_index_index.xml" xsi:type="array">
+                        <item name="nebula.sitemap.html" xsi:type="boolean">true</item>
+                    </item>
+                </item>
+            </argument>
+        </arguments>
+    </type>
+
+    <!-- The nebula_robots select would add a nebula_robots_value text field to the product mapping and
+         to the search suggest fields (#23). The value is read from EAV, never from search, so keep it
+         out. Merges with core's own excluded list. -->
+    <type name="Magento\Elasticsearch\Model\Adapter\FieldMapper\Product\FieldProvider\StaticField">
+        <arguments>
+            <argument name="excludedAttributes" xsi:type="array">
+                <item name="nebula_robots" xsi:type="string">nebula_robots</item>
+            </argument>
+        </arguments>
+    </type>
+</config>

@@ -1,0 +1,22 @@
+<?xml version="1.0"?>
+<!--
+    CMS page: FAQPage when the page uses the FAQ block editor component; nothing otherwise.
+    In before.body.end for the same reason as the home page (see cms_index_index.xml).
+-->
+<page xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+      xsi:noNamespaceSchemaLocation="urn:magento:framework:View/Layout/etc/page_configuration.xsd">
+    <body>
+        <referenceContainer name="before.body.end">
+            <block class="Magento\Framework\View\Element\Template"
+                   name="nebula.richsnippets.cms"
+                   template="Nebula_Seo::jsonld.phtml">
+                <arguments>
+                    <argument name="json_ld" xsi:type="object">Nebula\Seo\RichSnippets\ViewModel\JsonLd</argument>
+                    <argument name="schemas" xsi:type="array">
+                        <item name="faq" xsi:type="string">faq</item>
+                    </argument>
+                </arguments>
+            </block>
+        </referenceContainer>
+    </body>
+</page>

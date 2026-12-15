@@ -1,0 +1,19 @@
+<?xml version="1.0"?>
+<page xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+      layout="admin-1column"
+      xsi:noNamespaceSchemaLocation="urn:magento:framework:View/Layout/etc/page_configuration.xsd">
+    <body>
+        <referenceContainer name="content">
+            <block class="Nebula\Form\Block\Form" name="nebula.richsnippets.settings">
+                <arguments>
+                    <argument name="form_id" xsi:type="string">nebula_richsnippets</argument>
+                </arguments>
+                <block class="Magento\Backend\Block\Store\Switcher" name="nebula.richsnippets.settings.store_switcher" as="scope_switcher">
+                    <action method="setUseConfirm">
+                        <argument name="params" xsi:type="string">0</argument>
+                    </action>
+                </block>
+            </block>
+        </referenceContainer>
+    </body>
+</page>

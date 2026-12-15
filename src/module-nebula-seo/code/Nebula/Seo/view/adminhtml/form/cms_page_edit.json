@@ -1,0 +1,38 @@
+{
+  "id": "cms_page_edit",
+  "fieldsets": {
+    "seo": {
+      "fields": {
+        "nebula_robots": {
+          "label": "Robots",
+          "type": "select",
+          "position": 40,
+          "default": "",
+          "options": [
+            {
+              "value": "",
+              "label": "Use the default"
+            },
+            {
+              "value": "INDEX,FOLLOW",
+              "label": "INDEX,FOLLOW"
+            },
+            {
+              "value": "NOINDEX,FOLLOW",
+              "label": "NOINDEX,FOLLOW"
+            },
+            {
+              "value": "INDEX,NOFOLLOW",
+              "label": "INDEX,NOFOLLOW"
+            },
+            {
+              "value": "NOINDEX,NOFOLLOW",
+              "label": "NOINDEX,NOFOLLOW"
+            }
+          ],
+          "note": "Empty uses the robots default for CMS pages from Nebula Sitemap & Robots."
+        }
+      }
+    }
+  }
+}
