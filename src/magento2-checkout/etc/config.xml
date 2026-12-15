@@ -1,0 +1,28 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Store:etc/config.xsd">
+    <default>
+        <nebula_checkout>
+            <general>
+                <!-- Native checkout on by default: installing the module means you
+                     want its checkout. A cautious rollout can set this to 0 globally
+                     and enable per store view. -->
+                <active>1</active>
+                <!-- Base skin by default; change to fylgja / an installed add-on skin. -->
+                <skin>default</skin>
+                <!-- Show the back-to-shop link in the checkout top bar by default. -->
+                <show_back_link>1</show_back_link>
+            </general>
+            <marketing>
+                <!-- Base marketing look; a skin add-on can add badges / cards presets. -->
+                <style>minimal</style>
+            </marketing>
+            <success>
+                <!-- Use the checkout's own designed success page by default; set to 0
+                     to fall back to the store theme's default success page. -->
+                <active>1</active>
+                <!-- Show the order-status timeline on the native success page. -->
+                <show_timeline>1</show_timeline>
+            </success>
+        </nebula_checkout>
+    </default>
+</config>

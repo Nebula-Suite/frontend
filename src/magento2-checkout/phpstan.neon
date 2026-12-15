@@ -1,0 +1,80 @@
+# PHPStan static-analysis gate for nebula/magento2-checkout.
+#
+# Run from this package dir (or via `composer analyse` at the repo root). Needs the
+# host Magento autoloader to resolve magento/framework, bootstrapped relatively below.
+#
+# This package is deliberately standalone — zero `siteation/*` dependencies, enforced
+# by the `checkout — zero-dependency guardrail` CI job. Analysis adds no Composer
+# requirement (PHPStan runs from the root dev harness), so the guardrail is unaffected;
+# never introduce a sibling dependency to make a type resolve.
+includes:
+    # Relative to PHPStan's own install dir (%rootDir% = <vendor>/phpstan/phpstan)
+    # so it resolves in both dev (host Magento vendor) and standalone CI (./vendor).
+    - %rootDir%/../../bitexpert/phpstan-magento/extension.neon
+
+parameters:
+    # The declared floor from composer.json, not the installed interpreter. Without
+    # it PHPStan analyses against whatever PHP the machine has (8.4 here) and the
+    # floor the manifest promises is verified nowhere. Keep in step with
+    # `require.php`; an 8.4-only feature is then an error at the point it lands.
+    phpVersion: 80300
+
+    level: 6
+    # Scope to source dirs only. In CI `composer install` creates a local vendor/
+    # here, so analysing `.` would crawl the whole Magento tree — list the source
+    # trees instead. registration.php is excluded for the same reason as elsewhere:
+    # it is a bare framework call with nothing to infer.
+    paths:
+        - Api
+        - Block
+        - Controller
+        - Model
+        - Observer
+        - Plugin
+        - Setup
+        - ViewModel
+    # Portable autoloader resolution (works standalone in CI + installed in dev Magento).
+    bootstrapFiles:
+        - dev/phpstan-bootstrap.php
+        # Generates Magento's *Factory / *Proxy classes for the analyser. A host
+        # Magento supplies them from generated/code/; a bare package checkout (the
+        # monorepo root harness, or standalone CI) has no generated/ dir, so without
+        # this every `SomethingFactory` reads as an unknown class. Path is relative to
+        # PHPStan's own install dir, like the extension include above.
+        - %rootDir%/../../bitexpert/phpstan-magento/autoload.php
+    reportUnmatchedIgnoredErrors: false
+    ignoreErrors:
+        # --- Magento framework typing gaps (not our code) ---
+        # StoreManagerInterface::getStore() returns StoreInterface, but getBaseUrl()/getName()
+        # live on the concrete Store model that is always returned at runtime.
+        - '#Call to an undefined method Magento\\Store\\Api\\Data\\StoreInterface::#'
+        # PaymentInterface::setAdditionalData() documents `string`, yet Magento's own checkout
+        # passes the method-specific array through it and the concrete model stores it as-is.
+        - '#Parameter \#1 \$additionalData of method Magento\\Quote\\Api\\Data\\PaymentInterface::setAdditionalData\(\) expects string, array given#'
+        # getMethodInstance() is on the concrete OrderPayment, not the interface.
+        - '#Call to an undefined method Magento\\Sales\\Api\\Data\\OrderPaymentInterface::getMethodInstance\(\)#'
+        # Image::init() is typed against the concrete Product but accepts the interface at runtime.
+        - '#expects Magento\\Catalog\\Model\\Product, Magento\\Catalog\\Api\\Data\\ProductInterface given#'
+        # getProduct() is on the concrete configurable item option, not OptionInterface.
+        - '#Call to an undefined method Magento\\Catalog\\Model\\Product\\Configuration\\Item\\Option\\OptionInterface::getProduct\(\)#'
+
+        # --- Code the analyser cannot see ---
+        # Extension attributes are generated into generated/code at runtime. There is no
+        # generated/ dir in the dev harness or CI, so the *Extension classes do not exist for
+        # the analyser. The call site already guards with method_exists() before using it.
+        - '#Call to method setAgreementIds\(\) on an unknown class Magento\\Quote\\Api\\Data\\PaymentExtensionInterface#'
+        # Mollie is an optional third-party gateway, deliberately not a dependency of this
+        # package — the resolver is a no-op unless the merchant has it installed. (The Mollie
+        # integration itself is still unverified; see the docs site's Known limitations page.)
+        - '#Class Mollie\\Payment\\Api\\PaymentTokenRepositoryInterface not found#'
+
+        # --- Defensive guards vs optimistic framework return types (our code) ---
+        # PaymentDetailsInterface::getTotals() is declared non-null but is genuinely absent on a
+        # quote with no totals collected yet; the guard is a real safety check, not dead code.
+        -
+            message: '#Negated boolean expression is always false\.#'
+            path: Model/Checkout/PaymentDetailsSerializer.php
+        # getOptionByCode() is declared non-null; it returns null for a simple product.
+        -
+            message: '#Left side of && is always true\.#'
+            path: ViewModel/ProductImage.php

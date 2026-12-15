@@ -1,0 +1,521 @@
+<?php
+/**
+ * Nebula_Checkout — native checkout page.
+ *
+ * Server-rendered shell + the reactive nftCheckout component (@alpinejs/csp,
+ * shipped by this module). Single-page progressive-disclosure flow (Baymard /
+ * Shopify accordion): the Delivery step (contact + address + shipping method) is
+ * active first; on continue it collapses to a summary line with a green check +
+ * Edit, and the Payment step reveals — no numbered stepper. Order mutations go
+ * through the same-origin nft/checkout/* JSON controllers. The core
+ * Magento\Checkout\Controller\Index\Index already guards this page.
+ *
+ * Styling is CSS-framework-agnostic: the markup carries only semantic .c-*
+ * classes against the --checkout-* design-token contract (see web/css/). No
+ * utility classes are baked in, so any skin (default / Fylgja / hand-authored)
+ * styles it with zero markup change.
+ *
+ * @var \Nebula\Checkout\Block\Checkout $block
+ * @var \Magento\Framework\Escaper $escaper
+ */
+/** @var \Nebula\Checkout\ViewModel\Price $price */
+$price = $block->getPrice();
+/** @var \Nebula\Checkout\ViewModel\ProductImage $imageVm */
+$imageVm = $block->getProductImage();
+/** @var \Nebula\Checkout\ViewModel\ItemOptions|null $itemOptions */
+$itemOptions = $block->getData('item_options');
+/** @var \Nebula\Checkout\ViewModel\Directory $directory */
+$directory = $block->getDirectory();
+$items = $block->getItems();
+$itemExtraBlocks = $block->getLayout()->getChildBlocks('checkout.summary.item.extra');
+$totals = $block->getTotals();
+$loggedIn = $block->isCustomerLoggedIn();
+// Nothing to ship (virtual/downloadable only): the first step takes billing details
+// and no shipping method, and billing cannot be "same as shipping".
+$isVirtual = $block->isVirtual();
+$firstStepTitle = $isVirtual ? __('Contact & billing') : __('Contact & delivery');
+$loginUrl = $block->getUrl('customer/account/login', ['referer' => base64_encode($block->getUrl('checkout'))]);
+/** @var \Nebula\Checkout\ViewModel\ReCaptcha|null $recaptcha */
+$recaptcha = $block->getRecaptcha();
+$rcFormId = \Nebula\Checkout\ViewModel\ReCaptcha::FORM_PLACE_ORDER;
+$rcOn = $recaptcha && $recaptcha->isV3($rcFormId);
+// Prefill the first step from the customer's saved address, else from the cart's
+// shipping estimate; drop the country when it is no longer an allowed destination.
+$prefill = $block->getCustomerDefaultAddress() ?? $block->getQuoteShippingEstimate();
+if ($prefill) {
+    $allowedCountries = array_column($directory->getCountryOptions(), 'value');
+    if (!in_array($prefill['country_id'] ?? '', $allowedCountries, true)) {
+        unset($prefill['country_id']);
+    }
+}
+// The address book offered as choices, without entries in a country the store no longer ships to.
+$allowedCountries ??= array_column($directory->getCountryOptions(), 'value');
+$savedAddresses = array_values(array_filter(
+    $block->getCustomerAddresses(),
+    static fn (array $a): bool => in_array($a['country_id'], $allowedCountries, true)
+));
+$defaultAddressIds = $block->getCustomerDefaultAddressIds();
+$config = [
+    'loggedIn' => $loggedIn,
+    'guestCartId' => $block->getGuestCartId(),
+    'isVirtual' => $isVirtual,
+    'defaultCountry' => $directory->getDefaultCountry(),
+    'recaptchaSiteKey' => $rcOn ? $recaptcha->getSiteKey($rcFormId) : '',
+    'prefill' => $prefill,
+    'appliedCoupon' => (string) $block->getQuote()->getCouponCode(),
+    'regions' => $directory->getRegions(),
+    'addresses' => $savedAddresses,
+    'defaultShippingAddressId' => $defaultAddressIds['shipping'],
+    'defaultBillingAddressId' => $defaultAddressIds['billing'],
+];
+// Checkout-owned top bar (the storefront header is stripped on checkout).
+$logoUrl = $block->getLogoUrl();
+$logoAlt = $block->getLogoAlt();
+$shopUrl = $block->getShopUrl();
+$showBackLink = $block->isBackLinkEnabled();
+// Marketing style preset (minimal / badges / cards…) — a class on the checkout root
+// that the preset CSS targets; the preset's CSS (if any) is loaded by the block.
+$mktStyle = $block->getMarketingStyleCode();
+
+/** @var object|null $marketing an add-on view model with getCmsBlockHtml(string $zone): string */
+$marketing = $block->getMarketing();
+// A marketing zone = any layout-injected blocks (checkout-marketing / StoreInfo bridge) + the
+// CMS slot for that zone when checkout-marketing supplies one. Renders nothing (no wrapper) when empty.
+$renderZone = static function (string $alias, string $cmsZone, string $modifier) use ($block, $marketing, $escaper): string {
+    $html = $block->getChildHtml($alias) . ($marketing ? $marketing->getCmsBlockHtml($cmsZone) : '');
+    return trim($html) === ''
+        ? ''
+        : '<div class="c-mkt c-mkt--' . $escaper->escapeHtmlAttr($modifier) . '">' . $html . '</div>';
+};
+?>
+<div class="c-checkout c-mkt-style--<?= $escaper->escapeHtmlAttr($mktStyle) ?>" x-data="nftCheckout">
+    <?php // ---- Top bar: store logo + back-to-shop link (config-driven, skin-agnostic). ?>
+    <header class="c-topbar">
+        <a href="<?= $escaper->escapeUrl($shopUrl) ?>" class="c-topbar-brand" aria-label="<?= $escaper->escapeHtmlAttr($logoAlt) ?>">
+            <?php if ($logoUrl) : ?>
+                <img src="<?= $escaper->escapeUrl($logoUrl) ?>" alt="<?= $escaper->escapeHtmlAttr($logoAlt) ?>" class="c-topbar-logo">
+            <?php else : ?>
+                <span class="c-topbar-brand-text"><?= $escaper->escapeHtml($logoAlt) ?></span>
+            <?php endif; ?>
+        </a>
+        <?php if ($showBackLink) : ?>
+            <a href="<?= $escaper->escapeUrl($shopUrl) ?>" class="c-topbar-back">
+                <svg class="c-topbar-back-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
+                <?= $escaper->escapeHtml(__('Continue shopping')) ?>
+            </a>
+        <?php endif; ?>
+    </header>
+
+    <?php // Z1 — top banner / announcement (marketing zone). ?>
+    <?= /* @noEscape */ $renderZone('banner', 'banner', 'banner') ?>
+
+    <script type="application/json"><?= /* @noEscape */ json_encode($config, JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT) ?></script>
+
+    <?php // Framework-free fallback — revealed by watchdog.js only if the checkout
+          // bundle / Alpine never boots (stale asset, JS error, blocker). ?>
+    <div id="nft-checkout-fallback" class="c-fallback" role="alert" hidden>
+        <p class="c-fallback-msg"><?= $escaper->escapeHtml(__('The checkout couldn’t finish loading. Please reload the page to try again.')) ?></p>
+        <button type="button" id="nft-checkout-reload" class="c-btn c-btn--primary"><?= $escaper->escapeHtml(__('Reload')) ?></button>
+    </div>
+
+    <h1 class="c-checkout-title"><?= $escaper->escapeHtml(__('Checkout')) ?></h1>
+
+    <?php /* Injection point: express checkout (Apple/Google/Shop Pay, PayPal) — rendered
+             ABOVE the email field per Shopify UX guidance (fastest path first, esp. mobile).
+             Add-ons add blocks to the `checkout.express` container. Empty by default. */ ?>
+    <?= /* @noEscape */ $block->getChildHtml('express') ?>
+
+    <div class="c-checkout-grid">
+        <section class="c-checkout-main">
+            <?php /* ---- Delivery step (contact + shipping address + method) ----
+                     Accordion: active shows the full form; once saved it collapses to a
+                     summary with a green check + Edit, and Payment reveals below. */ ?>
+            <div class="c-step">
+                <div x-show="step === 'shipping'" class="c-card">
+                    <div class="c-checkout-contact-head">
+                        <h2 class="c-card-title" x-ref="deliveryHeading" tabindex="-1"><?= $escaper->escapeHtml($firstStepTitle) ?></h2>
+                        <?php if (!$loggedIn) : ?>
+                            <p class="c-muted">
+                                <?= $escaper->escapeHtml(__('Have an account?')) ?>
+                                <a href="<?= $escaper->escapeUrl($loginUrl) ?>" class="c-link"><?= $escaper->escapeHtml(__('Sign in')) ?></a>
+                            </p>
+                        <?php endif; ?>
+                    </div>
+                    <?php if ($loggedIn) : ?>
+                        <p class="c-card-note">
+                            <?= $escaper->escapeHtml(__('Checking out as')) ?>
+                            <span class="c-strong"><?= $escaper->escapeHtml($block->getCustomerEmail()) ?></span>
+                        </p>
+                    <?php else : ?>
+                        <div class="c-field-group">
+                            <label for="checkout-email" class="c-field-label c-field-group-label"><?= $escaper->escapeHtml(__('Email address')) ?></label>
+                            <input type="email" id="checkout-email" x-model="email" autocomplete="email" inputmode="email"
+                                   placeholder="<?= $escaper->escapeHtmlAttr(__('you@example.com')) ?>" class="c-input">
+                        </div>
+                    <?php endif; ?>
+                    <?php if ($savedAddresses) : ?>
+                    <div class="c-field-group">
+                        <label for="sa-saved" class="c-field-label c-field-group-label"><?= $escaper->escapeHtml(__('Saved addresses')) ?></label>
+                        <select id="sa-saved" x-model="shippingAddressId" @change="onShippingAddressPick()" class="c-input">
+                            <?php foreach ($savedAddresses as $saved) : ?>
+                                <option value="<?= $escaper->escapeHtmlAttr($saved['id']) ?>"><?= $escaper->escapeHtml($saved['label']) ?></option>
+                            <?php endforeach; ?>
+                            <option value=""><?= $escaper->escapeHtml(__('New address')) ?></option>
+                        </select>
+                    </div>
+                    <?php endif; ?>
+                <div class="c-field-grid">
+                    <div class="c-field">
+                        <label for="sa-firstname" class="c-field-label"><?= $escaper->escapeHtml(__('First name')) ?></label>
+                        <input id="sa-firstname" x-model="firstname" autocomplete="given-name" class="c-input">
+                    </div>
+                    <div class="c-field">
+                        <label for="sa-lastname" class="c-field-label"><?= $escaper->escapeHtml(__('Last name')) ?></label>
+                        <input id="sa-lastname" x-model="lastname" autocomplete="family-name" class="c-input">
+                    </div>
+                    <div class="c-field c-field--full">
+                        <label for="sa-street" class="c-field-label"><?= $escaper->escapeHtml(__('Street address')) ?></label>
+                        <input id="sa-street" x-model="street" autocomplete="street-address" class="c-input">
+                    </div>
+                    <div class="c-field">
+                        <label for="sa-postcode" class="c-field-label"><?= $escaper->escapeHtml(__('Postcode')) ?></label>
+                        <input id="sa-postcode" x-model="postcode" @input="onAddressChange()" autocomplete="postal-code" class="c-input">
+                    </div>
+                    <div class="c-field">
+                        <label for="sa-city" class="c-field-label"><?= $escaper->escapeHtml(__('City')) ?></label>
+                        <input id="sa-city" x-model="city" @input="onAddressChange()" autocomplete="address-level2" class="c-input">
+                    </div>
+                    <div class="c-field" x-show="hasRegionList">
+                        <label for="sa-region-id" class="c-field-label"><?= $escaper->escapeHtml(__('State / Province')) ?> <span class="c-field-opt" x-show="!regionRequired">(<?= $escaper->escapeHtml(__('optional')) ?>)</span></label>
+                        <select id="sa-region-id" x-model="regionId" @change="onAddressChange()" :required="regionRequired" autocomplete="address-level1" class="c-input">
+                            <option value=""><?= $escaper->escapeHtml(__('Please select a region, state or province.')) ?></option>
+                            <template x-for="r in regionOptions" :key="r.id">
+                                <option :value="r.id" :selected="r.id === regionId" x-text="r.name"></option>
+                            </template>
+                        </select>
+                    </div>
+                    <div class="c-field" x-show="!hasRegionList">
+                        <label for="sa-region" class="c-field-label"><?= $escaper->escapeHtml(__('State / Province')) ?> <span class="c-field-opt" x-show="!regionRequired">(<?= $escaper->escapeHtml(__('optional')) ?>)</span></label>
+                        <input id="sa-region" x-model="region" autocomplete="address-level1" :required="regionRequired" class="c-input">
+                    </div>
+                    <div class="c-field">
+                        <label for="sa-country" class="c-field-label"><?= $escaper->escapeHtml(__('Country')) ?></label>
+                        <select id="sa-country" x-model="countryId" @change="onAddressChange()" class="c-input">
+                            <?php foreach ($directory->getCountryOptions() as $opt) : ?>
+                                <?php if (($opt['value'] ?? '') === '') {
+continue; } ?>
+                                <option value="<?= $escaper->escapeHtmlAttr($opt['value']) ?>"><?= $escaper->escapeHtml($opt['label']) ?></option>
+                            <?php endforeach; ?>
+                        </select>
+                    </div>
+                    <div class="c-field c-field--full">
+                        <label for="sa-telephone" class="c-field-label"><?= $escaper->escapeHtml(__('Phone')) ?></label>
+                        <input id="sa-telephone" x-model="telephone" type="tel" inputmode="tel" autocomplete="tel" class="c-input">
+                    </div>
+                </div>
+                    <?php if ($loggedIn) : ?>
+                    <label class="c-check" x-show="!shippingAddressIsSaved">
+                        <input type="checkbox" x-model="saveInAddressBook">
+                        <?= $escaper->escapeHtml(__('Save in address book')) ?>
+                    </label>
+                    <?php endif; ?>
+
+                <?php // Shipping methods for the entered destination (grouped radios). ?>
+                <?php if (!$isVirtual) : ?>
+                <fieldset class="c-methods">
+                    <legend class="c-card-subtitle"><?= $escaper->escapeHtml(__('Shipping method')) ?></legend>
+                    <p x-show="loadingRates" class="c-methods-status" aria-live="polite"><?= $escaper->escapeHtml(__('Finding shipping options…')) ?></p>
+                    <p x-show="ratesRequested && !loadingRates && rates.length === 0" x-cloak class="c-methods-status" aria-live="polite"><?= $escaper->escapeHtml(__('Enter a valid destination to see shipping options.')) ?></p>
+                    <div class="c-methods-list">
+                        <template x-for="rate in rates" :key="rate.code">
+                            <label class="c-option c-option--between" :for="'shipping-method-' + rate.code" :data-selected="selectedRate === rate.code">
+                                <span class="c-option-main">
+                                    <input type="radio" :id="'shipping-method-' + rate.code" name="nft-shipping-rate" :value="rate.code" x-model="selectedRate" :checked="selectedRate === rate.code">
+                                    <span class="c-option-text"><span x-text="rate.carrier_title"></span> — <span x-text="rate.method_title"></span></span>
+                                </span>
+                                <span class="c-option-price" x-text="rate.amount_label"></span>
+                            </label>
+                        </template>
+                    </div>
+                </fieldset>
+                <?php endif; ?>
+
+                <p x-show="error" x-cloak x-text="error" class="c-alert c-alert--error" role="alert"></p>
+
+                    <button type="button" @click="saveShipping()" :disabled="!canContinue || savingShipping"
+                            class="c-btn c-btn--primary c-btn--block">
+                        <span x-show="!savingShipping"><?= $escaper->escapeHtml(__('Continue to payment')) ?></span>
+                        <span x-show="savingShipping" x-cloak><?= $escaper->escapeHtml(__('Saving…')) ?></span>
+                    </button>
+                </div>
+
+                <?php // DONE — collapsed summary with a green check + Edit (progressive disclosure). ?>
+                <button type="button" x-show="step === 'payment'" x-cloak @click="editDelivery()"
+                        class="c-card c-step-done" aria-label="<?= $escaper->escapeHtmlAttr(__('Edit %1', $firstStepTitle)) ?>">
+                    <span class="c-step-done-body">
+                        <span class="c-step-done-title">
+                            <svg class="c-check-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                            <?= $escaper->escapeHtml($firstStepTitle) ?>
+                        </span>
+                        <span class="c-step-done-detail" x-text="deliverySummary"></span>
+                    </span>
+                    <span class="c-step-done-edit"><?= $escaper->escapeHtml(__('Edit')) ?></span>
+                </button>
+            </div>
+
+            <?php // ---- Payment step (revealed after delivery is saved) ----
+                  // Payment methods are rendered generically (title + one neutral icon), never
+                  // switching on the method code, so any gateway that plugs into Magento's payment
+                  // config works with no per-method template. ?>
+            <div x-show="step === 'payment'" x-cloak class="c-card">
+                <h2 class="c-card-title" x-ref="paymentHeading" tabindex="-1"><?= $escaper->escapeHtml(__('Payment')) ?></h2>
+                <fieldset class="c-methods">
+                    <legend class="c-card-subtitle"><?= $escaper->escapeHtml(__('Payment method')) ?></legend>
+                    <div class="c-methods-list">
+                        <template x-for="pm in paymentMethods" :key="pm.code">
+                            <label class="c-option" :for="'payment-method-' + pm.code" :data-selected="paymentMethod === pm.code">
+                                <input type="radio" :id="'payment-method-' + pm.code" name="nft-payment-method" :value="pm.code" x-model="paymentMethod" :checked="paymentMethod === pm.code">
+                                <svg class="c-option-icon" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 8.25h19.5M2.25 9h19.5m-16.5 5.25h6m-6 2.25h3M3.75 5.25h16.5c.621 0 1.125.504 1.125 1.125v11.25c0 .621-.504 1.125-1.125 1.125H3.75c-.621 0-1.125-.504-1.125-1.125V6.375c0-.621.504-1.125 1.125-1.125Z"/>
+                                </svg>
+                                <span class="c-option-text" x-text="pm.title"></span>
+                            </label>
+                        </template>
+                    </div>
+                </fieldset>
+
+                <?php /* Injection point: per-method payment fields / in-page SDK mounts
+                         (Stripe/Adyen/Braintree fields, 3DS, Vault). Add-ons add blocks to
+                         `checkout.payment.extra`; gate them with x-show="paymentMethod === '…'".
+                         Empty by default. */ ?>
+                <?= /* @noEscape */ $block->getChildHtml('payment_extra') ?>
+
+                <?php // Billing address — same as shipping by default. A virtual quote already
+                      // took its billing address in the first step. ?>
+                <?php if (!$isVirtual) : ?>
+                <div class="c-field-group">
+                    <label class="c-check">
+                        <input type="checkbox" x-model="billingSame">
+                        <?= $escaper->escapeHtml(__('Billing address same as shipping')) ?>
+                    </label>
+                    <div x-show="!billingSame" x-cloak>
+                    <?php if ($savedAddresses) : ?>
+                    <div class="c-field-group">
+                        <label for="ba-saved" class="c-field-label c-field-group-label"><?= $escaper->escapeHtml(__('Saved addresses')) ?></label>
+                        <select id="ba-saved" x-model="billingAddressId" @change="onBillingAddressPick()" class="c-input">
+                            <?php foreach ($savedAddresses as $saved) : ?>
+                                <option value="<?= $escaper->escapeHtmlAttr($saved['id']) ?>"><?= $escaper->escapeHtml($saved['label']) ?></option>
+                            <?php endforeach; ?>
+                            <option value=""><?= $escaper->escapeHtml(__('New address')) ?></option>
+                        </select>
+                    </div>
+                    <?php endif; ?>
+                    <div class="c-field-grid">
+                        <div class="c-field">
+                            <label for="ba-firstname" class="c-field-label"><?= $escaper->escapeHtml(__('First name')) ?></label>
+                            <input id="ba-firstname" x-model="billingFirstname" class="c-input">
+                        </div>
+                        <div class="c-field">
+                            <label for="ba-lastname" class="c-field-label"><?= $escaper->escapeHtml(__('Last name')) ?></label>
+                            <input id="ba-lastname" x-model="billingLastname" class="c-input">
+                        </div>
+                        <div class="c-field c-field--full">
+                            <label for="ba-street" class="c-field-label"><?= $escaper->escapeHtml(__('Street address')) ?></label>
+                            <input id="ba-street" x-model="billingStreet" class="c-input">
+                        </div>
+                        <div class="c-field">
+                            <label for="ba-postcode" class="c-field-label"><?= $escaper->escapeHtml(__('Postcode')) ?></label>
+                            <input id="ba-postcode" x-model="billingPostcode" class="c-input">
+                        </div>
+                        <div class="c-field">
+                            <label for="ba-city" class="c-field-label"><?= $escaper->escapeHtml(__('City')) ?></label>
+                            <input id="ba-city" x-model="billingCity" class="c-input">
+                        </div>
+                        <div class="c-field" x-show="billingHasRegionList">
+                            <label for="ba-region-id" class="c-field-label"><?= $escaper->escapeHtml(__('State / Province')) ?> <span class="c-field-opt" x-show="!billingRegionRequired">(<?= $escaper->escapeHtml(__('optional')) ?>)</span></label>
+                            <select id="ba-region-id" x-model="billingRegionId" :required="billingRegionRequired" class="c-input">
+                                <option value=""><?= $escaper->escapeHtml(__('Please select a region, state or province.')) ?></option>
+                                <template x-for="r in billingRegionOptions" :key="r.id">
+                                    <option :value="r.id" :selected="r.id === billingRegionId" x-text="r.name"></option>
+                                </template>
+                            </select>
+                        </div>
+                        <div class="c-field" x-show="!billingHasRegionList">
+                            <label for="ba-region" class="c-field-label"><?= $escaper->escapeHtml(__('State / Province')) ?> <span class="c-field-opt" x-show="!billingRegionRequired">(<?= $escaper->escapeHtml(__('optional')) ?>)</span></label>
+                            <input id="ba-region" x-model="billingRegion" :required="billingRegionRequired" class="c-input">
+                        </div>
+                        <div class="c-field">
+                            <label for="ba-country" class="c-field-label"><?= $escaper->escapeHtml(__('Country')) ?></label>
+                            <select id="ba-country" x-model="billingCountryId" @change="onBillingCountryChange()" class="c-input">
+                                <?php foreach ($directory->getCountryOptions() as $opt) : ?>
+                                    <?php if (($opt['value'] ?? '') === '') {
+continue; } ?>
+                                    <option value="<?= $escaper->escapeHtmlAttr($opt['value']) ?>"><?= $escaper->escapeHtml($opt['label']) ?></option>
+                                <?php endforeach; ?>
+                            </select>
+                        </div>
+                        <div class="c-field c-field--full">
+                            <label for="ba-telephone" class="c-field-label"><?= $escaper->escapeHtml(__('Phone')) ?></label>
+                            <input id="ba-telephone" x-model="billingTelephone" type="tel" inputmode="tel" class="c-input">
+                        </div>
+                    </div>
+                    <?php if ($loggedIn) : ?>
+                    <label class="c-check" x-show="!billingAddressIsSaved">
+                        <input type="checkbox" x-model="billingSaveInAddressBook">
+                        <?= $escaper->escapeHtml(__('Save in address book')) ?>
+                    </label>
+                    <?php endif; ?>
+                    </div>
+                </div>
+                <?php endif; ?>
+
+                <p x-show="error" x-cloak x-text="error" class="c-alert c-alert--error" role="alert"></p>
+
+                <?php // reCAPTCHA v3 privacy notice (badge is injected by api.js on token mint). ?>
+                <?php if ($rcOn) : ?>
+                    <p class="c-privacy">
+                        <?= /* @noEscape */ __(
+                            'This site is protected by reCAPTCHA and the Google %1 and %2 apply.',
+                            '<a href="https://policies.google.com/privacy" target="_blank" rel="noopener">' . $escaper->escapeHtml(__('Privacy Policy')) . '</a>',
+                            '<a href="https://policies.google.com/terms" target="_blank" rel="noopener">' . $escaper->escapeHtml(__('Terms of Service')) . '</a>'
+                        ) ?>
+                    </p>
+                <?php endif; ?>
+
+                <?php // Z3 — trust & security (above the pay button). ?>
+                <?= /* @noEscape */ $renderZone('trust', 'trust', 'trust') ?>
+
+                <button type="button" @click="placeOrder()" :disabled="!canPlaceOrder || placingOrder"
+                        class="c-btn c-btn--primary c-btn--block">
+                    <span x-show="!placingOrder"><?= $escaper->escapeHtml(__('Place order')) ?></span>
+                    <span x-show="placingOrder" x-cloak><?= $escaper->escapeHtml(__('Placing order…')) ?></span>
+                </button>
+            </div>
+        </section>
+
+        <?php // ---- Order summary (server totals; shipping + grand refresh reactively after save) ---- ?>
+        <aside class="c-checkout-aside" aria-labelledby="checkout-summary-title">
+            <?php /* Mobile: collapsed 1-line summary (tap to expand) to save vertical space
+                     (Shopify UX). Desktop: always expanded (CSS hides the toggle bar). */ ?>
+            <details class="c-summary-disclosure" open>
+                <summary class="c-summary-disclosure-bar">
+                    <span class="c-summary-disclosure-label">
+                        <?= $escaper->escapeHtml(__('Order summary')) ?>
+                        <svg class="c-summary-disclosure-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M6 9l6 6 6-6"/></svg>
+                    </span>
+                    <span class="c-summary-disclosure-total">
+                        <span x-show="!totals.grand_total"><?= $escaper->escapeHtml($price->format((float) ($totals['grand_total']->getValue() ?? 0))) ?></span>
+                        <span x-show="totals.grand_total" x-cloak x-text="totals.grand_total"></span>
+                    </span>
+                </summary>
+                <div class="c-summary">
+                    <h2 class="c-summary-title c-sr-only" id="checkout-summary-title"><?= $escaper->escapeHtml(__('Order Summary')) ?></h2>
+                <ul class="c-summary-items">
+                    <?php foreach ($items as $item) : ?>
+                        <li class="c-summary-item">
+                            <img src="<?= $escaper->escapeUrl($imageVm->itemUrl($item, 'cart_page_product_thumbnail')) ?>"
+                                 alt="" class="c-summary-thumb" loading="lazy" decoding="async" width="56" height="56">
+                            <div class="c-summary-info">
+                                <p class="c-summary-name"><?= $escaper->escapeHtml($item->getName()) ?></p>
+                                <?php foreach ($itemExtraBlocks as $itemExtraBlock) : ?>
+                                    <?= $itemExtraBlock->setData('item', $item)->toHtml() ?>
+                                <?php endforeach; ?>
+                                <?php $optionLines = $itemOptions ? $itemOptions->lines($item) : []; ?>
+                                <?php if ($optionLines) : ?>
+                                    <dl class="c-summary-options">
+                                        <?php foreach ($optionLines as $line) : ?>
+                                            <div><dt><?= $escaper->escapeHtml($line['label']) ?>:</dt> <dd><?= $escaper->escapeHtml($line['value']) ?></dd></div>
+                                        <?php endforeach; ?>
+                                    </dl>
+                                <?php endif; ?>
+                                <p class="c-summary-qty"><?= $escaper->escapeHtml(__('Qty')) ?>: <?= $escaper->escapeHtml((string) (float) $item->getQty()) ?></p>
+                            </div>
+                            <div class="c-summary-price">
+                                <?= $escaper->escapeHtml($price->format((float) ($item->getRowTotalInclTax() ?: $item->getRowTotal()))) ?>
+                            </div>
+                        </li>
+                    <?php endforeach; ?>
+                </ul>
+                <dl class="c-summary-totals">
+                    <?php if (isset($totals['subtotal'])) : ?>
+                        <div class="c-summary-row">
+                            <dt><?= $escaper->escapeHtml($totals['subtotal']->getTitle() ?: __('Subtotal')) ?></dt>
+                            <dd>
+                                <span x-show="!totals.subtotal"><?= $escaper->escapeHtml($price->format((float) $totals['subtotal']->getValue())) ?></span>
+                                <span x-show="totals.subtotal" x-cloak x-text="totals.subtotal"></span>
+                            </dd>
+                        </div>
+                    <?php endif; ?>
+                    <?php // Discount line — server value when a coupon is already on the quote, reactive otherwise. ?>
+                    <?php $serverDiscount = isset($totals['discount']) ? (float) $totals['discount']->getValue() : 0.0; ?>
+                    <div class="c-summary-row" <?php if ($serverDiscount === 0.0) :
+?>x-show="totals.discount" x-cloak<?php endif; ?>>
+                        <dt><?= $escaper->escapeHtml(__('Discount')) ?></dt>
+                        <dd>
+                            <?php if ($serverDiscount !== 0.0) :
+?><span x-show="!totals.discount"><?= $escaper->escapeHtml($price->format($serverDiscount)) ?></span><?php endif; ?>
+                            <span x-show="totals.discount" x-cloak x-text="totals.discount"></span>
+                        </dd>
+                    </div>
+                    <?php if (!$isVirtual) : ?>
+                    <div class="c-summary-row">
+                        <dt><?= $escaper->escapeHtml(__('Shipping & Handling')) ?></dt>
+                        <dd>
+                            <span class="c-summary-note" x-show="!totals.shipping"><?= $escaper->escapeHtml(__('Calculated at next step')) ?></span>
+                            <span x-show="totals.shipping" x-cloak x-text="totals.shipping"></span>
+                        </dd>
+                    </div>
+                    <?php endif; ?>
+                    <div class="c-summary-row c-summary-row--total">
+                        <dt><?= $escaper->escapeHtml(__('Order Total')) ?></dt>
+                        <dd>
+                            <span x-show="!totals.grand_total"><?= $escaper->escapeHtml($price->format((float) ($totals['grand_total']->getValue() ?? 0))) ?></span>
+                            <span x-show="totals.grand_total" x-cloak x-text="totals.grand_total"></span>
+                        </dd>
+                    </div>
+                </dl>
+
+                <?php // In-checkout discount code — updates the Alpine summary without leaving the page. ?>
+                <div class="c-coupon">
+                    <div x-show="!appliedCoupon">
+                        <div class="c-coupon-row">
+                            <label for="checkout-coupon" class="c-sr-only"><?= $escaper->escapeHtml(__('Discount code')) ?></label>
+                            <input id="checkout-coupon" type="text" x-model="couponCode" @keydown.enter.prevent="applyCoupon()"
+                                   placeholder="<?= $escaper->escapeHtmlAttr(__('Discount code')) ?>" class="c-input">
+                            <button type="button" @click="applyCoupon()" :disabled="applyingCoupon || !couponCode"
+                                    class="c-btn c-btn--outline">
+                                <?= $escaper->escapeHtml(__('Apply')) ?>
+                            </button>
+                        </div>
+                    </div>
+                    <div x-show="appliedCoupon" x-cloak class="c-coupon-applied">
+                        <span><?= $escaper->escapeHtml(__('Code applied:')) ?> <span class="c-strong" x-text="appliedCoupon"></span></span>
+                        <button type="button" @click="removeCoupon()" :disabled="applyingCoupon"
+                                class="c-btn c-btn--outline c-btn--outline-sm">
+                            <?= $escaper->escapeHtml(__('Remove')) ?>
+                        </button>
+                    </div>
+                    <p x-show="couponError" x-cloak x-text="couponError" class="c-alert c-alert--error" role="alert"></p>
+                </div>
+
+                <a href="<?= $escaper->escapeUrl($block->getUrl('checkout/cart')) ?>" class="c-link-muted">
+                    <?= $escaper->escapeHtml(__('Edit cart')) ?>
+                </a>
+
+                <?php /* Injection point: order-summary extras (gift options, order comment,
+                         trust/secure badges). Add-ons add blocks to `checkout.summary.extra`.
+                         Empty by default. */ ?>
+                <?= /* @noEscape */ $block->getChildHtml('summary_extra') ?>
+                </div>
+            </details>
+
+            <?php // Z2 — order-summary aside marketing (guarantee / testimonial / USPs). ?>
+            <?= /* @noEscape */ $renderZone('aside_extra', 'aside', 'aside') ?>
+        </aside>
+    </div>
+
+    <?php // Z4 — full-width footer bar (USP / value strip, policy links). ?>
+    <?= /* @noEscape */ $renderZone('footer', 'footer', 'footer') ?>
+</div>
+<script src="<?= $escaper->escapeUrl($block->getViewFileUrl('Nebula_Checkout::js/watchdog.js')) ?>" defer></script>
+<script src="<?= $escaper->escapeUrl($block->getViewFileUrl('Nebula_Checkout::js/checkout.js')) ?>" defer></script>

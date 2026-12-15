@@ -1,0 +1,466 @@
+/*
+ * Nebula_Checkout — default skin (hand-authored, production-ready).
+ *
+ * Implements the semantic class contract (.c-checkout__*, .c-card, .c-field,
+ * .c-input, .c-btn, .c-summary, …) using the --checkout-* design tokens. This is
+ * a valid production skin per the CSS-framework-agnostic decision. The Fylgja skin
+ * (checkout.fylgja.css) is a drop-in alternate scaffold that reuses this exact contract.
+ *
+ * Layered: rules sit in `@layer components` and tokens in `theme`, using the Nebula Storefront theme's
+ * layer names. The statement below declares the order when this sheet loads on its own.
+ * Selectors stay single-class `.c-*` to keep override cost low (a theme overrides with 0,2,0
+ * or a later sheet). Flat selectors only (no native nesting) so the cssnano build ships the
+ * CSS intact without a transpile step. Standards: custom properties, color-mix,
+ * :focus-visible.
+ */
+@layer properties, theme, base, nft-prose, components, utilities;
+@layer components {
+/* ---- reset-ish, scoped ---- */
+    .c-checkout *,
+    .c-checkout *::before,
+    .c-checkout *::after { box-sizing: border-box; }
+
+    .c-checkout [x-cloak],
+    .c-checkout [hidden] { display: none; }
+
+    /* ---- framework-free boot fallback (watchdog.js) ---- */
+    .c-fallback {
+        display: flex; flex-wrap: wrap; align-items: center; gap: var(--checkout-space-4);
+        margin-bottom: var(--checkout-space-6);
+        padding: var(--checkout-space-4) var(--checkout-space-6);
+        border: 1px solid var(--checkout-border);
+        border-radius: var(--checkout-radius);
+        background: var(--checkout-surface-muted);
+    }
+    .c-fallback-msg { margin: 0; flex: 1 1 16rem; color: var(--checkout-fg); }
+    /* When the watchdog flags a boot failure, hide the now-inert reactive form. */
+    .c-checkout[data-nft-checkout-failed] .c-checkout-grid { display: none; }
+
+    .c-sr-only {
+        position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+        overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+    }
+
+    /* ---- page shell ---- */
+    .c-checkout {
+        max-width: 1536px;
+        margin-inline: auto;
+        padding: var(--checkout-space-8) var(--checkout-space-4);
+        color: var(--checkout-fg);
+        font-size: var(--checkout-fs);
+        font-family: var(--checkout-font);
+    }
+    .c-checkout-title {
+        font-size: 1.5rem;
+        font-weight: var(--checkout-title-weight);
+        letter-spacing: -0.01em;
+        color: var(--checkout-fg);
+        margin: 0;
+    }
+
+    /* ---- checkout-owned top bar (logo + back-to-shop) ---- */
+    .c-topbar {
+        display: flex; align-items: center; justify-content: space-between;
+        gap: var(--checkout-space-4);
+        margin-bottom: var(--checkout-space-8);
+        padding-bottom: var(--checkout-space-4);
+        border-bottom: 1px solid var(--checkout-border);
+    }
+    .c-topbar-brand { display: inline-flex; align-items: center; text-decoration: none; color: var(--checkout-fg); }
+    .c-topbar-brand:focus-visible { outline: none; box-shadow: var(--checkout-focus-ring); border-radius: var(--checkout-radius-sm); }
+    .c-topbar-logo { display: block; width: auto; height: var(--checkout-logo-height); max-width: 60vw; }
+    .c-topbar-brand-text { font-size: 1.25rem; font-weight: 700; letter-spacing: -0.01em; color: var(--checkout-fg); }
+    .c-topbar-back {
+        display: inline-flex; align-items: center; gap: var(--checkout-space-2);
+        flex: none;
+        font-size: var(--checkout-fs); font-weight: 500;
+        color: var(--checkout-muted); text-decoration: none;
+    }
+    .c-topbar-back:hover { color: var(--checkout-fg); text-decoration: underline; }
+    .c-topbar-back:focus-visible { outline: none; box-shadow: var(--checkout-focus-ring); border-radius: var(--checkout-radius-sm); }
+    .c-topbar-back-icon { width: 1rem; height: 1rem; flex: none; }
+
+    /* ---- marketing zones (task 4) — minimal preset ----
+       Skin-agnostic wrappers for merchant content (CMS slots, trust/USP blocks,
+       the StoreInfo bridge). Understated by default; presets (badges/cards) layer
+       on via a c-mkt--<style> class from a future MarketingStylePool. */
+    .c-mkt { color: var(--checkout-fg); font-size: var(--checkout-fs); }
+    /* Z1 top banner: spacing only — a CMS block styles itself; the notification
+       banner (.c-notice, checkout-marketing) styles its own box. */
+    .c-mkt--banner { margin-bottom: var(--checkout-space-6); }
+    .c-mkt--banner > * + * { margin-top: var(--checkout-space-3); }
+
+    /* Z3 trust (above pay button): sits tight to the CTA. */
+    .c-mkt--trust { margin-top: var(--checkout-space-4); }
+    /* Z2 aside marketing: below the order summary. */
+    .c-mkt--aside { margin-top: var(--checkout-space-6); display: flex; flex-direction: column; gap: var(--checkout-space-4); }
+    /* Z4 footer bar: full-width, hairline top divider. */
+    .c-mkt--footer {
+        margin-top: var(--checkout-space-8);
+        padding-top: var(--checkout-space-6);
+        border-top: 1px solid var(--checkout-border);
+        color: var(--checkout-muted);
+    }
+
+    /* ---- marketing block contract (USP strip + trust badges) ----
+       Semantic classes the StoreInfo bridge (and built-in blocks) emit; styled here
+       so every skin renders them, and the badges/cards presets can restyle via
+       .c-mkt--<style>. */
+    .c-usp { display: flex; flex-wrap: wrap; gap: var(--checkout-space-3) var(--checkout-space-6); margin: 0; padding: 0; list-style: none; }
+    .c-usp-item { display: inline-flex; align-items: center; gap: var(--checkout-space-2); color: var(--checkout-fg); font-weight: 500; }
+    .c-usp-icon { width: 1.15rem; height: 1.15rem; flex: none; color: var(--checkout-accent); }
+
+    .c-trust { display: flex; flex-wrap: wrap; align-items: center; gap: var(--checkout-space-2); }
+    .c-trust-seal { display: inline-flex; align-items: center; gap: var(--checkout-space-1); margin-right: var(--checkout-space-1); color: var(--checkout-muted); font-weight: 500; }
+    .c-trust-seal-icon { width: 1.15rem; height: 1.15rem; flex: none; color: var(--checkout-success); }
+    .c-mark-logo { display: inline-flex; padding: 0.28rem 0.4rem; border: 1px solid var(--checkout-border); border-radius: var(--checkout-radius-sm); background: #ffffff; }
+    .c-mark-logo-svg { display: block; width: auto; height: 1.4rem; }
+
+    /* ---- accordion: completed-step summary (green check + Edit) ---- */
+    .c-check-icon { width: 1.1rem; height: 1.1rem; flex: none; color: var(--checkout-success, #157347); }
+    .c-step-done {
+        display: flex; width: 100%; align-items: flex-start; justify-content: space-between;
+        gap: var(--checkout-space-3); text-align: start; cursor: pointer;
+        background: var(--checkout-surface);
+    }
+    .c-step-done:hover { border-color: var(--checkout-accent); }
+    .c-step-done:focus-visible { outline: none; box-shadow: var(--checkout-focus-ring); }
+    .c-step-done-body { min-width: 0; }
+    .c-step-done-title {
+        display: flex; align-items: center; gap: var(--checkout-space-2);
+        font-weight: 600; color: var(--checkout-fg);
+    }
+    .c-step-done-detail {
+        display: block; margin-top: var(--checkout-space-1);
+        color: var(--checkout-muted);
+        overflow: hidden; text-overflow: ellipsis;
+    }
+    .c-step-done-edit { flex: none; color: var(--checkout-accent); font-weight: 500; text-decoration: underline; }
+
+    /* ---- layout grid ---- */
+    .c-checkout-grid { margin-top: var(--checkout-space-8); }
+    .c-checkout-aside { margin-top: 2.5rem; }
+    @media (min-width: 1024px) {
+        .c-checkout-grid {
+            display: grid;
+            grid-template-columns: repeat(12, minmax(0, 1fr));
+            gap: var(--checkout-space-8);
+        }
+        .c-checkout-main  { grid-column: span 7 / span 7; }
+        .c-checkout-aside { grid-column: span 5 / span 5; margin-top: 0; }
+    }
+
+    /* ---- cards ---- */
+    .c-card {
+        border: 1px solid var(--checkout-border);
+        border-radius: var(--checkout-radius);
+        padding: var(--checkout-space-6);
+        background: var(--checkout-surface);
+    }
+    .c-checkout-main > * + * { margin-top: var(--checkout-space-6); }
+    .c-card-title { font-size: 1rem; font-weight: 600; color: var(--checkout-fg); margin: 0; }
+    .c-card-subtitle { font-size: var(--checkout-fs); font-weight: 600; color: var(--checkout-fg); margin: 0; }
+    .c-card-note { margin: var(--checkout-space-2) 0 0; color: var(--checkout-muted); }
+
+    /* ---- contact ---- */
+    .c-checkout-contact-head {
+        display: flex; flex-wrap: wrap; align-items: baseline;
+        justify-content: space-between; gap: var(--checkout-space-2);
+    }
+    .c-muted { color: var(--checkout-muted); }
+    .c-strong { font-weight: 500; color: var(--checkout-fg); }
+    .c-link { color: var(--checkout-accent); font-weight: 500; text-decoration: none; }
+    .c-link:hover { text-decoration: underline; }
+    .c-link-muted {
+        display: inline-block; margin-top: var(--checkout-space-6);
+        color: var(--checkout-muted); font-weight: 500; text-decoration: none;
+    }
+    .c-link-muted:hover { color: var(--checkout-fg); text-decoration: underline; }
+
+    /* ---- fields ---- */
+    .c-field-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: var(--checkout-space-4);
+        margin-top: var(--checkout-space-4);
+    }
+    .c-field--full { grid-column: 1 / -1; }
+    .c-field-label { display: block; font-size: var(--checkout-fs); font-weight: 500; color: var(--checkout-fg); }
+    .c-field-opt { color: var(--checkout-muted); font-weight: 400; }
+    .c-input {
+        display: block;
+        width: 100%;
+        margin-top: var(--checkout-space-1);
+        padding: var(--checkout-space-2) var(--checkout-space-3);
+        font-size: var(--checkout-fs);
+        color: var(--checkout-fg);
+        background: var(--checkout-surface);
+        border: 1px solid var(--checkout-control-border);
+        border-radius: var(--checkout-radius-sm);
+        line-height: 1.4;
+    }
+    .c-input:focus-visible {
+        outline: none;
+        border-color: var(--checkout-accent);
+        box-shadow: var(--checkout-focus-ring);
+    }
+    /* A select cannot hold a pseudo element, so the chevron sits on its field, stacked in the select's grid cell. */
+    select.c-input {
+        appearance: none;
+        padding-inline-end: calc(1.25em + var(--checkout-space-3) + 0.5ch);
+    }
+    .c-field:has(> select.c-input:not([multiple], [size]:not([size="1"]))) {
+        display: grid;
+    }
+    .c-field:has(> select.c-input:not([multiple], [size]:not([size="1"]))) > select {
+        grid-area: 2 / 1;
+    }
+    .c-field:has(> select.c-input:not([multiple], [size]:not([size="1"])))::after {
+        content: "";
+        grid-area: 2 / 1;
+        align-self: center;
+        justify-self: end;
+        inline-size: 1.25em;
+        block-size: 1.25em;
+        margin-block-start: var(--checkout-space-1);
+        margin-inline-end: var(--checkout-space-3);
+        background: var(--checkout-fg);
+        mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") center / contain no-repeat;
+        pointer-events: none;
+    }
+    select.c-input:is([multiple], [size]:not([size="1"])) { padding-inline-end: var(--checkout-space-3); }
+
+    .c-field-group { margin-top: var(--checkout-space-4); }
+    .c-field-group-label { margin: var(--checkout-space-4) 0 0; }
+
+    /* ---- checkbox row ---- */
+    .c-check {
+        display: flex; align-items: center; gap: var(--checkout-space-2);
+        font-size: var(--checkout-fs); color: var(--checkout-fg); cursor: pointer;
+    }
+    .c-check input { accent-color: var(--checkout-primary); }
+
+    /* ---- methods (shipping / payment) — <fieldset> reset ---- */
+    .c-methods { margin-top: var(--checkout-space-6); border: 0; padding: 0; min-inline-size: 0; }
+    .c-card > .c-methods:first-child { margin-top: 0; }
+    .c-methods legend { padding: 0; margin-bottom: var(--checkout-space-2); }
+    .c-methods-status { margin-top: var(--checkout-space-2); color: var(--checkout-muted); }
+    .c-methods-list { display: flex; flex-direction: column; gap: var(--checkout-space-2); margin-top: var(--checkout-space-2); }
+
+    .c-option {
+        display: flex; align-items: center; gap: var(--checkout-space-3);
+        padding: var(--checkout-space-3);
+        border: 1px solid var(--checkout-border);
+        border-radius: var(--checkout-radius-sm);
+        cursor: pointer;
+    }
+    .c-option:hover { background: var(--checkout-surface-muted); }
+    .c-option:has(input:checked),
+    .c-option[data-selected] {
+        border-color: var(--checkout-accent);
+        background: var(--checkout-surface-muted);
+    }
+    .c-option--between { justify-content: space-between; }
+    .c-option-main { display: flex; align-items: center; gap: var(--checkout-space-2); }
+    .c-option input[type="radio"] {
+        flex: none;
+        width: 1.125rem;
+        height: 1.125rem;
+        margin: 0;
+        accent-color: var(--checkout-primary);
+        cursor: pointer;
+    }
+    .c-option input[type="radio"]:focus-visible {
+        outline: 2px solid var(--checkout-accent);
+        outline-offset: 2px;
+    }
+    .c-option-text { color: var(--checkout-fg); }
+    .c-option-price { font-weight: 500; color: var(--checkout-fg); }
+    .c-option-icon { width: 1.25rem; height: 1.25rem; color: var(--checkout-muted); flex: none; }
+
+    /* ---- buttons ---- */
+    .c-btn {
+        display: inline-flex; align-items: center; justify-content: center;
+        gap: var(--checkout-space-2);
+        padding: 0.625rem var(--checkout-space-4);
+        font-size: var(--checkout-fs); font-weight: 600; line-height: 1.25;
+        border: 1px solid transparent;
+        border-radius: var(--checkout-radius-sm);
+        cursor: pointer;
+        background: none;
+        color: inherit;
+    }
+    .c-btn:focus-visible { outline: none; box-shadow: var(--checkout-focus-ring); }
+    .c-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+    .c-btn--primary { background: var(--checkout-primary); color: var(--checkout-on-primary); }
+    .c-btn--primary:hover:not(:disabled) { background: var(--checkout-primary-hover); }
+    .c-btn--primary-lg { padding-inline: var(--checkout-space-6); }
+    .c-btn--block { display: flex; width: 100%; margin-top: var(--checkout-space-6); }
+    .c-btn--ghost { color: var(--checkout-muted); font-weight: 500; padding-inline: 0; }
+    .c-btn--ghost:hover { color: var(--checkout-fg); text-decoration: underline; }
+    .c-btn--outline {
+        flex: none;
+        padding: var(--checkout-space-2) var(--checkout-space-4);
+        border-color: var(--checkout-border); color: var(--checkout-fg); font-weight: 500;
+    }
+    .c-btn--outline:hover:not(:disabled) { background: var(--checkout-surface-muted); }
+    .c-btn--outline-sm { padding: 0.375rem var(--checkout-space-3); }
+
+    /* ---- feedback ---- */
+    .c-alert { margin-top: var(--checkout-space-4); font-size: var(--checkout-fs); font-weight: 500; }
+    .c-alert--error { color: var(--checkout-error); }
+    .c-privacy { margin-top: var(--checkout-space-4); font-size: 0.75rem; color: var(--checkout-muted); }
+    .c-privacy a { text-decoration: underline; color: inherit; }
+
+    /* ---- payment step actions ---- */
+    .c-checkout-actions {
+        display: flex; align-items: center; justify-content: space-between;
+        gap: var(--checkout-space-4); margin-top: var(--checkout-space-6);
+    }
+
+    /* ---- mobile order-summary disclosure (native <details>) ---- */
+    .c-summary-disclosure {
+        border: 1px solid var(--checkout-border);
+        border-radius: var(--checkout-radius);
+        overflow: hidden;
+    }
+    .c-summary-disclosure-bar {
+        display: flex; align-items: center; justify-content: space-between;
+        gap: var(--checkout-space-3);
+        padding: var(--checkout-space-3) var(--checkout-space-4);
+        background: var(--checkout-surface-muted);
+        cursor: pointer; list-style: none; font-size: var(--checkout-fs);
+    }
+    .c-summary-disclosure-bar::-webkit-details-marker { display: none; }
+    .c-summary-disclosure-label {
+        display: inline-flex; align-items: center; gap: var(--checkout-space-2);
+        color: var(--checkout-accent); font-weight: 500;
+    }
+    .c-summary-disclosure-chevron { width: 1rem; height: 1rem; transition: transform .2s ease; }
+    .c-summary-disclosure[open] .c-summary-disclosure-chevron { transform: rotate(180deg); }
+    .c-summary-disclosure-total { font-weight: 600; color: var(--checkout-fg); }
+    .c-summary-disclosure > .c-summary { border: 0; border-radius: 0; }
+    @media (min-width: 1024px) {
+        /* Desktop: always expanded, no toggle bar. */
+        .c-summary-disclosure { border: 0; border-radius: 0; overflow: visible; }
+        .c-summary-disclosure-bar { display: none; }
+        .c-summary-disclosure > .c-summary { border: 1px solid var(--checkout-border); border-radius: var(--checkout-radius); }
+    }
+
+    /* ---- order summary ---- */
+    .c-summary {
+        background: var(--checkout-surface-muted);
+        border-radius: var(--checkout-radius);
+        padding: var(--checkout-space-6);
+    }
+    .c-summary-title { font-size: 1.125rem; font-weight: 600; color: var(--checkout-fg); margin: 0; }
+    .c-summary-items { list-style: none; margin: var(--checkout-space-4) 0 0; padding: 0; }
+    .c-sr-only + .c-summary-items { margin-top: 0; }
+    .c-summary-item { display: flex; gap: var(--checkout-space-3); padding: var(--checkout-space-3) 0; }
+    .c-summary-item + .c-summary-item { border-top: 1px solid var(--checkout-border); }
+    .c-summary-thumb {
+        width: 3.5rem; height: 3.5rem; flex: none;
+        border-radius: var(--checkout-radius-sm);
+        object-fit: cover;
+        background: var(--checkout-surface-muted);
+    }
+    .c-summary-info { min-width: 0; flex: 1; }
+    .c-summary-name {
+        font-size: var(--checkout-fs); font-weight: 500; color: var(--checkout-fg); margin: 0;
+        white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    .c-summary-qty { font-size: 0.75rem; color: var(--checkout-muted); margin: 0; }
+    .c-summary-options { font-size: 0.75rem; color: var(--checkout-muted); margin: 0; }
+    .c-summary-options :is(dt, dd) { display: inline; margin: 0; }
+    .c-summary-options dt { font-weight: 500; }
+    .c-summary-price { white-space: nowrap; font-size: var(--checkout-fs); color: var(--checkout-fg); }
+
+    .c-summary-totals {
+        margin: 0;
+        display: flex; flex-direction: column; gap: var(--checkout-space-3);
+        font-size: var(--checkout-fs);
+    }
+    .c-summary-row { display: flex; justify-content: space-between; gap: var(--checkout-space-4); color: var(--checkout-muted); }
+    .c-summary-row dt, .c-summary-row dd { margin: 0; }
+    .c-summary-row dd { text-align: end; }
+    .c-summary-row dd > span { white-space: nowrap; }
+    .c-summary-row dd > .c-summary-note { white-space: normal; }
+    .c-summary-row--total {
+        padding-top: var(--checkout-space-3);
+        border-top: 1px solid var(--checkout-border);
+        font-size: 1rem; font-weight: 600; color: var(--checkout-fg);
+    }
+
+    /* ---- order-success page ---- */
+    .c-success {
+        max-width: 40rem;
+        margin-inline: auto;
+        padding: var(--checkout-space-8) var(--checkout-space-4);
+        color: var(--checkout-fg);
+        font-family: var(--checkout-font);
+        font-size: var(--checkout-fs);
+    }
+    .c-success-head { text-align: center; }
+    .c-success-badge {
+        display: inline-flex; align-items: center; justify-content: center;
+        width: 3.5rem; height: 3.5rem; margin-bottom: var(--checkout-space-4);
+        border-radius: 999px;
+        color: var(--checkout-success);
+        background: color-mix(in oklab, var(--checkout-success) 14%, transparent);
+    }
+    .c-success-badge svg { width: 1.75rem; height: 1.75rem; }
+    .c-success-title { margin: 0; font-size: 1.5rem; font-weight: var(--checkout-title-weight); letter-spacing: -0.01em; color: var(--checkout-fg); }
+    .c-success-meta { margin: var(--checkout-space-3) 0 0; color: var(--checkout-muted); }
+    .c-success-summary { margin-top: var(--checkout-space-8); }
+    .c-success-delivery {
+        display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--checkout-space-2);
+        margin-top: var(--checkout-space-4);
+        padding-top: var(--checkout-space-4);
+        border-top: 1px solid var(--checkout-border);
+    }
+    .c-success-register { margin-top: var(--checkout-space-8); text-align: center; }
+    .c-success-register-btn { margin-top: var(--checkout-space-4); }
+    .c-success-actions {
+        display: flex; flex-wrap: wrap; align-items: center; justify-content: center;
+        gap: var(--checkout-space-4); margin-top: var(--checkout-space-8);
+    }
+
+    /* ---- order-status timeline ---- */
+    .c-timeline { list-style: none; margin: var(--checkout-space-8) 0 0; padding: 0; }
+    .c-timeline-step { position: relative; display: flex; gap: var(--checkout-space-3); padding-bottom: var(--checkout-space-6); }
+    .c-timeline-step:last-child { padding-bottom: 0; }
+    /* connector line between markers */
+    .c-timeline-step::before {
+        content: ""; position: absolute; left: 0.6875rem; top: 1.5rem; bottom: 0;
+        width: 2px; background: var(--checkout-border);
+    }
+    .c-timeline-step:last-child::before { display: none; }
+    .c-timeline-step[data-state="done"]::before { background: var(--checkout-success); }
+    .c-timeline-marker {
+        position: relative; z-index: 1; flex: none;
+        display: inline-flex; align-items: center; justify-content: center;
+        width: 1.4rem; height: 1.4rem; border-radius: 999px;
+        border: 2px solid var(--checkout-border); background: var(--checkout-surface);
+        color: var(--checkout-on-primary);
+    }
+    .c-timeline-marker svg { width: 0.85rem; height: 0.85rem; }
+    .c-timeline-step[data-state="done"] .c-timeline-marker { border-color: var(--checkout-success); background: var(--checkout-success); }
+    .c-timeline-step[data-state="current"] .c-timeline-marker { border-color: var(--checkout-accent); box-shadow: 0 0 0 3px color-mix(in oklab, var(--checkout-accent) 25%, transparent); }
+    .c-timeline-body { min-width: 0; padding-top: 0.05rem; }
+    .c-timeline-label { font-weight: 600; color: var(--checkout-fg); }
+    .c-timeline-step[data-state="upcoming"] .c-timeline-label { color: var(--checkout-muted); font-weight: 500; }
+    .c-timeline-tracks { list-style: none; margin: var(--checkout-space-1) 0 0; padding: 0; font-size: 0.8rem; color: var(--checkout-muted); }
+
+    /* ---- coupon ---- */
+    .c-coupon {
+        margin-top: var(--checkout-space-4);
+        padding-top: var(--checkout-space-4);
+        border-top: 1px solid var(--checkout-border);
+    }
+    .c-coupon-row { display: flex; gap: var(--checkout-space-2); }
+    .c-coupon-row .c-input { margin-top: 0; }
+    .c-coupon-applied {
+        display: flex; align-items: center; justify-content: space-between;
+        gap: var(--checkout-space-2); font-size: var(--checkout-fs); color: var(--checkout-fg);
+    }
+}

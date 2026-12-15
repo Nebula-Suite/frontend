@@ -1,0 +1,77 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Config:etc/system_file.xsd">
+    <system>
+        <!--
+            Own config section for the standalone checkout, under its own `siteation`
+            tab (declared here so the module is self-sufficient; if nft-core is also
+            installed it declares an identical tab and the two merge). Config path is
+            nebula_checkout/* — migrated from the old nebula_nft/checkout/* by
+            Setup\Patch\Data\MigrateGatewayRedirectMap.
+        -->
+        <tab id="nebula" translate="label" sortOrder="900">
+            <label>Nebula</label>
+        </tab>
+        <section id="nebula_checkout" translate="label" type="text" sortOrder="16" showInDefault="1" showInWebsite="1" showInStore="1">
+            <label>Checkout (Native)</label>
+            <tab>nebula</tab>
+            <resource>Nebula_Checkout::config</resource>
+            <group id="general" translate="label" type="text" sortOrder="5" showInDefault="1" showInWebsite="1" showInStore="1">
+                <label>General</label>
+                <field id="active" translate="label comment" type="select" sortOrder="10" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Native Checkout Active</label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                    <comment><![CDATA[Per-store rollout toggle. <b>Yes</b>: this module's native Alpine checkout takes over <code>/checkout</code>. <b>No</b>: fall back to Magento's stock checkout. Note: on a layout strip theme (e.g. Nebula Storefront) the stock checkout is stripped regardless, so keep this Yes there; the toggle is for stock/Luma-family themes doing a cautious rollout.]]></comment>
+                </field>
+                <field id="skin" translate="label comment" type="select" sortOrder="20" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Checkout Skin</label>
+                    <source_model>Nebula\Checkout\Model\Config\Source\Skin</source_model>
+                    <comment><![CDATA[The visual skin for the checkout. <b>Default</b> is the production skin; <b>Fylgja</b> ships as a scaffold (work in progress); installing a skin add-on (e.g. the Shopify-style skin) adds it here automatically. Selecting a skin loads its styling with no template change. Every skin renders as a focused shell — the site header/footer are always hidden on checkout.]]></comment>
+                </field>
+                <field id="logo" translate="label comment" type="image" sortOrder="30" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Checkout Logo</label>
+                    <backend_model>Magento\Config\Model\Config\Backend\Image</backend_model>
+                    <upload_dir config="system/filesystem/media" scope_info="1">siteation/checkout</upload_dir>
+                    <base_url type="media" scope_info="1">siteation/checkout</base_url>
+                    <comment><![CDATA[Logo shown in the checkout's own top bar (the storefront header is hidden on checkout). Leave empty to reuse the theme logo (<b>Content &gt; Design &gt; Configuration &gt; Header &gt; Logo Image</b>); if neither is set, the store name is shown as text.]]></comment>
+                </field>
+                <field id="show_back_link" translate="label comment" type="select" sortOrder="40" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Show "Continue Shopping" Link</label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                    <comment><![CDATA[Show a back-to-shop link in the checkout top bar, returning the shopper to the storefront home page.]]></comment>
+                </field>
+            </group>
+            <group id="marketing" translate="label comment" type="text" sortOrder="7" showInDefault="1" showInWebsite="1" showInStore="1">
+                <label>Marketing</label>
+                <comment><![CDATA[Merchant content in the checkout's own chrome: trust badges, USPs, promos. Add-ons that fill the marketing zones (checkout-marketing, the StoreInfo bridge) add their settings to this group. Skin-agnostic; an empty zone renders nothing.]]></comment>
+                <field id="style" translate="label comment" type="select" sortOrder="5" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Marketing Style</label>
+                    <source_model>Nebula\Checkout\Model\Config\Source\MarketingStyle</source_model>
+                    <comment><![CDATA[Presentation style for the marketing blocks (USP strip, trust badges, guarantee…). <b>Minimal</b> ships with the checkout; a skin add-on (e.g. the Shopify skin) adds richer presets such as <b>Badges</b> and <b>Cards</b>. Independent of the checkout skin.]]></comment>
+                </field>
+            </group>
+            <group id="success" translate="label comment" type="text" sortOrder="8" showInDefault="1" showInWebsite="1" showInStore="1">
+                <label>Success Page</label>
+                <comment><![CDATA[The order-confirmation page shown after an order is placed.]]></comment>
+                <field id="active" translate="label comment" type="select" sortOrder="10" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Native Success Page</label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                    <comment><![CDATA[<b>Yes</b>: the checkout's own designed order-overview success page (items, totals, delivery, order number), styled to match the checkout skin. <b>No</b>: the store theme's default success page.]]></comment>
+                </field>
+                <field id="show_timeline" translate="label comment" type="select" sortOrder="20" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Show Order-Status Timeline</label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                    <comment><![CDATA[Show an order-progress timeline (placed → processing → shipped → delivered) on the native success page, driven by the order status. Carrier/tracking extensions can hook into it.]]></comment>
+                    <depends><field id="active">1</field></depends>
+                </field>
+            </group>
+            <group id="payment" translate="label" type="text" sortOrder="10" showInDefault="1" showInWebsite="1" showInStore="1">
+                <label>Payment</label>
+                <field id="gateway_redirect_map" translate="label comment" type="textarea" sortOrder="10" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Payment Gateway Redirect Map</label>
+                    <comment><![CDATA[Native checkout: where to send the shopper after an order is placed with a redirect-based payment gateway. One <code>method_code=route/path</code> per line, e.g. <code>mollie_methods_ideal=mollie/checkout/redirect</code>. Only needed for gateways that do NOT declare an <code>order_place_redirect_url</code> (most do — those work automatically).]]></comment>
+                    <config_path>nebula_checkout/payment/gateway_redirect_map</config_path>
+                </field>
+            </group>
+        </section>
+    </system>
+</config>

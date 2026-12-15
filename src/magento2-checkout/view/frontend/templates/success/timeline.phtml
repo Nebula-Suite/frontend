@@ -1,0 +1,45 @@
+<?php
+
+declare(strict_types=1);
+
+/**
+ * Order-status timeline (success page). Generic + extensible — see Block\Success\Timeline.
+ *
+ * @var \Nebula\Checkout\Block\Success\Timeline $block
+ * @var \Magento\Framework\Escaper $escaper
+ */
+$steps = $block->getSteps();
+if (!$steps) {
+    return;
+}
+$tracks = $block->getTracks();
+?>
+<ol class="c-timeline" aria-label="<?= $escaper->escapeHtmlAttr(__('Order status')) ?>">
+    <?php foreach ($steps as $step) : ?>
+        <li class="c-timeline-step" data-state="<?= $escaper->escapeHtmlAttr($step['state']) ?>"
+            <?php if ($step['state'] === 'current') :
+?>aria-current="step"<?php endif; ?>>
+            <span class="c-timeline-marker" aria-hidden="true">
+                <?php if ($step['state'] === 'done') : ?>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 13 4 4L19 7"/></svg>
+                <?php endif; ?>
+            </span>
+            <div class="c-timeline-body">
+                <span class="c-timeline-label"><?= $escaper->escapeHtml(__($step['label'])) ?></span>
+                <?php if ($step['code'] === 'shipped' && $tracks) : ?>
+                    <ul class="c-timeline-tracks">
+                        <?php foreach ($tracks as $track) : ?>
+                            <li>
+                                <?= $escaper->escapeHtml($track['title'] ?: __('Tracking')) ?>:
+                                <span class="c-strong"><?= $escaper->escapeHtml($track['number']) ?></span>
+                            </li>
+                        <?php endforeach; ?>
+                    </ul>
+                <?php endif; ?>
+                <?php // Extension hook: carrier modules (PostNL / Sendcloud …) inject tracking
+                      // UI into the layout container checkout.success.timeline.<code>. ?>
+                <?= /* @noEscape */ $block->getStepContentHtml($step['code']) ?>
+            </div>
+        </li>
+    <?php endforeach; ?>
+</ol>

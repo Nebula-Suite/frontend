@@ -1,0 +1,16 @@
+{
+  "name": "nebula-checkout-css",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Minimal CSS build for the Nebula_Checkout skins: bundle + cssnano minify, NO transpile (author standards CSS, ship intact). Not Lightning CSS. Produces the committed skin CSS.",
+  "scripts": {
+    "build": "postcss src/tokens.css src/checkout.css src/checkout.fylgja.css --base src --dir .",
+    "watch": "postcss src/tokens.css src/checkout.css src/checkout.fylgja.css --base src --dir . --watch"
+  },
+  "devDependencies": {
+    "cssnano": "^7.0.0",
+    "postcss": "^8.4.0",
+    "postcss-cli": "^11.0.0"
+  }
+}
