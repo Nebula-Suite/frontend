@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+    PHPUnit for the Nebula Storefront monorepo.
+
+    Until 2026-08-13 this stack had no PHP tests anywhere — five packages, every
+    one of them gated by PHPStan and by nothing that executes a line. This file is
+    the harness that changes that; the first suite in it is the cross-stack seam
+    test, because that is the contract with the worst failure mode (a silently
+    missing logo) and the least protection (nothing, in either direction).
+
+    One config at the root rather than one per package, matching how `composer
+    analyse` already drives five PHPStan configs from here: the packages share a
+    bootstrap and a Magento resolution problem, and five copies of that would
+    drift apart the way the PHP constraints did.
+
+    Discovery is a glob, so a package grows a suite by creating Test/Unit — there
+    is no list here to forget to update.
+
+    Three packages that joined from their own repositories at the consolidation keep
+    their own harness (dev-tools/unit inside the package, PHPUnit 10/11 against the
+    Mage-OS mirror) and run from the `standalone-unit` CI job instead: cookie consent
+    (excluded below, its Test/Unit would match the glob), SEO and reviews (their
+    tests live under code/Nebula/*/Test/Unit, which the glob does not reach). The
+    product label bridge has no harness of its own and runs here; composer.json maps
+    its namespace in autoload-dev.
+-->
+<phpunit xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:noNamespaceSchemaLocation="vendor/phpunit/phpunit/phpunit.xsd"
+         bootstrap="dev/phpunit-bootstrap.php"
+         colors="true"
+         cacheDirectory=".phpunit.cache"
+         failOnWarning="true"
+         failOnRisky="true"
+         beStrictAboutOutputDuringTests="true"
+         displayDetailsOnTestsThatTriggerWarnings="true"
+         displayDetailsOnSkippedTests="true">
+    <php>
+        <!-- One process loads every package suite and peaks near 128 MB, the runner default. -->
+        <ini name="memory_limit" value="512M"/>
+    </php>
+    <testsuites>
+        <testsuite name="unit">
+            <directory suffix="Test.php">src/*/Test/Unit</directory>
+            <exclude>src/module-nebula-cookie-consent/Test/Unit</exclude>
+        </testsuite>
+    </testsuites>
+    <source>
+        <include>
+            <directory>src/magento2-storefront-core</directory>
+            <directory>src/magento2-csp-utilities</directory>
+            <directory>src/magento2-checkout</directory>
+            <directory>src/magento2-checkout-storeinfo</directory>
+            <directory>src/magento2-layout-strip</directory>
+            <directory>src/module-nebula-product-label-storefront</directory>
+        </include>
+        <exclude>
+            <directory>src/*/Test</directory>
+            <directory>src/*/vendor</directory>
+        </exclude>
+    </source>
+</phpunit>

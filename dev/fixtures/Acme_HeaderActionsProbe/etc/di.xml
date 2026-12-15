@@ -1,0 +1,15 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:framework:ObjectManager/etc/config.xsd">
+    <type name="Nebula\LayoutStrip\Model\StripRules">
+        <arguments>
+            <argument name="keptBlocks" xsi:type="array">
+                <item name="Acme_HeaderActionsProbe" xsi:type="array">
+                    <item name="default.xml" xsi:type="array">
+                        <item name="acme.header.actions.probe" xsi:type="boolean">true</item>
+                    </item>
+                </item>
+            </argument>
+        </arguments>
+    </type>
+</config>

@@ -1,0 +1,9 @@
+/*
+ * The other half of the same contract (#48), here so the probe exercises both at once: a
+ * module's stylesheet and its bundle are the same mechanism with a different filename.
+ */
+.acme-alpine-probe {
+    display: block;
+    padding: var(--spacing, 0.5rem);
+    color: var(--color-primary, #2563eb);
+}

@@ -1,0 +1,21 @@
+# PHPStan for nebula/module-product-label-storefront, from the root dev harness (`composer
+# analyse:product-label-storefront`).
+#
+# The bridge came from nebula-admin, whose PHPStan analysed it minus Model/: the card label provider
+# implements a storefront-core interface and reads nebula/module-product-label, and the admin tree had
+# no storefront core. Here it is the other way round: the root harness has storefront core but not the
+# label module, which lives in the admin and resolves nowhere in this harness. So the same scope is
+# kept, the setup patch and registration.php, and the package itself gains no phpstan.neon.
+includes:
+    - ../../vendor/bitexpert/phpstan-magento/extension.neon
+
+parameters:
+    # The declared floor from the package's composer.json.
+    phpVersion: 80300
+
+    level: 6
+    paths:
+        - ../../src/module-nebula-product-label-storefront/Setup
+        - ../../src/module-nebula-product-label-storefront/registration.php
+    bootstrapFiles:
+        - ../../vendor/bitexpert/phpstan-magento/autoload.php

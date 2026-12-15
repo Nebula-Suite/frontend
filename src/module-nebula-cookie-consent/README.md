@@ -1,5 +1,7 @@
 # Nebula Cookie Consent
 
+> Read-only mirror of [frontend/src/module-nebula-cookie-consent](https://github.com/Nebula-Suite/frontend/tree/main/src/module-nebula-cookie-consent). Open issues and pull requests there.
+
 Cookie consent for the Nebula Storefront. Off by default: installing it changes nothing until a
 merchant enables it. This package is a tool for collecting consent; it is not legal advice.
 
@@ -8,8 +10,10 @@ script gating and a consent log without IP addresses.
 
 ## Standalone module
 
-This repository is a standalone Nebula Suite module. It was extracted with its git history from
-`packages/magento2-cookie-consent` in Nebula-Suite/nebula-frontend. The Magento module name
+This module was extracted with its git history from `packages/magento2-cookie-consent` in
+Nebula-Suite/nebula-frontend and was a standalone repository until the Nebula Suite consolidation.
+It is developed in [Nebula-Suite/frontend](https://github.com/Nebula-Suite/frontend/tree/main/src/module-nebula-cookie-consent)
+now, and Nebula-Suite/module-nebula-cookie-consent is its read-only mirror. The Magento module name
 (`Nebula_CookieConsent`), the `nebula_consent_log` table and the `nebula_consent` cookie are
 unchanged, so a shop keeps its log rows and no visitor is asked again.
 

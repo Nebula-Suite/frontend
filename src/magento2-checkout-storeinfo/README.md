@@ -49,4 +49,4 @@ Free and open source under the dual [OSL 3.0](https://opensource.org/license/osl
 
 ## Source
 
-This repository is a read only mirror, generated from [`packages/magento2-checkout-storeinfo`](https://github.com/Nebula-Suite/nebula-storefront/tree/main/packages/magento2-checkout-storeinfo). Open changes and issues there.
+> Read-only mirror of [frontend/src/magento2-checkout-storeinfo](https://github.com/Nebula-Suite/frontend/tree/main/src/magento2-checkout-storeinfo). Open issues and pull requests there.

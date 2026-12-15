@@ -1,0 +1,11 @@
+/*
+ * The whole fixture. A third-party module ships this one file and nothing else, and Nebula Storefront
+ * links it: no layout XML, no di.xml, no theme edit, no Node.
+ *
+ * The rule consumes the token contract with a literal fallback, so the same file re-themes
+ * with the active skin and still renders on a theme that defines no tokens at all.
+ */
+.acme-module-css-probe {
+    color: var(--color-primary, #ff00ff);
+    padding: var(--spacing, 0.25rem);
+}

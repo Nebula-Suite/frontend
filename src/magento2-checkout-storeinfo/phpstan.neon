@@ -34,7 +34,7 @@ parameters:
         # --- Hard dependencies that live outside this monorepo ---
         # This add-on is a bridge: it hard-requires siteation/magento2-storeinfo-usps,
         # siteation/magento2-storeinfo-payments and siteation/magento2-icons-payment, none of
-        # which are packages/ members. They are private and not registered on Packagist, so
+        # which are src/ members. They are private and not registered on Packagist, so
         # neither the root dev harness nor CI can resolve them and the analyser cannot see the
         # classes. Adding them to the harness would pass locally and fail in CI — the exact trap
         # recorded in decisions/versioning.md.

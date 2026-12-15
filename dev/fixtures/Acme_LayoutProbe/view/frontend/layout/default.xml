@@ -1,0 +1,16 @@
+<?xml version="1.0"?>
+<!--
+    Ordinary module layout XML. Without a survival declaration this block is stripped from every
+    page by the layout strip, silently: the file parses, nothing errors, and the block is not
+    on the page.
+-->
+<page xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+      xsi:noNamespaceSchemaLocation="urn:magento:framework:View/Layout/etc/page_configuration.xsd">
+    <body>
+        <referenceContainer name="content">
+            <block name="acme.layout.probe"
+                   class="Magento\Framework\View\Element\Template"
+                   template="Acme_LayoutProbe::probe.phtml"/>
+        </referenceContainer>
+    </body>
+</page>

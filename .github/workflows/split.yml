@@ -1,0 +1,44 @@
+name: Split
+
+# The split engine lives in Nebula-Suite/nebula-dev-tools (see its README, "Package splits").
+# THE PUBLICATION LIST IS dev-tools/splits.json, NOT DERIVED FROM `src/`: a package added
+# under `src/` is not published until it is listed there in the same change.
+# `magento2-theme-storefront-child` is deliberately absent: it has no mirror repository yet,
+# and creating one is an owner action.
+# Each mirror keeps its repository name, which is also the directory under src/: the seven
+# nebula-storefront mirrors, the three modules that were standalone repositories until the
+# consolidation (module-nebula-cookie-consent, module-nebula-seo, module-nebula-reviews) and
+# module-nebula-product-label-storefront, which nebula-admin published until then. Every one of
+# them was imported with its history, so the first split here fast-forwards each mirror.
+# The caller sets no concurrency group: the shared workflow holds one, and the same name here deadlocks.
+
+on:
+  push:
+    branches: [main]
+    tags: ['v*', '[0-9]*']
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: 'Split and verify, read the mirrors, push nothing'
+        type: boolean
+        default: true
+      target_owner:
+        description: 'Push to this owner instead of Nebula-Suite (scratch-repo rehearsals)'
+        type: string
+        default: ''
+      target_suffix:
+        description: 'Append to each mirror name, e.g. "-splittest" (scratch-repo rehearsals)'
+        type: string
+        default: ''
+
+permissions:
+  contents: read
+
+jobs:
+  split:
+    uses: Nebula-Suite/nebula-dev-tools/.github/workflows/split.yml@main
+    with:
+      dry_run: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run }}
+      target_owner: ${{ inputs.target_owner || '' }}
+      target_suffix: ${{ inputs.target_suffix || '' }}
+    secrets: inherit

@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 620" width="960" height="620" role="img" aria-labelledby="t d" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="13.5">
+  <title id="t">Storefront packages and what requires what</title>
+  <desc id="d">The metapackage nebula/magento2-storefront-stack pulls in the theme, storefront core, layout strip, CSP utilities, the checkout, product labels and three Siteation StoreInfo packages. The theme requires storefront core, which requires the layout strip and the CSP utilities. The checkout requires no Nebula package. Outside the metapackage: the child theme template requires the theme, the optional checkout-storeinfo bridge requires the checkout, and the Pro packages storefront-pro, find, checkout-marketing and checkout-skin-shopify build on storefront core or the checkout.</desc>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="960" height="620" rx="12" fill="#ffffff"/>
+  <rect x="20" y="20" width="920" height="360" rx="12" fill="none" stroke="#4f46e5" stroke-width="1.5" stroke-dasharray="8 5"/>
+  <text x="34" y="42" font-weight="600" fill="#3730a3">magento2-storefront-stack (metapackage) pulls in everything in this frame</text>
+  <rect x="40" y="56" width="300" height="76" rx="8" fill="#eef2ff" stroke="#4f46e5" stroke-width="1.5"/>
+  <text x="54" y="80" font-weight="600" fill="#0f172a">magento2-theme-storefront</text>
+  <text x="54" y="102" fill="#334155">Templates, CSS, TypeScript, skins</text>
+  <rect x="40" y="172" width="300" height="76" rx="8" fill="#eef2ff" stroke="#4f46e5" stroke-width="1.5"/>
+  <text x="54" y="196" font-weight="600" fill="#0f172a">magento2-storefront-core</text>
+  <text x="54" y="218" fill="#334155">View models, page composition</text>
+  <rect x="40" y="284" width="200" height="76" rx="8" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.5"/>
+  <text x="54" y="308" font-weight="600" fill="#0f172a">magento2-layout-strip</text>
+  <text x="54" y="330" fill="#334155">Module layout strip</text>
+  <rect x="260" y="284" width="200" height="76" rx="8" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.5"/>
+  <text x="274" y="308" font-weight="600" fill="#0f172a">magento2-csp-utilities</text>
+  <text x="274" y="330" fill="#334155">Inline script hashes</text>
+  <path d="M190 132 L190 168" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+  <text x="198" y="156" fill="#334155" font-size="12.5" font-style="italic">requires</text>
+  <path d="M140 248 L140 280" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+  <path d="M300 248 L360 248 L360 280" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+  <rect x="500" y="56" width="420" height="76" rx="8" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.5"/>
+  <text x="514" y="80" font-weight="600" fill="#0f172a">magento2-checkout</text>
+  <text x="514" y="102" fill="#334155">Requires no Nebula package, runs on any theme</text>
+  <rect x="500" y="172" width="420" height="76" rx="8" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.5"/>
+  <text x="514" y="196" font-weight="600" fill="#0f172a">module-product-label-storefront</text>
+  <text x="514" y="218" fill="#334155">Product labels on the storefront</text>
+  <rect x="500" y="284" width="420" height="76" rx="8" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.5"/>
+  <text x="514" y="308" font-weight="600" fill="#0f172a">Siteation StoreInfo</text>
+  <text x="514" y="330" fill="#334155">storeinfo, storeinfo-menus, storeinfo-usps</text>
+  <text x="20" y="414" font-size="13.5" font-weight="600" fill="#0f172a" text-anchor="start">Free, installed on their own</text>
+  <rect x="20" y="428" width="300" height="70" rx="8" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.5"/>
+  <text x="34" y="452" font-weight="600" fill="#0f172a">magento2-theme-storefront-child</text>
+  <text x="34" y="474" fill="#334155">Template, requires the theme</text>
+  <rect x="340" y="428" width="300" height="70" rx="8" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.5"/>
+  <text x="354" y="452" font-weight="600" fill="#0f172a">magento2-checkout-storeinfo</text>
+  <text x="354" y="474" fill="#334155">Optional bridge, requires the checkout</text>
+  <text x="20" y="530" font-size="13.5" font-weight="600" fill="#6b21a8" text-anchor="start">Pro, from the nebula-pro repository</text>
+  <rect x="20" y="544" width="215" height="70" rx="8" fill="#faf5ff" stroke="#7e22ce" stroke-width="1.5" stroke-dasharray="6 4"/>
+  <text x="34" y="568" font-weight="600" fill="#0f172a">magento2-storefront-pro</text>
+  <text x="34" y="590" fill="#334155">Requires storefront core</text>
+  <rect x="255" y="544" width="215" height="70" rx="8" fill="#faf5ff" stroke="#7e22ce" stroke-width="1.5" stroke-dasharray="6 4"/>
+  <text x="269" y="568" font-weight="600" fill="#0f172a">magento2-find</text>
+  <text x="269" y="590" fill="#334155">Core and storefront-pro</text>
+  <rect x="490" y="544" width="235" height="70" rx="8" fill="#faf5ff" stroke="#7e22ce" stroke-width="1.5" stroke-dasharray="6 4"/>
+  <text x="504" y="568" font-weight="600" fill="#0f172a">magento2-checkout-marketing</text>
+  <text x="504" y="590" fill="#334155">Checkout and storefront-pro</text>
+  <rect x="745" y="544" width="195" height="70" rx="8" fill="#faf5ff" stroke="#7e22ce" stroke-width="1.5" stroke-dasharray="6 4"/>
+  <text x="759" y="568" font-weight="600" fill="#0f172a">checkout-skin-shopify</text>
+  <text x="759" y="590" fill="#334155">Requires the checkout</text>
+</svg>

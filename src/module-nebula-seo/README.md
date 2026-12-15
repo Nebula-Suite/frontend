@@ -1,5 +1,7 @@
 # Nebula SEO
 
+> Read-only mirror of [frontend/src/module-nebula-seo](https://github.com/Nebula-Suite/frontend/tree/main/src/module-nebula-seo). Open issues and pull requests there.
+
 `nebula/module-seo` is the free SEO package for Nebula NFT storefronts on Magento 2. It joins two
 earlier packages into one Magento module, `Nebula_Seo`:
 

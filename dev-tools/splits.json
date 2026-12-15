@@ -1,0 +1,18 @@
+{
+    "splits": [
+        { "prefix": "src/magento2-csp-utilities", "package": "nebula/magento2-csp-utilities", "repo": "Nebula-Suite/magento2-csp-utilities" },
+        { "prefix": "src/magento2-layout-strip", "package": "nebula/magento2-layout-strip", "repo": "Nebula-Suite/magento2-layout-strip" },
+        { "prefix": "src/magento2-storefront-core", "package": "nebula/magento2-storefront-core", "repo": "Nebula-Suite/magento2-storefront-core" },
+        { "prefix": "src/magento2-theme-storefront", "package": "nebula/magento2-theme-storefront", "repo": "Nebula-Suite/magento2-theme-storefront" },
+        { "prefix": "src/magento2-checkout", "package": "nebula/magento2-checkout", "repo": "Nebula-Suite/magento2-checkout" },
+        { "prefix": "src/magento2-checkout-storeinfo", "package": "nebula/magento2-checkout-storeinfo", "repo": "Nebula-Suite/magento2-checkout-storeinfo" },
+        { "prefix": "src/magento2-storefront-stack", "package": "nebula/magento2-storefront-stack", "repo": "Nebula-Suite/magento2-storefront-stack" },
+        { "prefix": "src/module-nebula-cookie-consent", "package": "nebula/magento2-cookie-consent", "repo": "Nebula-Suite/module-nebula-cookie-consent" },
+        { "prefix": "src/module-nebula-seo", "package": "nebula/module-seo", "repo": "Nebula-Suite/module-nebula-seo" },
+        { "prefix": "src/module-nebula-reviews", "package": "nebula/module-reviews", "repo": "Nebula-Suite/module-nebula-reviews" },
+        { "prefix": "src/module-nebula-product-label-storefront", "package": "nebula/module-product-label-storefront", "repo": "Nebula-Suite/module-nebula-product-label-storefront" }
+    ],
+    "not_split": {
+        "src/magento2-theme-storefront-child": "Starter child theme for shops to copy. It has no mirror repository yet; creating one is an owner action, so it is not published."
+    }
+}

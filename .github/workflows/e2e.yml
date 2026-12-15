@@ -1,0 +1,162 @@
+name: E2E smoke
+
+# Playwright smoke suite (home / PDP / search): asserts Alpine boots,
+# 0 script-src CSP violations, and 0 page errors. The 0-script-src assertion
+# IS the CSP-regression gate — if unsafe-inline/unsafe-eval reappear in the
+# script policy, a real browser reports the violation and this job fails.
+#
+# ASSUMPTIONS, stated because each one is load-bearing:
+#
+# 1. A REACHABLE Nebula Storefront store. The URL comes from the STOREFRONT_BASE_URL repo secret; a
+#    workflow_dispatch `base_url` input overrides the secret for a one-off run
+#    (`inputs.*` is empty on a schedule event, so nightly always uses the secret).
+#    The "Target store" step SKIPS the run when neither is set, rather than failing:
+#    an unset secret is not a product defect, and a job that is red every morning
+#    for a reason nobody can fix from this repository is a job people learn to
+#    ignore. A wrong store still fails, which is the case worth being loud about.
+# 2. The self-hosted runner (Mac mini, labels self-hosted+nebula — see ci.yml for
+#    why ubuntu-latest is not an option: the org's hosted minutes are spent).
+#    That runner SHARES A MACHINE with the dev Magento install, which cuts both
+#    ways: it is why a Valet `.test` store is reachable from a job at all, and it
+#    is why the secret is a real decision — whatever URL it holds is a store this
+#    suite will drive nightly, unattended, on the same box people develop on.
+#    Point it at the RC/staging store, not at a store someone is working in.
+# 3. Enablement is two deliberate actions that are NOT part of this file: setting
+#    the STOREFRONT_BASE_URL secret, and flipping the workflow from disabled_manually to
+#    active. Both stay manual — merging this file changes nothing until they
+#    happen, and a schedule only fires on the default branch of an ENABLED
+#    workflow.
+#
+# WHAT THIS WORKFLOW DOES NOT RUN, stated because four browser suites exist and
+# only two are here:
+#
+#   * `npm run test:a11y`   — the axe-core WCAG 2.2 AA sweep and keyboard traversal
+#   * `npm run perf:budget` — the Lighthouse LCP/CLS budgets
+#
+# Both are MANUAL. They are run deliberately, by a person, against a store they
+# have chosen. Nothing repeats them, and no claim about this storefront's
+# accessibility or its performance budgets should cite a run that did not happen.
+#
+# The store-gated job below runs only on a workflow_dispatch that passes
+# `magento_root`, because it switches store configuration. The nightly schedule
+# therefore runs the smoke job and nothing else.
+#
+# In CI we do NOT set CHROME, so Playwright uses its own installed chromium (see
+# the theme's web/playwright.config.ts).
+
+on:
+  workflow_dispatch:
+    inputs:
+      base_url:
+        description: 'Store URL to test (overrides the STOREFRONT_BASE_URL secret)'
+        required: false
+        type: string
+      magento_root:
+        description: 'Path to the Magento install on the runner — enables the store-gated job, which must switch store config'
+        required: false
+        type: string
+  # 03:00 UTC = early morning on the runner's own clock, when nobody is using the
+  # machine it shares with the dev install. Fires only once the workflow is enabled.
+  schedule:
+    - cron: '0 3 * * *'
+
+concurrency:
+  group: e2e-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  smoke:
+    name: playwright smoke
+    runs-on: [self-hosted, nebula]
+    # Bounded because a hung browser would sit on the shared mini all night
+    # (ci.yml records a 19-minute silent hang as the local precedent).
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: src/magento2-theme-storefront/web
+    env:
+      STOREFRONT_BASE_URL: ${{ inputs.base_url || secrets.STOREFRONT_BASE_URL }}
+    steps:
+      - uses: actions/checkout@v7
+
+      # A missing store SKIPS; a wrong store FAILS. That asymmetry is the theme's own rule
+      # (see playwright.config.ts) and it decides whether this workflow can be enabled at all:
+      # failing on an unset secret would produce a red every morning that says nothing about the
+      # product, and a report that is never green is a report nobody reads.
+      - name: Target store
+        id: store
+        run: |
+          if [ -z "$STOREFRONT_BASE_URL" ]; then
+            echo "::notice::No store URL configured, so nothing ran. Set the STOREFRONT_BASE_URL secret, or pass base_url when dispatching."
+            echo "configured=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "Testing against $STOREFRONT_BASE_URL"
+            echo "configured=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - uses: actions/setup-node@v7
+        if: ${{ steps.store.outputs.configured == 'true' }}
+        with:
+          node-version: '24'
+          cache: npm
+          cache-dependency-path: src/magento2-theme-storefront/web/package-lock.json
+
+      - name: Install
+        if: ${{ steps.store.outputs.configured == 'true' }}
+        run: npm ci
+
+      - name: Install Playwright browser
+        # No --with-deps: that flag drives a Linux package manager, and this
+        # runner is macOS — the browser download is the whole install here.
+        if: ${{ steps.store.outputs.configured == 'true' }}
+        run: npx playwright install chromium
+
+      - name: Smoke (asserts 0 script-src CSP violations)
+        if: ${{ steps.store.outputs.configured == 'true' }}
+        run: npm test
+
+      - name: Upload report
+        if: ${{ failure() && steps.store.outputs.configured == 'true' }}
+        uses: actions/upload-artifact@v7
+        continue-on-error: true
+        with:
+          name: playwright-report
+          path: src/magento2-theme-storefront/web/playwright-report/
+          retention-days: 3
+
+  cross-skin:
+    name: store-gated suites
+    runs-on: [self-hosted, nebula]
+    timeout-minutes: 30
+    # Needs more than a URL: the skin is store configuration baked into the full-page
+    # cache, so the suite switches it via `bin/magento` and flushes.
+    # That means a runner with filesystem access to the install — a self-hosted runner
+    # beside the RC store, or a job on the store host. Point MAGENTO_ROOT at it.
+    if: ${{ inputs.magento_root != '' }}
+    defaults:
+      run:
+        working-directory: src/magento2-theme-storefront/web
+    env:
+      STOREFRONT_BASE_URL: ${{ inputs.base_url || secrets.STOREFRONT_BASE_URL }}
+      MAGENTO_ROOT: ${{ inputs.magento_root }}
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '24'
+          cache: npm
+          cache-dependency-path: src/magento2-theme-storefront/web/package-lock.json
+
+      - name: Install
+        run: npm ci
+
+      - name: Install Playwright browser
+        run: npx playwright install chromium
+
+      # Unfiltered on purpose: every spec under this config runs here and nowhere else.
+      - name: Store-gated suites (skin tokens, Nebula content, Nebula menu, cart actions)
+        run: npx playwright test --config playwright.cross-skin.config.ts

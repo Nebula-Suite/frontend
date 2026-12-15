@@ -1,0 +1,77 @@
+{
+    "name": "nebula/frontend",
+    "description": "Nebula-Suite/frontend monorepo \u2014 development harness. Not a published package; each package under src/ publishes separately via subtree split.",
+    "type": "project",
+    "license": ["OSL-3.0", "AFL-3.0"],
+    "repositories": [
+        {
+            "type": "path",
+            "url": "src/*",
+            "options": {
+                "symlink": true,
+                "versions": {
+                    "nebula/magento2-checkout": "1.3.x-dev",
+                    "nebula/magento2-checkout-storeinfo": "1.3.x-dev",
+                    "nebula/magento2-cookie-consent": "1.0.x-dev",
+                    "nebula/magento2-csp-utilities": "1.3.x-dev",
+                    "nebula/magento2-layout-strip": "1.3.x-dev",
+                    "nebula/magento2-storefront-core": "1.3.x-dev",
+                    "nebula/magento2-storefront-stack": "1.3.x-dev",
+                    "nebula/magento2-theme-storefront": "1.3.x-dev",
+                    "nebula/module-product-label-storefront": "1.5.0",
+                    "nebula/module-reviews": "1.0.x-dev",
+                    "nebula/module-seo": "1.0.x-dev"
+                }
+            }
+        },
+        {
+            "type": "composer",
+            "url": "https://repo.mage-os.org/"
+        }
+    ],
+    "require-dev": {
+        "bitexpert/phpstan-magento": "^0.11",
+        "mage-os/module-login-as-customer-api": "*",
+        "mage-os/module-re-captcha-ui": "*",
+        "phpstan/phpstan": "^1.12",
+        "phpunit/phpunit": "^12.5",
+        "nebula/magento2-checkout": "^1.0",
+        "nebula/magento2-csp-utilities": "^1.0",
+        "nebula/magento2-layout-strip": "^1.0",
+        "nebula/magento2-storefront-core": "^1.0"
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Nebula\\ProductLabelStorefront\\": "src/module-nebula-product-label-storefront/"
+        }
+    },
+    "minimum-stability": "dev",
+    "prefer-stable": true,
+    "config": {
+        "sort-packages": true,
+        "allow-plugins": false
+    },
+    "scripts": {
+        "analyse": [
+            "@analyse:nft-core",
+            "@analyse:csp-utilities",
+            "@analyse:layout-strip",
+            "@analyse:checkout",
+            "@analyse:checkout-storeinfo",
+            "@analyse:product-label-storefront"
+        ],
+        "analyse:nft-core": "phpstan analyse -c src/magento2-storefront-core/phpstan.neon --memory-limit=1G",
+        "analyse:csp-utilities": "phpstan analyse -c src/magento2-csp-utilities/phpstan.neon --memory-limit=1G",
+        "validate-all": "for d in src/*/; do composer validate --no-check-publish --working-dir=\"$d\" || exit 1; done",
+        "analyse:layout-strip": "phpstan analyse -c src/magento2-layout-strip/phpstan.neon --memory-limit=1G",
+        "analyse:checkout": "phpstan analyse -c src/magento2-checkout/phpstan.neon --memory-limit=1G",
+        "analyse:checkout-storeinfo": "phpstan analyse -c src/magento2-checkout-storeinfo/phpstan.neon --memory-limit=1G",
+        "analyse:product-label-storefront": "phpstan analyse -c dev/phpstan/product-label-storefront.neon --memory-limit=1G",
+        "test": "phpunit"
+    },
+    "scripts-descriptions": {
+        "analyse": "PHPStan level 6, zero baseline: the five storefront PHP packages plus the product label bridge's setup patch. Cookie consent analyses itself through its own harness (src/module-nebula-cookie-consent/dev-tools/unit).",
+        "validate-all": "composer validate each package manifest.",
+        "test": "PHPUnit unit suite across src/*/Test/Unit (cookie consent, SEO and reviews run their own harnesses, see phpunit.xml.dist)."
+    }
+}

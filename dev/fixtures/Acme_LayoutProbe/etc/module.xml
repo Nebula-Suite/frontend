@@ -1,0 +1,9 @@
+<?xml version="1.0"?>
+<!--
+    No dependency on any Siteation package and no sequence. A module that has to depend on the
+    theme stack to survive it is not an extensibility contract.
+-->
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:framework:Module/etc/module.xsd">
+    <module name="Acme_LayoutProbe"/>
+</config>

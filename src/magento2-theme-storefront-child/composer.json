@@ -1,0 +1,30 @@
+{
+    "name": "nebula/magento2-theme-storefront-child",
+    "description": "Minimal child theme of Nebula Storefront. The T-06 inheritance fixture, and the template for building one.",
+    "config": {
+        "sort-packages": true
+    },
+    "require": {
+        "php": "~8.3.0 || ~8.4.0 || ~8.5.0",
+        "magento/framework": "~103.0.9",
+        "nebula/magento2-theme-storefront": "^1.0"
+    },
+    "type": "magento2-theme",
+    "license": [
+        "OSL-3.0",
+        "AFL-3.0"
+    ],
+    "autoload": {
+        "files": [
+            "registration.php"
+        ]
+    },
+    "extra": {
+        "branch-alias": {
+            "dev-main": "1.3.x-dev"
+        }
+    },
+    "replace": {
+        "nebula/magento2-theme-frontend-nft-child": "self.version"
+    }
+}

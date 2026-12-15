@@ -1,0 +1,11 @@
+<?xml version="1.0"?>
+<ruleset name="Nebula Frontend">
+    <description>This repository's phpcs entry point. The rules live in nebula/dev-tools.</description>
+
+    <rule ref="dev-tools/vendor/nebula/dev-tools/phpcs/nebula.xml"/>
+
+    <file>src</file>
+
+    <exclude-pattern>*/vendor/*</exclude-pattern>
+    <exclude-pattern>*/node_modules/*</exclude-pattern>
+</ruleset>

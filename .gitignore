@@ -1,0 +1,28 @@
+.DS_Store
+.idea/
+*.log
+
+# PHP
+/vendor/
+src/*/vendor/
+
+# Node
+node_modules/
+src/magento2-theme-storefront/web/dist/
+src/magento2-theme-storefront/web/css/dist/
+site/dist/
+site/.astro/
+
+# Test output
+test-results/
+playwright-report/
+blob-report/
+.last-run.json
+
+# Root harness (dev only — never published)
+/vendor/
+/composer.lock
+
+# PHPUnit result cache (per-machine; the config sets cacheDirectory so it does
+# not land in the repo root as a bare file)
+/.phpunit.cache/

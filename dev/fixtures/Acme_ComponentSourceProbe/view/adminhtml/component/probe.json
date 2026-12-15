@@ -1,0 +1,6 @@
+{
+    "label": "Probe",
+    "fields": [
+        { "name": "align", "type": "select", "options": ["text-left", "text-center"] }
+    ]
+}

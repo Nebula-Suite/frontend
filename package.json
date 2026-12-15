@@ -1,0 +1,18 @@
+{
+  "name": "nebula-frontend",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Nebula Storefront monorepo — task runner. Deliberately NOT npm workspaces; see the comment below.",
+  "//": "The theme build (Vite 6 + Tailwind 4 + Alpine) keeps its own node_modules and lockfile. npm workspaces hoist a single copy of each dependency and can silently change the shipped bundle, so these scripts just delegate.",
+  "scripts": {
+    "install:all": "npm --prefix src/magento2-theme-storefront/web ci",
+    "build": "npm --prefix src/magento2-theme-storefront/web run build",
+    "dev": "npm --prefix src/magento2-theme-storefront/web run dev",
+    "typecheck": "npm --prefix src/magento2-theme-storefront/web run typecheck",
+  "build:admin": "npm --prefix src/magento2-theme-storefront/web run build:admin",
+  "jit:parity": "npm --prefix src/magento2-theme-storefront/web run jit:parity",
+    "test": "npm --prefix src/magento2-theme-storefront/web run test",
+    "test:ui": "npm --prefix src/magento2-theme-storefront/web run test:ui",
+    "verify": "npm run build && npm run typecheck"
+  }
+}

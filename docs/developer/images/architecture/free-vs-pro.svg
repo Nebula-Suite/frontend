@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 270" width="960" height="270" role="img" aria-labelledby="t d" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="13.5">
+  <title id="t">What the free storefront ships and what Pro adds</title>
+  <desc id="d">Free: the theme with tokens and twelve admin token fields, two skins, variants, module.css and a child theme build, the layout strip, JSON page composition, the strict CSP tooling and the standalone checkout. Pro adds skin campaigns, design token export and import, the shared mega menu panel, the stylesheet for Nebula CMS content and the category hero, the Find layered navigation, checkout marketing zones, the Shopify style checkout skin and skin campaigns in the Promotions Calendar.</desc>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="960" height="270" rx="12" fill="#ffffff"/>
+  <rect x="30" y="30" width="430" height="216" rx="8" fill="#eef2ff" stroke="#4f46e5" stroke-width="1.5"/>
+  <text x="44" y="54" font-weight="600" fill="#0f172a">Free</text>
+  <text x="44" y="76" fill="#334155">Theme: tokens, light and dark from one definition</text>
+  <text x="44" y="95" fill="#334155">Twelve admin Design Tokens fields</text>
+  <text x="44" y="114" fill="#334155">Two skins (default, midnight), your own as JSON</text>
+  <text x="44" y="133" fill="#334155">Variants for header, menu, footer and cards</text>
+  <text x="44" y="152" fill="#334155">module.css per module, child theme build</text>
+  <text x="44" y="171" fill="#334155">Layout strip and JSON page composition</text>
+  <text x="44" y="190" fill="#334155">Strict CSP: inline script hashes, audit command</text>
+  <text x="44" y="209" fill="#334155">Standalone checkout, any theme</text>
+  <text x="44" y="228" fill="#334155">Product labels and StoreInfo blocks</text>
+  <rect x="500" y="30" width="430" height="216" rx="8" fill="#faf5ff" stroke="#7e22ce" stroke-width="1.5" stroke-dasharray="6 4"/>
+  <text x="514" y="54" font-weight="600" fill="#0f172a">Pro adds</text>
+  <text x="514" y="76" fill="#334155">Skin campaigns with a start and an end</text>
+  <text x="514" y="95" fill="#334155">Token export and import (Design Tokens format)</text>
+  <text x="514" y="114" fill="#334155">Shared mega menu panel, set by a skin</text>
+  <text x="514" y="133" fill="#334155">Styles for Nebula CMS content and category hero</text>
+  <text x="514" y="152" fill="#334155">Find: multi-select layered navigation</text>
+  <text x="514" y="171" fill="#334155">Checkout marketing zones</text>
+  <text x="514" y="190" fill="#334155">Shopify style checkout skin</text>
+  <text x="514" y="209" fill="#334155">Skin campaigns in the Promotions Calendar</text>
+</svg>

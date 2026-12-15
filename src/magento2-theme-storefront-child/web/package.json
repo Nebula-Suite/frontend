@@ -1,0 +1,34 @@
+{
+  "name": "nebula-storefront-child-theme",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Own-build pipeline for a child of the Nebula storefront theme: the parent stylesheet and all five parent bundles, plus your own on top.",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build"
+  },
+  "//tailwind-pin": "The three tailwindcss packages are EXACT and identical, as in the parent theme. tools/child-parity.mjs in Nebula-Suite/frontend fails when this file drifts from the parent's pins.",
+  "devDependencies": {
+    "@fylgja/badge": "^2.1.0",
+    "@fylgja/base": "^2.2.0",
+    "@fylgja/breadcrumbs": "^2.1.0",
+    "@fylgja/card": "^2.0.2",
+    "@fylgja/form-extend": "^1.1.0",
+    "@fylgja/input-group": "^2.0.0",
+    "@fylgja/tailwindcss": "^1.0.4",
+    "@fylgja/toast": "^1.0.0",
+    "@fylgja/tokens": "^2.3.0",
+    "@fylgja/utilities": "^2.2.0",
+    "@tailwindcss/cli": "4.3.5",
+    "@tailwindcss/vite": "4.3.5",
+    "tailwindcss": "4.3.5",
+    "typescript": "^5.7.0",
+    "vite": "^6.0.0"
+  },
+  "dependencies": {
+    "@alpinejs/csp": "^3.17.6",
+    "@fylgja/alpinejs-dialog": "^2.3.0",
+    "alpinejs": "^3.17.6"
+  }
+}

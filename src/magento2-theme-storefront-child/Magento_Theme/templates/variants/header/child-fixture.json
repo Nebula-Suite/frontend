@@ -1,0 +1,10 @@
+{
+    "key": "child-fixture",
+    "type": "header",
+    "label": "Child fixture — a child-registered header variant",
+    "template": "Magento_Theme::variants/header/compact.phtml",
+    "default": false,
+    "order": 90,
+    "bundle": "core",
+    "viewModels": ["navigation", "icons", "themeConfig"]
+}

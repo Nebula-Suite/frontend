@@ -51,9 +51,9 @@
             "/phpstan*.neon*"
         ]
     },
-    "homepage": "https://github.com/Nebula-Suite/nebula-admin",
+    "homepage": "https://github.com/Nebula-Suite/frontend/tree/main/src/module-nebula-product-label-storefront",
     "support": {
-        "source": "https://github.com/Nebula-Suite/nebula-admin",
-        "issues": "https://github.com/Nebula-Suite/nebula-admin/issues"
+        "source": "https://github.com/Nebula-Suite/frontend/tree/main/src/module-nebula-product-label-storefront",
+        "issues": "https://github.com/Nebula-Suite/frontend/issues"
     }
 }

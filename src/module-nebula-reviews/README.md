@@ -1,5 +1,7 @@
 # Nebula Reviews
 
+> Read-only mirror of [frontend/src/module-nebula-reviews](https://github.com/Nebula-Suite/frontend/tree/main/src/module-nebula-reviews). Open issues and pull requests there.
+
 Product reviews for Nebula NFT storefronts, built on Magento's own `review` tables so NFT, Nebula
 Admin and the SEO module (rich snippets) keep working. Standalone: no Nebula Pro dependency. Plan and
 owner decisions: Nebula-Suite/module-nebula-rich-snippets#36; phase 1: Nebula-Suite/module-nebula-reviews#1.

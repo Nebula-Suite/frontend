@@ -37,6 +37,12 @@ class BridgeTest extends TestCase
 
     public function testNoClassOfTheLabelModuleNamesStorefrontCore(): void
     {
+        if (!is_dir(self::MODULE . '/../ProductLabel')) {
+            self::markTestSkipped(
+                'Needs nebula/module-product-label beside this module, as in the admin tree (code/Nebula/ProductLabel). '
+                . 'The bridge lives in Nebula-Suite/frontend now and the label module in the admin repository.'
+            );
+        }
         $files = new \RecursiveIteratorIterator(new \RecursiveDirectoryIterator(self::MODULE . '/../ProductLabel', \FilesystemIterator::SKIP_DOTS));
         $offenders = [];
         foreach ($files as $file) {

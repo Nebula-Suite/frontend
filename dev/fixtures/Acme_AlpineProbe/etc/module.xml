@@ -1,0 +1,10 @@
+<?xml version="1.0"?>
+<!--
+    Depends on nothing. A module that has to declare a dependency on the theme stack to be
+    extended by it is not an extensibility contract, so the probe proves the negative: no
+    sequence, no Siteation module, no layout strip reference, no layout XML at all.
+-->
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:framework:Module/etc/module.xsd">
+    <module name="Acme_AlpineProbe"/>
+</config>

@@ -1,0 +1,1234 @@
+name: CI
+
+# The monorepo's per-push gates. No secrets, no Magento install, no Marketplace keys —
+# PHP dependencies come from the public Mage-OS mirror (an unauthenticated drop-in for
+# the Magento Open Source packages under the same magento/* names).
+#
+# The Playwright suite needs a live store and runs from
+# e2e.yml on demand.
+
+on:
+  # `main` only, deliberately. Feature-branch pushes used to run this too, so a branch
+  # with six commits on it cost six full runs — four jobs each — before anyone had asked
+  # for a review. `pull_request` still covers every branch, and covers it at the moment
+  # the answer matters: nothing merges without a green run, and the run happens once per
+  # push to the PR rather than once per push to the branch.
+  #
+  # The org is on GitHub Free (2,000 Actions minutes/month across every private repo it
+  # owns), and this monorepo alone ran 100+ workflows in August. It ran out.
+  push:
+    branches: [main]
+  pull_request:
+  # Reruns main when a push trigger was dropped: generated-on-main dispatches it when it finds
+  # main moved past its own SHA, and `gh workflow run ci.yml --ref main` does it by hand
+  #.
+  workflow_dispatch:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+# Runners: org-level self-hosted, on the Mac mini (arm64), labels `self-hosted,nebula`.
+# GitHub-hosted `ubuntu-latest` is not an option here — Siteation is a Free ORG, whose
+# 2,000 Actions minutes are shared across every private repo it owns and were spent. A
+# self-hosted runner is not metered at all.
+#
+# It is NOT ubuntu-latest, and three things follow. `shivammathur/setup-php` is NOT used:
+# on macOS it shells out to Homebrew and it HUNG here — 19 minutes at 0% CPU, blocked on a
+# pipe read, until cancelled. PHP comes off the box's own Cellar instead, which means a
+# matrix bump needs `brew install php@X` on the runner. `actions/setup-node` still
+# downloads the pinned Node 24 even though the box runs 25 — wanted, since dist currency
+# is measured against the pinned build. And the runner shares a machine with the dev
+# Magento install, so a job that writes outside its workspace can reach it.
+#
+# Self-hosted runners are only safe on PRIVATE repos: on a public one a fork's PR can run
+# arbitrary code on the host. Every Nebula repo is private. If one is ever made public,
+# take it out of the runner group first.
+#
+# TODO(owner, before Nebula-Suite/frontend goes public): this repository is meant to be PUBLIC.
+# Decide the runner question before flipping visibility: either keep it out of the self-hosted
+# runner group and move the jobs that need no Magento box to ubuntu-latest (hosted minutes are
+# free on public repositories), or keep the group with "require approval for all outside
+# collaborators" on. Until then every self-hosted job carries `if: ${{ !github.event.pull_request.head.repo.fork }}`,
+# so a pull request from a fork never reaches the Mac mini, and it cannot read the Suite App
+# secrets those jobs need anyway. The jobs ported from the standalone module repositories
+# (standalone-packages, cookie-consent-js) were on ubuntu-latest already and stay there.
+#
+# Packages that joined at the consolidation (Nebula-Suite/frontend replaces nebula-storefront):
+# cookie consent, SEO and reviews were standalone repositories with their own CI, and the product
+# label bridge came from nebula-admin. What each of them checked runs here: phpcs and the
+# structural gates over src/ (gates), their own unit harnesses and cookie consent's PHPStan
+# (standalone-packages), cookie consent's scripts (cookie-consent-js), SEO's Magento root job
+# (seo-magento-root), and the bridge's unit tests in the root suite (php-static).
+
+permissions:
+  contents: read
+
+jobs:
+  # `composer analyse` names five of the eight storefront packages: storefront-core, csp-utilities,
+  # layout-strip, checkout and checkout-storeinfo. Of the three it leaves out, storefront-stack
+  # is a metapackage, theme-storefront-child holds only `registration.php`, and theme-storefront
+  # holds `registration.php`, three `dev/` seed and probe scripts and two unit tests.
+  # It also analyses the product label bridge's setup patch (dev/phpstan/product-label-storefront.neon),
+  # which is what nebula-admin's PHPStan covered of it. Cookie consent runs PHPStan in
+  # standalone-packages with its own harness; SEO and reviews never had a PHPStan gate (it needs
+  # a Magento root for them).
+  # The Pro packages live in Nebula-Suite/nebula-pro, which analyses them itself.
+  php-static:
+    name: phpstan ${{ matrix.php }} (five packages, see composer analyse)
+    runs-on: [self-hosted, nebula]
+    if: ${{ !github.event.pull_request.head.repo.fork }}
+    strategy:
+      fail-fast: false
+      matrix:
+        # The declared floor and the interpreters above it (8.3 to 8.5). Every package moved
+        # from `~8.4.0` to `^8.3` on 2026-08-13 — the pin was precautionary and
+        # nothing had ever shown 8.3 failing. A floor tested on one interpreter
+        # only is a claim, so both legs run on `main`: the 8.3 leg proves the
+        # widening is real, the 8.4 and 8.5 legs keep covering what the stack runs on.
+        #
+        # A pull request runs 8.3 alone, which is a budget choice with a reason
+        # rather than an arbitrary half. PHPStan is configured `phpVersion: 80300`
+        # in every package, so BOTH legs analyse against 8.3 semantics and the only
+        # thing the second leg varies is the interpreter PHPStan itself runs on.
+        # The failure that leg is there to catch — 8.4-only syntax reaching a
+        # package that claims 8.3 — is caught by the 8.3 leg, not the 8.4 one.
+        # Both still run on every merge, so the pair is delayed, never skipped.
+        php: ${{ (github.event_name != 'pull_request' && fromJSON('["8.3", "8.4", "8.5"]')) || fromJSON('["8.3"]') }}
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Setup PHP ${{ matrix.php }}
+        # NOT shivammathur/setup-php. On this self-hosted macOS runner that action shells out
+        # to Homebrew, and it HUNG: measured 2026-08-21, `run.sh` sat at 0% CPU with no child
+        # process for 19 minutes, blocked on a pipe read, until the job was cancelled. The
+        # runner gives a step no stdin, so anything brew asks waits forever.
+        #
+        # It was also solving a problem we do not have. php@8.2, php@8.3 and php@8.4 are all
+        # installed in Cellar and composer is on PATH, so the interpreter this job needs is
+        # already here — the only thing missing was putting the right one first.
+        #
+        # The version therefore comes from the box rather than from a download, which is a
+        # real difference from ubuntu-latest: bumping the matrix means `brew install php@X`
+        # on the runner first. The step below fails loudly if the version is absent rather
+        # than silently testing whatever `php` happens to resolve to.
+        run: |
+          BREW_PHP="/opt/homebrew/opt/php@${{ matrix.php }}/bin"
+          if [ ! -x "$BREW_PHP/php" ]; then
+            echo "::error::php@${{ matrix.php }} is not installed on this runner. Run 'brew install php@${{ matrix.php }}'."
+            exit 1
+          fi
+          echo "$BREW_PHP" >> "$GITHUB_PATH"
+      - name: Show the interpreter actually in use
+        run: php -v && composer --version
+
+      - name: Install the root dev harness
+        # The harness resolves every package through path repos, so each one's siblings
+        # are present — the reason nft-core could not have a standalone gate before the
+        # monorepo. --ignore-platform-reqs: the runner lacks some Magento PHP extensions
+        # and PHPStan never executes the code. Plugins are disabled in composer.json.
+        run: |
+          # laminas-filter ^2.33 (via mage-os/framework) is blocked by an advisory fixed only in 3.x; owner call, nebula-dev-tools#69.
+          composer config --json policy.advisories.ignore-id '["PKSA-f9j7-4qg7-xnh7","PKSA-b567-hr8h-6y87","PKSA-xn7j-m1zk-v6f1"]'
+          composer update --no-interaction --no-progress --prefer-dist --ignore-platform-reqs
+
+      - name: No Pro package in the harness
+        # This repository is the Free tier, so every suite here runs as Free. A package that
+        # pulls a Pro one back in would make this a Pro run, green.
+        run: |
+          for pkg in nebula/magento2-storefront-pro nebula/magento2-find nebula/magento2-checkout-marketing \
+                     nebula/magento2-checkout-skin-shopify nebula/magento2-storefront-promotions-calendar; do
+            php -r 'require "vendor/autoload.php"; exit(Composer\InstalledVersions::isInstalled($argv[1]) ? 1 : 0);' "$pkg" \
+              || { echo "::error::$pkg is installed, so this is not a Free tier run."; exit 1; }
+          done
+
+      - name: PHPStan (level 6, zero baseline)
+        run: composer analyse
+
+      # Added 2026-08-13, with the first PHP tests this stack has ever had.
+      #
+      # It will report SKIPPED for the cross-stack seam cases and that is correct,
+      # not a gap: those reflect over Qoliber classes that live in a separate,
+      # deliberately undeclared repository, so a bare CI checkout has nothing to
+      # assert against and the class_exists() false branch is the configuration
+      # being exercised. The same tests assert for real on a developer install,
+      # where the Nebula packages sit in the host Magento — see
+      # dev/phpunit-bootstrap.php for why the host is reached through its PSR-4
+      # map rather than its autoloader.
+      #
+      # The job is BLOCKING from the first run, per the rule the admin repo
+      # learned the hard way: a green advisory gate rots back to red silently.
+      - name: PHPUnit (unit)
+        run: composer test
+
+      - name: Layout strip rules (nebula:layout-strip:lint)
+        # The same checks as `bin/magento nebula:layout-strip:lint`, without a Magento install, over
+        # the packages and the Magento modules the harness installs. Exits non zero on a broken rule
+        #.
+        run: php dev/check-layout-strip.php
+
+      - name: PHPUnit per package (isolation)
+        # The monorepo-wide run discovers every suite in one process, so a
+        # fixture declared in one package can silently satisfy a test in
+        # another (issue #67: checkout's generated-code.php declared the
+        # Country CollectionFactory that nft-core's shipping-estimator tests
+        # stub, and alphabetical discovery hid the hole for weeks). One
+        # phpunit process per package keeps each suite honest about what it
+        # brings. The glob matches composer test's discovery, so a package
+        # grows a suite and joins this gate with no list to update. Cookie consent
+        # is skipped here as in phpunit.xml.dist: it runs on its own harness in
+        # standalone-packages.
+        run: |
+          status=0
+          for dir in src/*/Test/Unit; do
+            pkg=$(basename "$(dirname "$(dirname "$dir")")")
+            [ "$pkg" = module-nebula-cookie-consent ] && continue
+            echo "::group::$pkg (alone)"
+            if ! vendor/bin/phpunit "$dir"; then
+              echo "::error::$pkg unit suite fails when run in isolation."
+              status=1
+            fi
+            echo "::endgroup::"
+          done
+          exit $status
+
+  checkout-js:
+    name: checkout — script tests
+    runs-on: [self-hosted, nebula]
+    if: ${{ !github.event.pull_request.head.repo.fork }}
+    defaults:
+      run:
+        working-directory: src/magento2-checkout/view/frontend/web/js
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '24'
+
+      - name: Install
+        # Its lockfile is gitignored (the package stays standalone), so `npm ci` has nothing
+        # to read. package.json pins vitest exactly and .npmrc carries legacy-peer-deps.
+        run: npm install --no-audit --no-fund
+
+      - name: Unit tests (Vitest)
+        run: npm test
+
+  checkout-standalone:
+    name: checkout — zero-dependency guardrail
+    runs-on: [self-hosted, nebula]
+    if: ${{ !github.event.pull_request.head.repo.fork }}
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Setup PHP
+        # See the php-static job: setup-php hangs on this runner and the interpreters are
+        # already installed. 8.4 pinned, matching what this job asserted before.
+        run: |
+          BREW_PHP="/opt/homebrew/opt/php@8.4/bin"
+          if [ ! -x "$BREW_PHP/php" ]; then
+            echo "::error::php@8.4 is not installed on this runner. Run 'brew install php@8.4'."
+            exit 1
+          fi
+          echo "$BREW_PHP" >> "$GITHUB_PATH"
+
+      - name: Manifest is valid
+        env:
+          COMPOSER_HOME: ${{ runner.temp }}/composer-anonymous
+        run: composer validate --no-check-publish --working-dir=src/magento2-checkout
+
+      - name: Assert no Nebula or Siteation dependencies
+        # magento2-checkout is deliberately standalone: it must install into any Magento
+        # without pulling a single Nebula or Siteation package.
+        # Living in this monorepo makes that easy to erode by accident, so the promise is
+        # enforced here rather than by convention.
+        run: |
+          php -r '
+            $j = json_decode(file_get_contents("src/magento2-checkout/composer.json"), true);
+            $bad = array_filter(
+              array_keys($j["require"] ?? []),
+              static fn (string $p): bool => str_starts_with($p, "nebula/") || str_starts_with($p, "siteation/")
+            );
+            if ($bad !== []) {
+              fwrite(STDERR, "magento2-checkout must not require Nebula or Siteation packages, found: "
+                . implode(", ", $bad) . "\n");
+              exit(1);
+            }
+            echo "ok — no nebula/* or siteation/* in require\n";
+          '
+
+      - name: Assert no theme tokens
+        # The composer check above cannot see CSS: a var(--select-icon) in checkout.css would
+        # ship green. Theme tokens are read only through the tokens.css bridge, with a fallback.
+        run: php src/magento2-checkout/dev/assert-standalone-tokens.php
+
+      - name: Resolves with no siblings present
+        # Installed on its own, with no path repos and nothing else from this repo in
+        # sight. If someone adds a dependency that only resolves inside the monorepo,
+        # this step is what fails.
+        run: |
+          cp -r src/magento2-checkout "$RUNNER_TEMP/checkout-standalone"
+          cd "$RUNNER_TEMP/checkout-standalone"
+          composer config repositories.mage-os composer https://repo.mage-os.org/
+          composer config allow-plugins false
+          composer config --json policy.advisories.ignore-id '["PKSA-f9j7-4qg7-xnh7","PKSA-b567-hr8h-6y87","PKSA-xn7j-m1zk-v6f1"]'
+          composer update --no-interaction --no-progress --prefer-dist --ignore-platform-reqs
+
+  node-build:
+    name: theme build + typecheck + skin parity + cms-jit parity
+    runs-on: [self-hosted, nebula]
+    if: ${{ !github.event.pull_request.head.repo.fork }}
+    defaults:
+      run:
+        working-directory: src/magento2-theme-storefront/web
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          # Two commits so a pull request's merge commit keeps its base as HEAD^1, which the
+          # "Generated files are not committed" step diffs against.
+          fetch-depth: 2
+
+      - name: Generated files are not committed
+        # The safelist and dist/ are written on main by the generated-on-main job below,
+        # never by a pull request. Committed on a branch, they conflicted with every other
+        # open PR after each merge.
+        if: github.event_name == 'pull_request'
+        working-directory: .
+        run: |
+          # Whole-tree diff so rename detection can pair a moved file with its old path; a
+          # pure (R100) rename is not a regeneration and is allowed, anything else fails.
+          COMMITTED="$(git diff --name-status -M100% HEAD^1 HEAD \
+            | awk '$1 !~ /^R100/ { print $NF }' \
+            | grep -E '^src/magento2-theme-storefront/web/(dist/|css/generated/tailwind-scanned\.txt$)' || true)"
+          if [ -n "$COMMITTED" ]; then
+            echo "::error::This PR commits generated files. Drop them from the branch; main regenerates them after the merge."
+            echo "$COMMITTED"
+            exit 1
+          fi
+
+      - name: Setup PHP 8.3
+        # For the safelist regeneration only. Same box-not-download reasoning as php-static.
+        working-directory: .
+        run: |
+          BREW_PHP="/opt/homebrew/opt/php@8.3/bin"
+          if [ ! -x "$BREW_PHP/php" ]; then
+            echo "::error::php@8.3 is not installed on this runner. Run 'brew install php@8.3'."
+            exit 1
+          fi
+          echo "$BREW_PHP" >> "$GITHUB_PATH"
+
+      - name: Install the root dev harness
+        working-directory: .
+        run: |
+          # laminas-filter ^2.33 (via mage-os/framework) is blocked by an advisory fixed only in 3.x; owner call, nebula-dev-tools#69.
+          composer config --json policy.advisories.ignore-id '["PKSA-f9j7-4qg7-xnh7","PKSA-b567-hr8h-6y87","PKSA-xn7j-m1zk-v6f1"]'
+          composer update --no-interaction --no-progress --prefer-dist --ignore-platform-reqs
+
+      - name: Regenerate the template-class safelist
+        # A branch no longer carries its own safelist, so the build below would otherwise
+        # read main's and fail generated:sources on any template change. Same generator as
+        # `bin/magento nebula:storefront:build --scanned-only`, without a Magento install.
+        working-directory: .
+        run: php dev/regen-safelist.php
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '24'
+          # No remote `cache: npm`: on a self-hosted runner, npm's cache already lives on the
+          # local disk (~/.npm) where `npm ci` takes ~2s. Uploading/downloading a 405MB tarball
+          # across GitHub Actions Cache API stalls and times out on the host's outbound pipe.
+
+      - name: Install
+        # npm ci in the package, never a workspace install: hoisting resolves the theme
+        # against the docs site's Vite and silently changes the bundle
+        run: npm ci
+
+      - name: Vite build (fails on any CSS parse warning)
+        # esbuild downgrades css-syntax-error to a warning and exits 0, and a
+        # parse warning in this build has already shipped a silently truncated
+        # bundle once (T-04 / issue #43): a malformed comment killed the
+        # theme-wide template scan while every gate stayed green. Same vite
+        # build, plus a warning scan (tools/build-warnings-gate.mjs).
+        run: npm run build:gate
+
+      - name: Shipped CSS is ASCII
+        # No charset on the CSS response makes a raw UTF-8 character render as mojibake.
+        working-directory: .
+        run: dev/check-css-ascii.sh
+
+      - name: Token for the Suite repositories
+        id: app
+        uses: actions/create-github-app-token@v2.0.6
+        with:
+          app-id: ${{ secrets.SUITE_APP_ID }}
+          private-key: ${{ secrets.SUITE_APP_KEY }}
+          owner: Nebula-Suite
+          repositories: nebula-pro
+
+      # The CMS component templates live in Nebula-Suite/nebula-pro, which is private, so the
+      # checkout needs the Suite App token. Without it the
+      # checkout fails rather than the audit passing on nothing.
+      # TODO(consolidation): switch to Nebula-Suite/pro once it replaces nebula-pro (here and in the
+      # token's `repositories` above). dev/check-vocabulary.php reads either layout (packages/ or src/).
+      - name: Check out nebula-pro for the vocabulary audit
+        uses: actions/checkout@v7
+        with:
+          repository: Nebula-Suite/nebula-pro
+          token: ${{ steps.app.outputs.token }}
+          path: .ci/nebula-pro
+
+      - name: CMS component vocabulary (nebula:storefront:cms:vocabulary)
+        # Every class nebula-pro's component templates emit must be styled by a module.css or
+        # by the bundle just built, per skin. Same audit as `bin/magento nebula:storefront:cms:vocabulary`,
+        # without a Magento install. module-nebula-seo, whose FAQ templates emit classes the audit must
+        # see, is under src/ now, and the script reads every module there.
+        working-directory: .
+        run: php dev/check-vocabulary.php .ci/nebula-pro
+
+      - name: Unit tests (Vitest + jsdom)
+        # tests/unit runs against jsdom — no store, no browser, no build — so it
+        # can gate every push, unlike the Playwright suites (e2e.yml, on demand).
+        # Blocking from the first run, per the same rule as the PHPUnit job.
+        run: npm run test:unit
+
+      - name: Coverage report (informational)
+        # Prints the v8 coverage summary over ts/ into the job log. Reporting
+        # only: the coverage config carries no thresholds, so this step can
+        # only fail the way the blocking step above already failed — it never
+        # fails on a coverage regression. Gating on a number is a separate
+        # decision, taken deliberately or not at all.
+        run: npm run test:unit:coverage
+
+      - name: Lint (ESLint + Stylelint + Alpine single-statement gate)
+        # ESLint over ts/, Stylelint (correctness rules only, rationale in
+        # stylelint.config.js) over css/, and a gate rejecting multi-statement
+        # Alpine expressions in every storefront src/ .phtml — under @alpinejs/csp a
+        # second statement fails at runtime with no build-time signal, and it
+        # has shipped once (five header variants, a dead Escape handler).
+        run: npm run lint
+      - name: Typecheck (tsc --noEmit)
+        run: npm run typecheck
+
+      - name: Admin CMS-JIT bundle builds
+        # The bundle ships in nebula/magento2-storefront-pro (Nebula-Suite/nebula-pro), whose CI
+        # builds it from this project and fails on a stale commit. Here it is built into the
+        # ignored admin-dist/ so the parity step below tests what this Tailwind produces.
+        run: npm run build:admin
+
+      - name: CMS-JIT parity (the two compilers, and the three Tailwinds)
+        # WS4c ships two compilers for merchant-authored classes — the Tailwind CLI and
+        # the admin's browser — on the promise that an authored `mt-8` compiles to what a
+        # template's `mt-8` compiles to. Two compilers make that a claim; this makes it a
+        # check, and nothing else in the pipeline can see it (the PHP suites cannot run
+        # Tailwind, and the storefront cannot tell which compiler produced a row).
+        #
+        # It also asserts the three Tailwind packages resolve to ONE version. They had
+        # drifted under carets — the Vite plugin on 4.3.2 with its own nested copy while
+        # the CLI and the browser bundle were on 4.3.3 — so the storefront's CSS and a
+        # merchant's class were built by different compilers, and every gate stayed green
+        # because each compared two things that agreed with each other.
+        run: npm run jit:parity
+
+      - name: Child theme template pins match the parent
+        run: npm run child:parity
+
+  # ── Generated files, committed on main ──────────────────────────────────────
+  # The safelist and dist/ must be tracked (split.yml publishes tracked content only, and a
+  # consumer install has no Node), but a pull request that commits them conflicts with every
+  # other open one after each merge. So branches never commit them and this job does, once
+  # per merge, after node-build has proved the same build green.
+  #
+  # The only job with write access. Its push uses GITHUB_TOKEN, which does not start a new
+  # workflow run, so it cannot loop. For the same reason it dispatches split.yml after the push. A newer merge cancels this run through the concurrency
+  # group, and the newer run regenerates from a tree that already contains this one's inputs.
+  # That newer run is not guaranteed: GitHub once dropped the push trigger for a merge, and
+  # main kept no regen commit. So when this run finds main
+  # moved, it dispatches a run for main itself. A GITHUB_TOKEN dispatch does start a run,
+  # unlike its push, and that run is gated by node-build like any other.
+  generated-on-main:
+    name: commit generated files on main
+    if: (github.event_name == 'push' || github.event_name == 'workflow_dispatch') && github.ref == 'refs/heads/main'
+    needs: node-build
+    runs-on: [self-hosted, nebula]
+    permissions:
+      contents: write
+      actions: write
+    defaults:
+      run:
+        working-directory: src/magento2-theme-storefront/web
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Setup PHP 8.3
+        working-directory: .
+        run: |
+          BREW_PHP="/opt/homebrew/opt/php@8.3/bin"
+          if [ ! -x "$BREW_PHP/php" ]; then
+            echo "::error::php@8.3 is not installed on this runner. Run 'brew install php@8.3'."
+            exit 1
+          fi
+          echo "$BREW_PHP" >> "$GITHUB_PATH"
+
+      - name: Install the root dev harness
+        working-directory: .
+        run: |
+          # laminas-filter ^2.33 (via mage-os/framework) is blocked by an advisory fixed only in 3.x; owner call, nebula-dev-tools#69.
+          composer config --json policy.advisories.ignore-id '["PKSA-f9j7-4qg7-xnh7","PKSA-b567-hr8h-6y87","PKSA-xn7j-m1zk-v6f1"]'
+          composer update --no-interaction --no-progress --prefer-dist --ignore-platform-reqs
+
+      - name: Regenerate the template-class safelist
+        working-directory: .
+        run: php dev/regen-safelist.php
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '24'
+
+      - name: Install
+        run: npm ci
+
+      - name: Build and stage dist
+        # build:commit force-adds dist/, which .gitignore hides from a plain add (see
+        # web/.gitignore for why dist/ is both ignored and tracked).
+        run: npm run build:commit
+
+      - name: Commit and push
+        working-directory: .
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          # A second run for the same head is harmless, the concurrency group keeps one.
+          rerun_on_main() {
+            if ! gh workflow run ci.yml --repo "$GITHUB_REPOSITORY" --ref main; then
+              echo "::error::main moved past ${GITHUB_SHA} and the rerun could not be dispatched. Run 'gh workflow run ci.yml --ref main'."
+              exit 1
+            fi
+            echo "::notice::main moved past ${GITHUB_SHA}; dispatched a run for main to regenerate there."
+            exit 0
+          }
+          git add src/magento2-theme-storefront/web/css/generated/tailwind-scanned.txt
+          git fetch --quiet origin main
+          # Checked before the empty-diff exit: this tree lacks the newer head's inputs, so an
+          # empty diff here says nothing about whether that head needs a regen.
+          if [ "$(git rev-parse origin/main)" != "$GITHUB_SHA" ]; then
+            rerun_on_main
+          fi
+          if git diff --cached --quiet; then
+            echo "Generated files already match main."
+            exit 0
+          fi
+          git diff --cached --stat
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit --quiet -m "IMP Regenerate safelist and dist for ${GITHUB_SHA::8}"
+          if ! git push origin HEAD:main; then
+            # Only a race is rerun. Any other push failure would fail the same way in the
+            # dispatched run and dispatch again.
+            git fetch --quiet origin main
+            [ "$(git rev-parse origin/main)" != "$GITHUB_SHA" ] && rerun_on_main
+            exit 1
+          fi
+          # The push above is made with GITHUB_TOKEN, so split.yml's push trigger never fires for
+          # it and the mirrors would keep the dist from before this commit. A dispatch does start
+          # a run. It splits main's head, which is this commit or a newer one.
+          if ! gh workflow run split.yml --repo "$GITHUB_REPOSITORY" --ref main -f dry_run=false; then
+            echo "::error::Regenerated files are on main but split.yml could not be dispatched. Run 'gh workflow run split.yml --ref main -f dry_run=false'."
+            exit 1
+          fi
+          echo "::notice::Dispatched split.yml for the regen commit."
+
+  # ── Structural gates ─────────────────────────────────────────────────────────
+  # The estate's shared gate runner, which this repository has never run. Three
+  # baselines were recorded here on 2026-08-14 and 2026-08-22 against a harness
+  # that was never installed, and 549e3e5 said so in its own commit message:
+  # "this repository has no gate runner installed at all". They were unread for
+  # four weeks.
+  gates:
+    name: structural gates
+    runs-on: [self-hosted, nebula]
+    if: ${{ !github.event.pull_request.head.repo.fork }}
+    defaults:
+      run:
+        working-directory: ci-magento/package-source/siteation/frontend
+    steps:
+      - name: Setup PHP 8.3
+        working-directory: ${{ github.workspace }}
+        # Same box-not-download reasoning as php-static above.
+        run: |
+          BREW_PHP="/opt/homebrew/opt/php@8.3/bin"
+          if [ ! -x "$BREW_PHP/php" ]; then
+            echo "::error::php@8.3 is not installed on this runner. Run 'brew install php@8.3'."
+            exit 1
+          fi
+          echo "$BREW_PHP" >> "$GITHUB_PATH"
+
+      # From the public Mage-OS mirror, which serves Magento's own packages under their own names
+      # without credentials. It runs BEFORE the token step, with its own empty Composer home and
+      # every token variable blanked, so no credential is reachable: the global config on this
+      # runner keeps the GitHub token from earlier runs, and Composer would use it silently for
+      # the third-party dists that come from GitHub. The log line shows what the config holds.
+      # Rebuilt every run, because another job's checkout of the workspace root cleans untracked
+      # directories; its own cache keeps that to about half a minute after the first run.
+      # A failed dist download makes Composer fall back to a git clone, and on this runner that
+      # clone succeeds over SSH with the runner account's key, which no git config setting stops.
+      # So git is unreachable here: a stand-in that always fails comes first on PATH, and Composer
+      # then fails the step instead of cloning. The git and SSH variables close the same door for
+      # anything that finds the real git by absolute path.
+      - name: Magento 2.4.9 code tree for the gates (no credentials)
+        working-directory: ${{ github.workspace }}
+        env:
+          GITHUB_TOKEN: ""
+          COMPOSER_AUTH: ""
+          COMPOSER_HOME: ${{ runner.temp }}/composer-anonymous
+          COMPOSER_CACHE_DIR: ${{ runner.temp }}/../nebula-ci-anonymous-composer-cache
+          GIT_CONFIG_GLOBAL: /dev/null
+          GIT_CONFIG_NOSYSTEM: "1"
+          GIT_TERMINAL_PROMPT: "0"
+          GIT_SSH_COMMAND: "false"
+          SSH_AUTH_SOCK: ""
+        run: |
+          rm -rf "$COMPOSER_HOME" ci-magento
+          mkdir -p "$COMPOSER_HOME"
+          NO_GIT="$RUNNER_TEMP/no-git"
+          mkdir -p "$NO_GIT"
+          printf '#!/bin/sh\necho "git is disabled in this step" >&2\nexit 1\n' > "$NO_GIT/git"
+          chmod +x "$NO_GIT/git"
+          export PATH="$NO_GIT:$PATH"
+          if git --version >/dev/null 2>&1; then echo "::error::git is still reachable"; exit 1; fi
+          AUTH_KEYS="$(composer config -g --list 2>/dev/null | grep -i -E 'github-oauth|gitlab-token|gitlab-oauth|http-basic|bearer' | sed 's/\].*/]/')"
+          echo "global auth config: ${AUTH_KEYS:-none}"
+          echo "cache entries before: $(find "$COMPOSER_CACHE_DIR" -type f 2>/dev/null | wc -l | tr -d ' ')"
+          composer create-project --repository-url=https://mirror.mage-os.org/ \
+            magento/project-community-edition=2.4.9 ci-magento \
+            --no-install --no-interaction --no-progress --ignore-platform-reqs
+          # Magento 2.4.9 requires predis ^2.0 (every release blocked) and laminas-filter ^2.33 (fixed only in 3.x).
+          # Ignored by ID so block-insecure stays on for everything else. Owner call, see nebula-dev-tools#69.
+          composer config -d ci-magento --json policy.advisories.ignore-id '["PKSA-f9j7-4qg7-xnh7","PKSA-b567-hr8h-6y87","PKSA-xn7j-m1zk-v6f1"]'
+          composer install -d ci-magento --no-dev --no-interaction --no-progress --ignore-platform-reqs --prefer-dist
+
+      # Nebula-Suite/nebula-dev-tools is private and a workflow's checkout token reaches only its
+      # own repository, so Composer gets a Suite App token scoped to it.
+      - name: Token for the dev-tools package
+        id: devtools
+        uses: actions/create-github-app-token@v2.0.6
+        with:
+          app-id: ${{ secrets.SUITE_APP_ID }}
+          private-key: ${{ secrets.SUITE_APP_KEY }}
+          owner: Nebula-Suite
+          repositories: nebula-dev-tools
+
+      # The gates that need a Magento install find it by walking up from the checkout, so the
+      # checkout sits inside the code tree above, as Nebula-Admin's smoke job does.
+      - uses: actions/checkout@v7
+        with:
+          path: ci-magento/package-source/siteation/frontend
+
+      - name: Install dev-tools
+        env:
+          DEV_TOOLS_APP_TOKEN: ${{ steps.devtools.outputs.token }}
+        # Pinned to the commit named in dev-tools/nebula-dev-tools.pin, so a merge to the
+        # tooling repo cannot change this run's gates until a consumer PR takes it deliberately,
+        # together with whatever regenerations it requires (nebula-dev-tools#25).
+        run: |
+          echo "::add-mask::$DEV_TOOLS_APP_TOKEN"
+          COMPOSER_AUTH="$(printf '{"http-basic":{"github.com":{"username":"x-access-token","password":"%s"}}}' "$DEV_TOOLS_APP_TOKEN")"
+          echo "::add-mask::$COMPOSER_AUTH"
+          export COMPOSER_AUTH
+          PIN="$(grep -vE '^\s*#|^\s*$' dev-tools/nebula-dev-tools.pin | head -1)"
+          # The harness files (composer.json, baselines) live in the private repo under frontend/.
+          git -c url."https://x-access-token:${DEV_TOOLS_APP_TOKEN}@github.com/".insteadOf=https://github.com/ \
+            clone --quiet https://github.com/Nebula-Suite/nebula-dev-tools "$RUNNER_TEMP/nebula-dev-tools"
+          git -C "$RUNNER_TEMP/nebula-dev-tools" checkout --quiet "$PIN"
+          cp -R "$RUNNER_TEMP/nebula-dev-tools/frontend/." dev-tools/
+          composer require --working-dir=dev-tools --no-update "nebula/dev-tools:dev-main#${PIN}"
+          composer install --working-dir=dev-tools --no-interaction --no-progress --prefer-dist
+
+      - name: Composer auth.json is clean after installing dev-tools
+        run: bash dev/ci-composer-auth-guard.sh "installing dev-tools"
+
+      # phpcs reads only source tokens, so it needs no Magento tree. `phpcs.xml.dist` points the
+      # shared ruleset at src/ and blocks on errors only. That covers the packages that joined at the
+      # consolidation too: SEO and reviews ran the same ruleset in their own CI, and the product label
+      # bridge ran it in nebula-admin's.
+      - name: phpcs
+        run: dev-tools/vendor/bin/phpcs --warning-severity=0
+
+      # NAMED rather than all of them, and the exclusions are the point of the list.
+      #
+      # `registration` previously crashed with FileNotFoundError under the code/ layout
+      # assumption; nebula-dev-tools#39 / #45 fixed discovery, so it now tests and passes across
+      # all packages.
+      #
+      # `form-labels`, `a11y`, `definition-routes`, `xml-schemas` and the estate selftests were
+      # added after being unblocked.
+      #
+      # `css-sources` and `module-tests` were unblocked and added in Phase B: `css-sources` baselines
+      # the 7 child theme fallback directives, and `module-tests` is satisfied with unit tests added
+      # for CheckoutSkinShopify and CheckoutStoreInfo.
+      #
+      # `xml-schemas` runs here against the Magento code tree the job builds around the checkout.
+      # `inert-buttons` and `module-sequence` are local-only: they need a Magento install or the
+      # assembled estate (owner decision, nebula-dev-tools#44). The runner prints one line per
+      # gate saying so; a dev shop runs them. Nebula-Admin's CI still does.
+      #
+      # `css-classes` and `test-deps` run here since nebula-dev-tools#78 taught them the packages/*
+      # layout.
+      #
+      # TODO(consolidation): nebula-dev-tools discovers monorepo packages through packages/*/composer.json
+      # (and admin's code/*/*). src/* support is being added there; until a dev-tools commit with it is
+      # named in dev-tools/nebula-dev-tools.pin, the gates below see no packages here. The same pin bump
+      # must bring nebula-dev-tools/frontend/ (copied into dev-tools/ above) with its baselines rewritten
+      # from packages/ to src/, and re-recorded for the packages that joined: cookie consent, SEO,
+      # reviews and the product label bridge (SEO and reviews ran `nebula-gates` with every gate). Their data files are `dev-tools/css-classes-baseline.txt` (empty, no debt) and
+      # `dev-tools/magento-test-deps.json`. `inert-buttons` skips itself: no package overrides
+      # `widget/button.phtml`.
+      #
+      # `templates`, `dialog-display` and `html-surgery` were never inapplicable here, they were
+      # never asked.
+      #
+      # Anything added to the runner upstream does NOT run here until it is named. Revisit this
+      # list when nebula-dev-tools grows a gate.
+      - name: structural gates
+        run: >
+          dev-tools/vendor/bin/nebula-gates
+          manifests bundle-readme version-policy mass-actions
+          registration no-requirejs templates dialog-display html-surgery
+          form-labels a11y definition-routes
+          bootstrap-selftest a11y-selftest ci-root-selftest
+          version-policy-selftest manifests-selftest mass-actions-selftest
+          app-css-selftest cs-fixer-selftest runner-selftest
+          module-discovery-selftest splits-selftest css-bem-selftest
+          module-tests css-sources css-classes css-bem test-deps xml-schemas
+          --local-only=inert-buttons,module-sequence
+
+      - name: Composer auth.json is clean after the job
+        if: always()
+        run: bash dev/ci-composer-auth-guard.sh "the job"
+
+  # ── Free render smoke ────────────────────────────────────────────────────────
+  # Installs Magento with the storefront stack from this checkout, then requests the home page,
+  # a category and a product page under every gallery layout the packages ship. Unit tests stub
+  # template resolution, so a layout pointing at a phtml that does not exist passed every gate
+  # while every PDP returned 500 (#1321, fixed in #1322). The shop runs in developer mode, the
+  # only mode where Magento throws on a missing template instead of logging it and rendering 200.
+  # About two minutes on the self-hosted runner. Its own database and OpenSearch index prefix,
+  # dropped on exit, because the runner shares MariaDB and OpenSearch with the dev shops.
+  free-render-smoke:
+    name: Free render smoke
+    # magento-e2e marks the runner box with MariaDB and OpenSearch; the other nebula runners have neither.
+    runs-on: [self-hosted, nebula, magento-e2e]
+    if: ${{ !github.event.pull_request.head.repo.fork }}
+    timeout-minutes: 15
+    steps:
+      - name: Setup PHP 8.3
+        run: |
+          BREW_PHP="/opt/homebrew/opt/php@8.3/bin"
+          if [ ! -x "$BREW_PHP/php" ]; then
+            echo "::error::php@8.3 is not installed on this runner. Run 'brew install php@8.3'."
+            exit 1
+          fi
+          echo "$BREW_PHP" >> "$GITHUB_PATH"
+
+      - uses: actions/checkout@v7
+        with:
+          path: frontend
+
+      - name: Token for nebula-admin
+        id: admin
+        uses: actions/create-github-app-token@v2.0.6
+        with:
+          app-id: ${{ secrets.SUITE_APP_ID }}
+          private-key: ${{ secrets.SUITE_APP_KEY }}
+          owner: Nebula-Suite
+          repositories: nebula-admin
+
+      # The stack requires nebula/module-product-label-storefront, which is in src/ here and requires
+      # nebula/module-product-label from the private admin. dev/ci-admin-repo.sh reads both admin layouts
+      # and skips the admin's own copy of the bridge. TODO(consolidation): Nebula-Suite/admin once it
+      # replaces nebula-admin (here and in the token step above).
+      - name: Check out nebula-admin
+        uses: actions/checkout@v7
+        with:
+          repository: Nebula-Suite/nebula-admin
+          token: ${{ steps.admin.outputs.token }}
+          path: admin
+
+      - name: Magento 2.4.9 code tree (no credentials)
+        env:
+          GITHUB_TOKEN: ""
+          COMPOSER_AUTH: ""
+          COMPOSER_HOME: ${{ runner.temp }}/composer-render-smoke
+          COMPOSER_CACHE_DIR: ${{ runner.temp }}/../nebula-ci-anonymous-composer-cache
+        run: |
+          rm -rf "$COMPOSER_HOME" render-magento
+          mkdir -p "$COMPOSER_HOME"
+          composer create-project --repository-url=https://mirror.mage-os.org/ \
+            magento/project-community-edition=2.4.9 render-magento \
+            --no-install --no-interaction --no-progress --ignore-platform-reqs
+          # Magento 2.4.9 requires predis ^2.0 (every release blocked) and laminas-filter ^2.33 (fixed only in 3.x).
+          # Ignored by ID so block-insecure stays on for everything else. Owner call, see nebula-dev-tools#69.
+          composer config -d render-magento --json policy.advisories.ignore-id '["PKSA-f9j7-4qg7-xnh7","PKSA-b567-hr8h-6y87","PKSA-xn7j-m1zk-v6f1"]'
+          composer install -d render-magento --no-dev --no-interaction --no-progress --ignore-platform-reqs --prefer-dist
+
+      - name: Install, seed and request pages
+        env:
+          GITHUB_TOKEN: ""
+          COMPOSER_AUTH: ""
+          COMPOSER_HOME: ${{ runner.temp }}/composer-render-smoke
+          COMPOSER_CACHE_DIR: ${{ runner.temp }}/../nebula-ci-anonymous-composer-cache
+        run: |
+          command -v mysql >/dev/null || { echo "::error::mysql is not on PATH on runner $RUNNER_NAME"; exit 1; }
+          curl -sf localhost:9200 >/dev/null || { echo "::error::OpenSearch is not reachable on localhost:9200 on runner $RUNNER_NAME"; exit 1; }
+          PORT="$(php -r '$s = stream_socket_server("tcp://127.0.0.1:0"); echo explode(":", stream_socket_get_name($s, false))[1];')"
+          frontend/dev/ci-render-smoke.sh render-magento "ci_render_${GITHUB_RUN_ID}_${GITHUB_RUN_ATTEMPT}" "$PORT"
+
+      - name: Remove the code tree
+        if: always()
+        run: rm -rf render-magento "$RUNNER_TEMP/composer-render-smoke"
+
+  # ── Child theme own build ────────────────────────────────────────────────────
+  # The child theme template is the starting point for a merchant's own build. This copies it to
+  # app/design/frontend/Acme/Byo (and, in the second job, vendor/acme/byo), runs its own npm install
+  # and build, and requests the pages that need each of the five bundles from the own build.
+  # Its own database and OpenSearch index prefix, dropped on exit, as in pro-render-smoke.
+  child-build:
+    name: Child theme own build (${{ matrix.layout }})
+    runs-on: [self-hosted, nebula, magento-e2e]
+    if: ${{ !github.event.pull_request.head.repo.fork }}
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        layout: [app, vendor]
+    steps:
+      - name: Setup PHP 8.3
+        run: |
+          BREW_PHP="/opt/homebrew/opt/php@8.3/bin"
+          if [ ! -x "$BREW_PHP/php" ]; then
+            echo "::error::php@8.3 is not installed on this runner. Run 'brew install php@8.3'."
+            exit 1
+          fi
+          echo "$BREW_PHP" >> "$GITHUB_PATH"
+
+      - uses: actions/checkout@v7
+        with:
+          path: frontend
+
+      - name: Token for nebula-admin
+        id: admin
+        uses: actions/create-github-app-token@v2.0.6
+        with:
+          app-id: ${{ secrets.SUITE_APP_ID }}
+          private-key: ${{ secrets.SUITE_APP_KEY }}
+          owner: Nebula-Suite
+          repositories: nebula-admin
+
+      # The stack requires nebula/module-product-label-storefront, which is in src/ here and requires
+      # nebula/module-product-label from the private admin. dev/ci-admin-repo.sh reads both admin layouts
+      # and skips the admin's own copy of the bridge. TODO(consolidation): Nebula-Suite/admin once it
+      # replaces nebula-admin (here and in the token step above).
+      - name: Check out nebula-admin
+        uses: actions/checkout@v7
+        with:
+          repository: Nebula-Suite/nebula-admin
+          token: ${{ steps.admin.outputs.token }}
+          path: admin
+
+      - name: Magento 2.4.9 code tree (no credentials)
+        env:
+          GITHUB_TOKEN: ""
+          COMPOSER_AUTH: ""
+          COMPOSER_HOME: ${{ runner.temp }}/composer-child-build-${{ matrix.layout }}
+          COMPOSER_CACHE_DIR: ${{ runner.temp }}/../nebula-ci-anonymous-composer-cache
+        run: |
+          rm -rf "$COMPOSER_HOME" child-magento
+          mkdir -p "$COMPOSER_HOME"
+          composer create-project --repository-url=https://mirror.mage-os.org/ \
+            magento/project-community-edition=2.4.9 child-magento \
+            --no-install --no-interaction --no-progress --ignore-platform-reqs
+          # Magento 2.4.9 requires predis ^2.0 (every release blocked) and laminas-filter ^2.33 (fixed only in 3.x).
+          # Ignored by ID so block-insecure stays on for everything else. Owner call, see nebula-dev-tools#69.
+          composer config -d child-magento --json policy.advisories.ignore-id '["PKSA-f9j7-4qg7-xnh7","PKSA-b567-hr8h-6y87","PKSA-xn7j-m1zk-v6f1"]'
+          composer install -d child-magento --no-dev --no-interaction --no-progress --ignore-platform-reqs --prefer-dist
+
+      - name: Build the child and request pages
+        env:
+          GITHUB_TOKEN: ""
+          COMPOSER_AUTH: ""
+          COMPOSER_HOME: ${{ runner.temp }}/composer-child-build-${{ matrix.layout }}
+          COMPOSER_CACHE_DIR: ${{ runner.temp }}/../nebula-ci-anonymous-composer-cache
+        run: |
+          command -v mysql >/dev/null || { echo "::error::mysql is not on PATH on runner $RUNNER_NAME"; exit 1; }
+          curl -sf localhost:9200 >/dev/null || { echo "::error::OpenSearch is not reachable on localhost:9200 on runner $RUNNER_NAME"; exit 1; }
+          PORT="$(php -r '$s = stream_socket_server("tcp://127.0.0.1:0"); echo explode(":", stream_socket_get_name($s, false))[1];')"
+          frontend/dev/ci-child-build.sh child-magento "ci_child_${{ matrix.layout }}_${GITHUB_RUN_ID}_${GITHUB_RUN_ATTEMPT}" "$PORT" "${{ matrix.layout }}"
+
+      - name: Remove the code tree
+        if: always()
+        run: rm -rf child-magento "$RUNNER_TEMP/composer-child-build-${{ matrix.layout }}"
+
+  # ── Rendered contrast ────────────────────────────────────────────────────────
+  # axe-core's color-contrast rule over every skin, light and dark, on a fresh shop
+  #. The skin parity check in node-build reads token pairs
+  # without a store, so it cannot see what a skin's CSS does to a rendered page; this can.
+  # The demo skins live in the private Nebula-Suite/nebula-demos, which the workflow token cannot
+  # read, so the checkout uses a Suite App token. Only the skin packages are installed from it.
+  # Its own database and OpenSearch index prefix, dropped on exit, as in pro-render-smoke.
+  contrast-gate:
+    name: Rendered contrast
+    # magento-e2e marks the runner box with MariaDB and OpenSearch; the other nebula runners have neither.
+    runs-on: [self-hosted, nebula, magento-e2e]
+    if: ${{ !github.event.pull_request.head.repo.fork }}
+    timeout-minutes: 30
+    steps:
+      - name: Setup PHP 8.3
+        run: |
+          BREW_PHP="/opt/homebrew/opt/php@8.3/bin"
+          if [ ! -x "$BREW_PHP/php" ]; then
+            echo "::error::php@8.3 is not installed on this runner. Run 'brew install php@8.3'."
+            exit 1
+          fi
+          echo "$BREW_PHP" >> "$GITHUB_PATH"
+
+      - uses: actions/checkout@v7
+        with:
+          path: frontend
+
+      - name: Token for nebula-admin
+        id: admin
+        uses: actions/create-github-app-token@v2.0.6
+        with:
+          app-id: ${{ secrets.SUITE_APP_ID }}
+          private-key: ${{ secrets.SUITE_APP_KEY }}
+          owner: Nebula-Suite
+          repositories: nebula-admin
+
+      # The stack requires nebula/module-product-label-storefront, which is in src/ here and requires
+      # nebula/module-product-label from the private admin. dev/ci-admin-repo.sh reads both admin layouts
+      # and skips the admin's own copy of the bridge. TODO(consolidation): Nebula-Suite/admin once it
+      # replaces nebula-admin (here and in the token step above).
+      - name: Check out nebula-admin
+        uses: actions/checkout@v7
+        with:
+          repository: Nebula-Suite/nebula-admin
+          token: ${{ steps.admin.outputs.token }}
+          path: admin
+
+      - name: Token for nebula-demos
+        id: demos
+        uses: actions/create-github-app-token@v2.0.6
+        with:
+          app-id: ${{ secrets.SUITE_APP_ID }}
+          private-key: ${{ secrets.SUITE_APP_KEY }}
+          owner: Nebula-Suite
+          repositories: nebula-demos
+
+      - name: Demo skins from Nebula-Suite/nebula-demos
+        uses: actions/checkout@v7
+        with:
+          repository: Nebula-Suite/nebula-demos
+          token: ${{ steps.demos.outputs.token }}
+          path: demos
+          sparse-checkout: packages
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '24'
+          cache: npm
+          cache-dependency-path: frontend/src/magento2-theme-storefront/web/package-lock.json
+
+      # The browser lands in the runner's own Playwright cache and is reused across runs.
+      - name: Install Playwright and chromium
+        working-directory: frontend/src/magento2-theme-storefront/web
+        run: |
+          npm ci --no-audit --no-fund
+          npx playwright install chromium
+
+      - name: Magento 2.4.9 code tree (no credentials)
+        env:
+          GITHUB_TOKEN: ""
+          COMPOSER_AUTH: ""
+          COMPOSER_HOME: ${{ runner.temp }}/composer-contrast
+          COMPOSER_CACHE_DIR: ${{ runner.temp }}/../nebula-ci-anonymous-composer-cache
+        run: |
+          rm -rf "$COMPOSER_HOME" contrast-magento
+          mkdir -p "$COMPOSER_HOME"
+          composer create-project --repository-url=https://mirror.mage-os.org/ \
+            magento/project-community-edition=2.4.9 contrast-magento \
+            --no-install --no-interaction --no-progress --ignore-platform-reqs
+          # Magento 2.4.9 requires predis ^2.0 (every release blocked) and laminas-filter ^2.33 (fixed only in 3.x).
+          # Ignored by ID so block-insecure stays on for everything else. Owner call, see nebula-dev-tools#69.
+          composer config -d contrast-magento --json policy.advisories.ignore-id '["PKSA-f9j7-4qg7-xnh7","PKSA-b567-hr8h-6y87","PKSA-xn7j-m1zk-v6f1"]'
+          composer install -d contrast-magento --no-dev --no-interaction --no-progress --ignore-platform-reqs --prefer-dist
+
+      - name: Install, seed and measure every skin
+        env:
+          CI: '1'
+          GITHUB_TOKEN: ""
+          COMPOSER_AUTH: ""
+          COMPOSER_HOME: ${{ runner.temp }}/composer-contrast
+          COMPOSER_CACHE_DIR: ${{ runner.temp }}/../nebula-ci-anonymous-composer-cache
+        run: |
+          command -v mysql >/dev/null || { echo "::error::mysql is not on PATH on runner $RUNNER_NAME"; exit 1; }
+          curl -sf localhost:9200 >/dev/null || { echo "::error::OpenSearch is not reachable on localhost:9200 on runner $RUNNER_NAME"; exit 1; }
+          PORT="$(php -r '$s = stream_socket_server("tcp://127.0.0.1:0"); echo explode(":", stream_socket_get_name($s, false))[1];')"
+          frontend/dev/ci-contrast-gate.sh contrast-magento demos "ci_contrast_${GITHUB_RUN_ID}_${GITHUB_RUN_ATTEMPT}" "$PORT"
+
+      - name: Upload Playwright traces
+        if: failure()
+        uses: actions/upload-artifact@v7
+        continue-on-error: true
+        with:
+          name: contrast-gate-traces
+          path: frontend/src/magento2-theme-storefront/web/test-results/
+          retention-days: 3
+
+      - name: Remove the code tree
+        if: always()
+        run: rm -rf contrast-magento demos "$RUNNER_TEMP/composer-contrast"
+
+  # ── Packages that joined from their own repositories ─────────────────────────
+  # Ported from the CI of Nebula-Suite/module-nebula-cookie-consent, module-nebula-seo and
+  # module-nebula-reviews (each ran this on ubuntu-latest, with its own rootless unit harness in
+  # dev-tools/unit), plus the manifest and registration checks for the product label bridge, which
+  # nebula-admin's smoke job ran. Their phpcs and structural gates run in `gates` above, over src/.
+  # Each harness installs only the Magento packages its tests touch, from the public Mage-OS mirror:
+  # no credentials, no Magento root.
+  standalone-packages:
+    name: ${{ matrix.package }} (php ${{ matrix.php }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        # The declared floor and the current interpreter, as in the standalone repositories.
+        package:
+          - module-nebula-cookie-consent
+          - module-nebula-seo
+          - module-nebula-reviews
+          - module-nebula-product-label-storefront
+        php: ['8.3', '8.4']
+    defaults:
+      run:
+        working-directory: src/${{ matrix.package }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up PHP ${{ matrix.php }}
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: ${{ matrix.php }}
+          coverage: none
+          tools: composer:v2
+
+      # --no-check-all drops the publish/lock best-practice warnings; --no-check-version drops the
+      # "version field is present" warning (the bridge carries one, the others resolve through path
+      # repositories); --strict fails on anything left, i.e. a genuinely malformed manifest.
+      - name: Validate composer.json
+        run: composer validate --no-check-all --no-check-version --strict
+
+      # registration.php is require_once'd at composer autoload time, so a syntax error here fatals
+      # every install of every site that has this package.
+      - name: Lint registration.php
+        run: php -l registration.php
+
+      - name: Reviews bridge manifest and registration (SEO)
+        if: matrix.package == 'module-nebula-seo'
+        run: |
+          php -l packages/module-seo-reviews-bridge/registration.php
+          composer validate --no-check-all --no-check-version --strict packages/module-seo-reviews-bridge/composer.json
+
+      # The bridge has no harness of its own: its unit tests run in php-static, from the root suite.
+      - name: Cache unit harness deps
+        if: matrix.package != 'module-nebula-product-label-storefront'
+        uses: actions/cache@v4
+        with:
+          path: src/${{ matrix.package }}/dev-tools/unit/vendor
+          key: ${{ runner.os }}-php${{ matrix.php }}-${{ matrix.package }}-unit-${{ hashFiles(format('src/{0}/dev-tools/unit/composer.json', matrix.package)) }}
+          restore-keys: |
+            ${{ runner.os }}-php${{ matrix.php }}-${{ matrix.package }}-unit-
+
+      # Public mirror, no credentials. Plugins and scripts off: this is not a Magento install, only
+      # the classes the tests mock and extend.
+      - name: Install unit harness
+        if: matrix.package != 'module-nebula-product-label-storefront'
+        run: composer install --working-dir=dev-tools/unit --no-interaction --no-progress --prefer-dist --no-plugins --no-scripts
+
+      # BLOCKING. Each package's phpunit.xml.dist fails on warnings and risky tests too.
+      - name: phpunit
+        if: matrix.package != 'module-nebula-product-label-storefront'
+        run: dev-tools/unit/vendor/bin/phpunit
+
+      - name: phpstan (cookie consent)
+        if: matrix.package == 'module-nebula-cookie-consent'
+        run: dev-tools/unit/vendor/bin/phpstan analyse --memory-limit=2G --no-progress
+
+  cookie-consent-js:
+    name: cookie consent — vitest + typecheck + build
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: src/module-nebula-cookie-consent/view/frontend/web/js
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+          cache-dependency-path: src/module-nebula-cookie-consent/view/frontend/web/js/package-lock.json
+
+      - run: npm ci
+
+      - name: vitest
+        run: npm test
+
+      - name: typecheck
+        run: npm run typecheck
+
+      # module.js is committed so a store needs no Node; it must match what the sources build.
+      - name: module.js is up to date
+        run: |
+          npm run build
+          git diff --exit-code -- module.js
+
+  # ── SEO on a Magento root ────────────────────────────────────────────────────
+  # Ported from module-nebula-seo's `magento-root` job. What the jobs above cannot reach without a
+  # shop: the SEO unit tests its phpunit.xml.dist excludes, and the Playwright specs that run against
+  # any catalog (precedence, sitemap-hreflang, robots-meta-defaults). The shop is the one
+  # nebula-sample's own CI builds (Magento 2.4.9, Nebula Free, the sample catalog) with SEO added;
+  # src/module-nebula-seo/dev/ci-magento-root.sh then adds a second store view and serves it. Its own
+  # database and OpenSearch prefix, dropped on exit.
+  #
+  # TODO(consolidation): nebula-sample's dev-tools/ci-install.sh reads a fixed workspace of sibling
+  # checkouts: src/nebula-admin (code/Nebula/*), src/nebula-storefront/packages/* and
+  # src/module-nebula-seo. This job fakes that layout from this checkout with two symlinks (see
+  # "Workspace layout for ci-install.sh"). Rework it when Nebula-Suite/sample-data replaces
+  # nebula-sample and its install script learns the src/ layout, and switch nebula-admin to
+  # Nebula-Suite/admin then. Note that ci-install.sh pins every storefront package to 1.0.0, so the
+  # stack's `nebula/module-product-label-storefront: ^1.4` resolves only while the admin checkout
+  # still carries its own copy of the bridge.
+  seo-magento-root:
+    name: SEO on a Magento root (phpunit + Playwright)
+    needs: [gates, standalone-packages]
+    # Once per change, and never for a fork's pull request (self-hosted runner, Suite App secrets).
+    if: (github.event_name == 'pull_request' && !github.event.pull_request.head.repo.fork) || github.ref == 'refs/heads/main'
+    # magento-e2e marks the runner box with MariaDB and OpenSearch; the other nebula runners have neither.
+    runs-on: [self-hosted, nebula, magento-e2e]
+    timeout-minutes: 25
+    env:
+      DB_NAME: ci_seo_${{ github.run_id }}_${{ github.run_attempt }}
+      OS_PREFIX: ci_seo_${{ github.run_id }}_${{ github.run_attempt }}
+      WORK: ${{ github.workspace }}/../seo-root-${{ github.run_id }}-${{ github.run_attempt }}
+    steps:
+      - name: Set up PHP 8.4
+        run: |
+          BREW_PHP="/opt/homebrew/opt/php@8.4/bin"
+          if [ ! -x "$BREW_PHP/php" ]; then
+            echo "::error::php@8.4 is not installed on this runner. Run 'brew install php@8.4'."
+            exit 1
+          fi
+          echo "$BREW_PHP" >> "$GITHUB_PATH"
+          INI_DIR="$RUNNER_TEMP/php-ini"
+          mkdir -p "$INI_DIR"
+          echo "memory_limit=4G" > "$INI_DIR/zz-ci.ini"
+          echo "PHP_INI_SCAN_DIR=:$INI_DIR" >> "$GITHUB_ENV"
+
+      - name: Check out this repository
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+          path: src/nebula-storefront
+
+      - name: Workspace layout for ci-install.sh
+        run: |
+          ln -sfn src src/nebula-storefront/packages
+          ln -sfn nebula-storefront/src/module-nebula-seo src/module-nebula-seo
+          test -f src/nebula-storefront/packages/magento2-storefront-stack/composer.json
+          test -x src/module-nebula-seo/dev/ci-magento-root.sh
+
+      - name: Token for the Suite source repositories
+        id: suite
+        uses: actions/create-github-app-token@v2.0.6
+        with:
+          app-id: ${{ secrets.SUITE_APP_ID }}
+          private-key: ${{ secrets.SUITE_APP_KEY }}
+          owner: Nebula-Suite
+          repositories: nebula-sample,nebula-admin,magento2-seed,nebula-dev-tools
+
+      - name: Check out nebula-sample
+        uses: actions/checkout@v7
+        with:
+          repository: Nebula-Suite/nebula-sample
+          ref: main
+          token: ${{ steps.suite.outputs.token }}
+          persist-credentials: false
+          path: sample
+
+      - name: Check out nebula-admin
+        uses: actions/checkout@v7
+        with:
+          repository: Nebula-Suite/nebula-admin
+          ref: main
+          token: ${{ steps.suite.outputs.token }}
+          persist-credentials: false
+          path: src/nebula-admin
+
+      - name: Check out magento2-seed
+        uses: actions/checkout@v7
+        with:
+          repository: Nebula-Suite/magento2-seed
+          ref: main
+          token: ${{ steps.suite.outputs.token }}
+          persist-credentials: false
+          path: src/magento2-seed
+
+      - name: Harness from the private nebula-dev-tools
+        env:
+          GIT_CONFIG_COUNT: "2"
+          GIT_CONFIG_KEY_0: url.https://x-access-token:${{ steps.suite.outputs.token }}@github.com/.insteadOf
+          GIT_CONFIG_VALUE_0: https://github.com/
+          GIT_CONFIG_KEY_1: credential.helper
+          GIT_CONFIG_VALUE_1: ""
+        run: |
+          PIN="$(grep -vE '^\s*#|^\s*$' src/nebula-admin/dev-tools/nebula-dev-tools.pin | head -1)"
+          rm -rf "$RUNNER_TEMP/nebula-dev-tools"
+          git clone --quiet https://github.com/Nebula-Suite/nebula-dev-tools "$RUNNER_TEMP/nebula-dev-tools"
+          git -C "$RUNNER_TEMP/nebula-dev-tools" checkout --quiet "$PIN"
+          test -d "$RUNNER_TEMP/nebula-dev-tools/admin"
+          cp -R "$RUNNER_TEMP/nebula-dev-tools/admin/." src/nebula-admin/dev-tools/
+
+      - name: Check out the StoreInfo modules
+        run: |
+          for module in magento2-storeinfo-menus magento2-storeinfo-usps; do
+            rm -rf "src/$module"
+            git clone --quiet "https://github.com/Siteation/$module" "src/$module"
+            git -C "src/$module" checkout --quiet "$(git -C "src/$module" tag --list '2.*' --sort=-v:refname | head -1)"
+          done
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '24'
+
+      - name: Magento 2.4.9 with Nebula Free
+        run: bash sample/dev-tools/ci-install.sh baseline
+
+      - name: The sample catalog
+        run: bash sample/dev-tools/ci-install.sh install
+
+      - name: phpunit and Playwright on the shop
+        run: |
+          PORT="$(php -r '$s = stream_socket_server("tcp://127.0.0.1:0"); echo explode(":", stream_socket_get_name($s, false))[1];')"
+          src/module-nebula-seo/dev/ci-magento-root.sh "$WORK/shop" src/nebula-admin "$PORT"
+
+      - name: Upload Playwright traces
+        if: failure()
+        uses: actions/upload-artifact@v7
+        continue-on-error: true
+        with:
+          name: seo-magento-root-traces
+          path: ${{ env.WORK }}/shop/var/seo-playwright/test-results/
+          retention-days: 3
+
+      - name: Drop the disposable shop
+        if: always()
+        run: bash sample/dev-tools/ci-install.sh cleanup

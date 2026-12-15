@@ -1,0 +1,24 @@
+<?xml version="1.0"?>
+<!--
+    The survival declaration. This is the whole seam from a module's side.
+
+    It names exactly one class, StripRules, and only as the subject of a <type>. That is what makes
+    it safe to ship to a store where the layout strip is not installed: a class named only as a
+    subject is never resolved, and setup:di:compile passes. A class in the object position (a
+    constructor argument, or a <plugin type>) would be reflected on and a missing one is a hard
+    failure. Everything below is strings and booleans.
+-->
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:framework:ObjectManager/etc/config.xsd">
+    <type name="Nebula\LayoutStrip\Model\StripRules">
+        <arguments>
+            <argument name="keptBlocks" xsi:type="array">
+                <item name="Acme_LayoutProbe" xsi:type="array">
+                    <item name="default.xml" xsi:type="array">
+                        <item name="acme.layout.probe" xsi:type="boolean">true</item>
+                    </item>
+                </item>
+            </argument>
+        </arguments>
+    </type>
+</config>
