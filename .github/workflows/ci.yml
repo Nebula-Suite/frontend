@@ -457,18 +457,7 @@ jobs:
       run:
         working-directory: src/magento2-theme-storefront/web
     steps:
-      # The protect-main ruleset only lets the Suite App push to main; GITHUB_TOKEN cannot bypass it.
-      - name: Token for the push to main
-        id: app
-        uses: actions/create-github-app-token@v2.0.6
-        with:
-          app-id: ${{ secrets.SUITE_APP_ID }}
-          private-key: ${{ secrets.SUITE_APP_KEY }}
-          repositories: frontend
-
       - uses: actions/checkout@v7
-        with:
-          token: ${{ steps.app.outputs.token }}
 
       - name: Setup PHP 8.3
         working-directory: .
@@ -503,6 +492,18 @@ jobs:
         # web/.gitignore for why dist/ is both ignored and tracked).
         run: npm run build:commit
 
+      # Minted last so the bypass-capable token is not present while install scripts run. The
+      # protect-main ruleset only lets the Suite App push to main; GITHUB_TOKEN cannot bypass it.
+      - name: Token for the push to main
+        id: app
+        uses: actions/create-github-app-token@v2.0.6
+        with:
+          app-id: ${{ secrets.SUITE_APP_ID }}
+          private-key: ${{ secrets.SUITE_APP_KEY }}
+          repositories: frontend
+          permission-contents: write
+          permission-actions: write
+
       - name: Commit and push
         working-directory: .
         env:
@@ -532,7 +533,7 @@ jobs:
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git commit --quiet -m "IMP Regenerate safelist and dist for ${GITHUB_SHA::8}"
-          if ! git push origin HEAD:main; then
+          if ! git push "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" HEAD:main; then
             # Only a race is rerun. Any other push failure would fail the same way in the
             # dispatched run and dispatch again.
             git fetch --quiet origin main
