@@ -1,0 +1,45 @@
+# Analyse a Pro package against the free admin theme it extends — in a STANDALONE clone.
+#
+# THE BLOCKER WAS A PATH, NOT AN ARCHITECTURE.
+#
+# `phpstan-pro.neon.dist` in the admin repo analyses Pro code by naming siblings — `../module-
+# nebula-cms/code` and so on. That works on a developer machine and cannot work in CI, because a
+# bare checkout of one Pro repository has no siblings, and PHPStan fails hard on a path that does
+# not exist. So eight repositories carrying roughly 20,000 lines of PHP had no static analysis of
+# their own until 2026-08-06, and none that CI could run at all.
+#
+# But every Pro package already declares `qoliber/nebula-admin-theme` as a hard `require` — it has
+# to, because there is no Pro admin theme and a Pro module renders inside the free one. So in a
+# standalone clone, `composer install` puts the free package in `vendor/` by itself. Pointing at it
+# there instead of at a sibling makes the same gate CI-runnable with no other change.
+#
+# WHY scanDirectories AND NOT paths
+#
+# `paths` means "analyse this and report its errors". The free package has its own gate and its own
+# baseline; re-reporting its 104 baselined errors inside a Pro package's build would drown the
+# package's own findings and make its baseline meaningless. `scanDirectories` means "know these
+# classes exist, do not judge them", which is exactly the relationship: the free code is the
+# contract this package is written against, not code this package owns.
+#
+# USAGE, from a Pro package root:
+#
+#   vendor/bin/phpstan analyse -c vendor/nebula/dev-tools/phpstan/against-free.neon
+#
+# or, more usually, from the package's own phpstan.neon:
+#
+#   includes:
+#       - vendor/nebula/dev-tools/phpstan/against-free.neon
+#   parameters:
+#       paths:
+#           - code
+#       magento:
+#           magentoRoot: %currentWorkingDirectory%/../../..
+
+includes:
+    - base.neon
+
+parameters:
+    scanDirectories:
+        # Where composer puts the free package in a standalone clone. Relative to the consumer's
+        # working directory, which is where phpstan is invoked from.
+        - vendor/qoliber/nebula-admin-theme/code

@@ -1,0 +1,112 @@
+<?xml version="1.0"?>
+<ruleset name="Nebula">
+    <description>
+        The Nebula coding standard: PSR-12 plus a curated set of Magento2 sniffs.
+
+        THIS FILE IS THE STANDARD FOR EVERY NEBULA REPOSITORY. It holds the rules and the
+        reasoning behind each exclusion, and deliberately holds NO `&lt;file&gt;` element — a
+        consumer's phpcs.xml.dist references this ruleset and names its own paths, because that is
+        the only part that genuinely differs between the admin, the nine Pro packages and anything
+        added later.
+
+        Extracted from Nebula-Admin/phpcs.xml.dist on 2026-08-13, unchanged. Every repository that
+        had a copy of these rules had a copy that could drift; the argument is the same one already
+        written into phpstan-pro.neon.dist's header, applied one level up.
+    </description>
+
+    <!--
+        The estate layout, so the exclusions are shared too. Every Nebula package uses
+        code/Vendor/Module/ as of 2026-08-06, when the last two flat-layout repositories moved, so
+        these patterns mean the same thing everywhere and do not belong in each consumer.
+    -->
+    <exclude-pattern>code/*/*/Test/*</exclude-pattern>
+    <exclude-pattern>code/*/*/docs/*</exclude-pattern>
+    <exclude-pattern>code/*/*/dev/*</exclude-pattern>
+
+    <rule ref="PSR12">
+        <!--
+            Magento\Backend\App\AbstractAction and many parent blocks declare protected methods
+            with leading underscores (_isAllowed, _beforeToHtml, _getHeaderHtml, _getFooterHtml,
+            _getExtraJs, _getChildrenElementsHtml, _getElementHtml). An override cannot be renamed
+            without breaking the contract.
+        -->
+        <exclude name="PSR2.Methods.MethodDeclaration.Underscore"/>
+
+        <!--
+            PSR-12 was designed for pure .php files. Embedded PHP-in-HTML (.phtml) breaks the
+            indentation rules, because the surrounding HTML container sets the visual scope rather
+            than the PHP token stack. php-cs-fixer owns .phtml indentation; phpcs PSR-12 still
+            enforces semantics (line length, naming) on .phtml.
+        -->
+        <exclude name="Generic.WhiteSpace.ScopeIndent"/>
+        <exclude name="PSR2.ControlStructures.SwitchDeclaration.IndentCase"/>
+        <exclude name="Squiz.WhiteSpace.ScopeClosingBrace"/>
+    </rule>
+
+    <rule ref="Generic.Files.LineLength">
+        <properties>
+            <!--
+                lineLimit (warning) at 130 — accommodates Magento namespaces.
+                absoluteLineLimit (error) at 300 — a soft cap for .php files.
+                Templates carry inline SVG paths and Tailwind utility chains that legitimately
+                exceed 300 characters, so .phtml is excluded from the hard limit while keeping the
+                warning, so an unusually long line still surfaces in review.
+            -->
+            <property name="lineLimit" value="130"/>
+            <property name="absoluteLineLimit" value="300"/>
+        </properties>
+        <exclude-pattern>*.phtml</exclude-pattern>
+    </rule>
+
+    <!--
+        Curated Magento2 sniffs — the high-signal ones only. The full Magento2 standard fights
+        Nebula's deliberate style (terse PHPDoc, Tailwind utility chains); these are the security,
+        correctness and performance sniffs.
+    -->
+    <rule ref="Magento2.Security.XssTemplate"/>
+    <rule ref="Magento2.Performance.ForeachArrayMerge"/>
+    <rule ref="Magento2.Legacy.EscapeMethodsOnBlockClass"/>
+
+    <!--
+        Magento2.CodeAnalysis.EmptyBlock.DetectedCatch flags `catch (\Throwable) { /* comment */ }`
+        swallows. Nebula uses that pattern deliberately in defensive fallbacks, each with a
+        one-line rationale, so it is suppressed globally rather than annotated case by case.
+
+        Note what this does NOT excuse, since 2026-08-13: a swallow that hides a per-item failure
+        behind a whole-collection one. See the free package's
+        docs/ai/knowledge/decisions/content-failure-is-per-node.md — this sniff would not have
+        caught that, and no sniff would have.
+    -->
+    <rule ref="Magento2.CodeAnalysis.EmptyBlock">
+        <severity>0</severity>
+    </rule>
+
+    <!--
+        Magento2.Functions.DiscouragedFunction prefers DriverInterface over native PHP filesystem
+        calls. Reasonable for runtime and storefront paths, counterproductive in console commands
+        that read and write local files outside Magento's DI bootstrap.
+    -->
+    <rule ref="Magento2.Functions.DiscouragedFunction">
+        <exclude-pattern>code/*/*/Console/Command/*</exclude-pattern>
+    </rule>
+
+    <!--
+        Magento2.Templates.ObjectManager: Nebula's snippet templates carry a defensive
+        ObjectManager fallback for when a view_model is not passed through $block->getData. Each
+        is annotated inline with `// nebula:allow-object-manager` and tracked as P2 architectural
+        debt. Suppressed globally rather than touching every inline comment.
+    -->
+    <rule ref="Magento2.Templates.ObjectManager">
+        <severity>0</severity>
+    </rule>
+
+    <arg name="extensions" value="php,phtml"/>
+    <arg name="colors"/>
+    <arg value="sp"/>
+
+    <!--
+        Block on errors; show warnings without failing. That lets CI gate on the error count while
+        the warning backlog (mostly the 130-character soft limit) is driven down over time.
+    -->
+    <config name="ignore_warnings_on_exit" value="1"/>
+</ruleset>

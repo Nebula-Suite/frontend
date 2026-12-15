@@ -84,7 +84,7 @@ or the `before.body.end` container, never `head.additional`, and its blocks are 
 ## Development
 
 ```sh
-composer install --working-dir=dev-tools          # phpcs and structural gates (private dev-tools)
+composer install --working-dir=dev-tools          # phpcs and structural gates
 dev-tools/vendor/bin/phpcs
 composer install --working-dir=dev-tools/unit --no-plugins --no-scripts
 dev-tools/unit/vendor/bin/phpunit                 # unit tests without a Magento root

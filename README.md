@@ -100,7 +100,7 @@ Two related packages stay in their own repositories because they are useful outs
 src/        the packages (above), one directory per mirror repository
 docs/       user and developer docs, assembled into the docs site by Nebula-Suite/nebula-docs
 dev/        CI scripts, seed scripts for test data, the PHPUnit bootstrap and stubs
-dev-tools/  the split map (splits.json) and the nebula-dev-tools pin CI runs the gates from
+dev-tools/  the split map (splits.json), the gate harness and the shared gates package (shared/)
 ```
 
 ## Development
@@ -156,8 +156,8 @@ npm ci --prefix package-source/frontend/src/magento2-theme-storefront/web \
 
 ## Publishing (splits)
 
-The `Split` workflow (`.github/workflows/split.yml`, calling the shared engine in
-Nebula-Suite/nebula-dev-tools) runs `git subtree split` for each entry of
+The `Split` workflow (`.github/workflows/split.yml`, calling the engine in
+`split-engine.yml`) runs `git subtree split` for each entry of
 [`dev-tools/splits.json`](dev-tools/splits.json) on every push to `main`, and fast-forwards the mirror's
 `main` to the result; a tag on this repository (`1.2.0` or `v1.2.0`) is pushed to every mirror as well.
 Nothing is force pushed: a mirror whose `main` is not an ancestor of the split fails, which is why every

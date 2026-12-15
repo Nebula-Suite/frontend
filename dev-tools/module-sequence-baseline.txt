@@ -1,0 +1,17 @@
+# Module sequences whose package this package uses but does not require — 2026-08-14.
+#
+# Each line is: <owning module> <sequenced module> <the Composer package it is not requiring>.
+# `check_module_sequence.py` is green over these and fails on the next one.
+#
+# This is a snapshot of an estate-wide convention rather than a set of accepted exceptions: 58
+# pairs across the estate, of which 49 are in Nebula-Admin. Almost every Nebula manifest declares
+# `magento/framework` and nothing else, then uses `Magento\Backend\...` and the rest freely.
+#
+# Nothing has broken because nothing installs these packages alone — every Nebula store got its
+# Magento modules from `magento/product-community-edition`, which requires all of them, so the
+# missing declarations are satisfied by accident. That ends when the metapackage conversion
+# (P1-G3) makes the module packages individually installable. Clearing this list belongs to that
+# work rather than to the gate that found it.
+Nebula_StorefrontCore Magento_ConfigurableProduct magento/module-configurable-product
+Nebula_StorefrontCore Magento_Csp magento/module-csp
+Nebula_StorefrontCore Magento_Customer magento/module-customer
