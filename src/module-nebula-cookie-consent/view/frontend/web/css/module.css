@@ -208,15 +208,15 @@
     --switch-thumb: var(--color-surface, #ffffff);
     appearance: none;
     flex: none;
-    width: 3rem;
-    height: 1.75rem;
+    width: 2.75rem;
+    height: 1.5rem;
     margin: 0;
     padding: 0;
     border: 0;
     background-color: var(--color-muted, #4b5563);
     background-image: radial-gradient(circle closest-side, var(--switch-thumb) 97%, transparent 100%);
     background-repeat: no-repeat;
-    background-size: 1.375rem 1.375rem;
+    background-size: 1.125rem 1.125rem;
     background-position: var(--switch-inset) 50%;
     border-radius: 999px;
     cursor: pointer;
@@ -227,6 +227,11 @@
     --switch-thumb: var(--color-on-primary, #ffffff);
     background-color: var(--color-primary, #1d4ed8);
     background-position: calc(100% - var(--switch-inset)) 50%;
+}
+
+/* The storefront base styles a switch with its own ::after thumb; ours is the background image. */
+.nebula-cookie-consent [role="switch"]::after {
+    content: none;
 }
 
 [dir="rtl"] .nebula-cookie-consent [role="switch"] {
