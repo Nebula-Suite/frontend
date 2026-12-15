@@ -1,0 +1,62 @@
+/*
+ * Aligned rows: every card in the listing spans four row tracks of the grid (head, meta, options,
+ * action) and takes them over as a subgrid, so name, price and button sit on one line per card row.
+ * Promo bands and tiles are pinned by card row (--grid-row), so they are scaled to the same tracks.
+ */
+@supports (grid-template-rows: subgrid) {
+    .nft-grid-aligned {
+        --_card-rows: 4;
+        row-gap: 0;
+    }
+
+    .nft-grid-aligned > li.card {
+        display: grid;
+        grid-row: span var(--_card-rows);
+        grid-template-rows: subgrid;
+        container: none;
+        margin-block-end: var(--grid-row-gap, 2.5rem);
+    }
+
+    .nft-grid-aligned > :is(.nft-grid-promo, .nft-grid-tile) {
+        grid-row: span var(--_card-rows);
+        margin-block-end: var(--grid-row-gap, 2.5rem);
+    }
+
+    .nft-grid-aligned > :is(.nft-grid-promo, .nft-grid-tile)[style*="--grid-row"] {
+        grid-row: calc((var(--grid-row) - 1) * var(--_card-rows) + 1) / span var(--_card-rows);
+    }
+
+    .nft-grid-aligned > li.card > .card-body {
+        display: grid;
+        grid-row: 1 / span var(--_card-rows);
+        grid-template-rows: subgrid;
+        height: auto;
+    }
+
+    /* A container cannot be a subgrid, so the cells carry the container and the card does not. */
+    .nft-grid-aligned :is(.card, .card-body) > :is(.card-head, .card-link, .card-meta, .card-options, .card-action) {
+        container: product-card / inline-size;
+    }
+
+    .nft-grid-aligned :is(.card, .card-body) > .card-options {
+        position: relative;
+        z-index: 1;
+    }
+
+    .nft-grid-aligned :is(.card, .card-body) > :is(.card-head, .card-link) {
+        grid-row: 1;
+    }
+
+    .nft-grid-aligned :is(.card, .card-body) > .card-meta {
+        grid-row: 2;
+    }
+
+    .nft-grid-aligned :is(.card, .card-body) > .card-options {
+        grid-row: 3;
+    }
+
+    .nft-grid-aligned :is(.card, .card-body) > .card-action {
+        grid-row: 4;
+        align-self: end;
+    }
+}

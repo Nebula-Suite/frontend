@@ -1,0 +1,35 @@
+/*
+ * The one grid primitive for card listings. No breakpoints: the track count falls out of
+ * --grid-card-min (the narrowest a card gets), capped at --grid-max-cols. Skins set the tokens only.
+ *
+ *   --grid-card-min    narrowest card
+ *   --grid-gap         gap between columns; --grid-row-gap between rows
+ *   --grid-max-cols    column cap; the default is high enough to mean "no cap"
+ */
+.nft-grid,
+[data-nft-rv-grid],
+[data-nft-rc-grid] {
+    --_cols: var(--grid-max-cols, 100);
+    --_min: max(var(--grid-card-min, 12.5rem), (100% - (var(--_cols) - 1) * var(--grid-gap, 1.5rem)) / var(--_cols));
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, var(--_min)), 1fr));
+    gap: var(--grid-row-gap, 2.5rem) var(--grid-gap, 1.5rem);
+}
+
+ol.nft-grid {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.nft-grid-strip {
+    --grid-max-cols: 4;
+}
+
+.c-pdp-strip > [data-nft-rv-grid],
+.c-pdp-strip > [data-nft-rc-grid],
+.compare-recent [data-nft-rc-grid] {
+    --grid-max-cols: 4;
+    --grid-row-gap: 1rem;
+    --grid-gap: 1rem;
+}

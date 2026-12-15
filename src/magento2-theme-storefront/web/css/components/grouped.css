@@ -1,0 +1,149 @@
+/* Associated items of a grouped product (Magento_GroupedProduct::product/view/type/grouped.phtml). */
+.grouped-items > h2 {
+    font-size: var(--text-sm);
+    line-height: var(--text-sm--line-height);
+    font-weight: var(--font-weight-medium);
+    color: var(--color-fg);
+}
+
+.grouped-items > p {
+    margin-block-start: calc(var(--spacing) * 3);
+    font-size: var(--text-sm);
+    line-height: var(--text-sm--line-height);
+    color: var(--color-muted);
+}
+
+.grouped-items > table {
+    inline-size: 100%;
+    margin-block-start: calc(var(--spacing) * 3);
+    font-size: var(--text-sm);
+    line-height: var(--text-sm--line-height);
+
+    & :is(th, td):not(:last-child) {
+        padding-inline-end: calc(var(--spacing) * 4);
+    }
+
+    & > thead > tr {
+        border-block-end: 1px solid var(--color-border);
+        text-align: start;
+        font-size: var(--text-xs);
+        line-height: var(--text-xs--line-height);
+        text-transform: uppercase;
+        letter-spacing: 0.025em;
+        color: var(--color-muted);
+
+        & > th {
+            padding-block: calc(var(--spacing) * 2);
+            font-weight: var(--font-weight-medium);
+        }
+    }
+
+    & > tbody > tr {
+        border-color: var(--color-border);
+
+        &:not(:last-child) {
+            border-block-end: 1px solid var(--color-border);
+        }
+
+        & > td {
+            padding-block: calc(var(--spacing) * 3);
+            vertical-align: top;
+        }
+
+        & > td:first-child {
+            font-weight: var(--font-weight-medium);
+            color: var(--color-fg);
+        }
+
+        & > td:nth-child(2) {
+            color: var(--color-fg);
+        }
+    }
+
+    & img {
+        inline-size: calc(var(--spacing) * 12);
+        min-inline-size: calc(var(--spacing) * 12);
+        block-size: calc(var(--spacing) * 12);
+        max-inline-size: none;
+        object-fit: contain;
+        border-radius: var(--radius-control);
+        background: var(--color-surface);
+    }
+
+    & [data-stock="low"] {
+        display: block;
+        margin-block-start: var(--spacing);
+        font-size: var(--text-xs);
+        line-height: var(--text-xs--line-height);
+        font-weight: var(--font-weight-semibold);
+        color: var(--bundle-warn);
+    }
+
+    /* Only the picture dims, so the name, price and stock line keep their contrast. */
+    & tr[data-sold-out] img {
+        opacity: 0.45;
+        filter: grayscale(1);
+    }
+
+    & [data-tier] {
+        margin-block-start: var(--spacing);
+        font-size: var(--text-xs);
+        line-height: var(--text-xs--line-height);
+        font-weight: var(--font-weight-medium);
+        color: var(--color-accent);
+    }
+
+    & [data-stock="out"] {
+        font-size: var(--text-xs);
+        line-height: var(--text-xs--line-height);
+        font-weight: var(--font-weight-medium);
+        color: var(--color-error);
+    }
+}
+
+/* Phone: each item becomes a row, so a long name gets the full line instead of a third of it. */
+@media (width < 30rem) {
+    .grouped-items > table {
+        & > thead {
+            position: absolute;
+            inline-size: 1px;
+            block-size: 1px;
+            overflow: hidden;
+            clip-path: inset(50%);
+            white-space: nowrap;
+        }
+
+        & > tbody > tr {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) auto;
+            align-items: center;
+            column-gap: calc(var(--spacing) * 3);
+            row-gap: calc(var(--spacing) * 2);
+            padding-block: calc(var(--spacing) * 3);
+
+            & > td {
+                padding: 0;
+                border: 0;
+            }
+
+            &:has(> td > img) {
+                grid-template-columns: 3rem minmax(0, 1fr) auto;
+            }
+
+            & > td:has(> img) {
+                grid-row: 1 / span 2;
+                align-self: start;
+            }
+
+            & > td:first-child:not(:has(> img)),
+            & > td:has(> img) + td {
+                grid-column: span 2;
+            }
+
+            & > td:has(> .qty-stepper, > [data-stock="out"]) {
+                grid-column: -2;
+                justify-self: end;
+            }
+        }
+    }
+}

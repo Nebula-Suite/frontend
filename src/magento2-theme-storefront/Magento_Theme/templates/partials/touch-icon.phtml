@@ -1,0 +1,25 @@
+<?php
+
+/**
+ * Nebula Storefront — default apple-touch-icon.
+ *
+ * A head asset in layout XML would share an asset group with a child theme's own touch icon
+ * link, and Magento's merge of that png group throws. So the default renders here and steps
+ * aside when the head already declares one.
+ *
+ * @var \Magento\Framework\View\Element\Template $block
+ * @var \Magento\Framework\Escaper $escaper
+ */
+
+/** @var \Magento\Framework\View\Page\Config|null $pageConfig */
+$pageConfig = $block->getData('page_config');
+if ($pageConfig) {
+    foreach ($pageConfig->getAssetCollection()->getGroups() as $group) {
+        $attributes = $group->getProperty('attributes');
+        if (is_array($attributes) && strtolower((string) ($attributes['rel'] ?? '')) === 'apple-touch-icon') {
+            return;
+        }
+    }
+}
+?>
+<link rel="apple-touch-icon" sizes="180x180" href="<?= $escaper->escapeUrl($block->getViewFileUrl('Magento_Theme::apple-touch-icon.png')) ?>">
