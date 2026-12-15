@@ -1,0 +1,22 @@
+<?xml version="1.0"?>
+<!--
+    Survive the layout strip (used by the Nebula Storefront theme) so this bridge's checkout layout
+    is NOT stripped along with the rest of the storefront layout. Mirrors how the
+    checkout module's own layout is excluded (see nft-core). This is the strip module's
+    documented self-registration pattern; it is inert on any theme the strip does not
+    apply to, and on stores without Nebula_LayoutStrip.
+-->
+<config
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:noNamespaceSchemaLocation="urn:magento:framework:ObjectManager/etc/config.xsd"
+>
+    <type name="Nebula\LayoutStrip\Model\StripRules">
+        <arguments>
+            <argument name="excludedFiles" xsi:type="array">
+                <item name="Nebula_CheckoutStoreInfo" xsi:type="array">
+                    <item name="checkout_index_index.xml" xsi:type="boolean">true</item>
+                </item>
+            </argument>
+        </arguments>
+    </type>
+</config>

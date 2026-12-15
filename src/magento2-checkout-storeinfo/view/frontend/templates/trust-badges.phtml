@@ -1,0 +1,28 @@
+<?php
+
+declare(strict_types=1);
+
+/**
+ * Trust & security badges (checkout.trust zone) — secure-checkout seal + the
+ * store's accepted payment marks. Rendered in the checkout's semantic .c-trust /
+ * .c-mark-logo classes (styled by the checkout skin's tokens).
+ *
+ * @var \Nebula\CheckoutStoreInfo\Block\TrustBadges $block
+ * @var \Magento\Framework\Escaper $escaper
+ */
+$codes = $block->getPaymentCodes();
+?>
+<div class="c-trust">
+    <span class="c-trust-seal">
+        <svg class="c-trust-seal-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3 5 6v5c0 4.5 3 8 7 10 4-2 7-5.5 7-10V6z"/><path d="m9 12 2 2 4-4"/>
+        </svg>
+        <?= $escaper->escapeHtml(__('Secure checkout')) ?>
+    </span>
+    <?php foreach ($codes as $code) : ?>
+        <?php $icon = $block->renderIconHtml((string) $code); ?>
+        <?php if ($icon === '') {
+continue; } ?>
+        <span class="c-mark-logo"><?= /* @noEscape */ $icon ?></span>
+    <?php endforeach; ?>
+</div>

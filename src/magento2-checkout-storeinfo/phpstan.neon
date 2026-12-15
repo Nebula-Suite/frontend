@@ -1,0 +1,46 @@
+# PHPStan static-analysis gate for nebula/magento2-checkout-storeinfo.
+#
+# Run from this package dir (or via `composer analyse` at the repo root). Needs the
+# host Magento autoloader to resolve magento/framework, bootstrapped relatively below.
+includes:
+    # Relative to PHPStan's own install dir (%rootDir% = <vendor>/phpstan/phpstan)
+    # so it resolves in both dev (host Magento vendor) and standalone CI (./vendor).
+    - %rootDir%/../../bitexpert/phpstan-magento/extension.neon
+
+parameters:
+    # The declared floor from composer.json, not the installed interpreter. Without
+    # it PHPStan analyses against whatever PHP the machine has (8.4 here) and the
+    # floor the manifest promises is verified nowhere. Keep in step with
+    # `require.php`; an 8.4-only feature is then an error at the point it lands.
+    phpVersion: 80300
+
+    level: 6
+    # Scope to source dirs only. In CI `composer install` creates a local vendor/
+    # here, so analysing `.` would crawl the whole Magento tree — list src instead.
+    paths:
+        - Block
+        - Model
+    # Portable autoloader resolution (works standalone in CI + installed in dev Magento).
+    bootstrapFiles:
+        - dev/phpstan-bootstrap.php
+        # Generates Magento's *Factory / *Proxy classes for the analyser. A host
+        # Magento supplies them from generated/code/; a bare package checkout (the
+        # monorepo root harness, or standalone CI) has no generated/ dir, so without
+        # this every `SomethingFactory` reads as an unknown class. Path is relative to
+        # PHPStan's own install dir, like the extension include above.
+        - %rootDir%/../../bitexpert/phpstan-magento/autoload.php
+    reportUnmatchedIgnoredErrors: false
+    ignoreErrors:
+        # --- Hard dependencies that live outside this monorepo ---
+        # This add-on is a bridge: it hard-requires siteation/magento2-storeinfo-usps,
+        # siteation/magento2-storeinfo-payments and siteation/magento2-icons-payment, none of
+        # which are packages/ members. They are private and not registered on Packagist, so
+        # neither the root dev harness nor CI can resolve them and the analyser cannot see the
+        # classes. Adding them to the harness would pass locally and fail in CI — the exact trap
+        # recorded in decisions/versioning.md.
+        #
+        # These ignores are therefore a statement about the *analysis environment*, not about the
+        # code. Everything else in the package is genuinely analysed. If the three packages ever
+        # become resolvable in CI, delete this whole block and the real types come back.
+        - '#(has invalid type|has unknown class) Siteation\\(StoreInfoUsps|StoreInfoPayments|IconsPayment)\\#'
+        - '#Call to method \w+\(\) on an unknown class Siteation\\(StoreInfoUsps|StoreInfoPayments|IconsPayment)\\#'

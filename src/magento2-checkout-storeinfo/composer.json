@@ -1,0 +1,41 @@
+{
+  "name": "nebula/magento2-checkout-storeinfo",
+  "license": ["OSL-3.0", "AFL-3.0"],
+  "type": "magento2-module",
+  "description": "Bridge \u2014 renders Siteation StoreInfo USPs and payment icons into the Siteation checkout marketing zones. Framework-agnostic (no Hyv\u00e4).",
+  "keywords": [
+    "magento2",
+    "magento2-module",
+    "checkout",
+    "usps",
+    "paymenticons"
+  ],
+  "authors": [
+    {
+      "name": "Siteation",
+      "email": "info@siteation.dev",
+      "homepage": "https://siteation.dev/"
+    }
+  ],
+  "require": {
+    "php": "~8.3.0 || ~8.4.0 || ~8.5.0",
+    "magento/framework": "~103.0.9",
+    "nebula/magento2-checkout": "^1.0",
+    "siteation/magento2-storeinfo-usps": "^2.1",
+    "siteation/magento2-storeinfo-payments": "^2.2",
+    "siteation/magento2-icons-payment": "^1.0"
+  },
+  "autoload": {
+    "files": [
+      "registration.php"
+    ],
+    "psr-4": {
+      "Nebula\\CheckoutStoreInfo\\": ""
+    }
+  },
+  "extra": {
+    "branch-alias": {
+      "dev-main": "1.3.x-dev"
+    }
+  }
+}

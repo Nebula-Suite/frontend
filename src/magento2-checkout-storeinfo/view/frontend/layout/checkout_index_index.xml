@@ -1,0 +1,29 @@
+<?xml version="1.0"?>
+<!--
+    Inject StoreInfo-backed marketing blocks into the checkout zones declared by
+    Nebula_Checkout: payment/trust badges above the pay button (checkout.trust),
+    and the USP strip in the footer bar (checkout.footer). Each is gated by a store
+    config toggle; no template override of the checkout.
+-->
+<page xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+      xsi:noNamespaceSchemaLocation="urn:magento:framework:View/Layout/etc/page_configuration.xsd">
+    <body>
+        <referenceContainer name="checkout.trust">
+            <block class="Nebula\CheckoutStoreInfo\Block\TrustBadges"
+                   name="checkout.storeinfo.trust"
+                   template="Nebula_CheckoutStoreInfo::trust-badges.phtml"
+                   ifconfig="nebula_checkout/marketing/show_trust_badges"
+                   cacheable="false"/>
+        </referenceContainer>
+        <referenceContainer name="checkout.footer">
+            <!-- Supersede the core's built-in icon|label USP fallback with the
+                 merchant's StoreInfo USPs. -->
+            <referenceBlock name="checkout.marketing.usps" remove="true"/>
+            <block class="Nebula\CheckoutStoreInfo\Block\Usps"
+                   name="checkout.storeinfo.usps"
+                   template="Nebula_CheckoutStoreInfo::footer-usps.phtml"
+                   ifconfig="nebula_checkout/marketing/show_usp"
+                   cacheable="false"/>
+        </referenceContainer>
+    </body>
+</page>
