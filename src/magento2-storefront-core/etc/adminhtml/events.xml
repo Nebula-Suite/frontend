@@ -1,0 +1,8 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:Event/etc/events.xsd">
+    <event name="admin_system_config_changed_section_nebula_storefront">
+        <observer name="nebula_storefront_warn_low_contrast" instance="Nebula\StorefrontCore\Observer\WarnLowContrast"/>
+        <observer name="nebula_storefront_generate_fonts" instance="Nebula\StorefrontCore\Observer\GenerateFonts"/>
+        <observer name="nebula_storefront_clean_page_cache" instance="Nebula\StorefrontCore\Observer\CleanPageCache"/>
+    </event>
+</config>

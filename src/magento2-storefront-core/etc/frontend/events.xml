@@ -1,0 +1,13 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:framework:Event/etc/events.xsd">
+    <!-- Bake the colour mode into <html data-color-mode> so the no-flash inline
+         script is byte-constant (statically hash-whitelisted, FPC/Varnish-safe). -->
+    <event name="layout_generate_blocks_after">
+        <observer name="nebula_storefront_set_color_mode" instance="Nebula\StorefrontCore\Observer\SetColorModeAttribute"/>
+    </event>
+    <event name="layout_load_before">
+        <observer name="nebula_storefront_home_theme_sections" instance="Nebula\StorefrontCore\Observer\HomeThemeSections"/>
+        <observer name="nebula_storefront_filters_presentation" instance="Nebula\StorefrontCore\Observer\FiltersPresentation"/>
+    </event>
+</config>
