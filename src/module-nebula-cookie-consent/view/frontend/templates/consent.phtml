@@ -1,0 +1,120 @@
+<?php
+
+declare(strict_types=1);
+
+use Magento\Framework\Escaper;
+use Magento\Framework\View\Element\Template;
+use Nebula\CookieConsent\ViewModel\Consent;
+use Nebula\CookieConsent\ViewModel\Tags;
+
+/** @var Template $block */
+/** @var Escaper $escaper */
+/** @var Consent $viewModel */
+/** @var Tags $tags */
+$viewModel = $block->getData('view_model');
+$tags = $block->getData('tags_view_model');
+$privacyUrl = $viewModel->getConfig()['privacyUrl'];
+
+/*
+ * Everything below is static per store view, so the page stays cacheable. The banner, the
+ * dialog and the re-open button all start hidden; the module script reveals them from the
+ * visitor's cookie. Without JavaScript nothing shows and nothing breaks.
+ */
+$categories = $viewModel->getCategories();
+$cookies = $viewModel->getCookies();
+?>
+<?php /* Inert JSON blocks, not attributes: never executed, so no CSP hash or nonce. The view models encode with JSON_HEX_TAG|JSON_HEX_AMP, so no value can end the block. */ ?>
+<div class="nebula-cookie-consent" data-nebula-cookie-consent>
+    <script type="application/json" data-nebula-consent-config><?= /* @noEscape */ $viewModel->getConfigJson() ?></script>
+    <script type="application/json" data-nebula-consent-tags><?= /* @noEscape */ $tags->getTagsJson() ?></script>
+    <section data-nebula-consent-banner hidden
+             data-layout="<?= $escaper->escapeHtmlAttr($viewModel->getBannerLayout()) ?>"
+             data-position="<?= $escaper->escapeHtmlAttr($viewModel->getBannerPosition()) ?>"
+             aria-label="<?= $escaper->escapeHtmlAttr(__('Cookie consent')) ?>">
+        <p><?= /* @noEscape */ $viewModel->getNoticeHtml() ?></p>
+        <div>
+            <button type="button" data-nebula-consent-action="accept">
+                <?= $escaper->escapeHtml(__('Accept all')) ?>
+            </button>
+            <button type="button" data-nebula-consent-action="reject">
+                <?= $escaper->escapeHtml(__('Reject all')) ?>
+            </button>
+            <button type="button" data-nebula-consent-open>
+                <?= $escaper->escapeHtml(__('Customize')) ?>
+            </button>
+        </div>
+    </section>
+
+    <dialog id="nebula-consent-dialog" data-nebula-consent-dialog closedby="any"
+            aria-labelledby="nebula-consent-title">
+        <form method="dialog" data-nebula-consent-form>
+            <header>
+                <h2 id="nebula-consent-title"><?= $escaper->escapeHtml(__('Cookie Settings')) ?></h2>
+                <button type="button" data-nebula-consent-close
+                        aria-label="<?= $escaper->escapeHtmlAttr(__('Close')) ?>">&times;</button>
+            </header>
+            <p><?= $escaper->escapeHtml($viewModel->getDialogIntro()) ?></p>
+            <?php if ($privacyUrl !== '') : ?>
+                <p><a href="<?= $escaper->escapeUrl($privacyUrl) ?>"><?= $escaper->escapeHtml(__('Learn more')) ?></a></p>
+            <?php endif ?>
+            <?php foreach ($categories as ['key' => $key, 'title' => $label, 'description' => $description]) : ?>
+                <section>
+                    <div>
+                        <label for="nebula-consent-<?= $escaper->escapeHtmlAttr($key) ?>"><?= $escaper->escapeHtml($label) ?></label>
+                        <?php if ($key === 'necessary') : ?>
+                            <span><?= $escaper->escapeHtml(__('Always on')) ?></span>
+                            <input type="checkbox" role="switch"
+                                   id="nebula-consent-necessary" checked disabled>
+                        <?php else : ?>
+                            <input type="checkbox" role="switch"
+                                   id="nebula-consent-<?= $escaper->escapeHtmlAttr($key) ?>"
+                                   name="<?= $escaper->escapeHtmlAttr($key) ?>"
+                                   data-nebula-consent-category="<?= $escaper->escapeHtmlAttr($key) ?>">
+                        <?php endif ?>
+                    </div>
+                    <p><?= $escaper->escapeHtml($description) ?></p>
+                    <?php $rows = array_filter($cookies, static fn (array $c): bool => $c['category'] === $key) ?>
+                    <?php if ($rows) : ?>
+                        <table>
+                            <caption><?= $escaper->escapeHtml(__('Cookies in this category')) ?></caption>
+                            <thead>
+                                <tr>
+                                    <th scope="col"><?= $escaper->escapeHtml(__('Name')) ?></th>
+                                    <th scope="col"><?= $escaper->escapeHtml(__('Provider')) ?></th>
+                                    <th scope="col"><?= $escaper->escapeHtml(__('Purpose')) ?></th>
+                                    <th scope="col"><?= $escaper->escapeHtml(__('Duration')) ?></th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <?php foreach ($rows as $row) : ?>
+                                    <tr>
+                                        <td data-label="<?= $escaper->escapeHtmlAttr(__('Name')) ?>"><?= $escaper->escapeHtml($row['name']) ?></td>
+                                        <td data-label="<?= $escaper->escapeHtmlAttr(__('Provider')) ?>"><?= $escaper->escapeHtml($row['provider']) ?></td>
+                                        <td data-label="<?= $escaper->escapeHtmlAttr(__('Purpose')) ?>"><?= $escaper->escapeHtml($row['purpose']) ?></td>
+                                        <td data-label="<?= $escaper->escapeHtmlAttr(__('Duration')) ?>"><?= $escaper->escapeHtml($row['duration']) ?></td>
+                                    </tr>
+                                <?php endforeach ?>
+                            </tbody>
+                        </table>
+                    <?php endif ?>
+                </section>
+            <?php endforeach ?>
+            <div>
+                <button type="button" data-nebula-consent-action="accept">
+                    <?= $escaper->escapeHtml(__('Accept all')) ?>
+                </button>
+                <button type="button" data-nebula-consent-action="reject">
+                    <?= $escaper->escapeHtml(__('Reject all')) ?>
+                </button>
+                <button type="button" data-nebula-consent-action="save">
+                    <?= $escaper->escapeHtml(__('Save choices')) ?>
+                </button>
+            </div>
+        </form>
+    </dialog>
+
+    <button type="button" data-nebula-consent-open data-nebula-consent-reopen hidden>
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3a9 9 0 1 0 9 9 4 4 0 0 1-4-4 4 4 0 0 1-5-5Z"/><circle cx="8.5" cy="11" r=".6"/><circle cx="12" cy="16" r=".6"/><circle cx="15.5" cy="13" r=".6"/></svg>
+        <span class="nebula-cookie-sr"><?= $escaper->escapeHtml(__('Update Cookie Settings')) ?></span>
+    </button>
+</div>

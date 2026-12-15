@@ -1,0 +1,63 @@
+<?php
+
+declare(strict_types=1);
+
+use Magento\Framework\Escaper;
+use Magento\Framework\View\Element\Template;
+use Nebula\CookieConsent\ViewModel\Consent;
+use Nebula\Component\Model\ViewModelRegistry;
+
+/** @var Template $block */
+/** @var Escaper $escaper */
+/** @var ViewModelRegistry $viewModels */
+
+/** @var Consent $consent */
+$consent = $viewModels->require(Consent::class);
+/** @var array{data?: array<string, mixed>} $node */
+$node = $block->getData('node') ?? [];
+$data = $node['data'] ?? [];
+
+$cookies = $consent->getCookies();
+if (!$cookies) {
+    return;
+}
+
+$heading = trim((string) ($data['heading'] ?? ''));
+$tag = in_array($data['heading_tag'] ?? 'h2', ['h2', 'h3', 'h4'], true) ? $data['heading_tag'] : 'h2';
+$subTag = $tag === 'h4' ? 'h5' : 'h' . ((int) substr($tag, 1) + 1);
+$classes = trim('nebula-cookie-list ' . ($data['css_classes'] ?? ''));
+?>
+<section class="<?= $escaper->escapeHtmlAttr($classes) ?>">
+    <?php if ($heading !== '') : ?>
+        <<?= /* @noEscape */ $tag ?>><?= $escaper->escapeHtml($heading) ?></<?= /* @noEscape */ $tag ?>>
+    <?php endif ?>
+    <?php foreach ($consent->getCategories() as $category) : ?>
+        <?php $rows = array_filter($cookies, static fn (array $c): bool => $c['category'] === $category['key']) ?>
+        <?php if (!$rows) : ?>
+            <?php continue ?>
+        <?php endif ?>
+        <<?= /* @noEscape */ $subTag ?>><?= $escaper->escapeHtml($category['title']) ?></<?= /* @noEscape */ $subTag ?>>
+        <p><?= $escaper->escapeHtml($category['description']) ?></p>
+        <table>
+            <caption><?= $escaper->escapeHtml(__('Cookies in this category')) ?></caption>
+            <thead>
+                <tr>
+                    <th scope="col"><?= $escaper->escapeHtml(__('Name')) ?></th>
+                    <th scope="col"><?= $escaper->escapeHtml(__('Provider')) ?></th>
+                    <th scope="col"><?= $escaper->escapeHtml(__('Purpose')) ?></th>
+                    <th scope="col"><?= $escaper->escapeHtml(__('Duration')) ?></th>
+                </tr>
+            </thead>
+            <tbody>
+                <?php foreach ($rows as $row) : ?>
+                    <tr>
+                        <td><?= $escaper->escapeHtml($row['name']) ?></td>
+                        <td><?= $escaper->escapeHtml($row['provider']) ?></td>
+                        <td><?= $escaper->escapeHtml($row['purpose']) ?></td>
+                        <td><?= $escaper->escapeHtml($row['duration']) ?></td>
+                    </tr>
+                <?php endforeach ?>
+            </tbody>
+        </table>
+    <?php endforeach ?>
+</section>

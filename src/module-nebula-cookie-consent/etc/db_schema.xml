@@ -1,0 +1,93 @@
+<?xml version="1.0"?>
+<!--
+    The consent log (Siteation/nebula-frontend#953). One row per saved choice.
+
+    It holds the random consent id from the visitor's `nebula_consent` cookie and nothing else
+    that points at a person: no IP address, no user agent, no customer id (owner decision 5).
+    Test\Unit\ConsentLogSchemaTest fails the build if such a column appears.
+-->
+<schema xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:framework:Setup/Declaration/Schema/etc/schema.xsd">
+    <table name="nebula_consent_log" resource="default" engine="innodb" comment="Nebula Cookie Consent log">
+        <column xsi:type="int" name="log_id" unsigned="true" nullable="false" identity="true" comment="Log ID"/>
+        <column xsi:type="varchar" name="consent_id" nullable="false" length="64"
+                comment="Random id from the visitor's consent cookie"/>
+        <column xsi:type="varchar" name="categories" nullable="false" length="255"
+                comment="Granted categories, comma separated; necessary is always first"/>
+        <column xsi:type="smallint" name="schema_version" unsigned="true" nullable="false"
+                comment="Version of the cookie record's shape"/>
+        <column xsi:type="int" name="policy_version" unsigned="true" nullable="false"
+                comment="Policy version the visitor answered"/>
+        <column xsi:type="smallint" name="store_id" unsigned="true" nullable="true" comment="Store view"/>
+        <column xsi:type="timestamp" name="created_at" on_update="false" nullable="false"
+                default="CURRENT_TIMESTAMP" comment="When the choice was saved (server time)"/>
+        <constraint xsi:type="primary" referenceId="PRIMARY">
+            <column name="log_id"/>
+        </constraint>
+        <!-- A deleted store view keeps its rows: they are the evidence. -->
+        <constraint xsi:type="foreign" referenceId="NEBULA_CONSENT_LOG_STORE_ID_STORE_STORE_ID"
+                    table="nebula_consent_log" column="store_id" referenceTable="store"
+                    referenceColumn="store_id" onDelete="SET NULL"/>
+        <index referenceId="NEBULA_CONSENT_LOG_CONSENT_ID" indexType="btree">
+            <column name="consent_id"/>
+        </index>
+        <!-- The retention cron deletes by age. -->
+        <index referenceId="NEBULA_CONSENT_LOG_CREATED_AT" indexType="btree">
+            <column name="created_at"/>
+        </index>
+    </table>
+
+    <!--
+        The text history. A row is one published version of one store view's banner texts, with what the
+        visitor was shown: notice, dialog intro, categories and cookie list as the storefront resolved
+        them. consent_log.policy_version plus store_id points here. Rows are proof, so no cron deletes them.
+    -->
+    <table name="nebula_consent_policy" resource="default" engine="innodb" comment="Nebula Cookie Consent policy text history">
+        <column xsi:type="int" name="policy_id" unsigned="true" nullable="false" identity="true" comment="Policy ID"/>
+        <column xsi:type="smallint" name="store_id" unsigned="true" nullable="false" comment="Store view"/>
+        <column xsi:type="int" name="policy_version" unsigned="true" nullable="false" comment="Version the visitors were asked"/>
+        <column xsi:type="char" name="content_hash" nullable="false" length="64" comment="SHA-256 of the content"/>
+        <column xsi:type="text" name="notice" nullable="false" comment="Banner sentence, for the grid"/>
+        <column xsi:type="mediumtext" name="content" nullable="false" comment="Full text snapshot, JSON"/>
+        <column xsi:type="timestamp" name="created_at" on_update="false" nullable="false"
+                default="CURRENT_TIMESTAMP" comment="When the version was published (server time)"/>
+        <constraint xsi:type="primary" referenceId="PRIMARY">
+            <column name="policy_id"/>
+        </constraint>
+        <constraint xsi:type="foreign" referenceId="NEBULA_CONSENT_POLICY_STORE_ID_STORE_STORE_ID"
+                    table="nebula_consent_policy" column="store_id" referenceTable="store"
+                    referenceColumn="store_id" onDelete="CASCADE"/>
+        <constraint xsi:type="unique" referenceId="NEBULA_CONSENT_POLICY_STORE_ID_POLICY_VERSION">
+            <column name="store_id"/>
+            <column name="policy_version"/>
+        </constraint>
+    </table>
+    <!--
+        The cookie scanner's review queue (#15): cookie names browsers found that the cookie list does
+        not declare. Names only, no value and nothing about the visitor. Same definition as
+        Nebula_CookieConsentPro's, so the queue survives Pro dropping its own.
+    -->
+    <table name="nebula_cookie_consent_unknown_cookie" resource="default" engine="innodb"
+           comment="Nebula Cookie Consent unknown cookie names reported by browsers">
+        <column xsi:type="int" name="entity_id" unsigned="true" nullable="false" identity="true"
+                comment="Entity ID"/>
+        <column xsi:type="smallint" name="store_id" unsigned="true" nullable="false" default="0"
+                comment="Store view the browser reported from"/>
+        <column xsi:type="varchar" name="name" length="120" nullable="false" comment="Cookie name, never a value"/>
+        <column xsi:type="varchar" name="status" length="10" nullable="false" default="new"
+                comment="new or ignored; classified names leave the queue"/>
+        <column xsi:type="int" name="reports" unsigned="true" nullable="false" default="1"
+                comment="How many browsers reported it"/>
+        <column xsi:type="timestamp" name="first_seen_at" on_update="false" nullable="false"
+                default="CURRENT_TIMESTAMP" comment="First seen at"/>
+        <column xsi:type="timestamp" name="last_seen_at" on_update="false" nullable="false"
+                default="CURRENT_TIMESTAMP" comment="Last seen at"/>
+        <constraint xsi:type="primary" referenceId="PRIMARY">
+            <column name="entity_id"/>
+        </constraint>
+        <constraint xsi:type="unique" referenceId="NEBULA_COOKIE_CONSENT_UNKNOWN_COOKIE_STORE_ID_NAME">
+            <column name="store_id"/>
+            <column name="name"/>
+        </constraint>
+    </table>
+</schema>

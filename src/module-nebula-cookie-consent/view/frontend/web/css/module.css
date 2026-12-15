@@ -1,0 +1,355 @@
+/*
+ * Nebula Cookie Consent: module stylesheet. Plain CSS on the token contract with literal
+ * fallbacks, collected by NFT from view/frontend/web/css/module.css. Every colour comes from a
+ * --color-* token (light and dark are decided by the skin), so no rules of its own are needed.
+ */
+
+@layer properties, theme, base, nft-prose, components, utilities;
+
+@layer components {
+
+.nebula-cookie-consent {
+    color: var(--color-fg, #111827);
+    font: inherit;
+}
+
+.nebula-cookie-consent [hidden] {
+    display: none;
+}
+
+/* Banner: data-layout and data-position come from the store view config. Every action button shares one style on purpose. */
+.nebula-cookie-consent > section {
+    position: fixed;
+    box-sizing: border-box;
+    inset-inline: 0;
+    bottom: 0;
+    z-index: 1000;
+    display: grid;
+    gap: 0.75rem 1.5rem;
+    padding: 1rem;
+    color: var(--color-fg, #111827);
+    background: var(--color-surface, #ffffff);
+    border-top: 1px solid var(--color-border, #e5e7eb);
+    box-shadow: 0 -0.25rem 1rem rgb(0 0 0 / 0.12);
+}
+
+.nebula-cookie-consent > section[data-layout="bar"][data-position^="top"] {
+    inset-block: 0 auto;
+    border-top: 0;
+    border-bottom: 1px solid var(--color-border, #e5e7eb);
+    box-shadow: 0 0.25rem 1rem rgb(0 0 0 / 0.12);
+}
+
+@media (min-width: 48rem) {
+    .nebula-cookie-consent > section[data-layout="bar"] {
+        grid-template-columns: 1fr auto;
+        align-items: center;
+        padding-inline: max(1rem, calc((100vw - 72rem) / 2));
+    }
+}
+
+/* Box and corner are floating cards. On a narrow screen both stay full width along the edge. */
+.nebula-cookie-consent > section:is([data-layout="box"], [data-layout="corner"]) {
+    inset-inline: 0.75rem;
+    inset-block: auto 0.75rem;
+    border: 1px solid var(--color-border, #e5e7eb);
+    border-radius: var(--radius-surface, 0.75rem);
+    box-shadow: 0 0.5rem 1.5rem rgb(0 0 0 / 0.18);
+}
+
+.nebula-cookie-consent > section:is([data-layout="box"], [data-layout="corner"])[data-position^="top"] {
+    inset-block: 0.75rem auto;
+}
+
+@media (min-width: 48rem) {
+    .nebula-cookie-consent > section[data-layout="box"] {
+        inline-size: min(32rem, calc(100vw - 1.5rem));
+        inset-inline: 0;
+        margin-inline: auto;
+    }
+
+    .nebula-cookie-consent > section[data-layout="corner"] {
+        inline-size: min(22rem, calc(100vw - 1.5rem));
+        inset-inline: auto 0.75rem;
+    }
+
+    .nebula-cookie-consent > section[data-layout="box"][data-position$="-start"] {
+        inset-inline: 0.75rem auto;
+        margin-inline: 0;
+    }
+
+    .nebula-cookie-consent > section[data-layout="box"][data-position$="-end"] {
+        inset-inline: auto 0.75rem;
+        margin-inline: 0;
+    }
+
+    .nebula-cookie-consent > section[data-layout="corner"][data-position$="-start"] {
+        inset-inline: 0.75rem auto;
+    }
+}
+
+.nebula-cookie-consent > section:is([data-layout="box"], [data-layout="corner"]) div:has(> button) {
+    flex-direction: column;
+}
+
+.nebula-cookie-consent p {
+    margin: 0;
+    line-height: 1.5;
+}
+
+.nebula-cookie-consent div:has(> button) {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+.nebula-cookie-consent div > button {
+    flex: 1 1 auto;
+    min-height: 2.75rem;
+    padding: 0.5rem 1rem;
+    font: inherit;
+    font-weight: 600;
+    color: var(--color-on-primary, #ffffff);
+    background: var(--color-primary, #1d4ed8);
+    border: 2px solid var(--color-primary, #1d4ed8);
+    border-radius: var(--radius-control, 0.5rem);
+    cursor: pointer;
+}
+
+.nebula-cookie-consent div > button:hover {
+    background: var(--color-primary-hover, var(--color-primary, #1e40af));
+    border-color: var(--color-primary-hover, var(--color-primary, #1e40af));
+}
+
+.nebula-cookie-consent a {
+    color: var(--color-fg, #111827);
+    text-decoration: underline;
+}
+
+.nebula-cookie-consent button:focus-visible,
+.nebula-cookie-consent a:focus-visible,
+.nebula-cookie-consent input:focus-visible {
+    outline: 3px solid var(--color-primary, #1d4ed8);
+    outline-offset: 2px;
+}
+
+/* Dialog: the native element supplies the backdrop, focus trap and Esc. */
+.nebula-cookie-consent dialog {
+    width: min(40rem, calc(100vw - 2rem));
+    max-height: calc(100dvh - 2rem);
+    padding: 0;
+    color: var(--color-fg, #111827);
+    background: var(--color-surface, #ffffff);
+    border: 1px solid var(--color-border, #e5e7eb);
+    border-radius: var(--radius-surface, 0.75rem);
+}
+
+.nebula-cookie-consent dialog::backdrop {
+    background: rgb(0 0 0 / 0.55);
+}
+
+.nebula-cookie-consent form {
+    display: grid;
+    gap: 1rem;
+    padding: 1.25rem;
+}
+
+.nebula-cookie-consent header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+}
+
+.nebula-cookie-consent header h2 {
+    margin: 0;
+    font-size: var(--font-size-5, 1.5rem);
+    font-weight: var(--font-weight-bold, 700);
+}
+
+.nebula-cookie-consent header button {
+    min-width: 2.75rem;
+    min-height: 2.75rem;
+    font-size: 1.5rem;
+    line-height: 1;
+    color: inherit;
+    background: transparent;
+    border: 0;
+    border-radius: var(--radius-control, 0.5rem);
+    cursor: pointer;
+}
+
+.nebula-cookie-consent form > section {
+    display: grid;
+    gap: 0.25rem;
+    padding-top: 0.75rem;
+    border-top: 1px solid var(--color-border, #e5e7eb);
+}
+
+.nebula-cookie-consent form > section :is(p, span) {
+    color: var(--color-muted, #4b5563);
+    font-size: 0.875rem;
+}
+
+.nebula-cookie-consent form > section > div {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.nebula-cookie-consent form > section > div label {
+    flex: 1;
+    font-weight: 600;
+}
+
+/* role=switch on a native checkbox: the browser keeps state, keyboard and label for free. The thumb is a background image because a pseudo-element on an appearance:none input is laid out from the wrong origin in Chromium. */
+.nebula-cookie-consent [role="switch"] {
+    --switch-inset: 0.1875rem;
+    --switch-thumb: var(--color-surface, #ffffff);
+    appearance: none;
+    flex: none;
+    width: 3rem;
+    height: 1.75rem;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background-color: var(--color-muted, #4b5563);
+    background-image: radial-gradient(circle closest-side, var(--switch-thumb) 97%, transparent 100%);
+    background-repeat: no-repeat;
+    background-size: 1.375rem 1.375rem;
+    background-position: var(--switch-inset) 50%;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: background-color 0.15s, background-position 0.15s;
+}
+
+.nebula-cookie-consent [role="switch"]:checked {
+    --switch-thumb: var(--color-on-primary, #ffffff);
+    background-color: var(--color-primary, #1d4ed8);
+    background-position: calc(100% - var(--switch-inset)) 50%;
+}
+
+[dir="rtl"] .nebula-cookie-consent [role="switch"] {
+    background-position: calc(100% - var(--switch-inset)) 50%;
+}
+
+[dir="rtl"] .nebula-cookie-consent [role="switch"]:checked {
+    background-position: var(--switch-inset) 50%;
+}
+
+.nebula-cookie-consent [role="switch"]:disabled {
+    cursor: default;
+}
+
+/* Re-open: a round icon button in the corner once the visitor has answered; the text is its accessible name. */
+.nebula-cookie-consent > button {
+    position: fixed;
+    inset-inline-start: 1rem;
+    bottom: 1rem;
+    z-index: 999;
+    display: grid;
+    place-items: center;
+    inline-size: 2.75rem;
+    block-size: 2.75rem;
+    padding: 0;
+    color: var(--color-fg, #111827);
+    background: var(--color-surface, #ffffff);
+    border: 1px solid var(--color-border, #e5e7eb);
+    border-radius: 50%;
+    box-shadow: 0 0.125rem 0.5rem rgb(0 0 0 / 0.18);
+    cursor: pointer;
+}
+
+.nebula-cookie-consent > button[hidden] {
+    display: none;
+}
+
+.nebula-cookie-consent > button svg {
+    inline-size: 1.5rem;
+    block-size: 1.5rem;
+    fill: none;
+    stroke: currentcolor;
+    stroke-width: 1.75;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.nebula-cookie-consent .nebula-cookie-sr {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .nebula-cookie-consent [role="switch"] {
+        transition: none;
+    }
+}
+
+.nebula-cookie-consent table,
+.nebula-cookie-list table {
+    width: 100%;
+    margin-top: 0.5rem;
+    border-collapse: collapse;
+    font-size: 0.8125rem;
+}
+
+.nebula-cookie-consent table th,
+.nebula-cookie-consent table td,
+.nebula-cookie-list table th,
+.nebula-cookie-list table td {
+    padding: 0.25rem 0.5rem;
+    border-bottom: 1px solid var(--color-border, #e5e7eb);
+    text-align: start;
+    vertical-align: top;
+}
+
+.nebula-cookie-consent caption,
+.nebula-cookie-list caption {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+}
+
+@media (max-width: 40rem) {
+    .nebula-cookie-consent table,
+    .nebula-cookie-consent tbody,
+    .nebula-cookie-consent tr,
+    .nebula-cookie-consent td {
+        display: block;
+    }
+
+    .nebula-cookie-consent thead {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+    }
+
+    .nebula-cookie-consent tr {
+        padding-block: 0.5rem;
+        border-bottom: 1px solid var(--color-border, #e5e7eb);
+    }
+
+    .nebula-cookie-consent table td {
+        display: grid;
+        grid-template-columns: minmax(4.5rem, 30%) 1fr;
+        gap: 0.5rem;
+        padding: 0.125rem 0;
+        border-bottom: 0;
+        overflow-wrap: anywhere;
+    }
+
+    .nebula-cookie-consent table td::before {
+        content: attr(data-label);
+        font-weight: 600;
+    }
+}
+}

@@ -1,0 +1,83 @@
+<?xml version="1.0"?>
+<!--
+    The layout strip drops every module block, so default.xml would render nothing on an NFT
+    storefront. Keeping the block by name lets it through. Strings and booleans only, so this
+    needs no dependency on Nebula_LayoutStrip, and the entry is inert on any other theme.
+-->
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:framework:ObjectManager/etc/config.xsd">
+    <type name="Nebula\LayoutStrip\Model\StripRules">
+        <arguments>
+            <argument name="keptBlocks" xsi:type="array">
+                <item name="Nebula_CookieConsent" xsi:type="array">
+                    <item name="default.xml" xsi:type="array">
+                        <item name="nebula.cookie.consent" xsi:type="boolean">true</item>
+                        <item name="nebula.cookie.consent.gated.scripts" xsi:type="boolean">true</item>
+                    </item>
+                </item>
+            </argument>
+        </arguments>
+    </type>
+
+    <!--
+        Magento_GoogleGtag prints its tags on every page, for everyone. While this module is enabled
+        the consent script loads them after consent instead (ViewModel\Tags hands it the settings).
+        Plugins on a type from an absent module are never instantiated.
+    -->
+    <type name="Magento\GoogleGtag\Block\Ga">
+        <plugin name="nebula_cookie_consent_gate_gtag_analytics"
+                type="Nebula\CookieConsent\Plugin\GoogleGtag\SuppressAnalytics"/>
+    </type>
+    <type name="Magento\GoogleGtag\ViewModel\Adwords">
+        <plugin name="nebula_cookie_consent_gate_gtag_adwords"
+                type="Nebula\CookieConsent\Plugin\GoogleGtag\SuppressAdwords"/>
+    </type>
+    <!-- Decision 2: with the module on, Magento's cookie notice (and any theme's template for it) renders nothing. -->
+    <type name="Magento\Cookie\Block\Html\Notices">
+        <plugin name="nebula_cookie_consent_suppress_theme_notice"
+                type="Nebula\CookieConsent\Plugin\SuppressThemeNotice"/>
+    </type>
+
+    <!--
+        Extra consent log columns from other modules (Api\Log\AuditFieldInterface, keyed by column).
+        Free registers none.
+    -->
+    <type name="Nebula\CookieConsent\Model\Log\Payload">
+        <arguments>
+            <argument name="auditFields" xsi:type="array"/>
+        </arguments>
+    </type>
+    <!--
+        Binds the log and policy history collections for the Nebula grid by alias, so the grid definition never names a
+        class. Global, not adminhtml: an area file replaces the registry's whole bindings array, which
+        drops every other module's grid collection. Inert where Nebula_Grid is not installed.
+    -->
+    <type name="Nebula\Grid\Model\Registry\CollectionRegistry">
+        <arguments>
+            <argument name="bindings" xsi:type="array">
+                <item name="nebula_consent_log.collection" xsi:type="string">Nebula\CookieConsent\Model\ResourceModel\ConsentLog\Collection</item>
+                <item name="nebula_consent_policy.collection" xsi:type="string">Nebula\CookieConsent\Model\ResourceModel\PolicyVersion\Collection</item>
+                <item name="nebula_cookie_consent_unknown_cookie.collection" xsi:type="string">Nebula\CookieConsent\Model\ResourceModel\UnknownCookie\Collection</item>
+            </argument>
+        </arguments>
+    </type>
+
+    <!-- Global, not adminhtml: the registry is also resolved outside the adminhtml area. -->
+    <type name="Nebula\Component\Model\Registry\DataProviderRegistry">
+        <arguments>
+            <argument name="bindings" xsi:type="array">
+                <item name="nebula_cookie_consent_banner_texts.form" xsi:type="string">Nebula\CookieConsent\Model\DataProvider\TextsFormProvider</item>
+                <item name="nebula_cookie_consent_cookie_list.form" xsi:type="string">Nebula\CookieConsent\Model\DataProvider\CookieListFormProvider</item>
+            </argument>
+        </arguments>
+    </type>
+    <!-- Options of the unknown cookie grid's status filter and its Add to Cookie List action. -->
+    <type name="Nebula\Component\Model\Registry\FilterOptionSourceRegistry">
+        <arguments>
+            <argument name="bindings" xsi:type="array">
+                <item name="nebula.cookie_consent.unknown_status" xsi:type="string">Nebula\CookieConsent\Model\Config\Source\UnknownCookieStatus</item>
+                <item name="nebula.cookie_consent.category" xsi:type="string">Nebula\CookieConsent\Model\Config\Source\CookieCategory</item>
+            </argument>
+        </arguments>
+    </type>
+</config>

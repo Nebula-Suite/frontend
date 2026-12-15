@@ -1,0 +1,11 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:framework:Event/etc/events.xsd">
+    <!-- The order success pages, the same events Magento_GoogleGtag listens to. -->
+    <event name="checkout_onepage_controller_success_action">
+        <observer name="nebula_cookie_consent_success_orders" instance="Nebula\CookieConsent\Observer\CaptureSuccessOrders"/>
+    </event>
+    <event name="multishipping_checkout_controller_success_action">
+        <observer name="nebula_cookie_consent_success_orders" instance="Nebula\CookieConsent\Observer\CaptureSuccessOrders"/>
+    </event>
+</config>

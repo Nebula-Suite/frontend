@@ -1,0 +1,87 @@
+/* Own classes, because a Pro package is not on the admin theme's Tailwind @source list. */
+
+.nebula-consent-cookies {
+    display: grid;
+    gap: var(--nebula-spacing-md, 0.75rem);
+}
+
+.nebula-consent-cookies__intro,
+.nebula-consent-cookies__empty {
+    margin: 0;
+    font-size: var(--nebula-font-size-sm, 0.8125rem);
+    color: var(--nebula-text-secondary, #6b7280);
+}
+
+.nebula-consent-cookies__check {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--nebula-spacing-sm, 0.5rem);
+    font-size: var(--nebula-font-size-sm, 0.8125rem);
+    color: var(--nebula-text-primary, #111827);
+}
+
+.nebula-consent-cookies__body {
+    display: grid;
+    gap: var(--nebula-spacing-md, 0.75rem);
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+}
+
+.nebula-consent-cookies__body:disabled {
+    opacity: 0.6;
+}
+
+.nebula-consent-cookies__table {
+    display: block;
+    overflow-x: auto;
+    width: 100%;
+    border-collapse: collapse;
+    font-size: var(--nebula-font-size-sm, 0.8125rem);
+}
+
+.nebula-consent-cookies__table th {
+    padding: var(--nebula-spacing-sm, 0.5rem);
+    text-align: start;
+    font-weight: 500;
+    color: var(--nebula-text-secondary, #6b7280);
+    background: var(--nebula-bg-secondary, #f9fafb);
+}
+
+.nebula-consent-cookies__table td {
+    padding: var(--nebula-spacing-sm, 0.5rem);
+    border-top: 1px solid var(--nebula-border-light, #e5e7eb);
+    vertical-align: middle;
+}
+
+.nebula-consent-cookies__control {
+    width: 100%;
+    min-width: 8rem;
+    padding: 0.375rem 0.5rem;
+    border: 1px solid var(--nebula-border-default, #d1d5db);
+    border-radius: var(--nebula-radius-md, 0.375rem);
+    background: var(--nebula-bg-primary, #fff);
+    color: var(--nebula-text-primary, #111827);
+    font: inherit;
+}
+
+.nebula-consent-cookies__control:focus-visible {
+    outline: 2px solid var(--nebula-primary, #0e6b68);
+    outline-offset: 1px;
+}
+
+.nebula-consent-cookies__control[aria-invalid="true"] {
+    border-color: var(--nebula-color-error, #dc2626);
+}
+
+.nebula-consent-cookies__error {
+    margin: 0;
+    font-size: var(--nebula-font-size-sm, 0.8125rem);
+    color: var(--nebula-ink-error, #b91c1c);
+}
+
+.nebula-consent-cookies__actions {
+    display: flex;
+    gap: var(--nebula-spacing-sm, 0.5rem);
+}

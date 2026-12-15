@@ -1,0 +1,27 @@
+<?xml version="1.0"?>
+<!--
+    Hosts Google's tags call once consent is granted (Siteation/nebula-frontend#954). Magento_GoogleGtag
+    whitelists the script hosts but not the remarketing and conversion pings gtag makes after
+    them, so the shop's CSP dropped those under enforce. Only the fixed Google hosts are listed;
+    country domains (www.google.de and so on) differ per shop and belong in the shop's own whitelist.
+    Nothing here is loaded before consent: the tags themselves stay behind the consent script.
+-->
+<csp_whitelist xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+               xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Csp:etc/csp_whitelist.xsd">
+    <policies>
+        <policy id="connect-src">
+            <values>
+                <value id="nebula_consent_google" type="host">www.google.com</value>
+                <value id="nebula_consent_doubleclick" type="host">ad.doubleclick.net</value>
+                <value id="nebula_consent_googleads" type="host">googleads.g.doubleclick.net</value>
+            </values>
+        </policy>
+        <policy id="img-src">
+            <values>
+                <value id="nebula_consent_google" type="host">www.google.com</value>
+                <value id="nebula_consent_doubleclick" type="host">ad.doubleclick.net</value>
+                <value id="nebula_consent_googleads" type="host">googleads.g.doubleclick.net</value>
+            </values>
+        </policy>
+    </policies>
+</csp_whitelist>

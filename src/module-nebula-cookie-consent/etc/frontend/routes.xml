@@ -1,0 +1,10 @@
+<?xml version="1.0"?>
+<!-- The consent log's record endpoint: POST nebula_consent/log/record. -->
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:framework:App/etc/routes.xsd">
+    <router id="standard">
+        <route id="nebula_consent" frontName="nebula_consent">
+            <module name="Nebula_CookieConsent"/>
+        </route>
+    </router>
+</config>

@@ -1,0 +1,18 @@
+<?xml version="1.0"?>
+<!--
+  Unit tests without a Magento install: `composer install` with plugins and scripts off in dev-tools/unit,
+  then `dev-tools/unit/vendor/bin/phpunit`. CI runs exactly this.
+-->
+<phpunit xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:noNamespaceSchemaLocation="dev-tools/unit/vendor/phpunit/phpunit/phpunit.xsd"
+         bootstrap="dev-tools/unit/vendor/autoload.php"
+         colors="true"
+         failOnWarning="true"
+         failOnRisky="true"
+         cacheDirectory=".phpunit.cache">
+    <testsuites>
+        <testsuite name="unit">
+            <directory>Test/Unit</directory>
+        </testsuite>
+    </testsuites>
+</phpunit>

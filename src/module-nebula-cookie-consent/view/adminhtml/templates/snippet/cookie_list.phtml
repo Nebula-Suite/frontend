@@ -1,0 +1,125 @@
+<?php
+
+declare(strict_types=1);
+
+/**
+ * The cookie list of one scope as an editable table. The inputs carry no name: the component
+ * posts the whole list as one JSON value through the form's `nebulaModels` store.
+ *
+ * @var \Magento\Framework\View\Element\Template $block
+ * @var \Magento\Framework\Escaper $escaper
+ */
+
+use Nebula\CookieConsent\Model\StoreCookieList;
+use Nebula\CookieConsent\Model\StoreTexts;
+
+$entityData = (array) ($block->getData('entity_data') ?? []);
+$storeId = (int) ($entityData['store_id'] ?? 0);
+$categoryLabels = [
+    'necessary' => __('Strictly necessary'),
+    'preferences' => __('Preferences'),
+    'statistics' => __('Statistics'),
+    'marketing' => __('Marketing'),
+];
+$categories = [];
+foreach (StoreTexts::CATEGORIES as $category) {
+    $categories[] = ['value' => $category, 'label' => (string) ($categoryLabels[$category] ?? $category)];
+}
+$config = [
+    'rows' => array_values((array) ($entityData['cookie_list'] ?? [])),
+    'inherit' => (bool) ($entityData['cookie_list_inherit'] ?? false),
+    'categories' => $categories,
+    'maxRows' => StoreCookieList::MAX_ROWS,
+    'rowLabel' => (string) __('cookie %1'),
+    'nameRequired' => (string) __('Every cookie needs a name. Fill it in or remove the row.'),
+    'tooMany' => (string) __('A list holds at most %1 cookies.', StoreCookieList::MAX_ROWS),
+];
+$configJson = json_encode($config, JSON_HEX_APOS | JSON_HEX_QUOT | JSON_HEX_TAG | JSON_HEX_AMP | JSON_THROW_ON_ERROR);
+$maxLengths = StoreCookieList::MAX_LENGTHS;
+?>
+<script src="<?= $escaper->escapeUrl($block->getViewFileUrl('Nebula_CookieConsent::js/cookie-list.js')) ?>"></script>
+
+<div class="nebula-consent-cookies" x-data="nebulaCookieConsentCookieList(<?= $escaper->escapeHtmlAttr($configJson) ?>)">
+    <p class="nebula-consent-cookies__intro">
+        <?= $escaper->escapeHtml(__('The cookies shown in the settings dialog, under the category a visitor switches on or off. A row without a name is not shown.')) ?>
+    </p>
+
+    <?php if ($storeId > 0) : ?>
+        <label class="nebula-consent-cookies__check">
+            <input type="checkbox" x-model="inherit" @keydown.enter.prevent>
+            <span><?= $escaper->escapeHtml(__('Use the list of the Default Values')) ?></span>
+        </label>
+    <?php endif; ?>
+
+    <fieldset class="nebula-consent-cookies__body" :disabled="inherit">
+        <legend class="sr-only"><?= $escaper->escapeHtml(__('Cookies')) ?></legend>
+
+        <p class="nebula-consent-cookies__empty" x-show="rows.length === 0" x-cloak>
+            <?= $escaper->escapeHtml(__('No cookies listed yet.')) ?>
+        </p>
+
+        <table class="nebula-consent-cookies__table" x-show="rows.length > 0" x-cloak>
+            <thead>
+                <tr>
+                    <th scope="col"><?= $escaper->escapeHtml(__('Category')) ?></th>
+                    <th scope="col"><?= $escaper->escapeHtml(__('Name')) ?></th>
+                    <th scope="col"><?= $escaper->escapeHtml(__('Provider')) ?></th>
+                    <th scope="col"><?= $escaper->escapeHtml(__('Purpose')) ?></th>
+                    <th scope="col"><?= $escaper->escapeHtml(__('Duration')) ?></th>
+                    <th scope="col"><span class="sr-only"><?= $escaper->escapeHtml(__('Action')) ?></span></th>
+                </tr>
+            </thead>
+            <tbody>
+                <template x-for="(row, index) in rows" :key="row.key">
+                    <tr>
+                        <td>
+                            <select class="nebula-consent-cookies__control" x-model="row.category"
+                                    :aria-label="label('<?= $escaper->escapeJs(__('Category')) ?>', index)">
+                                <template x-for="category in categories" :key="category.value">
+                                    <option :value="category.value" x-text="category.label" :selected="category.value === row.category"></option>
+                                </template>
+                            </select>
+                        </td>
+                        <td>
+                            <input type="text" class="nebula-consent-cookies__control" x-model="row.name"
+                                   maxlength="<?= (int) $maxLengths['name'] ?>" @keydown.enter.prevent
+                                   :aria-invalid="showErrors && row.name.trim() === '' ? 'true' : null"
+                                   :aria-label="label('<?= $escaper->escapeJs(__('Name')) ?>', index)"
+                                   placeholder="<?= $escaper->escapeHtmlAttr('_ga') ?>">
+                        </td>
+                        <td>
+                            <input type="text" class="nebula-consent-cookies__control" x-model="row.provider"
+                                   maxlength="<?= (int) $maxLengths['provider'] ?>" @keydown.enter.prevent
+                                   :aria-label="label('<?= $escaper->escapeJs(__('Provider')) ?>', index)">
+                        </td>
+                        <td>
+                            <input type="text" class="nebula-consent-cookies__control" x-model="row.purpose"
+                                   maxlength="<?= (int) $maxLengths['purpose'] ?>" @keydown.enter.prevent
+                                   :aria-label="label('<?= $escaper->escapeJs(__('Purpose')) ?>', index)">
+                        </td>
+                        <td>
+                            <input type="text" class="nebula-consent-cookies__control" x-model="row.duration"
+                                   maxlength="<?= (int) $maxLengths['duration'] ?>" @keydown.enter.prevent
+                                   :aria-label="label('<?= $escaper->escapeJs(__('Duration')) ?>', index)"
+                                   placeholder="<?= $escaper->escapeHtmlAttr(__('2 years')) ?>">
+                        </td>
+                        <td>
+                            <button type="button" class="nebula-btn nebula-btn--ghost nebula-btn--xs" @click="remove(index)"
+                                    :aria-label="label('<?= $escaper->escapeJs(__('Remove')) ?>', index)">
+                                <?= $escaper->escapeHtml(__('Remove')) ?>
+                            </button>
+                        </td>
+                    </tr>
+                </template>
+            </tbody>
+        </table>
+
+        <p class="nebula-consent-cookies__error" role="alert" x-show="error" x-cloak x-text="error"></p>
+
+        <div class="nebula-consent-cookies__actions">
+            <button type="button" class="nebula-btn nebula-btn--soft nebula-btn--xs" @click="add()" :disabled="rows.length >= maxRows">
+                <?= $escaper->escapeHtml(__('Add cookie')) ?>
+            </button>
+        </div>
+    </fieldset>
+</div>

@@ -1,0 +1,52 @@
+{
+    "nebula_consent_log": {
+        "column": {
+            "log_id": true,
+            "consent_id": true,
+            "categories": true,
+            "schema_version": true,
+            "policy_version": true,
+            "store_id": true,
+            "created_at": true
+        },
+        "index": {
+            "NEBULA_CONSENT_LOG_CONSENT_ID": true,
+            "NEBULA_CONSENT_LOG_CREATED_AT": true
+        },
+        "constraint": {
+            "PRIMARY": true,
+            "NEBULA_CONSENT_LOG_STORE_ID_STORE_STORE_ID": true
+        }
+    },
+    "nebula_consent_policy": {
+        "column": {
+            "policy_id": true,
+            "store_id": true,
+            "policy_version": true,
+            "content_hash": true,
+            "notice": true,
+            "content": true,
+            "created_at": true
+        },
+        "constraint": {
+            "PRIMARY": true,
+            "NEBULA_CONSENT_POLICY_STORE_ID_STORE_STORE_ID": true,
+            "NEBULA_CONSENT_POLICY_STORE_ID_POLICY_VERSION": true
+        }
+    },
+    "nebula_cookie_consent_unknown_cookie": {
+        "column": {
+            "entity_id": true,
+            "store_id": true,
+            "name": true,
+            "status": true,
+            "reports": true,
+            "first_seen_at": true,
+            "last_seen_at": true
+        },
+        "constraint": {
+            "PRIMARY": true,
+            "NEBULA_COOKIE_CONSENT_UNKNOWN_COOKIE_STORE_ID_NAME": true
+        }
+    }
+}

@@ -1,0 +1,89 @@
+{
+  "id": "nebula_cookie_consent_unknown_cookie_listing",
+  "acl": "Nebula_CookieConsent::config",
+  "dataSource": {
+    "provider": "grid.collection",
+    "config": {
+      "collection": "nebula_cookie_consent_unknown_cookie.collection"
+    }
+  },
+  "settings": {
+    "pageSize": 50,
+    "pageSizes": [20, 50, 100, 200],
+    "defaultSort": {
+      "field": "last_seen_at",
+      "direction": "desc"
+    },
+    "massActionIdField": "entity_id",
+    "massActions": [
+      {
+        "id": "classify",
+        "label": "Add to Cookie List",
+        "url": "nebula_cookieconsent/unknowncookie/massClassify",
+        "confirm": "Add the selected cookies to the cookie list under this category?",
+        "additional": [
+          {
+            "name": "category",
+            "label": "Category",
+            "type": "select",
+            "optionsSource": "nebula.cookie_consent.category"
+          }
+        ]
+      },
+      {
+        "id": "ignore",
+        "label": "Ignore",
+        "url": "nebula_cookieconsent/unknowncookie/massIgnore",
+        "confirm": "Ignore the selected cookies? They stay in the queue and no longer raise the alert."
+      }
+    ]
+  },
+  "columns": {
+    "name": {
+      "label": "Cookie Name",
+      "type": "text",
+      "sortable": true,
+      "filter": "text",
+      "searchable": true,
+      "hideable": false,
+      "position": 10
+    },
+    "status": {
+      "label": "Status",
+      "type": "select",
+      "sortable": true,
+      "filter": "select",
+      "filterOptionsSource": "nebula.cookie_consent.unknown_status",
+      "position": 20
+    },
+    "store_id": {
+      "label": "Store View",
+      "type": "select",
+      "sortable": true,
+      "filter": "select",
+      "filterOptionsSource": "magento.store.system",
+      "position": 30
+    },
+    "reports": {
+      "label": "Reports",
+      "type": "text",
+      "sortable": true,
+      "filter": "range",
+      "position": 40
+    },
+    "first_seen_at": {
+      "label": "First Seen",
+      "type": "date",
+      "sortable": true,
+      "filter": "date",
+      "position": 50
+    },
+    "last_seen_at": {
+      "label": "Last Seen",
+      "type": "date",
+      "sortable": true,
+      "filter": "date",
+      "position": 60
+    }
+  }
+}

@@ -1,0 +1,88 @@
+<?xml version="1.0"?>
+<config
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Config:etc/system_file.xsd"
+>
+    <system>
+        <!-- Declared here as well as in Nebula_StorefrontCore so the module configures on its own; identical declarations merge. -->
+        <tab id="nebula" translate="label" sortOrder="900">
+            <label>Nebula</label>
+        </tab>
+        <section id="nebula_cookie_consent" translate="label" type="text" sortOrder="18" showInDefault="1" showInWebsite="1" showInStore="1">
+            <label>Cookie Consent</label>
+            <tab>nebula</tab>
+            <resource>Nebula_CookieConsent::config</resource>
+            <group id="general" translate="label" type="text" sortOrder="10" showInDefault="1" showInWebsite="1" showInStore="1">
+                <label>General</label>
+                <field id="enabled" translate="label comment" type="select" sortOrder="10" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Enabled</label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                    <comment><![CDATA[<b>No</b>: the storefront keeps the theme's own cookie notice. This tool helps you collect consent; it is not legal advice.]]></comment>
+                </field>
+                <field id="privacy_url" translate="label comment" type="text" sortOrder="20" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Privacy Policy URL</label>
+                    <comment><![CDATA[Path or full URL of your privacy policy, linked from the banner.]]></comment>
+                </field>
+                <field id="policy_version" translate="label comment" type="text" sortOrder="30" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Policy Version</label>
+                    <validate>validate-digits validate-greater-than-zero</validate>
+                    <comment><![CDATA[Raise this number after a material change to ask every visitor for consent again.]]></comment>
+                </field>
+                <field id="lifetime" translate="label comment" type="text" sortOrder="40" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Consent Lifetime (days)</label>
+                    <validate>validate-digits validate-greater-than-zero</validate>
+                    <comment><![CDATA[How long a stored choice is honoured before the banner asks again.]]></comment>
+                </field>
+            </group>
+            <group id="banner" translate="label comment" type="text" sortOrder="15" showInDefault="1" showInWebsite="1" showInStore="1">
+                <label>Banner</label>
+                <comment><![CDATA[Colours follow the theme's colour tokens, in light and dark. A bar uses only the top or bottom edge. A box is centred on a plain edge and sits in the chosen corner otherwise. A corner card without a side goes to the end side.]]></comment>
+                <field id="layout" translate="label" type="select" sortOrder="10" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Layout</label>
+                    <source_model>Nebula\CookieConsent\Model\Config\Source\BannerLayout</source_model>
+                </field>
+                <field id="position" translate="label" type="select" sortOrder="20" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Position</label>
+                    <source_model>Nebula\CookieConsent\Model\Config\Source\BannerPosition</source_model>
+                </field>
+            </group>
+            <group id="consent_mode" translate="label comment" type="text" sortOrder="20" showInDefault="1" showInWebsite="1" showInStore="1">
+                <label>Consent Mode</label>
+                <comment><![CDATA[Google Consent Mode v2 (basic): Google tags from Stores &gt; Configuration &gt; Sales &gt; Google API &gt; Google Tag Manager load only after the visitor allows them, and Microsoft UET and your GTM container are told the choice.]]></comment>
+                <field id="regions" translate="label comment" type="text" sortOrder="10" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Consent Regions</label>
+                    <comment><![CDATA[Where consent is asked: the banner shows and Google tags start denied only there. Comma separated ISO 3166 codes and the names <code>EEA</code>, <code>EU</code> and <code>UK</code>, for example <code>EEA, UK, CH, US-CA</code>. Visitors elsewhere get no banner and everything allowed. Leave empty to ask everywhere. Needs the country header below; a visitor whose country is unknown is asked.]]></comment>
+                </field>
+                <field id="country_header" translate="label comment" type="text" sortOrder="20" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Country Header</label>
+                    <comment><![CDATA[Request header your CDN sets with the visitor's country: <code>CF-IPCountry</code> (Cloudflare), <code>CloudFront-Viewer-Country</code> (CloudFront). Only used when Consent Regions is filled.]]></comment>
+                </field>
+                <field id="region_header" translate="label comment" type="text" sortOrder="30" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Region Header</label>
+                    <comment><![CDATA[Request header with the state or subdivision code, needed for <code>US-CA</code> style entries: <code>CF-Region-Code</code> (Cloudflare, enable "Add visitor location headers"), <code>CloudFront-Viewer-Country-Region</code>.]]></comment>
+                </field>
+                <field id="gpc" translate="label comment" type="select" sortOrder="40" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Honour Global Privacy Control</label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                    <comment><![CDATA[A browser sending the GPC signal never gets marketing allowed, whatever the banner answer.]]></comment>
+                </field>
+            </group>
+            <group id="log" translate="label" type="text" sortOrder="30" showInDefault="1">
+                <label>Consent Log</label>
+                <field id="retention_days" translate="label comment" type="text" sortOrder="10" showInDefault="1">
+                    <label>Keep Log Rows (days)</label>
+                    <validate>validate-digits validate-greater-than-zero</validate>
+                    <comment><![CDATA[A daily job deletes rows older than this. The log stores a random consent id per browser, never an IP address.]]></comment>
+                </field>
+            </group>
+            <group id="scanner" translate="label" sortOrder="90" showInDefault="1" showInWebsite="1" showInStore="1">
+                <label>Cookie Scanner</label>
+                <field id="enabled" translate="label comment" type="select" sortOrder="10" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Report Unknown Cookies</label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                    <comment><![CDATA[Browsers send the names of cookies your cookie list does not declare, never their values. Review them under Stores &gt; Settings &gt; Unknown Cookies.]]></comment>
+                </field>
+            </group>
+        </section>
+    </system>
+</config>
