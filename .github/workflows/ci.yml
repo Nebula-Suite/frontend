@@ -438,12 +438,12 @@ jobs:
   # other open one after each merge. So branches never commit them and this job does, once
   # per merge, after node-build has proved the same build green.
   #
-  # The only job with write access. Its push uses GITHUB_TOKEN, which does not start a new
-  # workflow run, so it cannot loop. For the same reason it dispatches split.yml after the push. A newer merge cancels this run through the concurrency
+  # The only job with write access. Its push uses the Suite App token, which starts the push
+  # workflows; the follow-up CI run finds no diff and exits, so it cannot loop. A newer merge cancels this run through the concurrency
   # group, and the newer run regenerates from a tree that already contains this one's inputs.
   # That newer run is not guaranteed: GitHub once dropped the push trigger for a merge, and
   # main kept no regen commit. So when this run finds main
-  # moved, it dispatches a run for main itself. A GITHUB_TOKEN dispatch does start a run,
+  # moved, it dispatches a run for main itself. A dispatch does start a run,
   # unlike its push, and that run is gated by node-build like any other.
   generated-on-main:
     name: commit generated files on main
@@ -457,7 +457,18 @@ jobs:
       run:
         working-directory: src/magento2-theme-storefront/web
     steps:
+      # The protect-main ruleset only lets the Suite App push to main; GITHUB_TOKEN cannot bypass it.
+      - name: Token for the push to main
+        id: app
+        uses: actions/create-github-app-token@v2.0.6
+        with:
+          app-id: ${{ secrets.SUITE_APP_ID }}
+          private-key: ${{ secrets.SUITE_APP_KEY }}
+          repositories: frontend
+
       - uses: actions/checkout@v7
+        with:
+          token: ${{ steps.app.outputs.token }}
 
       - name: Setup PHP 8.3
         working-directory: .
@@ -495,7 +506,7 @@ jobs:
       - name: Commit and push
         working-directory: .
         env:
-          GH_TOKEN: ${{ github.token }}
+          GH_TOKEN: ${{ steps.app.outputs.token }}
         run: |
           # A second run for the same head is harmless, the concurrency group keeps one.
           rerun_on_main() {
@@ -528,14 +539,7 @@ jobs:
             [ "$(git rev-parse origin/main)" != "$GITHUB_SHA" ] && rerun_on_main
             exit 1
           fi
-          # The push above is made with GITHUB_TOKEN, so split.yml's push trigger never fires for
-          # it and the mirrors would keep the dist from before this commit. A dispatch does start
-          # a run. It splits main's head, which is this commit or a newer one.
-          if ! gh workflow run split.yml --repo "$GITHUB_REPOSITORY" --ref main -f dry_run=false; then
-            echo "::error::Regenerated files are on main but split.yml could not be dispatched. Run 'gh workflow run split.yml --ref main -f dry_run=false'."
-            exit 1
-          fi
-          echo "::notice::Dispatched split.yml for the regen commit."
+          # The App token push starts split.yml through its push trigger.
 
   # ── Structural gates ─────────────────────────────────────────────────────────
   # The estate's shared gate runner, which this repository has never run. Three
