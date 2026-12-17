@@ -10,7 +10,15 @@ from __future__ import annotations
 import sys
 from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "admin"))
+# Beside this package in nebula-dev-tools, or in the consumer's own dev-tools/ when the package is a copy.
+for _base in (*Path(__file__).resolve().parents, Path.cwd() / "dev-tools"):
+    for _dir in (_base / "admin", _base):
+        if (_dir / "release_licence.py").is_file():
+            sys.path.insert(0, str(_dir))
+            break
+    else:
+        continue
+    break
 
 from release_licence import licence_problems  # noqa: E402
 
