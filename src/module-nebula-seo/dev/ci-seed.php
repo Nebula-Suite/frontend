@@ -1,4 +1,5 @@
 <?php
+
 /**
  * Seeds what the e2e specs need on a sample install: a second store view with its own locale, one
  * sitemap per store view, the SEO switch on, and Google two-step for the admin the specs sign in
@@ -8,6 +9,7 @@
  *
  *   php dev/ci-seed.php <magento root> <base url> <admin user> <base32 TOTP secret>
  */
+
 declare(strict_types=1);
 
 use Magento\Catalog\Model\ResourceModel\Category\CollectionFactory as CategoryCollectionFactory;
