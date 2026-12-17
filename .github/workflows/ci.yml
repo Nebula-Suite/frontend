@@ -1150,7 +1150,7 @@ jobs:
           path: src/magento2-seed
 
       - name: Harness files for the nebula-admin checkout
-        run: cp -R dev-tools/admin-harness/. src/nebula-admin/dev-tools/
+        run: cp -R src/nebula-storefront/dev-tools/admin-harness/. src/nebula-admin/dev-tools/
 
       - name: Check out the StoreInfo modules
         run: |
