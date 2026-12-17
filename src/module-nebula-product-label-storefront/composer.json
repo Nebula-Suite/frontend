@@ -31,7 +31,10 @@
         ]
     },
     "extra": {
-        "nebula-release": "1.5.0"
+        "nebula-release": "1.5.0",
+        "branch-alias": {
+            "dev-main": "1.5.x-dev"
+        }
     },
     "archive": {
         "exclude": [

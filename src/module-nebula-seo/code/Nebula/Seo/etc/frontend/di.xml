@@ -4,6 +4,8 @@
     <!-- Open Graph and Twitter card tags; see Plugin\SocialMetaPlugin. -->
     <type name="Magento\Framework\View\Page\Config\Renderer">
         <plugin name="nebula_richsnippets_social_meta" type="Nebula\Seo\RichSnippets\Plugin\SocialMetaPlugin"/>
+        <plugin name="nebula_seo_canonical_write" type="Nebula\Seo\Canonical\Plugin\WriteCanonicalAsset"/>
+        <plugin name="nebula_seo_hreflang_write" type="Nebula\Seo\Canonical\Plugin\WriteHreflangAssets"/>
     </type>
     <!-- HTML sitemap URL key. After the standard router (30), so the forwarded request it
          produces is dispatched there; before URL rewrites (40) and CMS pages (60). -->
@@ -88,10 +90,6 @@
                 <item name="cms" xsi:type="object">Nebula\Seo\Canonical\Model\Provider\CmsPageProvider</item>
             </argument>
         </arguments>
-    </type>
-    <type name="Magento\Framework\View\Page\Config\Renderer">
-        <plugin name="nebula_seo_canonical_write" type="Nebula\Seo\Canonical\Plugin\WriteCanonicalAsset"/>
-        <plugin name="nebula_seo_hreflang_write" type="Nebula\Seo\Canonical\Plugin\WriteHreflangAssets"/>
     </type>
     <type name="Magento\Catalog\Helper\Product">
         <plugin name="nebula_seo_canonical_core_off" type="Nebula\Seo\Canonical\Plugin\DisableCoreCanonical"/>
