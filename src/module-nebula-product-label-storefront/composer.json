@@ -2,7 +2,6 @@
     "name": "nebula/module-product-label-storefront",
     "description": "Nebula_ProductLabelStorefront — Part of the Nebula admin theme for Magento Open Source and MageOS.",
     "type": "magento2-module",
-    "version": "1.5.0",
     "license": ["OSL-3.0", "AFL-3.0"],
     "authors": [
         {
