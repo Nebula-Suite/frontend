@@ -46,7 +46,8 @@ class BridgeTest extends TestCase
         $files = new \RecursiveIteratorIterator(new \RecursiveDirectoryIterator(self::MODULE . '/../ProductLabel', \FilesystemIterator::SKIP_DOTS));
         $offenders = [];
         foreach ($files as $file) {
-            if ($file->getExtension() === 'php' && !str_contains($file->getPathname(), '/Test/')
+            if (
+                $file->getExtension() === 'php' && !str_contains($file->getPathname(), '/Test/')
                 && str_contains((string) file_get_contents($file->getPathname()), 'Nebula\\StorefrontCore')
             ) {
                 $offenders[] = $file->getFilename();

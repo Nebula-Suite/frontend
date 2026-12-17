@@ -41,6 +41,8 @@ composer config repositories.nebula "$(php -r '
   echo json_encode(["type" => "path", "url" => $argv[1] . "/src/*", "options" => ["symlink" => false, "versions" => $v]]);
 ' "$SRC")"
 "$SRC/dev/ci-admin-repo.sh"
+# Magento's dependency audit fails the require when Packagist holds a higher nebula/* version than the path repo.
+composer config repositories.packagist.org '{"type":"composer","url":"https://repo.packagist.org","exclude":["nebula/*"]}'
 composer require --no-interaction --no-progress --ignore-platform-reqs nebula/magento2-storefront-stack
 
 if [ "$LAYOUT" = vendor ]; then
