@@ -17,6 +17,7 @@
         "Magento\\Cms": "magento/module-cms",
         "Magento\\Config": "magento/module-config",
         "Magento\\ConfigurableProduct": "magento/module-configurable-product",
+        "Magento\\Cookie": "magento/module-cookie",
         "Magento\\Csp": "magento/module-csp",
         "Magento\\Customer": "magento/module-customer",
         "Magento\\Directory": "magento/module-directory",
@@ -24,16 +25,22 @@
         "Magento\\Eav": "magento/module-eav",
         "Magento\\Elasticsearch": "magento/module-elasticsearch",
         "Magento\\Email": "magento/module-email",
+        "Magento\\GroupedProduct": "magento/module-grouped-product",
         "Magento\\LoginAsCustomerApi": "magento/module-login-as-customer-api",
         "Magento\\Payment": "magento/module-payment",
         "Magento\\Quote": "magento/module-quote",
         "Magento\\ReCaptchaUi": "magento/module-re-captcha-ui",
         "Magento\\ReCaptchaValidationApi": "magento/module-re-captcha-validation-api",
+        "Magento\\Review": "magento/module-review",
+        "Magento\\Robots": "magento/module-robots",
         "Magento\\Sales": "magento/module-sales",
         "Magento\\Search": "magento/module-search",
+        "Magento\\Sitemap": "magento/module-sitemap",
         "Magento\\Store": "magento/module-store",
         "Magento\\Swatches": "magento/module-swatches",
-        "Magento\\Theme": "magento/module-theme"
+        "Magento\\Tax": "magento/module-tax",
+        "Magento\\Theme": "magento/module-theme",
+        "Magento\\UrlRewrite": "magento/module-url-rewrite"
     },
     "not_packages": {}
 }

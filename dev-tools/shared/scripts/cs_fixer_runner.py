@@ -18,7 +18,7 @@ A path that does not EXIST is loud (exit 16, and the synopsis after the error). 
 a path that exists and holds nothing the finder matches, which is what a renamed directory, a
 mistyped one, a package whose code moved, or a `--path-mode=intersection` that misses look like.
 
-WHAT RECORDED, AND WHAT IS ACTUALLY TRUE
+WHAT dev-tools#19 RECORDED, AND WHAT IS ACTUALLY TRUE
 
 The issue, and HANDOVER-integrator.md c68072f before it, name MULTIPLE EXPLICIT PATHS as the
 cause: usage text and exit 0. Re-measured on 3.95.24, that is not the mechanism. Multiple paths

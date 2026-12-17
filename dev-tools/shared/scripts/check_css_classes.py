@@ -49,7 +49,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
-from nebula_packages import is_module_monorepo, own_files  # noqa: E402
+from nebula_packages import is_module_monorepo, own_files, theme_dir  # noqa: E402
 
 # The CONSUMER's root. Until 2026-08-13 this script lived in the admin repo and `__file__` was a
 # reliable way to find it; it now ships in nebula/dev-tools and sits in a vendor directory
@@ -57,6 +57,7 @@ from nebula_packages import is_module_monorepo, own_files  # noqa: E402
 # resolve to nothing. It is invoked from the consumer root, and takes an explicit root for the
 # cases where it is not.
 ROOT = Path(sys.argv[1]).resolve() if len(sys.argv) > 1 else Path.cwd().resolve()
+THEME = theme_dir(ROOT)
 # The admin theme's own stylesheets. DECLARED rather than discovered, so a wrong path here is not
 # an empty glob — it is a directory that silently contributes nothing. Both entries pointed at
 # `design/adminhtml/Qoliber/Nebula/…` until 2026-09-20, which has not existed since the namespace
@@ -65,8 +66,8 @@ ROOT = Path(sys.argv[1]).resolve() if len(sys.argv) > 1 else Path.cwd().resolve(
 # defined in that tree (#54). The window was short — the move and this fix are the same day — but
 # the mechanism is not: a declared path that stops existing produces no error at all.
 DECLARED_CSS_SOURCES = [
-    ROOT / "design/adminhtml/Nebula/backend/web/css/source",
-    ROOT / "design/adminhtml/Nebula/backend/web/ts/styles",
+    ROOT / THEME / "web/css/source",
+    ROOT / THEME / "web/ts/styles",
 ]
 CSS_SOURCES = list(DECLARED_CSS_SOURCES)
 # A module in THIS repository that ships storefront markup also ships the stylesheet for it, at
@@ -305,7 +306,7 @@ def main() -> int:
         print(
             "\nDefine them in css/source/ (or the page's ts/styles bundle), or use an "
             "existing class.\nList what exists: "
-            "grep -rho '\\.nebula-[a-z0-9_-]*' design/adminhtml/Nebula/backend/web/css/source/ | sort -u",
+            "grep -rho '\\.nebula-[a-z0-9_-]*' " + THEME + "/web/css/source/ | sort -u",
             file=sys.stderr,
         )
         return 1

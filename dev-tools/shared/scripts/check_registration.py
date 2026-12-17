@@ -82,7 +82,7 @@ def main(root: Path) -> int:
     # found nothing.
     if not code_dir.is_dir():
         registers = re.search(
-            r"ComponentRegistrar::register\s*\(\s*ComponentRegistrar::(MODULE|THEME)\s*,\s*"
+            r"ComponentRegistrar::register\s*\(\s*(?:\\?[\w\\]*\\)?ComponentRegistrar::(MODULE|THEME)\s*,\s*"
             r"[\'\"]([^\'\"]+)[\'\"]",
             text,
             re.S,

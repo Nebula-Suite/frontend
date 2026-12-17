@@ -14,7 +14,7 @@ A bare CI checkout has no siblings, so the sibling half is simply empty there
 and the root check still runs, exactly as the `pro` suite behaves. The run SAYS
 so now: three violations sat on `main` while every repository's CI stayed green,
 because a run that had nothing to compare across repositories looked identical
-to one that compared and found nothing. The exit code is
+to one that compared and found nothing (dev-tools#1). The exit code is
 unchanged — a checkout with no siblings is not failing — but the last line names
 what went unchecked.
 
@@ -382,7 +382,7 @@ def admin_dependencies(trees: list[Path]) -> frozenset[str]:
     """The package names `nebula/admin` itself requires, read from its manifest among `trees`.
 
     A package the admin depends on cannot require the admin back: that is a circular dependency
-    (`nebula/module-ui-bridge` item 1). Empty when the admin is not checked
+    (`nebula/module-ui-bridge`, dev-tools#64 item 1). Empty when the admin is not checked
     out, in which case nothing is exempt and the rule stays as strict as it was."""
     for tree in trees:
         data = manifest_of(tree)
@@ -482,7 +482,7 @@ def main(root: Path) -> int:
 
     # "0 findings" and "could not check" mean opposite things, and with no siblings on disk the
     # cross-repository half of this gate is the second one. Say which happened — as the LAST
-    # line, because the gate runner reports a passing check by its tail.
+    # line, because the gate runner reports a passing check by its tail (dev-tools#1).
     unchecked = (
         f"could not check the siblings: nothing is checked out beside {root.name}, so the "
         f"licence, theme, constraint and vendor contracts were held to this repository only."

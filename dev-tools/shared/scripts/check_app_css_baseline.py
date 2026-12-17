@@ -49,7 +49,11 @@ import re
 import sys
 from pathlib import Path
 
-BUILT = 'design/adminhtml/Nebula/backend/web/css/dist/app.css'
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+
+from nebula_packages import theme_dir  # noqa: E402  (needs the scripts dir on the path first)
+
+BUILT_TAIL = 'web/css/dist/app.css'
 BASELINE = 'dev-tools/app-css-baseline.json'
 
 # A class token inside a SELECTOR: an escaped character (`\.` for a literal dot, `\32 ` for a
@@ -90,7 +94,8 @@ def classes_in(css: str) -> set[str]:
 
 def main(root: Path) -> int:
     baseline_path = root / BASELINE
-    built_path = root / BUILT
+    built = f'{theme_dir(root)}/{BUILT_TAIL}'
+    built_path = root / built
 
     if not baseline_path.is_file():
         print(f'{BASELINE} is absent — the conversion is proven and it was removed, or it was '
@@ -98,7 +103,7 @@ def main(root: Path) -> int:
         return 0
 
     if not built_path.is_file():
-        print(f'error: {BUILT} not found. Run `npm run build:css` in the web directory first.',
+        print(f'error: {built} not found. Run `npm run build:css` in the web directory first.',
               file=sys.stderr)
         return 1
 

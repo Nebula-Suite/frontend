@@ -3,6 +3,10 @@
     "description": "The shared quality gates for every Nebula repository: coding standard, static-analysis configuration, the Magento-finding bootstrap, and the structural checks.",
     "type": "library",
     "license": "proprietary",
+    "authors": [
+        { "name": "Qoliber" },
+        { "name": "Siteation", "homepage": "https://siteation.dev" }
+    ],
     "require": {
         "php": "~8.3.0 || ~8.4.0 || ~8.5.0",
         "phpstan/phpstan": "^1.12",

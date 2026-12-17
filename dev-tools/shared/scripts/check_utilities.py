@@ -69,13 +69,13 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
-from nebula_packages import estate_trees, sibling_note  # noqa: E402  (needs the scripts dir on the path first)
+from nebula_packages import estate_trees, sibling_note, theme_dir  # noqa: E402  (needs the scripts dir on the path first)
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from nebula_paths import is_inside  # noqa: E402  (needs this directory on the path first)
 
-BUILT_CSS = 'design/adminhtml/Nebula/backend/web/css/dist/app.css'
+BUILT_CSS_TAIL = 'web/css/dist/app.css'
 
 NOT_A_PACKAGE = {'.git', 'node_modules', 'vendor'}
 
@@ -197,7 +197,7 @@ def classes_used_in(package: Path) -> dict[str, set[str]]:
 
 
 def main(root: Path) -> int:
-    built = root / BUILT_CSS
+    built = root / theme_dir(root) / BUILT_CSS_TAIL
     if not built.is_file():
         # Two different situations, and they were one error message until 2026-08-17.
         #
@@ -208,7 +208,7 @@ def main(root: Path) -> int:
         # was extracted to serve — there is no free package to have built anything. The oracle is
         # not late, it is elsewhere, and the answer is a skip. Reporting it as an error meant a
         # standalone Pro clone could not run the suite at all.
-        if not (root / 'design/adminhtml/Nebula/backend').is_dir():
+        if not (root / theme_dir(root)).is_dir():
             print('skip: the free theme is not in this checkout, so there is no emitted-class '
                   'oracle to check against.')
             return 0

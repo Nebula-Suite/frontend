@@ -34,4 +34,4 @@
 #
 # The full narrative: docs-repo:nebula-admin/modernization/requirejs-exceptions.md
 
-packages/magento2-storefront-core/Test/Unit/CspCollectorsTest.php :: NOT a call site. The string is an assertion MESSAGE, `'x-magento-init is an inline script'`, in a test proving the storefront's CSP restores Magento's own defaults. The gate strips comments but not string literals, so a test naming the handshake it reasons about reads as using it; editing the message to please the check would make the failure output worse. The real fix is the gate skipping Test/ directories, and that lives in dev-tools.
+src/magento2-storefront-core/Test/Unit/CspCollectorsTest.php :: NOT a call site. The string is an assertion MESSAGE, `'x-magento-init is an inline script'`, in a test proving the storefront's CSP restores Magento's own defaults. The gate strips comments but not string literals, so a test naming the handshake it reasons about reads as using it; editing the message to please the check would make the failure output worse. The real fix is the gate skipping Test/ directories, and that lives in dev-tools.

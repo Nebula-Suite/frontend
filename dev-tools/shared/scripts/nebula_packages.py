@@ -32,7 +32,7 @@ NOT_A_PACKAGE = {".git", "node_modules", "vendor", "dist", ".vite", ".idea", ".v
 # `ESTATE_VENDORS` below is the obvious membership test and it is CIRCULAR: the manifest gate's job
 # includes reporting a package whose vendor is not an estate vendor, so using the vendor to decide what
 # to look at means the one package that rule exists to catch is the one excluded from the scan.
-# Measured 2026-09-20): `magento2-security-patches-249` is named
+# Measured 2026-09-20 (dev-tools#48): `magento2-security-patches-249` is named
 # `siteation/magento2-security-patches-249` and is flagged for exactly that; a vendor-based filter
 # deletes the finding, silently. A rule that uses property X to decide membership can never fire on
 # a violation of X. The remote is independent of every property the gates check, so it cannot.
@@ -182,7 +182,7 @@ def _candidates(root: Path, _include_self: bool) -> list[Path]:
       already sees those trees; the other six do not.
 
     So it is a behaviour change rather than a scoping fix, it is the one where being wrong costs
-    coverage rather than noise, and it belongs in its own change..
+    coverage rather than noise, and it belongs in its own change. dev-tools#48.
     """
     found: list[Path] = []
     seen: set[Path] = set()
@@ -255,7 +255,7 @@ def _announce(excluded: list[str]) -> None:
 
     Emitted here rather than left to each caller for two reasons. Seven gates consume this and
     each formats its own summary; the runner reports a passing check by its TAIL
-, so a note appended by a caller would either be swallowed or become the
+    (dev-tools#1), so a note appended by a caller would either be swallowed or become the
     line the runner quotes. And a requirement that has to be re-implemented seven times is a
     requirement that will be missing from the eighth.
 
@@ -341,12 +341,59 @@ def estate_is_on_disk(root: Path) -> bool:
     return False
 
 
+# Where a monorepo keeps its packages. A repository can say so in `dev-tools/layout.json`
+# (`{"packages_dir": "src"}`); without that, the first of these that holds package manifests wins.
+PACKAGE_DIRS = ("packages", "src")
+
+
+def packages_dir(root: Path) -> str:
+    """The directory name, relative to `root`, that holds the repository's packages.
+
+    Config first, then the first conventional name with a `*/composer.json` inside. A repository with
+    neither answers `packages`, so every consumer that predates this keeps its behaviour.
+    """
+    config = root / "dev-tools" / "layout.json"
+    if config.is_file():
+        try:
+            declared = json.loads(config.read_text()).get("packages_dir")
+        except (OSError, ValueError):
+            declared = None
+        if isinstance(declared, str) and declared.strip("/"):
+            return declared.strip("/")
+    for name in PACKAGE_DIRS:
+        if any((root / name).glob("*/composer.json")):
+            return name
+    return PACKAGE_DIRS[0]
+
+
+THEME_DIR = "design/adminhtml/Nebula/backend"
+
+
+def theme_dir(root: Path) -> str:
+    """The admin theme's directory relative to `root`: `dev-tools/layout.json` `theme_dir`, else the
+    classic `design/adminhtml/Nebula/backend`."""
+    config = root / "dev-tools" / "layout.json"
+    if config.is_file():
+        try:
+            declared = json.loads(config.read_text()).get("theme_dir")
+        except (OSError, ValueError):
+            declared = None
+        if isinstance(declared, str) and declared.strip("/"):
+            return declared.strip("/")
+    return THEME_DIR
+
+
+def package_manifests(root: Path) -> list[Path]:
+    """Every `<packages dir>/<name>/composer.json` of the repository, sorted."""
+    return sorted((root / packages_dir(root)).glob("*/composer.json"))
+
+
 def packages_in(repository: Path) -> list[Path]:
     """The packages a repository contributes: its own nested ones, or itself.
 
     Foreign packages and read-only mirrors are dropped here, root included, so every gate that walks packages skips them
     without knowing the rule."""
-    nested = sorted(p.parent for p in repository.glob("packages/*/composer.json"))
+    nested = [m.parent for m in package_manifests(repository)]
     return [p for p in nested or [repository]
             if not is_foreign_package(p) and not is_read_only_mirror(p)]
 
@@ -360,20 +407,20 @@ def is_module_monorepo(root: Path) -> bool:
     """Whether `root` is a repository whose packages ARE Magento modules, like nebula-frontend.
 
     Those sit at `packages/<name>/` with `etc/module.xml`, `view/` and `Test/Unit/` directly inside.
-    Nebula-Admin and Nebula Pro hold `code/<Vendor>/<Module>/` instead and are not this. The admin
+    Nebula-Admin and Nebula Pro hold `code/<Vendor>/<Module>/` instead and are not this. The classic `design/` admin
     theme directory is excluded as well, so a checkout that ships both is still read as the admin.
 
     Such a repository answers about itself: its templates, stylesheets and tests are all in the
     checkout, and a sibling's would only add other repositories' usage to its ledger.
     """
-    if (root / "design/adminhtml/Nebula/backend").is_dir():
+    if (root / THEME_DIR).is_dir():
         return False
-    return any(root.glob("packages/*/etc/module.xml"))
+    return any(root.glob(f"{packages_dir(root)}/*/etc/module.xml"))
 
 
 def own_files(root: Path, pattern: str) -> list[Path]:
     """Every file under `root/packages` matching `pattern`, built output and dependencies skipped."""
     return sorted(
-        path for path in (root / "packages").rglob(pattern)
+        path for path in (root / packages_dir(root)).rglob(pattern)
         if not set(path.relative_to(root).parts) & BUILT_OR_INSTALLED
     )

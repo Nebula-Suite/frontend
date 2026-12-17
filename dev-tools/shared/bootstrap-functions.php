@@ -37,7 +37,7 @@ function nebula_bootstrap_module_dirs(string $checkoutRoot): array
  * Under a path repository the install's vendor entries are symlinks into working
  * trees, and those trees are on whatever branch they are on: a suite can silently
  * measure whatever a store-lock window is holding. Naming the resolved tree and
- * its HEAD turns that into a visible line.
+ * its HEAD turns that into a visible line (dev-tools#6).
  *
  * Both vendor directories are read: the storefront moved to `nebula/` on
  * 2026-09-21 while the admin Pro packages are still published under `qoliber/`.

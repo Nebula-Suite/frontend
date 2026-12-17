@@ -646,14 +646,9 @@ jobs:
       # `css-classes` and `test-deps` run here since taught them the packages/*
       # layout.
       #
-      # TODO(consolidation): dev-tools discovers monorepo packages through packages/*/composer.json
-      # (and admin's code/*/*). src/* support is being added there; until a dev-tools commit with it is
-      # named here, the gates below see no packages here. The same change
-      # must bring dev-tools/shared and the baselines in dev-tools/ along, rewritten
-      # from packages/ to src/, and re-recorded for the packages that joined: cookie consent, SEO,
-      # reviews and the product label bridge (SEO and reviews ran `nebula-gates` with every gate). Their data files are `dev-tools/css-classes-baseline.txt` (empty, no debt) and
-      # `dev-tools/magento-test-deps.json`. `inert-buttons` skips itself: no package overrides
-      # `widget/button.phtml`.
+      # dev-tools discovers the packages in src/*, and the baselines in dev-tools/ (`css-classes-baseline.txt`,
+      # `magento-test-deps.json`, `bem-baseline.txt`) are recorded against that layout. `inert-buttons` skips
+      # itself: no package overrides `widget/button.phtml`.
       #
       # `templates`, `dialog-display` and `html-surgery` were never inapplicable here, they were
       # never asked.

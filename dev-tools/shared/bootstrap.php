@@ -37,7 +37,7 @@ declare(strict_types=1);
  *    loads. When registration silently matched nothing, every class fell
  *    through to the install's vendor tree, and a green suite from a worktree
  *    had tested whatever branch the shared checkout was holding
- *, demonstrated twice: a false verification on
+ *    (dev-tools#6, demonstrated twice: a false verification on
  *    nebula-pro#35, and 256 plausible "class does not exist" errors during a
  *    rename window). So the bootstrap states, on every run, how many namespaces
  *    it registered and from where, and where unregistered classes will resolve,
@@ -198,7 +198,7 @@ if ($moduleDirs === []) {
         'Nebula bootstrap: registered 0 module namespaces from ' . $checkoutRoot . ".\n"
         . "Looked for code/<Vendor>/<Module> and packages/<package>/code/<Vendor>/<Module>.\n"
         . 'A run that continued would test the classes ' . $installRoot . "/vendor resolves,\n"
-        . "not this checkout's. If the checkout under test is elsewhere,\n"
+        . "not this checkout's (dev-tools#6). If the checkout under test is elsewhere,\n"
         . "name it with NEBULA_CHECKOUT_ROOT.\n"
     );
 

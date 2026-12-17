@@ -69,13 +69,42 @@ def members(manifest: dict) -> set[str]:
     }
 
 
-def table_rows(readme: Path) -> list[str]:
-    """Package names in the README's member table, in order, duplicates kept."""
-    return [
-        match.group(1)
-        for line in readme.read_text().splitlines()
-        if (match := TABLE_ROW.match(line))
-    ]
+def _cells(line: str) -> list[str]:
+    return [cell.strip() for cell in line.strip().strip("|").split("|")]
+
+
+def table_rows(readme: Path, metapackage: str = "") -> tuple[list[str], set[str]]:
+    """Package names in the README's member table, in order with duplicates kept, and the ones the
+    table marks as not shipped in the bundle.
+
+    Two shapes are read. The classic one has the `vendor/package` in the first column. A monorepo
+    README lists its directories first and carries a `Composer package` column and a `Ships in`
+    column; a row whose `Ships in` names something other than `metapackage` (`optional`,
+    `development fixture`) is a package of the repository the bundle deliberately does not require.
+    """
+    listed: list[str] = []
+    outside: set[str] = set()
+    package_at = ships_at = None
+    for line in readme.read_text().splitlines():
+        if not line.startswith("|"):
+            package_at = ships_at = None
+            continue
+        cells = _cells(line)
+        lowered = [cell.lower() for cell in cells]
+        if "composer package" in lowered:
+            package_at = lowered.index("composer package")
+            ships_at = lowered.index("ships in") if "ships in" in lowered else None
+            continue
+        if package_at is not None:
+            found = re.fullmatch(r"`([a-z0-9][a-z0-9._-]*/[a-z0-9][a-z0-9._-]*)`", cells[package_at]) if package_at < len(cells) else None
+            if not found:
+                continue
+            listed.append(found.group(1))
+            if ships_at is not None and ships_at < len(cells) and cells[ships_at] != metapackage:
+                outside.add(found.group(1))
+        elif match := TABLE_ROW.match(line):
+            listed.append(match.group(1))
+    return listed, outside
 
 
 def check(directory: Path, problems: list[str]) -> str | None:
@@ -102,7 +131,7 @@ def check(directory: Path, problems: list[str]) -> str | None:
         return name
 
     declared = members(manifest)
-    listed = table_rows(readme)
+    listed, outside = table_rows(readme, name)
 
     if not listed:
         problems.append(
@@ -117,7 +146,7 @@ def check(directory: Path, problems: list[str]) -> str | None:
             f"being told."
         )
 
-    for package in sorted(set(listed) - declared):
+    for package in sorted(set(listed) - declared - outside):
         problems.append(
             f"  {name}: lists {package} and does not require it. A buyer pays for it and does "
             f"not receive it."
@@ -145,7 +174,7 @@ def main(root: Path) -> int:
     # Both metapackages live in sibling repositories, so with nothing checked out beside this one
     # the gate has usually asked nothing at all — and when the root IS a metapackage, it has
     # answered for one repository while looking as if it answered for the estate. Said as the
-    # LAST line, because the gate runner reports a passing check by its tail.
+    # LAST line, because the gate runner reports a passing check by its tail (dev-tools#1).
     unchecked = (
         f"could not check the siblings: nothing is checked out beside {root.name}, so only this "
         f"repository could contribute a bundle README."

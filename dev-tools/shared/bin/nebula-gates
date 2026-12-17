@@ -34,7 +34,7 @@ A check can also HALF-run. `manifests`, `version-policy` and `bundle-readme` val
 repository and every sibling beside it, and a bare checkout has no siblings, so their
 cross-repository half has nothing to compare there. That is not a skip (the root half ran and
 could have failed) and it must not look like a full pass (three violations sat on `main` behind
-exactly that look. Those checks print `could not check the siblings: <why>`
+exactly that look, dev-tools#1). Those checks print `could not check the siblings: <why>`
 as their last line, and the runner gives them their own PART row and their own count in the
 summary. Until 2026-09-18 that line existed and nothing read it: the row said PASS, the summary
 counted a pass, and the distinction this paragraph describes lived only in this paragraph.
@@ -49,7 +49,7 @@ A gate that needs a Magento install can be declared LOCAL-ONLY by a consumer who
 `--local-only=<gate>,<gate>`. The runner then never runs it, whatever else is selected, and prints one plain line,
 `local-only: <gate> needs a Magento install; run it on a dev shop`, instead of the silent SKIP the
 gate would otherwise give. It is its own count in the summary: it was neither asked nor skipped for a
-reason found in the repository, it was handed to the developer's machine by decision.
+reason found in the repository, it was handed to the developer's machine by decision (dev-tools#44).
 A name that is not a gate is an error, so a typo cannot switch a gate off.
 
 Exit: 0 when nothing failed, 1 otherwise. Neither a skip nor a partial fails the run.
@@ -64,7 +64,7 @@ from pathlib import Path
 SCRIPTS = Path(__file__).resolve().parent.parent / "scripts"
 
 sys.path.insert(0, str(SCRIPTS))
-from nebula_packages import estate_is_on_disk, is_module_monorepo  # noqa: E402  (needs SCRIPTS on the path first)
+from nebula_packages import estate_is_on_disk, is_module_monorepo, package_manifests  # noqa: E402  (needs SCRIPTS on the path first)
 
 # name -> (script, what it answers, what has to exist for the question to apply)
 GATES: dict[str, tuple[str, str, str | None]] = {
@@ -248,6 +248,11 @@ GATES: dict[str, tuple[str, str, str | None]] = {
         "css-classes and test-deps read a repository whose packages are the modules, and fail on known-defective trees",
         None,
     ),
+    "src-layout-selftest": (
+        "selftest_src_layout.py",
+        "the gates resolve a packages directory and an admin theme from dev-tools/layout.json, and bundle-readme reads a src/ monorepo table",
+        None,
+    ),
     "splits-selftest": (
         "selftest_splits.py",
         "the splits gate fails on known-defective trees, in both directions and every layout",
@@ -350,7 +355,7 @@ NEEDS_ESTATE = {"css-classes", "test-deps"}
 # `css-classes` and `test-deps` are the two that answer about the estate, and in a repository whose
 # packages ARE the modules (nebula-storefront) they answer about that repository alone: its templates,
 # its stylesheets and its `packages/*/Test/Unit`, once, at the root, with no sibling needed
-#. Both scripts switch layout on `is_module_monorepo`; the runner must agree,
+# (dev-tools#77). Both scripts switch layout on `is_module_monorepo`; the runner must agree,
 # or it skips them as estate sweeps or asks them package by package.
 OWN_REPOSITORY = {"css-classes", "test-deps"}
 
@@ -360,7 +365,7 @@ WHOLE_REPO = {"manifests", "bundle-readme", "version-policy", "mass-actions", "s
               "manifests-selftest",
               "mass-actions-selftest", "ci-root-selftest", "css-bem", "css-bem-selftest", "cs-fixer-selftest", "no-requirejs",
               "module-sequence", "runner-selftest", "splits-selftest",
-              "module-discovery-selftest", "repo-layout-selftest", "release-licence-selftest",
+              "module-discovery-selftest", "repo-layout-selftest", "src-layout-selftest", "release-licence-selftest",
               "release-version-selftest"}
 
 
@@ -376,7 +381,7 @@ def package_roots(root: Path) -> list[Path]:
     That is the failure this function exists to prevent. It is not a special case for Nebula Pro:
     any repository that carries `packages/*/composer.json` is asked package by package.
     """
-    nested = sorted(p.parent for p in root.glob("packages/*/composer.json"))
+    nested = [m.parent for m in package_manifests(root)]
     return nested or [root]
 
 
@@ -491,7 +496,7 @@ def main(argv: list[str]) -> int:
     local_only = [
         n for a in argv if a.startswith("--local-only=") for n in a.split("=", 1)[1].split(",") if n
     ]
-    # nebula-storefront keeps its bundle in `okf/`. The default is the GATES
+    # nebula-storefront keeps its bundle in `okf/` (dev-tools#79). The default is the GATES
     # entry, so a bare call validates `docs/ai/knowledge` as it always did.
     okf_bundle = next(
         (a.split("=", 1)[1] for a in argv if a.startswith("--okf-bundle=")), GATES["okf"][2]
@@ -561,7 +566,7 @@ def main(argv: list[str]) -> int:
         # Sort order is a function of naming, and the name that sorts first can be a package with no
         # module in it. It could not answer, it was the only package asked, and four sweeps
         # reported "the question does not apply in any package" about a repository holding eleven
-        # modules.
+        # modules (dev-tools#37).
         # Whichever package answers, the answer is the same: a sweep reads `root.parent`, so it
         # covers the whole checkout from inside any of them.
         swept_from_one = bool(answerable) and name in SWEEPS and targets != [root]
@@ -599,7 +604,7 @@ def main(argv: list[str]) -> int:
 
         # Name the package a sweep answered from. "PASS" over a representative nobody chose reads
         # exactly like "PASS" over the repository, and which package it was is the whole question
-        # in.
+        # in dev-tools#37.
         if swept_from_one:
             scope = f" (swept from {answered[-1].where})"
         elif len(answered) > 1:
