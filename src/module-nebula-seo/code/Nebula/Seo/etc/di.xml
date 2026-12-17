@@ -58,6 +58,9 @@
                         <item name="product.info" xsi:type="boolean">true</item>
                         <item name="nebula.richsnippets.product" xsi:type="boolean">true</item>
                     </item>
+                    <item name="nebula_sitemap_index_index.xml" xsi:type="array">
+                        <item name="nebula.sitemap.html" xsi:type="boolean">true</item>
+                    </item>
                 </item>
             </argument>
         </arguments>
@@ -86,6 +89,9 @@
         <arguments>
             <argument name="bindings" xsi:type="array">
                 <item name="nebula_richsnippets.location_collection" xsi:type="string">Nebula\Seo\RichSnippets\Model\ResourceModel\Location\Grid\Collection</item>
+                <!-- The site map grid reads its rows from this alias; the collection adds the last-run status. -->
+                <item name="sitemap.collection"
+                      xsi:type="string">Nebula\Seo\SitemapRobots\Model\ResourceModel\Sitemap\Grid\Collection</item>
             </argument>
         </arguments>
     </type>
@@ -240,34 +246,6 @@
             <argument name="commands" xsi:type="array">
                 <item name="nebula_sitemap_generate"
                       xsi:type="object">Nebula\Seo\SitemapRobots\Console\Command\GenerateCommand</item>
-            </argument>
-        </arguments>
-    </type>
-
-    <!-- Nebula's site map grid reads its rows from this alias; the module's collection adds the
-         last-run status (URL count, hreflang, last error) to the core one. -->
-    <type name="Nebula\Grid\Model\Registry\CollectionRegistry">
-        <arguments>
-            <argument name="bindings" xsi:type="array">
-                <item name="sitemap.collection"
-                      xsi:type="string">Nebula\Seo\SitemapRobots\Model\ResourceModel\Sitemap\Grid\Collection</item>
-            </argument>
-        </arguments>
-    </type>
-
-    <!--
-        The layout strip drops every module block on an NFT storefront. Keeping the HTML sitemap
-        block by name lets it through. Strings and booleans only, so this needs no dependency on
-        Nebula_LayoutStrip, and the entry is inert on any other theme.
-    -->
-    <type name="Nebula\LayoutStrip\Model\StripRules">
-        <arguments>
-            <argument name="keptBlocks" xsi:type="array">
-                <item name="Nebula_Seo" xsi:type="array">
-                    <item name="nebula_sitemap_index_index.xml" xsi:type="array">
-                        <item name="nebula.sitemap.html" xsi:type="boolean">true</item>
-                    </item>
-                </item>
             </argument>
         </arguments>
     </type>

@@ -66,6 +66,8 @@ for i in "${!SKIN_GLOBS[@]}"; do
   composer config "repositories.nebula-demos-$i" "$(path_repo "${SKIN_GLOBS[$i]}")"
 done
 "$SRC/dev/ci-admin-repo.sh"
+# Magento's dependency audit fails the require when Packagist holds a higher nebula/* version than the path repo.
+composer config repositories.packagist.org '{"type":"composer","url":"https://repo.packagist.org","exclude":["nebula/*"]}'
 composer require --no-interaction --no-progress --ignore-platform-reqs \
   nebula/magento2-storefront-stack "${SKIN_PACKAGES[@]}"
 
