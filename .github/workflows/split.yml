@@ -1,6 +1,7 @@
 name: Split
 
-# The split engine lives in Nebula-Suite/nebula-dev-tools (see its README, "Package splits").
+# The split engine is .github/workflows/split-engine.yml, a copy of the one in Nebula-Suite/nebula-dev-tools:
+# a public repository cannot call a reusable workflow stored in a private one.
 # THE PUBLICATION LIST IS dev-tools/splits.json, NOT DERIVED FROM `src/`: a package added
 # under `src/` is not published until it is listed there in the same change.
 # `magento2-theme-storefront-child` is deliberately absent: it has no mirror repository yet,
@@ -10,7 +11,7 @@ name: Split
 # consolidation (module-nebula-cookie-consent, module-nebula-seo, module-nebula-reviews) and
 # module-nebula-product-label-storefront, which nebula-admin published until then. Every one of
 # them was imported with its history, so the first split here fast-forwards each mirror.
-# The caller sets no concurrency group: the shared workflow holds one, and the same name here deadlocks.
+# The caller sets no concurrency group: the engine holds one, and the same name here deadlocks.
 
 on:
   push:
@@ -36,7 +37,7 @@ permissions:
 
 jobs:
   split:
-    uses: Nebula-Suite/nebula-dev-tools/.github/workflows/split.yml@main
+    uses: ./.github/workflows/split-engine.yml
     with:
       dry_run: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run }}
       target_owner: ${{ inputs.target_owner || '' }}
