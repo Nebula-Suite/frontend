@@ -81,7 +81,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from nebula_packages import is_read_only_mirror, mirror_skip_note, packages_in  # noqa: E402  (needs the scripts dir on the path first)
 
 # The CONSUMER's root, for the same reason check_css_classes.py takes one: this script ships in
-# nebula/dev-tools and sits in a vendor directory whose depth the consumer decides, so
+# qoliber/nebula-dev-tools and sits in a vendor directory whose depth the consumer decides, so
 # `__file__` points into vendor and every path below would resolve to nothing.
 ROOT = Path(sys.argv[1]).resolve() if len(sys.argv) > 1 else Path.cwd().resolve()
 ALLOWLIST = ROOT / "dev-tools/requirejs-allowlist.txt"

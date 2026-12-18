@@ -52,7 +52,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from nebula_packages import is_module_monorepo, own_files, theme_dir  # noqa: E402
 
 # The CONSUMER's root. Until 2026-08-13 this script lived in the admin repo and `__file__` was a
-# reliable way to find it; it now ships in nebula/dev-tools and sits in a vendor directory
+# reliable way to find it; it now ships in qoliber/nebula-dev-tools and sits in a vendor directory
 # whose depth the consumer decides, so `__file__` points into vendor and every path below would
 # resolve to nothing. It is invoked from the consumer root, and takes an explicit root for the
 # cases where it is not.

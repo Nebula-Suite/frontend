@@ -67,7 +67,7 @@ def main(root: Path) -> int:
         return 0
 
     # dev-tools/ is where a consumer keeps its gate data, now that the scripts themselves ship in
-    # nebula/dev-tools. The split map is the consumer's: it names that repository's own
+    # qoliber/nebula-dev-tools. The split map is the consumer's: it names that repository's own
     # mirrors.
     config = root / "dev-tools" / "splits.json"
     if not config.is_file():

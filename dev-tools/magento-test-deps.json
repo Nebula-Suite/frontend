@@ -3,7 +3,7 @@
         "The Magento packages the UNIT suites need on the autoloader, and nothing more.",
         "",
         "A declaration, not an install: on a developer machine the tests borrow the surrounding",
-        "Magento install's autoloader. scripts/check_test_magento_deps.py in dev-tools fails",
+        "Magento install's autoloader. scripts/check_test_magento_deps.py in nebula-dev-tools fails",
         "the build when a test references a Magento module nobody listed here, or a listed module",
         "that no test references any more."
     ],
@@ -27,6 +27,7 @@
         "Magento\\Email": "magento/module-email",
         "Magento\\GroupedProduct": "magento/module-grouped-product",
         "Magento\\LoginAsCustomerApi": "magento/module-login-as-customer-api",
+        "Magento\\PageCache": "magento/module-page-cache",
         "Magento\\Payment": "magento/module-payment",
         "Magento\\Quote": "magento/module-quote",
         "Magento\\ReCaptchaUi": "magento/module-re-captcha-ui",

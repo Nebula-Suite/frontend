@@ -7,7 +7,7 @@ WHY THIS EXISTS
 matches Nebula-Admin's layout and nothing else. From a `nebula-pro` checkout it registered
 zero namespaces and said nothing, so every class fell through to the install's autoloader,
 which under path repositories is the shared checkout on whatever branch it holds. A green
-suite from a worktree had tested somebody else's code (dev-tools#6, demonstrated as a
+suite from a worktree had tested somebody else's code (nebula-dev-tools#6, demonstrated as a
 false verification on nebula-pro#35 and as 256 plausible errors during a rename window).
 
 Nothing caught it, because nothing ever asked the bootstrap a question whose answer was known.

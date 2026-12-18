@@ -6,7 +6,7 @@ WHY THIS EXISTS
 `build_ci_root.py` decides what a bare CI Magento root must additionally carry by scanning a
 repository's module manifests. The scan is the part most likely to be subtly wrong, in exactly
 the ways the estate has already paid for once each: a glob matching one module layout and
-silently finding nothing in the other (dev-tools#6), dev requirements leaking into a
+silently finding nothing in the other (nebula-dev-tools#6), dev requirements leaking into a
 production surface, an exclusion prefix admitting what it should drop, or two declarations for
 one package where one silently wins. Nothing would catch any of these, because a root built
 from a wrong scan still builds; the failure arrives later as a phpstan class-not-found blamed
@@ -101,7 +101,7 @@ with tempfile.TemporaryDirectory() as tmp:
     got = scan(pro)
     expect("pro layout finds the third-party package", got, {"symfony/serializer": ["^7.0"]})
 
-    # ── Both layouts in one checkout union, the dev-tools#6 asymmetry ──────────────
+    # ── Both layouts in one checkout union, the nebula-dev-tools#6 asymmetry ──────────────
     both = root / "both-layouts"
     write_manifest(both / "code" / "Acme" / "One" / "composer.json", {"web-auth/cose-lib": "^4.0"})
     write_manifest(both / "packages" / "module-b" / "composer.json", {"symfony/clock": "^7.0"})

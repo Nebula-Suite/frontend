@@ -46,6 +46,15 @@ with tempfile.TemporaryDirectory() as tmp:
     (repo / TEMPLATE).write_text("<button></button>\n")
     (repo / "dev-tools").mkdir()
     (repo / "dev-tools/inert-buttons-baseline.txt").write_text("# baseline: 0\n")
+    src = base / "src-repo"
+    (src / "src/theme-adminhtml-nebula/Magento_Backend/templates/widget").mkdir(parents=True)
+    (src / "src/theme-adminhtml-nebula/Magento_Backend/templates/widget/button.phtml").write_text("<button></button>\n")
+    (src / "dev-tools").mkdir()
+    (src / "dev-tools/layout.json").write_text('{"theme_dir": "src/theme-adminhtml-nebula"}\n')
+    (src / "dev-tools/inert-buttons-baseline.txt").write_text("# baseline: 0\n")
+    missing = base / "missing-repo"
+    (missing / "dev-tools").mkdir(parents=True)
+    (missing / "dev-tools/layout.json").write_text('{"theme_dir": "src/theme-adminhtml-nebula"}\n')
     magento = base / "magento"
     (magento / "vendor/magento").mkdir(parents=True)
     wrong = base / "not-magento"
@@ -63,7 +72,15 @@ with tempfile.TemporaryDirectory() as tmp:
     expect("a Magento tree named by the variable is read, not skipped",
            done.returncode == 0 and not done.stdout.startswith("skip:"), done)
 
+    done = run(src, str(magento))
+    expect("a theme_dir declared in layout.json finds the template and runs the gate",
+           done.returncode == 0 and not done.stdout.startswith("skip:"), done)
+
+    done = run(missing, str(magento))
+    expect("a declared theme_dir without the template fails instead of skipping",
+           done.returncode == 1 and "declares theme_dir" in done.stderr, done)
+
 for failure in failures:
     print(f"FAIL {failure}", file=sys.stderr)
-print(f"inert-buttons selftest: 3 case(s), {len(failures)} wrong.")
+print(f"inert-buttons selftest: 5 case(s), {len(failures)} wrong.")
 sys.exit(1 if failures else 0)

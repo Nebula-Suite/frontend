@@ -62,9 +62,17 @@ root = magento_root()
 expect('nothing installed falls back to the composer path', resolve_urn(URN, root),
        root / 'vendor/nebula/module-dashboard/etc/widget.xsd')
 
+root = magento_root()
+src = root / 'package-source/siteation/Nebula-Dashboard/src'
+touch(src / 'module-nebula-other/registration.php').write_text("register('Nebula_Other')")
+touch(src / 'module-nebula-other/etc/widget.xsd')
+touch(src / 'module-dashboard-core/registration.php').write_text("register('Nebula_Dashboard')")
+xsd = touch(src / 'module-dashboard-core/etc/widget.xsd')
+expect('src/<dir>/ is found by the module its registration.php registers', resolve_urn(URN, root), xsd)
+
 if failures:
     print('xml-schemas selftest FAILED:\n', file=sys.stderr)
     print('\n'.join(failures), file=sys.stderr)
     sys.exit(1)
 
-print('xml-schemas selftest: 4 case(s), every layout resolves.')
+print('xml-schemas selftest: 5 case(s), every layout resolves.')

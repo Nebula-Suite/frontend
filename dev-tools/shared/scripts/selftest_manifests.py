@@ -308,7 +308,7 @@ if missing and "nebula/admin" not in missing[0]:
     failures.append(f"  the missing-require line names nebula/admin: got {missing[0]!r}")
 
 # nebula/admin requires nebula/module-ui-bridge, so the reverse require would be circular
-# (dev-tools#64 item 1). The exemption follows the admin's own manifest.
+# (nebula-dev-tools#64 item 1). The exemption follows the admin's own manifest.
 ADMIN_DEPENDS_ON = frozenset({"nebula/module-ui-bridge"})
 expect("a package the admin requires needs no admin require",
        markup_run({}, "nebula/module-ui-bridge", ADMIN_DEPENDS_ON), [])

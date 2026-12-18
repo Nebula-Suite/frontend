@@ -18,7 +18,7 @@ A path that does not EXIST is loud (exit 16, and the synopsis after the error). 
 a path that exists and holds nothing the finder matches, which is what a renamed directory, a
 mistyped one, a package whose code moved, or a `--path-mode=intersection` that misses look like.
 
-WHAT dev-tools#19 RECORDED, AND WHAT IS ACTUALLY TRUE
+WHAT nebula-dev-tools#19 RECORDED, AND WHAT IS ACTUALLY TRUE
 
 The issue, and HANDOVER-integrator.md c68072f before it, name MULTIPLE EXPLICIT PATHS as the
 cause: usage text and exit 0. Re-measured on 3.95.24, that is not the mechanism. Multiple paths
@@ -90,7 +90,7 @@ def examined(output: str) -> int | None:
 def find_binary(package_root: Path, cwd: Path) -> tuple[Path | None, list[Path]]:
     """Locate php-cs-fixer, and report every place that was looked in when it is absent.
 
-    Installed, this package sits at `<consumer>/vendor/nebula/dev-tools`, and the binary
+    Installed, this package sits at `<consumer>/vendor/qoliber/nebula-dev-tools`, and the binary
     its require pulled in sits at `<consumer>/vendor/bin`. The admin puts that vendor tree under
     `dev-tools/`, so the same two shapes are tried from the working directory as well. An error
     that names what it looked at is the difference between a fix and a guess.

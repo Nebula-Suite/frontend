@@ -51,8 +51,8 @@ def run_git(repo: Path, *args: str) -> str:
 
 
 def tool_repo(parent: Path, subjects: list[str]) -> tuple[Path, list[str]]:
-    """A dev-tools checkout with one commit per subject, oldest first. Returns its SHAs."""
-    root = parent / "dev-tools"
+    """A nebula-dev-tools checkout with one commit per subject, oldest first. Returns its SHAs."""
+    root = parent / "nebula-dev-tools"
     (root / "bin").mkdir(parents=True)
     (root / "bin" / "nebula-gates").write_text("#!/usr/bin/env python3\n")
     run_git(root.parent, "init", "--quiet", "-b", "main", str(root))
@@ -69,7 +69,7 @@ def consumer(parent: Path, name: str, pin: str | None, harness: bool = True) -> 
     if harness:
         (path / "dev-tools" / "composer.json").write_text("{}\n")
     if pin is not None:
-        (path / "dev-tools" / "dev-tools.pin").write_text(pin)
+        (path / "dev-tools" / "nebula-dev-tools.pin").write_text(pin)
     return path
 
 
@@ -167,7 +167,7 @@ with tempfile.TemporaryDirectory() as tmp:
     (root / "bin" / "nebula-gates").unlink()
     code, said = report(root)
     expect("a git checkout of something else exits 1", code, 1)
-    expect_says("and says what it wanted", said, "not a dev-tools checkout")
+    expect_says("and says what it wanted", said, "not a nebula-dev-tools checkout")
 
 
 if failures:

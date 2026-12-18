@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
-"""How far behind each consumer's pinned dev-tools is, and what is waiting for it.
+"""How far behind each consumer's pinned nebula-dev-tools is, and what is waiting for it.
 
 WHY THIS EXISTS
 
-Every consumer pins this package. `dev-tools/dev-tools.pin` names the commit its CI installs:
+Every consumer pins this package. `dev-tools/nebula-dev-tools.pin` names the commit its CI installs:
 
-    PIN="$(grep -vE '^\\s*#|^\\s*$' dev-tools/dev-tools.pin | head -1)"
-    composer require --working-dir=dev-tools --no-update "nebula/dev-tools:dev-main#${PIN}"
+    PIN="$(grep -vE '^\\s*#|^\\s*$' dev-tools/nebula-dev-tools.pin | head -1)"
+    composer require --working-dir=dev-tools --no-update "qoliber/nebula-dev-tools:dev-main#${PIN}"
 
 The pin was added for #25, after a merge here put estate-wide app-css red between a gate change and
 the consumer regeneration it needed. Intake became deliberate, and the file's own docblock accepts
@@ -35,7 +35,7 @@ exists, which is the same shape as the trap above: an answer that looks better t
 as reassurance. When the local `main` and `origin/main` disagree, both are printed.
 
 Usage:
-    python3 scripts/pin_drift.py [dev-tools checkout]
+    python3 scripts/pin_drift.py [nebula-dev-tools checkout]
 
 Exit:   0 when it could look, 1 when it could not (no git, not a checkout of this package).
 """
@@ -46,7 +46,7 @@ import subprocess
 import sys
 from pathlib import Path
 
-PIN_FILE = Path("dev-tools") / "dev-tools.pin"
+PIN_FILE = Path("dev-tools") / "nebula-dev-tools.pin"
 
 # A consumer with a tool harness but no pin file resolves `dev-main` HEAD on every run, which is
 # what every consumer used to do. Worth naming rather than skipping: it is the state the estate
@@ -109,7 +109,7 @@ def main(argv: list[str]) -> int:
         return 1
     if not (root / "bin" / "nebula-gates").is_file():
         print(
-            f"{root} is not a dev-tools checkout (no bin/nebula-gates). Pass the path to one.",
+            f"{root} is not a nebula-dev-tools checkout (no bin/nebula-gates). Pass the path to one.",
             file=sys.stderr,
         )
         return 1
@@ -121,7 +121,7 @@ def main(argv: list[str]) -> int:
         return 1
     ref, note = chosen
 
-    print(f"dev-tools pin drift, measured against {ref} = {describe(root, ref)}")
+    print(f"nebula-dev-tools pin drift, measured against {ref} = {describe(root, ref)}")
     if note:
         print(f"  note: {note}")
     print()

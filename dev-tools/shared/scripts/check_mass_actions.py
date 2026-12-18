@@ -63,7 +63,7 @@ def trees_under(root: Path) -> list[Path]:
     """Every sibling repository beside the one the caller stands in.
 
     Same discovery as the other sibling-half gates. The root itself is included when it carries
-    modules, which dev-tools does not; the check is meaningful only where siblings exist.
+    modules, which nebula-dev-tools does not; the check is meaningful only where siblings exist.
     """
     trees, _ = estate_trees(root)
     return trees

@@ -7,13 +7,13 @@ WHY THIS EXISTS
 
 The manifest gates validate this repository AND every sibling checked out beside it, and a bare
 CI checkout has no siblings, so their cross-repository half can only fail on a developer's
-laptop (dev-tools#1). Both halves of nebula-frontend#147 sat on `main` behind exactly
+laptop (nebula-dev-tools#1). Both halves of nebula-frontend#147 sat on `main` behind exactly
 that gap: every repository's CI stayed green while a local gate run, made by a session working
 on something unrelated, was the only thing that could see them.
 
 This script closes the gap by construction rather than by convention. It clones every estate
 repository side by side into the workspace, places THIS checkout among them as
-`dev-tools`, and runs the sibling-half gates from inside it. The gates discover their
+`nebula-dev-tools`, and runs the sibling-half gates from inside it. The gates discover their
 siblings by reading `root.parent`, so side by side is the whole layout contract.
 
 THIS checkout, not a fresh clone of it: a `workflow_dispatch` run on a pull request branch must
@@ -100,7 +100,7 @@ def main(argv: list[str]) -> int:
                   f"the wrong repository, not a smaller estate.", file=sys.stderr)
             return 1
 
-    here = workspace / "dev-tools"
+    here = workspace / "nebula-dev-tools"
     shutil.copytree(SELF, here, ignore=shutil.ignore_patterns(".git"))
 
     print(f"estate assembled: {len(SIBLINGS) + 1} repositories in {workspace}", flush=True)

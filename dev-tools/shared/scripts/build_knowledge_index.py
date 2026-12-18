@@ -6,7 +6,7 @@ WHY THIS EXISTS
 `docs/ai/knowledge/index.md` is an append-only list that every docs change adds a line to, so any
 two concurrent docs pull requests collide there by construction. It was the conflict in three
 merges on 2026-09-12 (Nebula-Admin#161, #174, #180), which was the busiest documentation day this
-estate has had. dev-tools#16 ranked the options and the owner's revision picked this one:
+estate has had. nebula-dev-tools#16 ranked the options and the owner's revision picked this one:
 generate the list, and the collision class disappears rather than shrinking. A new document is then
 a new FILE, and two lanes adding one each touch nothing in common.
 
@@ -33,7 +33,7 @@ no default.
 WHAT IT REFUSES *WHOLESALE*, AND WHAT IT ONLY LEAVES OUT
 
 Refusing everything because one page is missing front matter blocked two unrelated changes in one
-day (dev-tools#43), both times for somebody else's document, and both times the person
+day (nebula-dev-tools#43), both times for somebody else's document, and both times the person
 paying was whoever happened to add the next page. The index is regenerated far more often than
 documents are added, so that blast radius is every future edit until someone notices.
 
@@ -173,7 +173,7 @@ def owning_commit(path: Path) -> str:
     """`abc1234 Name` for the commit that last touched the page, or "" when git cannot say.
 
     Points the message at somebody who can fix the page rather than at whoever ran the generator,
-    which is the whole complaint in dev-tools#43. Never raises: a missing git, a bundle
+    which is the whole complaint in nebula-dev-tools#43. Never raises: a missing git, a bundle
     that is not a repository and a page not committed yet are all an absent annotation, not an
     error. A generator that died while reporting an error would be worse than the error.
     """

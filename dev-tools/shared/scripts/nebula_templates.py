@@ -17,7 +17,7 @@ PHP_BLOCK = re.compile(r'<\?(?:php|=)(?:.*?\?>|.*\Z)', re.DOTALL)
 
 # The inside of an opening tag, up to but not including its `>`. A quoted attribute value is
 # consumed whole, so a `>` inside one (Alpine's `n > 1`, `() => x`) does not end the tag and hide
-# every attribute after it (dev-tools#57).
+# every attribute after it (nebula-dev-tools#57).
 TAG_BODY = r'''(?:[^>"']|"[^"]*"|'[^']*')*'''
 
 

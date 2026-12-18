@@ -69,7 +69,7 @@ def controller(reads: str, extends: str | None = None) -> str:
 def as_estate_checkout(tree: Path) -> None:
     """Give `tree` a Siteation origin, because the sweep now asks whether a sibling is ours.
 
-    Since dev-tools#48 a sibling is swept when its git origin points at the estate's org,
+    Since nebula-dev-tools#48 a sibling is swept when its git origin points at the estate's org,
     not when it merely carries a `composer.json`. A fixture standing in for an estate repository
     therefore has to look like one. Without this the sweep correctly finds nothing and every case
     below passes for the wrong reason, which is the failure the change itself is about.

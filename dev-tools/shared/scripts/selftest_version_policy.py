@@ -6,7 +6,7 @@ WHY THIS EXISTS
 This gate had no known-answer cases at all, and then it grew an exemption. An exemption is the one
 change to a gate that cannot be noticed by running it: coverage narrows, everything still passes,
 and the output looks the way it did yesterday. That is how this repository lost coverage before
-(dev-tools#1, five gates reporting a skip as a pass), so the exemption arrives with the
+(nebula-dev-tools#1, five gates reporting a skip as a pass), so the exemption arrives with the
 cases that hold its edges.
 
 WHAT IT ASSERTS
@@ -17,7 +17,7 @@ a version under an unversioned root fails, and agreement passes.
 
 Then the exemption, at its edges. `dev/examples/` is exempt whether it declares nothing or
 declares something else entirely, and it is NAMED in the output, because "reported rather than
-silent" is the whole basis on which it was accepted (dev-tools#28). The exemption is also
+silent" is the whole basis on which it was accepted (nebula-dev-tools#28). The exemption is also
 narrow: it is the examples path, not everything under `dev/`, and not the generator fixtures under
 `Test/` that were already excluded for a different reason.
 
@@ -82,7 +82,7 @@ CASES: list[tuple[str, dict[str, dict[str, str]], int]] = [
         0,
     ),
     (
-        # dev-tools#28. Under the old rule this was the failure Nebula-Admin#283 had to
+        # nebula-dev-tools#28. Under the old rule this was the failure Nebula-Admin#283 had to
         # resolve by stamping the estate's release number into the file strangers copy.
         "an example with no version, under a versioned root",
         {
@@ -164,7 +164,7 @@ with tempfile.TemporaryDirectory() as tmp:
             "vendor/acme/lib/composer.json": {"version": "7.7.7"},
             "node_modules/thing/composer.json": {"version": "6.6.6"},
             "code/A/Test/Unit/_files/golden/composer.json": {"name": "golden"},
-            "dev-tools/vendor/nebula/dev-tools/composer.json": {"name": "the tools"},
+            "dev-tools/vendor/qoliber/nebula-dev-tools/composer.json": {"name": "the tools"},
         },
     )
     read, _ = gate.check(tree, problems)

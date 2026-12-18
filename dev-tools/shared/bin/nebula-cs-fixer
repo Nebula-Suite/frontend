@@ -10,7 +10,7 @@ one should be the one you type. And `--quiet` is refused, with the reason, becau
 this wrapper exists to read is printed at normal verbosity.
 
 The reasoning, the measurements behind it and the exit codes are in scripts/cs_fixer_runner.py.
-dev-tools#19.
+nebula-dev-tools#19.
 """
 
 from __future__ import annotations

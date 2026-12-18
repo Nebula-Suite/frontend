@@ -13,7 +13,7 @@ declare(strict_types=1);
  * Nebula-Admin keeps modules at code/<Vendor>/<Module>; nebula-pro keeps them at
  * packages/<package>/code/<Vendor>/<Module>. The pair matches what the consumers'
  * phpunit suites already glob, so the bootstrap and the suite agree about where
- * modules live. Globbing one of the two was dev-tools#6: a layout the glob
+ * modules live. Globbing one of the two was nebula-dev-tools#6: a layout the glob
  * missed registered nothing, and every class fell through to the install.
  *
  * @return list<string> absolute module directories, sorted
@@ -37,7 +37,7 @@ function nebula_bootstrap_module_dirs(string $checkoutRoot): array
  * Under a path repository the install's vendor entries are symlinks into working
  * trees, and those trees are on whatever branch they are on: a suite can silently
  * measure whatever a store-lock window is holding. Naming the resolved tree and
- * its HEAD turns that into a visible line (dev-tools#6).
+ * its HEAD turns that into a visible line (nebula-dev-tools#6).
  *
  * Both vendor directories are read: the storefront moved to `nebula/` on
  * 2026-09-21 while the admin Pro packages are still published under `qoliber/`.

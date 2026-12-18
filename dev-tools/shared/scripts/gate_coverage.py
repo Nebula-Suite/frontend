@@ -9,7 +9,7 @@ what happens: they run `nebula-gates` bare, so every row runs. The third names i
 one, and its own workflow says what follows from that: "Anything added to the runner upstream does
 NOT run here until it is named."
 
-Nobody had ever compared the two lists (dev-tools#34). The first comparison, on 2026-09-19,
+Nobody had ever compared the two lists (nebula-dev-tools#34). The first comparison, on 2026-09-19,
 found nebula-storefront naming 12 gates out of the 31 that existed at its pin, so 16 gates that could
 have answered a question about that repository were never asked one. The estate had been citing
 those names as estate-wide coverage all the same, and the same shape had already been found four
@@ -31,7 +31,7 @@ repository runs is that repository's decision, and a reporter that failed on it 
 consumer's intake into this repository's opinion. Same rule as `pin_drift.py`, for the same reason.
 
 Usage:
-    python3 scripts/gate_coverage.py [dev-tools checkout]
+    python3 scripts/gate_coverage.py [nebula-dev-tools checkout]
 
 Exit:   0 when it could look, 1 when it could not (no git, not a checkout of this package).
 """
@@ -43,7 +43,7 @@ import subprocess
 import sys
 from pathlib import Path
 
-PIN_FILE = Path("dev-tools") / "dev-tools.pin"
+PIN_FILE = Path("dev-tools") / "nebula-dev-tools.pin"
 HARNESS = Path("dev-tools") / "composer.json"
 WORKFLOWS = Path(".github") / "workflows"
 
@@ -187,7 +187,7 @@ def main(argv: list[str]) -> int:
         return 1
     if not (root / "bin" / "nebula-gates").is_file():
         print(
-            f"{root} is not a dev-tools checkout (no bin/nebula-gates). Pass the path to one.",
+            f"{root} is not a nebula-dev-tools checkout (no bin/nebula-gates). Pass the path to one.",
             file=sys.stderr,
         )
         return 1

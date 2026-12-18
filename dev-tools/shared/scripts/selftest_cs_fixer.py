@@ -23,7 +23,7 @@ WHY THE END-TO-END CASES CARRY THEIR OWN PACKAGE ROOT
 Because they did not, and the suite passed everywhere it was run and failed the moment it ran from
 an INSTALLED layout (Nebula-Admin#308's CI, 2026-09-19). `find_binary` looks first beside the
 package, at `<package>/../../bin/php-cs-fixer`, which is `vendor/bin` when this package is
-installed under `vendor/nebula/dev-tools`. In a developer clone nothing is there and the
+installed under `vendor/qoliber/nebula-dev-tools`. In a developer clone nothing is there and the
 stub two candidates later won; in an install the REAL php-cs-fixer is there, so five cases silently
 exercised the real binary against a fixture directory and got real answers to a question nobody
 asked.
@@ -87,7 +87,7 @@ def sealed_package_root(directory: Path) -> Path:
     fixture and is absent. Without this the real php-cs-fixer of an installed layout wins and the
     case measures the environment instead of the wrapper.
     """
-    root = directory / "sealed" / "vendor" / "qoliber" / "dev-tools"
+    root = directory / "sealed" / "vendor" / "qoliber" / "nebula-dev-tools"
     root.mkdir(parents=True, exist_ok=True)
     return root
 
@@ -108,7 +108,7 @@ FOOTERS: list[tuple[str, str, int | None]] = [
         1,
     ),
     (
-        # THE PIN, dev-tools#19: the exact line the silent no-op prints, and with
+        # THE PIN, nebula-dev-tools#19: the exact line the silent no-op prints, and with
         # --quiet it prints nothing at all and still exits 0.
         "the no-op: a run that read nothing",
         "Found 0 of 0 files that can be fixed in 0.000 seconds, 18.00 MB memory used",
@@ -231,7 +231,7 @@ CANDIDATES = [
 
 with tempfile.TemporaryDirectory() as tmp:
     cwd = Path(tmp) / "consumer"
-    pkg = Path(tmp) / "elsewhere" / "packages" / "dev-tools"
+    pkg = Path(tmp) / "elsewhere" / "packages" / "nebula-dev-tools"
     cwd.mkdir(parents=True)
     pkg.mkdir(parents=True)
 
@@ -254,11 +254,11 @@ with tempfile.TemporaryDirectory() as tmp:
 
 with tempfile.TemporaryDirectory() as tmp:
     # THE PIN for Nebula-Admin#308's red. Installed, the package sits at
-    # `<consumer>/vendor/nebula/dev-tools`, so "beside the package" IS `vendor/bin`, where
+    # `<consumer>/vendor/qoliber/nebula-dev-tools`, so "beside the package" IS `vendor/bin`, where
     # composer has just put the real php-cs-fixer. Any case that means to exercise a stub under
     # the working directory has to seal the package root, or it measures the environment.
     cwd = Path(tmp) / "consumer"
-    pkg = cwd / "vendor" / "qoliber" / "dev-tools"
+    pkg = cwd / "vendor" / "qoliber" / "nebula-dev-tools"
     pkg.mkdir(parents=True)
     real = cwd / "vendor" / "bin" / "php-cs-fixer"
     real.parent.mkdir(parents=True)

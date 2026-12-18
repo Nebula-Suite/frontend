@@ -5,7 +5,7 @@ WHY THIS EXISTS
 
 nebula-storefront keeps its modules at `packages/<name>/` with `etc/`, `view/`, `Test/Unit/` directly
 inside, and no `code/<Vendor>/<Module>/` anywhere. Two gates assumed the other layout and answered
-without looking (dev-tools#77):
+without looking (nebula-dev-tools#77):
 
   * `css-classes` declared the admin theme's stylesheet roots and templates under `code/`. Run at
     nebula-storefront's root it found no stylesheet and refused, and the five templates there that use

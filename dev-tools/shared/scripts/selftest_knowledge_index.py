@@ -4,7 +4,7 @@
 WHY THIS EXISTS
 
 The whole risk in generating an index is that it succeeds while emitting less than it replaced.
-dev-tools#16 was open for a week on exactly that: the obvious generator drops 79 curated
+nebula-dev-tools#16 was open for a week on exactly that: the obvious generator drops 79 curated
 one-line hooks and 36 hand-shortened labels and still exits 0. So every case here is a bundle
 whose rendered index is known in advance, and half of them are bundles that must FAIL.
 
@@ -123,7 +123,7 @@ expect("--check passes on a generated index", run(bundle, "--check")[0], 0)
 
 REFUSALS: list[tuple[str, dict[str, str], str]] = [
     (
-        # THE PIN, dev-tools#16: the generator everyone would write first drops the hook
+        # THE PIN, nebula-dev-tools#16: the generator everyone would write first drops the hook
         # and exits 0. 79 of Nebula-Admin's 88 entries carry one.
         "a doc with no description",
         {"index.md": PREAMBLE, "subsystems/a.md": doc("subsystem", "A", 10, description=None),
@@ -202,7 +202,7 @@ expect("and says what to add", "nebula-index" in said, True)
 
 
 # ---------------------------------------------------------------------------
-# one bad page costs one line, not the index (dev-tools#43)
+# one bad page costs one line, not the index (nebula-dev-tools#43)
 # ---------------------------------------------------------------------------
 #
 # Every REFUSALS case above still refuses, because each puts ONE doc in the affected section, so

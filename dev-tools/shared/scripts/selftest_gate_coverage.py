@@ -86,8 +86,8 @@ def run_git(repo: Path, *args: str) -> str:
 
 
 def tool_repo(parent: Path) -> tuple[Path, str]:
-    """A dev-tools checkout whose one commit carries a known GATES table."""
-    root = parent / "dev-tools"
+    """A nebula-dev-tools checkout whose one commit carries a known GATES table."""
+    root = parent / "nebula-dev-tools"
     (root / "bin").mkdir(parents=True)
     (root / "bin" / "nebula-gates").write_text(TABLE)
     run_git(root.parent, "init", "--quiet", "-b", "main", str(root))
@@ -101,7 +101,7 @@ def consumer(parent: Path, name: str, pin: str | None, workflow: str | None) -> 
     (path / "dev-tools").mkdir(parents=True)
     (path / "dev-tools" / "composer.json").write_text("{}\n")
     if pin is not None:
-        (path / "dev-tools" / "dev-tools.pin").write_text(f"# the pin\n{pin}\n")
+        (path / "dev-tools" / "nebula-dev-tools.pin").write_text(f"# the pin\n{pin}\n")
     if workflow is not None:
         (path / ".github" / "workflows").mkdir(parents=True)
         (path / ".github" / "workflows" / "ci.yml").write_text(workflow)

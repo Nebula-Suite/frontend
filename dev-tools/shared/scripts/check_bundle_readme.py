@@ -174,7 +174,7 @@ def main(root: Path) -> int:
     # Both metapackages live in sibling repositories, so with nothing checked out beside this one
     # the gate has usually asked nothing at all — and when the root IS a metapackage, it has
     # answered for one repository while looking as if it answered for the estate. Said as the
-    # LAST line, because the gate runner reports a passing check by its tail (dev-tools#1).
+    # LAST line, because the gate runner reports a passing check by its tail (nebula-dev-tools#1).
     unchecked = (
         f"could not check the siblings: nothing is checked out beside {root.name}, so only this "
         f"repository could contribute a bundle README."

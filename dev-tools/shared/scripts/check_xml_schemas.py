@@ -95,6 +95,13 @@ def resolve_urn(urn: str, magento_root: Path) -> Path | None:
                 if (workspace_module / 'registration.php').is_file():
                     return workspace_module / path
 
+        # The `src/` layout: a module sits at `<repo>/src/<dir>/` with its registration.php at the
+        # module root, so the directory name says nothing and the registration is the only proof.
+        registered = f"'{vendor}_{name}'"
+        for registration in (magento_root / 'package-source').glob('*/*/src/*/registration.php'):
+            if registered in registration.read_text(errors='replace'):
+                return registration.parent / path
+
         package = magento_root / 'vendor' / vendor.lower() / f'module-{camel_to_kebab(name)}'
 
         # An install can link the package root here (a `nebula-src/` layout), which keeps its
@@ -164,7 +171,7 @@ def find_magento_root(start: Path) -> Path | None:
     `Path(__file__).parents[2]`, which from `<pkg>/scripts/` is the directory HOLDING the packages,
     not the package. So `root` meant something different here than in every other check, two
     levels of coincidence cancelled out, and passing the documented argument — the package root —
-    would have failed. Sharing the script through nebula/dev-tools moved `__file__` into a
+    would have failed. Sharing the script through qoliber/nebula-dev-tools moved `__file__` into a
     vendor directory and turned that coincidence into an error, which is the useful kind of break.
 
     Same technique as bootstrap.php, for the same reason recorded there: a depth count is wrong the
@@ -299,6 +306,6 @@ def main(root: Path) -> int:
 
 
 if __name__ == '__main__':
-    # cwd, not a path relative to this file: the script ships in nebula/dev-tools now, so
+    # cwd, not a path relative to this file: the script ships in qoliber/nebula-dev-tools now, so
     # `__file__` points into the consumer's vendor directory rather than at anything to analyse.
     sys.exit(main(Path(sys.argv[1] if len(sys.argv) > 1 else Path.cwd())))

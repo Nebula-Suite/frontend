@@ -50,7 +50,7 @@ The owner accepted the same reasoning for the same file's dependencies on 2026-0
 shape the example has is the shape every extension author reproduces, so its contents are a
 documentation decision as much as a technical one. Nebula-Admin#283 resolved the version half the
 other way, by bumping the example along with the twenty-eight real manifests, which was correct
-under the rule as written and is what this section changes (dev-tools#28).
+under the rule as written and is what this section changes (nebula-dev-tools#28).
 
 The counter-argument is real and is why the exemption prints. A version in the example is one more
 thing an author must remember to change; a missing version is one more thing that differs between
@@ -162,7 +162,7 @@ def trees_under(root: Path) -> list[Path]:
 
     Same discovery as `check_composer_manifests.py` and the `pro` phpunit suite: a bare CI checkout
     has no siblings and simply checks itself — and the run says so, for the reason recorded in
-    dev-tools#1: a lockstep check over one tree looks exactly like one over thirteen.
+    nebula-dev-tools#1: a lockstep check over one tree looks exactly like one over thirteen.
     """
     trees, _ = estate_trees(root)
     return trees
@@ -224,7 +224,7 @@ def main(root: Path) -> int:
 
     # One tree on disk means the sibling repositories' lockstep went unchecked, which is not the
     # same thing as holding. Said as the LAST line, because the gate runner reports a passing
-    # check by its tail (dev-tools#1).
+    # check by its tail (nebula-dev-tools#1).
     unchecked = (
         f"could not check the siblings: nothing is checked out beside {root.name}, so version "
         f"lockstep was held to this repository only."

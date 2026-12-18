@@ -7,7 +7,7 @@ nebula-storefront's knowledge bundle lives in `okf/` and links between its docs 
 (`/decisions/dev-environment.md`). The validator joined every target onto the linking doc's
 directory, so each of those links was checked as a filesystem path and failed: 790 of the 798
 errors on nebula-storefront main were links that resolve. And `nebula-gates okf` only ever looked at
-`docs/ai/knowledge`, so naming the gate there skipped rather than validated (dev-tools#79).
+`docs/ai/knowledge`, so naming the gate there skipped rather than validated (nebula-dev-tools#79).
 
 WHAT IT ASSERTS
 

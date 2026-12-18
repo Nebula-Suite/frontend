@@ -32,7 +32,7 @@ NOT_A_PACKAGE = {".git", "node_modules", "vendor", "dist", ".vite", ".idea", ".v
 # `ESTATE_VENDORS` below is the obvious membership test and it is CIRCULAR: the manifest gate's job
 # includes reporting a package whose vendor is not an estate vendor, so using the vendor to decide what
 # to look at means the one package that rule exists to catch is the one excluded from the scan.
-# Measured 2026-09-20 (dev-tools#48): `magento2-security-patches-249` is named
+# Measured 2026-09-20 (nebula-dev-tools#48): `magento2-security-patches-249` is named
 # `siteation/magento2-security-patches-249` and is flagged for exactly that; a vendor-based filter
 # deletes the finding, silently. A rule that uses property X to decide membership can never fire on
 # a violation of X. The remote is independent of every property the gates check, so it cannot.
@@ -182,7 +182,7 @@ def _candidates(root: Path, _include_self: bool) -> list[Path]:
       already sees those trees; the other six do not.
 
     So it is a behaviour change rather than a scoping fix, it is the one where being wrong costs
-    coverage rather than noise, and it belongs in its own change. dev-tools#48.
+    coverage rather than noise, and it belongs in its own change. nebula-dev-tools#48.
     """
     found: list[Path] = []
     seen: set[Path] = set()
@@ -255,7 +255,7 @@ def _announce(excluded: list[str]) -> None:
 
     Emitted here rather than left to each caller for two reasons. Seven gates consume this and
     each formats its own summary; the runner reports a passing check by its TAIL
-    (dev-tools#1), so a note appended by a caller would either be swallowed or become the
+    (nebula-dev-tools#1), so a note appended by a caller would either be swallowed or become the
     line the runner quotes. And a requirement that has to be re-implemented seven times is a
     requirement that will be missing from the eighth.
 

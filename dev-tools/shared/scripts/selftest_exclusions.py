@@ -172,7 +172,7 @@ for name, found in expected.items():
 
 
 # ---------------------------------------------------------------------------
-# who is BESIDE a checkout does not change what it sweeps (dev-tools#48)
+# who is BESIDE a checkout does not change what it sweeps (nebula-dev-tools#48)
 # ---------------------------------------------------------------------------
 #
 # The other half of the same defect. The checks above skipped files by where the checkout sat;
@@ -206,7 +206,7 @@ except (OSError, subprocess.SubprocessError):
     print("estate-membership cases SKIPPED: no git on this machine", file=sys.stderr)
 else:
     estate = Path(tempfile.mkdtemp()) / "estate"
-    root = repo(estate / "dev-tools", "git@github.com:dev-tools.git")
+    root = repo(estate / "nebula-dev-tools", "git@github.com:Nebula-Suite/nebula-dev-tools.git")
     repo(estate / "nebula-admin-laneb", "git@github.com:Siteation/Nebula-Admin.git")
     repo(estate / "over-https", "https://github.com/Siteation/nebula-frontend.git")
     repo(estate / "hyva-commerce", None)                                  # an install: no remote
@@ -221,7 +221,7 @@ else:
     expect_m = lambda n, a, b: failures.append(f"  {n}: expected {b!r}, got {a!r}") if a != b else None
 
     expect_m("the estate siblings are swept", names,
-             ["nebula-admin-laneb", "dev-tools", "over-https"])
+             ["nebula-admin-laneb", "nebula-dev-tools", "over-https"])
     expect_m("a siteation/ package is foreign and not swept", "magento2-seed" in names, False)
     expect_m("and is named as skipped with its reason",
              any("magento2-seed" in e and "siteation/" in e for e in excluded), True)
@@ -234,7 +234,7 @@ else:
     old_rule = sorted(d.name for d in estate.iterdir()
                       if d.is_dir() and (d / "composer.json").is_file())
     expect_m("the old rule swept the strangers too", old_rule,
-             ["hyva-commerce", "mage-tiller", "magento2-seed", "nebula-admin-laneb", "dev-tools",
+             ["hyva-commerce", "mage-tiller", "magento2-seed", "nebula-admin-laneb", "nebula-dev-tools",
               "over-https"])
     expect_m("and this change removes exactly the strangers",
              sorted(set(old_rule) - set(names)), ["hyva-commerce", "mage-tiller", "magento2-seed"])

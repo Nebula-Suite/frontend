@@ -68,7 +68,7 @@ SKIP_DIRS = frozenset({'.git', 'node_modules', 'vendor', 'Test', 'tests'})
 # Packages swept, per dimension. Add a package in the commit that cleans it, never before.
 #
 # Only packages that actually ship markup are listed. The other four in the estate (nebula-pro,
-# dev-tools, and the two metapackages) have no template and no stylesheet, so holding them
+# nebula-dev-tools, and the two metapackages) have no template and no stylesheet, so holding them
 # to zero would be a promise about nothing — and every name here has to keep resolving to a real
 # directory, so a list of empty ones is a list that breaks when the tree changes for no benefit.
 #

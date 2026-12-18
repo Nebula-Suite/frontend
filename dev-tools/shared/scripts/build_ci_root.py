@@ -40,7 +40,7 @@ WHAT IT DOES
    `code/*/*/composer.json` (Nebula-Admin, 27 of them) and package manifests at
    `packages/*/composer.json` (nebula-pro, nebula-storefront). The same asymmetry that let the
    bootstrap register zero namespaces from a nebula-pro worktree and say nothing
-   (dev-tools#6) — note the manifest grain differs from the module-directory grain that
+   (nebula-dev-tools#6) — note the manifest grain differs from the module-directory grain that
    bootstrap globs, which is why these globs were checked against every estate repository
    rather than copied from it. A scan matching NO manifest in either layout refuses, naming
    both globs: that is a wrong checkout, not a repository with no dependencies. `require` only, never `require-dev`: the gates
@@ -247,7 +247,7 @@ def ensure_root(root: Path, magento_version: str) -> None:
     composer(root, "config", "allow-plugins", "true")
     # Magento 2.4.9 requires predis ^2.0 and laminas-filter ^2.33, and Composer blocks every
     # release of both for advisories that have no fixed 2.x. Ignored by ID, in this throwaway root
-    # only, so block-insecure stays on for everything else. Owner call, dev-tools#69.
+    # only, so block-insecure stays on for everything else. Owner call, nebula-dev-tools#69.
     composer(root, "config", "--json", "policy.advisories.ignore-id", json.dumps(IGNORED_ADVISORIES))
     composer(root, "install", "--no-dev")
 

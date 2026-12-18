@@ -6,7 +6,7 @@ WHY THIS EXISTS
 The scanner read a tag as `<select[^>]*>`, so the first `>` ended it wherever that `>` stood.
 Alpine puts one inside attribute values routinely: `x-show="options.length > 1"`, `@click="() =>
 open = true"`. Everything after it, `aria-label` included, was never seen, and a correctly labelled
-control failed the gate (dev-tools#57). The template was rewritten to `!== 1` to get past
+control failed the gate (nebula-dev-tools#57). The template was rewritten to `!== 1` to get past
 it, which is the gate teaching authors to write around it.
 
 Each case below states how many unnamed controls and orphan labels the markup holds. The cases with

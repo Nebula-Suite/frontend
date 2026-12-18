@@ -366,7 +366,7 @@ WHOLE_REPO = {"manifests", "bundle-readme", "version-policy", "mass-actions", "s
               "mass-actions-selftest", "ci-root-selftest", "css-bem", "css-bem-selftest", "cs-fixer-selftest", "no-requirejs",
               "module-sequence", "runner-selftest", "splits-selftest",
               "module-discovery-selftest", "repo-layout-selftest", "src-layout-selftest", "release-licence-selftest",
-              "release-version-selftest", "grid-columns", "inert-buttons"}
+              "release-version-selftest", "grid-columns", "inert-buttons", "utilities"}
 
 
 def package_roots(root: Path) -> list[Path]:

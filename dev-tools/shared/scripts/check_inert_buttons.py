@@ -80,6 +80,7 @@ Exit 1 and name every offender, with the file, the line and the shape that was d
 
 from __future__ import annotations
 
+import json
 import os
 import re
 import sys
@@ -460,7 +461,22 @@ def read_baseline() -> tuple[dict[str, str], int | None, list[str]]:
     return entries, baseline, unreasoned
 
 
+def declares_theme_dir() -> bool:
+    """Whether `dev-tools/layout.json` names a theme, so a missing template is a wrong path, not no override."""
+    try:
+        declared = json.loads((ROOT / "dev-tools" / "layout.json").read_text()).get("theme_dir")
+    except (OSError, ValueError, AttributeError):
+        return False
+    return isinstance(declared, str) and bool(declared.strip("/"))
+
+
 def main() -> int:
+    if not TEMPLATE.exists() and declares_theme_dir():
+        print(f"inert button check FAILED: dev-tools/layout.json declares theme_dir {THEME}, but "
+              f"{TEMPLATE.relative_to(ROOT)} does not exist.\nFix theme_dir, or add the override.",
+              file=sys.stderr)
+        return 1
+
     if not TEMPLATE.exists():
         print("skip: this repository does not override widget/button.phtml, so nothing here "
               "decides what a core button keeps")
