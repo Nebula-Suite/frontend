@@ -1,0 +1,162 @@
+#!/usr/bin/env python3
+"""Publish every prefix in a repo's `dev-tools/splits.json` to its mirror, from a workstation.
+
+This is the `split.yml` workflow without GitHub Actions, and it exists because a mirror
+nobody publishes to is a `composer require` that fetches month-old code. When the Actions
+budget runs out — or a token is missing, which is the more common case — the split stops
+happening and nothing says so; the mirrors simply drift while every checkout looks clean.
+
+It carries the workflow's guards rather than the easy half of its job, because the guards
+are the reason the workflow can be trusted:
+
+  1. the published tree must equal the prefix byte for byte. A mis-specified prefix
+     publishes a plausible-looking SUBSET, and nobody notices until an install is missing
+     a directory.
+  2. nothing may publish `.github/workflows` unless the split map SAYS SO. GitHub ignores
+     those under a subdirectory here; at a mirror's root they WOULD run, with the mirror's
+     own permissions, which is a real escalation if it happens by accident. It is not
+     always an accident — two Pro packages carry a self-gating CI on purpose, to prove a
+     bare clone can gate itself with nothing beside it — so the exception is declared per
+     entry as `"publish_workflows": true`, in the same file as the mapping. A flag someone
+     has to remember to pass would be forgotten exactly once.
+  3. no `--force`, ever. A push that will not fast-forward means the mirror has diverged
+     — somebody committed to a read-only repo — and that is a thing to look at, not to
+     overwrite.
+
+stdout and stderr are kept apart on purpose. `git subtree split` writes the SHA to stdout
+and a progress counter to stderr, and merging them is exactly how `nebula-status` came to
+parse `1104/    1104 (1103)` as a SHA and report every mirror behind, forever.
+
+Usage:
+    nebula-split [--dry-run] [--repo PATH] [package ...]
+
+`--repo` defaults to the current directory. Package names may be given bare
+(`module-nebula-grid`) or as the full package (`qoliber/module-nebula-grid`).
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import re
+import subprocess
+import sys
+from pathlib import Path
+
+SHA_RE = re.compile(r"^[0-9a-f]{40}$")
+
+
+def git_stdout(repo: Path, *args: str, timeout: int = 1800) -> str:
+    """stdout only, for a git command whose output is a value rather than a log."""
+    try:
+        r = subprocess.run(
+            ["git", *args], cwd=repo, capture_output=True, text=True, timeout=timeout
+        )
+    except (subprocess.TimeoutExpired, FileNotFoundError):
+        return ""
+    return r.stdout.strip() if r.returncode == 0 else ""
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser(description=__doc__)
+    ap.add_argument("--dry-run", action="store_true", help="verify and report, push nothing")
+    ap.add_argument("--repo", default=".", help="the monorepo to split (default: cwd)")
+    ap.add_argument("packages", nargs="*", help="limit to these packages (default: all)")
+    args = ap.parse_args()
+
+    repo = Path(args.repo).resolve()
+    smap = repo / "dev-tools" / "splits.json"
+    if not smap.is_file():
+        print(f"no split map at {smap}", file=sys.stderr)
+        return 2
+
+    if git_stdout(repo, "status", "--porcelain"):
+        print("working tree is not clean — a split publishes HEAD, so commit or stash first",
+              file=sys.stderr)
+        return 2
+
+    entries = json.loads(smap.read_text()).get("splits", [])
+    if args.packages:
+        wanted = {p.split("/")[-1] for p in args.packages}
+        entries = [e for e in entries if e["package"].split("/")[-1] in wanted]
+        if not entries:
+            print("no matching package in the split map", file=sys.stderr)
+            return 2
+
+    failed: list[str] = []
+    for e in entries:
+        prefix, mirror = e["prefix"], e["repo"]
+        name = e["package"].split("/")[-1]
+        print(f"=== {name}")
+
+        if not (repo / prefix).is_dir():
+            print(f"  no such prefix: {prefix}", file=sys.stderr)
+            failed.append(f"{name}: prefix missing")
+            continue
+
+        sha = git_stdout(repo, "subtree", "split", "--prefix", prefix)
+        if not SHA_RE.match(sha):
+            # Never guess. A split that did not answer with a SHA has not been measured,
+            # and publishing on a value we cannot recognise is how a wrong number becomes
+            # a wrong push.
+            print(f"  split did not return a SHA ({sha!r})", file=sys.stderr)
+            failed.append(f"{name}: no SHA")
+            continue
+
+        published = git_stdout(repo, "ls-tree", "-r", sha)
+        source = git_stdout(repo, "ls-tree", "-r", f"HEAD:{prefix}")
+        if published != source:
+            print(f"  split output differs from {prefix}", file=sys.stderr)
+            failed.append(f"{name}: tree mismatch")
+            continue
+
+        names = git_stdout(repo, "ls-tree", "-r", "--name-only", sha).splitlines()
+        workflows = [n for n in names if n.startswith(".github/workflows/")]
+        if workflows and not e.get("publish_workflows"):
+            print(f"  would publish {len(workflows)} workflow(s) to {mirror}; if that is "
+                  f'intended, say so with "publish_workflows": true in the split map',
+                  file=sys.stderr)
+            failed.append(f"{name}: nested workflows")
+            continue
+
+        note = f", {len(workflows)} workflow(s) published by declaration" if workflows else ""
+        print(f"  {sha}  {len(names)} entries verified{note}")
+        if args.dry_run:
+            print("  dry run, not pushing")
+            continue
+
+        # Ask what the mirror holds BEFORE pushing, so "published" means the mirror moved.
+        # Inferring it from git's output does not work — `git push` writes both its progress
+        # and "Everything up-to-date" to stderr, so a no-op and a real push look identical
+        # from here, and reporting a no-op as a publish is how a mirror gets credited with
+        # a change it never received.
+        remote = f"git@github.com:{mirror}.git"
+        before = git_stdout(repo, "ls-remote", remote, "refs/heads/main").split("\t")[0]
+        if before == sha:
+            print("  already current")
+            continue
+
+        push = subprocess.run(
+            ["git", "push", remote, f"{sha}:refs/heads/main"],
+            cwd=repo, capture_output=True, text=True,
+        )
+        if push.returncode == 0:
+            print(f"  published ({before[:12] or 'empty'} -> {sha[:12]})")
+        else:
+            print(f"  push rejected — the mirror may have diverged; do not force it\n"
+                  f"  {push.stderr.strip().splitlines()[-1] if push.stderr.strip() else ''}",
+                  file=sys.stderr)
+            failed.append(f"{name}: push rejected")
+
+    if failed:
+        print("\nFAILED:")
+        for f in failed:
+            print(f"  {f}")
+        return 1
+
+    print(f"\nAll {len(entries)} mirror(s) {'verified' if args.dry_run else 'published'}.")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

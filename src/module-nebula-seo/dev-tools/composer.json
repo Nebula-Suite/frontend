@@ -7,25 +7,21 @@
         "AFL-3.0"
     ],
     "_comment": [
-        "This repository's tool harness, copied from Siteation/module-nebula-category-hero (see the",
-        "comment there for why it is a separate composer project and not require-dev, and why the",
-        "path repository url carries a trailing *). Nebula-Suite/nebula-dev-tools is private: CI",
-        "reaches it with the Suite App token, see .github/workflows/ci.yml."
+        "This package's tool harness, a Composer project of its own so the tools stay out of the package's runtime deps.",
+        "nebula/dev-tools is linked from the monorepo's dev-tools/shared. A mirror checkout of the package alone has no such directory."
     ],
     "repositories": [
         {
             "type": "path",
-            "url": "../../nebula-dev-tools*",
-            "options": { "symlink": true }
-        },
-        {
-            "type": "vcs",
-            "url": "https://github.com/Nebula-Suite/nebula-dev-tools.git"
+            "url": "../../../../dev-tools/shared*",
+            "options": {
+                "symlink": true
+            }
         }
     ],
     "require": {
         "php": "~8.3.0 || ~8.4.0 || ~8.5.0",
-        "nebula/dev-tools": "@dev"
+        "nebula/dev-tools": "1.0.0"
     },
     "minimum-stability": "dev",
     "prefer-stable": true,

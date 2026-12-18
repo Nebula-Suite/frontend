@@ -1,0 +1,38 @@
+#!/usr/bin/env python3
+"""Run php-cs-fixer over the paths you name, and fail when it examined none of them.
+
+    vendor/bin/nebula-cs-fixer --config=<cfg> code design
+    vendor/bin/nebula-cs-fixer --fix --config=<cfg> code design
+
+Same arguments as `php-cs-fixer fix`, with two differences. `--dry-run` is the default and `--fix`
+is how you ask it to write, because the read-only form is the one a hook wants and the dangerous
+one should be the one you type. And `--quiet` is refused, with the reason, because the file count
+this wrapper exists to read is printed at normal verbosity.
+
+The reasoning, the measurements behind it and the exit codes are in scripts/cs_fixer_runner.py.
+nebula-dev-tools#19.
+"""
+
+from __future__ import annotations
+
+import sys
+from pathlib import Path
+
+PACKAGE_ROOT = Path(__file__).resolve().parent.parent
+
+sys.path.insert(0, str(PACKAGE_ROOT / "scripts"))
+from cs_fixer_runner import run  # noqa: E402  (needs scripts/ on the path first)
+
+
+def main(argv: list[str]) -> int:
+    if not argv or "--help" in argv or "-h" in argv:
+        print(__doc__.strip())
+        return 0 if argv else 1
+
+    code, last = run(argv, PACKAGE_ROOT, Path.cwd())
+    print(last, file=sys.stderr if code else sys.stdout)
+    return code
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))

@@ -26,3 +26,4 @@ blob-report/
 # PHPUnit result cache (per-machine; the config sets cacheDirectory so it does
 # not land in the repo root as a bare file)
 /.phpunit.cache/
+__pycache__/

@@ -1,0 +1,446 @@
+#!/usr/bin/env python3
+"""Generate an HTML status page for the Nebula estate, from measurement only.
+
+    vendor/bin/nebula-status                      # fast: repos, packages, install
+    vendor/bin/nebula-status --with-mirrors       # + is every mirror in sync (~2 min)
+    vendor/bin/nebula-status --with-gates         # + run every gate in every repo (~6 min)
+    vendor/bin/nebula-status --with-tests         # + run every PHP suite (~1 min)
+    vendor/bin/nebula-status --all --out docs.html
+
+WHY THIS EXISTS
+
+Every status document in this estate has gone stale, repeatedly, and each time the same way: a
+person wrote a number, the code moved, and nothing connected the two. The plan said 13 gates when
+there were 19. CONTEXT.md said nine Pro repositories the day after they became one. A decision doc
+described a module as unregistered for a fortnight after the commit that registered it. The pattern
+is not carelessness — it is that a written number has no relationship to the thing it describes.
+
+So this page is not written. Every value on it is produced by running something, at the moment you
+ask, and every section prints the command that produced it. A value nobody measured in this run is
+shown as NOT MEASURED rather than as its last known figure, because a stale number that looks
+current is worse than an absent one — that is the whole failure this file exists to end.
+
+The slow measurements are behind flags for a reason: a status page you will not wait for is a
+status page you will not run. The fast run is seconds and answers "where is everything"; the flags
+answer "and is it all green", which is the question you ask before shipping.
+"""
+
+from __future__ import annotations
+
+import html
+import json
+import re
+import subprocess
+import sys
+from datetime import datetime, timezone
+from pathlib import Path
+
+SKIP_DIRS = {".git", "node_modules", "vendor", "dev-tools", ".retired-pro-clones"}
+
+
+def run(cmd: list[str], cwd: Path | None = None, timeout: int = 900) -> tuple[int, str]:
+    try:
+        r = subprocess.run(cmd, cwd=cwd, capture_output=True, text=True, timeout=timeout)
+        return r.returncode, (r.stdout + r.stderr).strip()
+    except subprocess.TimeoutExpired:
+        return 124, f"timed out after {timeout}s"
+    except FileNotFoundError:
+        return 127, f"{cmd[0]} not found"
+
+
+def git(repo: Path, *args: str) -> str:
+    code, out = run(["git", *args], cwd=repo)
+    return out if code == 0 else ""
+
+
+def git_stdout(repo: Path, *args: str, timeout: int = 900) -> str:
+    """stdout ONLY, for a git command whose output is a value rather than a log.
+
+    `run()` merges stderr into stdout, which is right for anything we display but wrong
+    for anything we parse: `git subtree split` writes a progress counter to stderr, so
+    the merged stream ends with `1104/    1104 (1103) [0]` and the SHA is buried at the
+    top. Reading the last line of that gave every mirror a non-SHA to compare, so every
+    mirror compared unequal and the page reported `0 of 34` regardless of the truth.
+    """
+    try:
+        r = subprocess.run(["git", *args], cwd=repo, capture_output=True, text=True, timeout=timeout)
+    except (subprocess.TimeoutExpired, FileNotFoundError):
+        return ""
+    return r.stdout.strip() if r.returncode == 0 else ""
+
+
+SHA_RE = re.compile(r"^[0-9a-f]{40}$")
+
+
+def find_estate(start: Path) -> Path:
+    """The directory holding the checkouts — `package-source/<vendor>/`."""
+    d = start.resolve()
+    while d != d.parent:
+        if (d / "package-source").is_dir():
+            for vendor in sorted((d / "package-source").iterdir()):
+                if vendor.is_dir() and any(p.is_dir() and (p / ".git").exists() for p in vendor.iterdir()):
+                    return vendor
+        d = d.parent
+    return start.resolve()
+
+
+def repos_of(estate: Path) -> list[Path]:
+    return sorted(p for p in estate.iterdir() if p.is_dir() and (p / ".git").exists())
+
+
+def manifests_of(repo: Path) -> list[dict]:
+    out = []
+    for path in sorted(repo.glob("**/composer.json")):
+        if SKIP_DIRS & set(path.relative_to(repo).parts):
+            continue
+        if "Test" in path.parts or "_files" in path.parts:
+            continue
+        try:
+            d = json.loads(path.read_text())
+        except json.JSONDecodeError:
+            continue
+        if "name" not in d:
+            continue
+        out.append({
+            "name": d["name"], "type": d.get("type", "—"), "version": d.get("version", "—"),
+            "path": str(path.parent.relative_to(repo)) or ".",
+        })
+    return out
+
+
+def repo_state(repo: Path) -> dict:
+    head = git(repo, "rev-parse", "--short", "HEAD")
+    subject = git(repo, "log", "-1", "--format=%s")
+    date = git(repo, "log", "-1", "--format=%ad", "--date=format:%Y-%m-%d %H:%M")
+    branch = git(repo, "branch", "--show-current") or "(detached)"
+    dirty = len([l for l in git(repo, "status", "--short").splitlines() if l.strip()])
+    unpushed = git(repo, "rev-list", "--count", "HEAD", "--not", "--remotes") or "?"
+    origin_main = git(repo, "rev-parse", "--short", "origin/main")
+    return {
+        "name": repo.name, "branch": branch, "head": head, "subject": subject, "date": date,
+        "dirty": dirty, "unpushed": unpushed, "origin_main": origin_main or "—",
+        "synced": bool(origin_main) and origin_main == head,
+        "manifests": manifests_of(repo),
+    }
+
+
+def mirror_state(repo: Path) -> list[dict]:
+    """For each split prefix: does the mirror hold what this repository would publish?"""
+    smap = repo / "dev-tools" / "splits.json"
+    if not smap.is_file():
+        return []
+    entries = json.loads(smap.read_text()).get("splits", [])
+    rows = []
+    for e in entries:
+        local = git_stdout(repo, "subtree", "split", "--prefix", e["prefix"])
+        code, out = run(["git", "ls-remote", f"https://github.com/{e['repo']}.git", "refs/heads/main"], cwd=repo)
+        remote = out.split()[0] if code == 0 and out.split() else ""
+        # A value we could not parse is NOT evidence that the mirror is behind. Saying
+        # "behind" for an unread split is the same failure this whole page exists to
+        # avoid: a confident number standing in for a measurement that did not happen.
+        measured = bool(SHA_RE.match(local)) and bool(SHA_RE.match(remote))
+        rows.append({
+            "package": e["package"], "repo": e["repo"],
+            "local": local[:9] if SHA_RE.match(local) else "unreadable",
+            "remote": remote[:9] if SHA_RE.match(remote) else "unreachable",
+            "measured": measured,
+            "in_sync": measured and local == remote,
+        })
+    return rows
+
+
+def gate_state(repo: Path) -> dict | None:
+    runner = repo / "dev-tools" / "vendor" / "bin" / "nebula-gates"
+    if not runner.is_file():
+        return None
+    code, out = run([str(runner)], cwd=repo, timeout=1800)
+    summary = next((l for l in out.splitlines() if "passed," in l), "no summary line")
+    fails = [l.split("FAIL")[-1].strip() for l in out.splitlines() if "FAIL" in l]
+    return {"summary": re.sub(r"\x1b\[[0-9;]*m", "", summary), "failures": [re.sub(r"\x1b\[[0-9;]*m", "", f) for f in fails], "ok": code == 0}
+
+
+def test_state(repo: Path) -> list[dict]:
+    runner = repo / "dev-tools" / "vendor" / "bin" / "phpunit"
+    if not runner.is_file():
+        runner = repo / "vendor" / "bin" / "phpunit"
+    if not runner.is_file() or not (repo / "phpunit.xml.dist").is_file():
+        return []
+    suites = re.findall(r'<testsuite name="([^"]+)"', (repo / "phpunit.xml.dist").read_text())
+    rows = []
+    for suite in suites:
+        code, out = run([str(runner), "--testsuite", suite], cwd=repo, timeout=1800)
+        # Strip the colour BEFORE matching, not after. PHPUnit paints its summary line, so a green
+        # run arrives as "\x1b[30;42mOK (885 tests…" and `startswith("OK")` is false — every suite
+        # in the estate reported "no result line" while every suite was passing. Measured
+        # 2026-08-21: four suites, four blanks, four greens. A status page that cannot read a PASS
+        # is worse than one that does not run the tests, because the blank looks like a finding.
+        plain = [re.sub(r"\x1b\[[0-9;]*m", "", l) for l in out.splitlines()]
+        line = next((l for l in plain if l.startswith("Tests:") or l.startswith("OK")), "")
+        rows.append({"suite": suite, "result": line or "no result line", "ok": code == 0})
+    return rows
+
+
+def install_state(root: Path) -> dict:
+    magento = root / "bin" / "magento"
+    if not magento.is_file():
+        return {}
+    code, out = run(["php", str(magento), "module:status"], cwd=root, timeout=600)
+    modules = [l for l in out.splitlines() if re.match(r"^(Qoliber|Siteation)_", l)]
+    disabled = []
+    seen = False
+    for line in out.splitlines():
+        if "disabled modules" in line:
+            seen = True
+            continue
+        if seen and re.match(r"^\w+_", line):
+            disabled.append(line.strip())
+    code2, out2 = run(["php", str(magento), "nebula:lint"], cwd=root, timeout=600)
+    return {
+        "modules": len(modules),
+        "disabled": [d for d in disabled if d.startswith(("Qoliber_", "Siteation_"))],
+        "lint": out2.strip().splitlines()[-1] if out2.strip() else "—",
+        "lint_ok": code2 == 0,
+    }
+
+
+CSS = """
+:root{--bg:#0d1117;--panel:#161c27;--panel2:#1c2430;--border:#263043;--text:#dce3ee;
+--dim:#93a1b8;--faint:#67748b;--ok:#3fb950;--warn:#d29922;--bad:#f85149;--info:#58a6ff;--accent:#7c5cff}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:15px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px 72px}
+header{border-bottom:1px solid var(--border);background:linear-gradient(180deg,#131923,var(--bg));padding:34px 0 26px;margin-bottom:28px}
+h1{margin:0 0 6px;font-size:1.75rem;letter-spacing:-.02em}
+h2{margin:38px 0 14px;font-size:1.2rem;letter-spacing:-.01em}
+.lede{color:var(--dim);margin:0;max-width:78ch}
+.stamp{font:12px ui-monospace,monospace;color:var(--faint);margin-top:10px}
+table{width:100%;border-collapse:collapse;background:var(--panel);border:1px solid var(--border);border-radius:10px;overflow:hidden}
+th{text-align:left;font-size:.72rem;text-transform:uppercase;letter-spacing:.07em;color:var(--faint);
+background:var(--panel2);padding:10px 14px;border-bottom:1px solid var(--border)}
+td{padding:10px 14px;border-bottom:1px solid var(--border);vertical-align:top}
+tr:last-child td{border-bottom:0}
+code,.mono{font:12.5px ui-monospace,SFMono-Regular,monospace;color:var(--dim)}
+.pill{display:inline-block;font-size:.7rem;text-transform:uppercase;letter-spacing:.06em;
+padding:2px 8px;border-radius:999px;border:1px solid;white-space:nowrap}
+.ok{color:var(--ok);border-color:var(--ok);background:rgba(63,185,80,.12)}
+.bad{color:var(--bad);border-color:var(--bad);background:rgba(248,81,73,.13)}
+.warn{color:var(--warn);border-color:var(--warn);background:rgba(210,153,34,.13)}
+.none{color:var(--faint);border-color:var(--faint);background:rgba(103,116,139,.1)}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:18px 0}
+.card{background:var(--panel);border:1px solid var(--border);border-radius:10px;padding:14px 16px}
+.card .n{font-size:1.6rem;font-weight:650;letter-spacing:-.02em}
+.card .l{font-size:.76rem;color:var(--dim);margin-top:2px}
+.how{font:12px ui-monospace,monospace;color:var(--faint);margin:8px 0 14px;padding:8px 12px;
+background:var(--panel2);border-left:2px solid var(--border);border-radius:0 6px 6px 0}
+.note{border:1px solid var(--border);border-left-width:3px;border-radius:0 8px 8px 0;padding:14px 16px;margin:16px 0;background:var(--panel)}
+.note.bad{border-left-color:var(--bad)} .note.ok{border-left-color:var(--ok)} .note.warn{border-left-color:var(--warn)}
+.sub{color:var(--dim);font-size:.88rem}
+"""
+
+
+def pill(ok: bool, yes: str = "ok", no: str = "check", warn: bool = False) -> str:
+    cls = "warn" if warn else ("ok" if ok else "bad")
+    return f'<span class="pill {cls}">{html.escape(yes if ok else no)}</span>'
+
+
+def esc(v) -> str:
+    return html.escape(str(v))
+
+
+def render(data: dict) -> str:
+    p: list[str] = []
+    a = p.append
+    stamp = data["generated"]
+    a(f"<!doctype html><html lang=en><head><meta charset=utf-8>")
+    a(f"<meta name=viewport content='width=device-width,initial-scale=1'>")
+    a(f"<title>Nebula estate status — {esc(stamp)}</title><style>{CSS}</style></head><body>")
+    a("<header><div class=wrap><h1>Nebula estate status</h1>")
+    a("<p class=lede>Every value on this page was produced by running something, just now. "
+      "Nothing here is written down: a measurement that was not taken in this run says so, rather "
+      "than showing what it said last time.</p>")
+    a(f"<p class=stamp>generated {esc(stamp)} · estate {esc(data['estate'])}</p></div></header><div class=wrap>")
+
+    repos = data["repos"]
+    dirty = sum(r["dirty"] for r in repos)
+    unpushed = sum(int(r["unpushed"]) for r in repos if r["unpushed"].isdigit())
+    pkgs = sum(len(r["manifests"]) for r in repos)
+    a("<div class=cards>")
+    a(f"<div class=card><div class=n>{len(repos)}</div><div class=l>repositories</div></div>")
+    a(f"<div class=card><div class=n>{pkgs}</div><div class=l>packages</div></div>")
+    a(f"<div class=card><div class=n style='color:var(--{'ok' if not unpushed else 'warn'})'>{unpushed}</div><div class=l>commits on no remote</div></div>")
+    a(f"<div class=card><div class=n style='color:var(--{'ok' if not dirty else 'warn'})'>{dirty}</div><div class=l>uncommitted files</div></div>")
+    if data.get("install"):
+        i = data["install"]
+        a(f"<div class=card><div class=n>{i['modules']}</div><div class=l>modules installed</div></div>")
+    a("</div>")
+
+    # ── repositories ────────────────────────────────────────────────────────
+    a("<h2>Repositories</h2>")
+    a("<div class=how>git rev-parse · git status --short · git rev-list --count HEAD --not --remotes</div>")
+    a("<table><tr><th>Repository</th><th>Branch</th><th>HEAD</th><th>Last commit</th>"
+      "<th>Unpushed</th><th>Working tree</th></tr>")
+    for r in repos:
+        unpushed_cell = pill(r["unpushed"] == "0", "0", r["unpushed"]) if r["unpushed"].isdigit() else esc(r["unpushed"])
+        tree_cell = pill(r["dirty"] == 0, "clean", f"{r['dirty']} changed")
+        a("<tr>"
+          f"<td><strong>{esc(r['name'])}</strong><br><span class=sub>{len(r['manifests'])} package(s)</span></td>"
+          f"<td class=mono>{esc(r['branch'])}</td>"
+          f"<td class=mono>{esc(r['head'])}<br><span class=sub>{esc(r['date'])}</span></td>"
+          f"<td class=sub>{esc(r['subject'][:64])}</td>"
+          f"<td>{unpushed_cell}</td>"
+          f"<td>{tree_cell}</td></tr>")
+    a("</table>")
+
+    # ── mirrors: the install path for anyone who is not this machine ────────
+    a("<h2>Mirrors — what a <code>composer require</code> would actually fetch</h2>")
+    if data.get("mirrors") is None:
+        a('<div class="note none"><span class="pill none">not measured</span> '
+          'Run with <code>--with-mirrors</code>. This is the section that answers "can I install '
+          'this on another machine", because a mirror is what Composer clones when the package is '
+          'not a path repository — and a mirror only moves when a split is run.</div>')
+    else:
+        rows = [m for repo in data["mirrors"] for m in repo["rows"]]
+        unmeasured = [m for m in rows if not m.get("measured", True)]
+        behind = [m for m in rows if m.get("measured", True) and not m["in_sync"]]
+        in_sync = len(rows) - len(behind) - len(unmeasured)
+        cls = "ok" if not behind and not unmeasured else "bad"
+        extra = (f' <strong>{len(unmeasured)} could not be measured</strong> — an unread split or an '
+                 f'unreachable mirror, counted as neither in sync nor behind.' if unmeasured else '')
+        a(f'<div class="note {cls}"><strong>{in_sync} of {len(rows)} mirrors hold '
+          f'what this checkout would publish.</strong> A mirror that is behind is not a broken '
+          f'build here — nothing in this install reads one — but it is what someone else gets.'
+          f'{extra}</div>')
+        a("<div class=how>git subtree split --prefix &lt;prefix&gt; · git ls-remote &lt;mirror&gt; refs/heads/main</div>")
+        a("<table><tr><th>Package</th><th>Mirror</th><th>Would publish</th><th>Mirror holds</th><th></th></tr>")
+        for repo in data["mirrors"]:
+            for m in repo["rows"]:
+                state = ('<span class="pill none">not measured</span>'
+                         if not m.get("measured", True)
+                         else pill(m["in_sync"], "in sync", "behind"))
+                a("<tr>"
+                  f"<td class=mono>{esc(m['package'])}</td>"
+                  f"<td class=mono>{esc(m['repo'])}</td>"
+                  f"<td class=mono>{esc(m['local'])}</td>"
+                  f"<td class=mono>{esc(m['remote'])}</td>"
+                  f"<td>{state}</td></tr>")
+        a("</table>")
+
+    # ── gates ───────────────────────────────────────────────────────────────
+    a("<h2>Gates</h2>")
+    if data.get("gates") is None:
+        a('<div class="note none"><span class="pill none">not measured</span> Run with '
+          '<code>--with-gates</code>. Roughly six minutes across the estate.</div>')
+    else:
+        a("<div class=how>dev-tools/vendor/bin/nebula-gates, in each repository that installs them</div>")
+        a("<table><tr><th>Repository</th><th>Result</th><th>Failures</th></tr>")
+        for g in data["gates"]:
+            fails = "<br>".join(esc(f) for f in g["failures"]) or "<span class=sub>none</span>"
+            a("<tr>"
+              f"<td><strong>{esc(g['repo'])}</strong></td>"
+              f"<td>{pill(g['ok'], 'green', 'red')} <span class=sub>{esc(g['summary'])}</span></td>"
+              f"<td>{fails}</td></tr>")
+        a("</table>")
+
+    # ── tests ───────────────────────────────────────────────────────────────
+    a("<h2>Test suites</h2>")
+    if data.get("tests") is None:
+        a('<div class="note none"><span class="pill none">not measured</span> Run with '
+          '<code>--with-tests</code>.</div>')
+    else:
+        a("<div class=how>dev-tools/vendor/bin/phpunit --testsuite &lt;name&gt;, per repository</div>")
+        a("<table><tr><th>Repository</th><th>Suite</th><th>Result</th></tr>")
+        for t in data["tests"]:
+            a("<tr>"
+              f"<td>{esc(t['repo'])}</td><td class=mono>{esc(t['suite'])}</td>"
+              f"<td>{pill(t['ok'], 'pass', 'fail')} <span class=sub>{esc(t['result'])}</span></td></tr>")
+        a("</table>")
+
+    # ── the install ─────────────────────────────────────────────────────────
+    if data.get("install"):
+        i = data["install"]
+        a("<h2>This Magento install</h2>")
+        a("<div class=how>bin/magento module:status · bin/magento nebula:lint</div>")
+        dis = ", ".join(esc(d) for d in i["disabled"]) or "none"
+        a("<table>"
+          f"<tr><th>Nebula modules registered</th><td>{i['modules']}</td></tr>"
+          f"<tr><th>Disabled</th><td>{dis}</td></tr>"
+          f"<tr><th>Definition schema lint</th><td>{pill(i['lint_ok'], 'green', 'red')} "
+          f"<span class=sub>{esc(i['lint'])}</span></td></tr>"
+          "</table>")
+
+    # ── packages ────────────────────────────────────────────────────────────
+    a("<h2>Every package the estate ships</h2>")
+    a("<div class=how>every composer.json outside vendor/, node_modules/, dev-tools/ and test fixtures</div>")
+    a("<table><tr><th>Package</th><th>Type</th><th>Version</th><th>Repository</th><th>Path</th></tr>")
+    for r in repos:
+        for m in sorted(r["manifests"], key=lambda x: x["name"]):
+            a("<tr>"
+              f"<td class=mono>{esc(m['name'])}</td><td class=sub>{esc(m['type'])}</td>"
+              f"<td class=mono>{esc(m['version'])}</td><td class=sub>{esc(r['name'])}</td>"
+              f"<td class=sub>{esc(m['path'])}</td></tr>")
+    a("</table>")
+
+    a("</div></body></html>")
+    return "\n".join(p)
+
+
+def main(argv: list[str]) -> int:
+    flags = {a for a in argv if a.startswith("--")}
+    everything = "--all" in flags
+    out = Path(argv[argv.index("--out") + 1]) if "--out" in argv else None
+
+    estate = find_estate(Path.cwd())
+    root = estate.parent.parent
+    print(f"estate: {estate}", file=sys.stderr)
+
+    repos = [repo_state(r) for r in repos_of(estate)]
+    print(f"  {len(repos)} repositories read", file=sys.stderr)
+
+    data = {
+        "generated": datetime.now(timezone.utc).astimezone().strftime("%Y-%m-%d %H:%M %Z"),
+        "estate": str(estate), "repos": repos,
+        "mirrors": None, "gates": None, "tests": None, "install": None,
+    }
+
+    if (root / "bin" / "magento").is_file():
+        print("  reading the Magento install", file=sys.stderr)
+        data["install"] = install_state(root)
+
+    if everything or "--with-mirrors" in flags:
+        print("  splitting every prefix and asking each mirror", file=sys.stderr)
+        data["mirrors"] = []
+        for r in repos_of(estate):
+            rows = mirror_state(r)
+            if rows:
+                data["mirrors"].append({"repo": r.name, "rows": rows})
+                print(f"    {r.name}: {len(rows)}", file=sys.stderr)
+
+    if everything or "--with-gates" in flags:
+        print("  running the gates", file=sys.stderr)
+        data["gates"] = []
+        for r in repos_of(estate):
+            g = gate_state(r)
+            if g:
+                g["repo"] = r.name
+                data["gates"].append(g)
+                print(f"    {r.name}: {g['summary']}", file=sys.stderr)
+
+    if everything or "--with-tests" in flags:
+        print("  running the suites", file=sys.stderr)
+        data["tests"] = []
+        for r in repos_of(estate):
+            for t in test_state(r):
+                t["repo"] = r.name
+                data["tests"].append(t)
+                print(f"    {r.name} {t['suite']}: {t['result']}", file=sys.stderr)
+
+    page = render(data)
+    target = out or (root / "nebula-status" / "index.html")
+    target.parent.mkdir(parents=True, exist_ok=True)
+    target.write_text(page)
+    print(f"\nwrote {target}", file=sys.stderr)
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))

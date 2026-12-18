@@ -1,0 +1,37 @@
+# Every file in this repository that still contains live RequireJS, AMD or the
+# data-mage-init handshake, with the reason it is still there.
+#
+# Format: path :: reason. A line with no reason FAILS the gate, because an
+# allowlist you can append to silently is the mechanism this gate exists to
+# stop. The baseline below caps the number of entries, so the list can only
+# shrink: adding a line without lowering the baseline turns the gate red.
+#
+# A stale entry also fails. When the last live hit in a file goes, the line goes
+# with it and the baseline drops by one in the same commit.
+#
+# baseline: 1
+
+# THE LIST IS EMPTY, AND THAT IS THE POINT.
+#
+# Measured 2026-08-22, phase 7, on the gate's first run here: 527 source files
+# across nine packages, zero live sites. Fifteen files match a plain grep for
+# `require([`, `data-mage-init` or `x-magento-init`, and every one of them is a
+# comment recording what the theme dropped. Those comments are the project's
+# memory and the gate is comment-aware precisely so nobody deletes them to go
+# green.
+#
+# The storefront got here on its own, one template at a time, before anyone
+# wrote a gate for it. This file exists so it stays here: an empty allowlist
+# with a baseline of 0 means the FIRST reintroduction fails the build, rather
+# than being discovered a release later.
+#
+# Deliberately out of scope, and named here so nobody greps, finds it, and
+# concludes the claim is false: the passkey module's Luma STOREFRONT templates
+# in Nebula-Admin keep data-mage-init on purpose. On Luma that attribute is the
+# host theme's own validation mechanism and the module is a guest in it. The
+# Hyva path for the same feature uses no RequireJS. That file lives in the admin
+# repository's allowlist with the same reason.
+#
+# The full narrative: docs-repo:nebula-admin/modernization/requirejs-exceptions.md
+
+src/magento2-storefront-core/Test/Unit/CspCollectorsTest.php :: NOT a call site. The string is an assertion MESSAGE, `'x-magento-init is an inline script'`, in a test proving the storefront's CSP restores Magento's own defaults. The gate strips comments but not string literals, so a test naming the handshake it reasons about reads as using it; editing the message to please the check would make the failure output worse. The real fix is the gate skipping Test/ directories, and that lives in dev-tools.

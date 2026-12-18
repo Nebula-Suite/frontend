@@ -128,7 +128,7 @@ jobs:
         # monorepo. --ignore-platform-reqs: the runner lacks some Magento PHP extensions
         # and PHPStan never executes the code. Plugins are disabled in composer.json.
         run: |
-          # laminas-filter ^2.33 (via mage-os/framework) is blocked by an advisory fixed only in 3.x; owner call, nebula-dev-tools#69.
+          # laminas-filter ^2.33 (via mage-os/framework) is blocked by an advisory fixed only in 3.x; owner call.
           composer config --json policy.advisories.ignore-id '["PKSA-f9j7-4qg7-xnh7","PKSA-b567-hr8h-6y87","PKSA-xn7j-m1zk-v6f1"]'
           composer update --no-interaction --no-progress --prefer-dist --ignore-platform-reqs
 
@@ -320,7 +320,7 @@ jobs:
       - name: Install the root dev harness
         working-directory: .
         run: |
-          # laminas-filter ^2.33 (via mage-os/framework) is blocked by an advisory fixed only in 3.x; owner call, nebula-dev-tools#69.
+          # laminas-filter ^2.33 (via mage-os/framework) is blocked by an advisory fixed only in 3.x; owner call.
           composer config --json policy.advisories.ignore-id '["PKSA-f9j7-4qg7-xnh7","PKSA-b567-hr8h-6y87","PKSA-xn7j-m1zk-v6f1"]'
           composer update --no-interaction --no-progress --prefer-dist --ignore-platform-reqs
 
@@ -472,7 +472,7 @@ jobs:
       - name: Install the root dev harness
         working-directory: .
         run: |
-          # laminas-filter ^2.33 (via mage-os/framework) is blocked by an advisory fixed only in 3.x; owner call, nebula-dev-tools#69.
+          # laminas-filter ^2.33 (via mage-os/framework) is blocked by an advisory fixed only in 3.x; owner call.
           composer config --json policy.advisories.ignore-id '["PKSA-f9j7-4qg7-xnh7","PKSA-b567-hr8h-6y87","PKSA-xn7j-m1zk-v6f1"]'
           composer update --no-interaction --no-progress --prefer-dist --ignore-platform-reqs
 
@@ -602,20 +602,9 @@ jobs:
             magento/project-community-edition=2.4.9 ci-magento \
             --no-install --no-interaction --no-progress --ignore-platform-reqs
           # Magento 2.4.9 requires predis ^2.0 (every release blocked) and laminas-filter ^2.33 (fixed only in 3.x).
-          # Ignored by ID so block-insecure stays on for everything else. Owner call, see nebula-dev-tools#69.
+          # Ignored by ID so block-insecure stays on for everything else. Owner call.
           composer config -d ci-magento --json policy.advisories.ignore-id '["PKSA-f9j7-4qg7-xnh7","PKSA-b567-hr8h-6y87","PKSA-xn7j-m1zk-v6f1"]'
           composer install -d ci-magento --no-dev --no-interaction --no-progress --ignore-platform-reqs --prefer-dist
-
-      # Nebula-Suite/nebula-dev-tools is private and a workflow's checkout token reaches only its
-      # own repository, so Composer gets a Suite App token scoped to it.
-      - name: Token for the dev-tools package
-        id: devtools
-        uses: actions/create-github-app-token@v2.0.6
-        with:
-          app-id: ${{ secrets.SUITE_APP_ID }}
-          private-key: ${{ secrets.SUITE_APP_KEY }}
-          owner: Nebula-Suite
-          repositories: nebula-dev-tools
 
       # The gates that need a Magento install find it by walking up from the checkout, so the
       # checkout sits inside the code tree above, as Nebula-Admin's smoke job does.
@@ -624,24 +613,7 @@ jobs:
           path: ci-magento/package-source/siteation/frontend
 
       - name: Install dev-tools
-        env:
-          DEV_TOOLS_APP_TOKEN: ${{ steps.devtools.outputs.token }}
-        # Pinned to the commit named in dev-tools/nebula-dev-tools.pin, so a merge to the
-        # tooling repo cannot change this run's gates until a consumer PR takes it deliberately,
-        # together with whatever regenerations it requires (nebula-dev-tools#25).
-        run: |
-          echo "::add-mask::$DEV_TOOLS_APP_TOKEN"
-          COMPOSER_AUTH="$(printf '{"http-basic":{"github.com":{"username":"x-access-token","password":"%s"}}}' "$DEV_TOOLS_APP_TOKEN")"
-          echo "::add-mask::$COMPOSER_AUTH"
-          export COMPOSER_AUTH
-          PIN="$(grep -vE '^\s*#|^\s*$' dev-tools/nebula-dev-tools.pin | head -1)"
-          # The harness files (composer.json, baselines) live in the private repo under frontend/.
-          git -c url."https://x-access-token:${DEV_TOOLS_APP_TOKEN}@github.com/".insteadOf=https://github.com/ \
-            clone --quiet https://github.com/Nebula-Suite/nebula-dev-tools "$RUNNER_TEMP/nebula-dev-tools"
-          git -C "$RUNNER_TEMP/nebula-dev-tools" checkout --quiet "$PIN"
-          cp -R "$RUNNER_TEMP/nebula-dev-tools/frontend/." dev-tools/
-          composer require --working-dir=dev-tools --no-update "nebula/dev-tools:dev-main#${PIN}"
-          composer install --working-dir=dev-tools --no-interaction --no-progress --prefer-dist
+        run: composer install --working-dir=dev-tools --no-interaction --no-progress --prefer-dist
 
       - name: Composer auth.json is clean after installing dev-tools
         run: bash dev/ci-composer-auth-guard.sh "installing dev-tools"
@@ -656,7 +628,7 @@ jobs:
       # NAMED rather than all of them, and the exclusions are the point of the list.
       #
       # `registration` previously crashed with FileNotFoundError under the code/ layout
-      # assumption; nebula-dev-tools#39 / #45 fixed discovery, so it now tests and passes across
+      # assumption; fixed discovery, so it now tests and passes across
       # all packages.
       #
       # `form-labels`, `a11y`, `definition-routes`, `xml-schemas` and the estate selftests were
@@ -668,26 +640,21 @@ jobs:
       #
       # `xml-schemas` runs here against the Magento code tree the job builds around the checkout.
       # `inert-buttons` and `module-sequence` are local-only: they need a Magento install or the
-      # assembled estate (owner decision, nebula-dev-tools#44). The runner prints one line per
+      # assembled estate (owner decision. The runner prints one line per
       # gate saying so; a dev shop runs them. Nebula-Admin's CI still does.
       #
-      # `css-classes` and `test-deps` run here since nebula-dev-tools#78 taught them the packages/*
+      # `css-classes` and `test-deps` run here since taught them the packages/*
       # layout.
       #
-      # TODO(consolidation): nebula-dev-tools discovers monorepo packages through packages/*/composer.json
-      # (and admin's code/*/*). src/* support is being added there; until a dev-tools commit with it is
-      # named in dev-tools/nebula-dev-tools.pin, the gates below see no packages here. The same pin bump
-      # must bring nebula-dev-tools/frontend/ (copied into dev-tools/ above) with its baselines rewritten
-      # from packages/ to src/, and re-recorded for the packages that joined: cookie consent, SEO,
-      # reviews and the product label bridge (SEO and reviews ran `nebula-gates` with every gate). Their data files are `dev-tools/css-classes-baseline.txt` (empty, no debt) and
-      # `dev-tools/magento-test-deps.json`. `inert-buttons` skips itself: no package overrides
-      # `widget/button.phtml`.
+      # dev-tools discovers the packages in src/*, and the baselines in dev-tools/ (`css-classes-baseline.txt`,
+      # `magento-test-deps.json`, `bem-baseline.txt`) are recorded against that layout. `inert-buttons` skips
+      # itself: no package overrides `widget/button.phtml`.
       #
       # `templates`, `dialog-display` and `html-surgery` were never inapplicable here, they were
       # never asked.
       #
       # Anything added to the runner upstream does NOT run here until it is named. Revisit this
-      # list when nebula-dev-tools grows a gate.
+      # list when dev-tools grows a gate.
       - name: structural gates
         run: >
           dev-tools/vendor/bin/nebula-gates
@@ -766,7 +733,7 @@ jobs:
             magento/project-community-edition=2.4.9 render-magento \
             --no-install --no-interaction --no-progress --ignore-platform-reqs
           # Magento 2.4.9 requires predis ^2.0 (every release blocked) and laminas-filter ^2.33 (fixed only in 3.x).
-          # Ignored by ID so block-insecure stays on for everything else. Owner call, see nebula-dev-tools#69.
+          # Ignored by ID so block-insecure stays on for everything else. Owner call.
           composer config -d render-magento --json policy.advisories.ignore-id '["PKSA-f9j7-4qg7-xnh7","PKSA-b567-hr8h-6y87","PKSA-xn7j-m1zk-v6f1"]'
           composer install -d render-magento --no-dev --no-interaction --no-progress --ignore-platform-reqs --prefer-dist
 
@@ -847,7 +814,7 @@ jobs:
             magento/project-community-edition=2.4.9 child-magento \
             --no-install --no-interaction --no-progress --ignore-platform-reqs
           # Magento 2.4.9 requires predis ^2.0 (every release blocked) and laminas-filter ^2.33 (fixed only in 3.x).
-          # Ignored by ID so block-insecure stays on for everything else. Owner call, see nebula-dev-tools#69.
+          # Ignored by ID so block-insecure stays on for everything else. Owner call.
           composer config -d child-magento --json policy.advisories.ignore-id '["PKSA-f9j7-4qg7-xnh7","PKSA-b567-hr8h-6y87","PKSA-xn7j-m1zk-v6f1"]'
           composer install -d child-magento --no-dev --no-interaction --no-progress --ignore-platform-reqs --prefer-dist
 
@@ -957,7 +924,7 @@ jobs:
             magento/project-community-edition=2.4.9 contrast-magento \
             --no-install --no-interaction --no-progress --ignore-platform-reqs
           # Magento 2.4.9 requires predis ^2.0 (every release blocked) and laminas-filter ^2.33 (fixed only in 3.x).
-          # Ignored by ID so block-insecure stays on for everything else. Owner call, see nebula-dev-tools#69.
+          # Ignored by ID so block-insecure stays on for everything else. Owner call.
           composer config -d contrast-magento --json policy.advisories.ignore-id '["PKSA-f9j7-4qg7-xnh7","PKSA-b567-hr8h-6y87","PKSA-xn7j-m1zk-v6f1"]'
           composer install -d contrast-magento --no-dev --no-interaction --no-progress --ignore-platform-reqs --prefer-dist
 
@@ -1153,7 +1120,7 @@ jobs:
           app-id: ${{ secrets.SUITE_APP_ID }}
           private-key: ${{ secrets.SUITE_APP_KEY }}
           owner: Nebula-Suite
-          repositories: nebula-sample,nebula-admin,magento2-seed,nebula-dev-tools
+          repositories: nebula-sample,nebula-admin,magento2-seed
 
       - name: Check out nebula-sample
         uses: actions/checkout@v7
@@ -1182,20 +1149,8 @@ jobs:
           persist-credentials: false
           path: src/magento2-seed
 
-      - name: Harness from the private nebula-dev-tools
-        env:
-          GIT_CONFIG_COUNT: "2"
-          GIT_CONFIG_KEY_0: url.https://x-access-token:${{ steps.suite.outputs.token }}@github.com/.insteadOf
-          GIT_CONFIG_VALUE_0: https://github.com/
-          GIT_CONFIG_KEY_1: credential.helper
-          GIT_CONFIG_VALUE_1: ""
-        run: |
-          PIN="$(grep -vE '^\s*#|^\s*$' src/nebula-admin/dev-tools/nebula-dev-tools.pin | head -1)"
-          rm -rf "$RUNNER_TEMP/nebula-dev-tools"
-          git clone --quiet https://github.com/Nebula-Suite/nebula-dev-tools "$RUNNER_TEMP/nebula-dev-tools"
-          git -C "$RUNNER_TEMP/nebula-dev-tools" checkout --quiet "$PIN"
-          test -d "$RUNNER_TEMP/nebula-dev-tools/admin"
-          cp -R "$RUNNER_TEMP/nebula-dev-tools/admin/." src/nebula-admin/dev-tools/
+      - name: Harness files for the nebula-admin checkout
+        run: cp -R src/nebula-storefront/dev-tools/admin-harness/. src/nebula-admin/dev-tools/
 
       - name: Check out the StoreInfo modules
         run: |

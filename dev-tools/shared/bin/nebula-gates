@@ -1,0 +1,639 @@
+#!/usr/bin/env python3
+"""Run every structural gate against the repository you are standing in.
+
+    vendor/bin/nebula-gates              # all of them
+    vendor/bin/nebula-gates --list       # names and what each one answers
+    vendor/bin/nebula-gates splits css   # just those, matched on substring
+    vendor/bin/nebula-gates --local-only=xml-schemas,module-sequence   # name gates a dev shop answers
+    vendor/bin/nebula-gates okf --okf-bundle=okf   # the knowledge bundle, when not docs/ai/knowledge
+
+WHY ONE ENTRY POINT
+
+Before this, the eight structural checks were eight paths into `scripts/` that only existed in the
+admin repository. A Pro package could not run any of them, and the admin's CI named each one
+individually — so adding a check meant editing a workflow, and forgetting to meant the check ran
+nowhere. Both are the same failure this estate keeps finding: a gate that nothing invokes is not a
+gate, it is a file.
+
+WHAT IT SKIPS, AND WHY THAT IS NOT A PASS
+
+Some checks need data the consumer owns — a split map, a CSS baseline — and some need a surrounding
+Magento install. A repository that has neither is not failing; the question does not apply to it.
+Those are reported as SKIP with the reason, and a skip is never counted as a pass in the summary,
+because "0 failed" over a run that asked nothing is exactly the reassurance this codebase has been
+bitten by before.
+
+A check can also decide that for itself, once it has looked: `bundle-readme`, `version-policy`,
+`module-sequence`, `xml-schemas` and `utilities` all answer a question that needs something they
+can only find by looking for it. They say so by printing `skip: <reason>` as their last line and
+exiting 0. Until 2026-08-17 the runner read that as a PASS and counted it as one — five gates could
+report the reassurance this file's own paragraph above calls out, in the summary line that promises
+they cannot. They are counted as skips now.
+
+A check can also HALF-run. `manifests`, `version-policy` and `bundle-readme` validate this
+repository and every sibling beside it, and a bare checkout has no siblings, so their
+cross-repository half has nothing to compare there. That is not a skip (the root half ran and
+could have failed) and it must not look like a full pass (three violations sat on `main` behind
+exactly that look, nebula-dev-tools#1). Those checks print `could not check the siblings: <why>`
+as their last line, and the runner gives them their own PART row and their own count in the
+summary. Until 2026-09-18 that line existed and nothing read it: the row said PASS, the summary
+counted a pass, and the distinction this paragraph describes lived only in this paragraph.
+
+AND THE GUARD IS NARROWER THAN THE SWEEPS. A sweep reads `root.parent`, so the blanket rule was
+that no sweep may run without the estate. Measured on a single checkout, only `css-classes` and
+`test-deps` answer WRONGLY there; the rest answer correctly about less, and say so as a partial.
+Four of them already computed the standalone case themselves, which the blanket rule pre-empted.
+See NEEDS_ESTATE.
+
+A gate that needs a Magento install can be declared LOCAL-ONLY by a consumer whose CI has none, with
+`--local-only=<gate>,<gate>`. The runner then never runs it, whatever else is selected, and prints one plain line,
+`local-only: <gate> needs a Magento install; run it on a dev shop`, instead of the silent SKIP the
+gate would otherwise give. It is its own count in the summary: it was neither asked nor skipped for a
+reason found in the repository, it was handed to the developer's machine by decision (nebula-dev-tools#44).
+A name that is not a gate is an error, so a typo cannot switch a gate off.
+
+Exit: 0 when nothing failed, 1 otherwise. Neither a skip nor a partial fails the run.
+"""
+
+from __future__ import annotations
+
+import subprocess
+import sys
+from pathlib import Path
+
+SCRIPTS = Path(__file__).resolve().parent.parent / "scripts"
+
+sys.path.insert(0, str(SCRIPTS))
+from nebula_packages import estate_is_on_disk, is_module_monorepo, package_manifests  # noqa: E402  (needs SCRIPTS on the path first)
+
+# name -> (script, what it answers, what has to exist for the question to apply)
+GATES: dict[str, tuple[str, str, str | None]] = {
+    "manifests": (
+        "check_composer_manifests.py",
+        "every composer.json is valid, licensed, requires the theme if it renders, and is on the estate constraint set",
+        None,
+    ),
+    "bundle-readme": (
+        "check_bundle_readme.py",
+        "a metapackage's README lists exactly the packages it requires",
+        None,
+    ),
+    "version-policy": (
+        "check_version_policy.py",
+        "one version per repository: every manifest in a tree agrees, or none of them carries one",
+        None,
+    ),
+    "version-policy-selftest": (
+        "selftest_version_policy.py",
+        "the version-policy gate holds the lockstep rule, and its example exemption at its edges",
+        None,
+    ),
+    "mass-actions": (
+        "check_mass_actions.py",
+        "every grid mass action across the estate reads the field its definition posts",
+        None,
+    ),
+    "registration": (
+        "check_registration.py",
+        "every module is registered in registration.php, or says why it is not",
+        "registration.php",
+    ),
+    "templates": (
+        "check_template_balance.py",
+        "<div> balance across templates — a missing close tag errors nowhere",
+        "code",
+    ),
+    "dialog-display": (
+        "check_dialog_display.py",
+        "no <dialog> sets its own display — a closed one that still lays out swallows clicks",
+        "code",
+    ),
+    "html-surgery": (
+        "check_html_surgery.py",
+        "no after/around plugin anchors a markup pattern to the end of HTML it does not own",
+        "code",
+    ),
+    "css-classes": (
+        "check_css_classes.py",
+        "every nebula-* class a template uses is defined by some stylesheet",
+        "dev-tools/css-classes-baseline.txt",
+    ),
+    "css-bem": (
+        "check_no_bem.py",
+        "no new BEM class name (block__element, block--modifier) appears in a template, script, PHP file or stylesheet, and the baseline only shrinks",
+        "dev-tools/bem-baseline.txt",
+    ),
+    "grid-columns": (
+        "check_grid_columns.py",
+        "skin CSS sets the grid tokens, not a fixed `repeat(<n>, ...)` column count; warns or fails per dev-tools/grid-columns-gate",
+        "dev-tools/grid-columns-gate",
+    ),
+    "no-requirejs": (
+        "check_no_requirejs.py",
+        "every live RequireJS, AMD or data-mage-init site is allowlisted with a reason, and the list only shrinks",
+        "dev-tools/requirejs-allowlist.txt",
+    ),
+    "inert-buttons": (
+        "check_inert_buttons.py",
+        "every core button whose handler Nebula's widget/button.phtml drops is baselined with a reason, and the list only shrinks",
+        "dev-tools/inert-buttons-baseline.txt",
+    ),
+    "utilities": (
+        "check_utilities.py",
+        "every raw Tailwind utility in admin markup is emitted — free package included",
+        "code",
+    ),
+    "form-labels": (
+        "check_form_labels.py",
+        "every form control has an accessible name",
+        "code",
+    ),
+    "a11y-selftest": (
+        "selftest_a11y.py",
+        "the a11y detectors answer correctly on markup whose answer is known",
+        None,
+    ),
+    "form-labels-selftest": (
+        "selftest_form_labels.py",
+        "the form-labels scanner answers correctly on markup whose answer is known",
+        None,
+    ),
+    "release-licence-selftest": (
+        "selftest_release_licence.py",
+        "the release licence rule keeps proprietary on the NCL and gives nebula/admin the dual OSL-3.0 and AFL-3.0 licence",
+        None,
+    ),
+    "release-version-selftest": (
+        "selftest_release_version.py",
+        "the intended release is read from the consumer's root manifest and every package must agree with it and with the tag",
+        None,
+    ),
+    "manifests-selftest": (
+        "selftest_manifests.py",
+        "the manifest gate answers correctly on trees whose answer is known",
+        None,
+    ),
+    "bootstrap-selftest": (
+        "selftest_bootstrap.py",
+        "the gate bootstrap registers the checkout loudly and correctly on known layouts",
+        None,
+    ),
+    "inert-buttons-selftest": (
+        "selftest_inert_buttons.py",
+        "the inert-buttons gate finds its Magento tree as documented and fails on a wrong NEBULA_MAGENTO_ROOT",
+        None,
+    ),
+    "mass-actions-selftest": (
+        "selftest_mass_actions.py",
+        "the mass-action contract check answers correctly on known trees",
+        None,
+    ),
+    "ci-root-selftest": (
+        "selftest_ci_root.py",
+        "the CI-root dependency scan answers correctly on checkouts whose answer is known",
+        None,
+    ),
+    "css-bem-selftest": (
+        "selftest_no_bem.py",
+        "the BEM gate flags class names in templates, scripts and selectors and ignores custom properties and values",
+        None,
+    ),
+    "grid-columns-selftest": (
+        "selftest_grid_columns.py",
+        "the grid-columns gate flags fixed repeat counts in stylesheets and template style blocks and leaves token grids alone",
+        None,
+    ),
+    "app-css-selftest": (
+        "selftest_app_css.py",
+        "the app-css baseline extractor answers correctly on stylesheets whose answer is known",
+        None,
+    ),
+    "cs-fixer-selftest": (
+        "selftest_cs_fixer.py",
+        "the php-cs-fixer wrapper fails a run that examined no files, instead of passing it",
+        None,
+    ),
+    "runner-selftest": (
+        "selftest_gate_runner.py",
+        "this runner asks the roots it claims to, and names the package a sweep answered from",
+        None,
+    ),
+    "a11y": (
+        "check_a11y.py",
+        "keyboard reachability, dialog exits, focus visibility, panel announcement",
+        "code",
+    ),
+    "definition-routes": (
+        "check_definition_routes.py",
+        "every action URL a grid or form declares resolves to a controller that exists",
+        "code",
+    ),
+    "xml-schemas": (
+        "check_xml_schemas.py",
+        "every XML file validates against the schema it declares",
+        "code",
+    ),
+    "splits": (
+        "check_splits.py",
+        "the split map agrees with what is on disk, in both directions",
+        "dev-tools/splits.json",
+    ),
+    "module-discovery-selftest": (
+        "selftest_module_discovery.py",
+        "module discovery and registration answer in every layout the estate ships",
+        None,
+    ),
+    "repo-layout-selftest": (
+        "selftest_repo_layout.py",
+        "css-classes and test-deps read a repository whose packages are the modules, and fail on known-defective trees",
+        None,
+    ),
+    "src-layout-selftest": (
+        "selftest_src_layout.py",
+        "the gates resolve a packages directory and an admin theme from dev-tools/layout.json, and bundle-readme reads a src/ monorepo table",
+        None,
+    ),
+    "splits-selftest": (
+        "selftest_splits.py",
+        "the splits gate fails on known-defective trees, in both directions and every layout",
+        None,
+    ),
+    "module-tests": (
+        "check_module_tests.py",
+        "no registered module ships with zero unit tests",
+        "registration.php",
+    ),
+    "module-sequence": (
+        "check_module_sequence.py",
+        "every Magento module a package's PHP uses and sequences is in its composer require",
+        "code",
+    ),
+    "test-deps": (
+        "check_test_magento_deps.py",
+        "every Magento namespace the unit tests reference is declared",
+        "dev-tools/magento-test-deps.json",
+    ),
+    "app-css": (
+        "check_app_css_baseline.py",
+        "the built app.css still emits every class the pre-conversion baseline recorded",
+        "dev-tools/app-css-baseline.json",
+    ),
+    "css-sources": (
+        "check_css_sources.py",
+        "every @source and relative @import resolves from the stylesheet that declares it",
+        None,
+    ),
+    "okf": (
+        "okf_validate.py",
+        "the knowledge bundle's frontmatter and links resolve",
+        "docs/ai/knowledge",
+    ),
+}
+
+
+# Checks that discover the packages AROUND them rather than under them: each walks the parent of
+# the root it is given, so one run already covers the whole checkout. In a monorepo they run ONCE,
+# from inside any package.
+#
+# GETTING THIS LIST WRONG IS EXPENSIVE, and it was wrong for an afternoon. Four names stood here
+# while `xml-schemas`, `module-tests`, `definition-routes` and `test-deps` sweep exactly the same
+# way — so the runner asked each of them nine separate times about the same nine packages, and
+# `xml-schemas` rebuilds Magento's XSD tree in a temp directory on every invocation. A Nebula Pro
+# gate run went from seconds to over twenty minutes, which is the length at which nobody runs it.
+#
+# The rule for adding one: if the script reads `root.parent`, it is a sweep. If it only reads
+# `root`, it is per-package.
+#
+# A sweep therefore runs from ONE package, and which one is a decision. It is the first package
+# that can answer the gate at all, and the summary line names it. It is deliberately not
+# `packages[0]`: that made sort order the decision, so a rename could change what the estate
+# measures, and a first-sorting package that ships no module switched four sweeps off across a
+# whole repository while reporting that the question did not apply anywhere in it (#37).
+SWEEPS = {
+    "a11y", "form-labels", "utilities", "css-classes",
+    "xml-schemas", "module-tests", "definition-routes", "test-deps",
+}
+
+# THE SWEEPS THAT MUST NOT RUN WITHOUT THE ESTATE, WHICH IS NOT ALL OF THEM.
+#
+# Until 2026-09-18 every sweep was blocked whenever the siblings were absent, and that blocked ten
+# gates in CI on one rule. Measured against a single checkout of Nebula-Admin, only these two
+# answer WRONGLY there. The rest answer correctly about less, which is a different thing and is
+# reported as a partial run rather than withheld.
+#
+#   css-classes  exit 1 bare, and all six lines are the false positive nebula_packages' header
+#                describes: baseline entries called stale because the Pro templates using them are
+#                not on disk. Acting on the message deletes correct entries.
+#   test-deps    its "declared but no test references it" half compares the manifest against every
+#                suite in the estate, and Pro's suites live in nebula-pro. Bare it called
+#                Magento\PageCache dead; with the estate present that report disappears. Its other
+#                half is safe anywhere — siblings only ever ADD references — but the two are one
+#                exit code today, so the gate is held until they are separable.
+#
+# The four that came off this list all decide the standalone case themselves, in code written for
+# exactly that case, and the guard was pre-empting logic more precise than itself. xml-schemas is
+# the sharpest instance: it self-skips because no Magento install is present, which has nothing to
+# do with siblings, so the guard firing first printed a cause that was not the cause.
+NEEDS_ESTATE = {"css-classes", "test-deps"}
+
+# Checks that answer a question about the repository as a whole — its manifests, its split map, its
+# knowledge bundle. These run at the root even when the root holds no code of its own.
+#
+# `no-requirejs` joined them on 2026-08-22, when phase 7 turned it on for nebula-storefront and
+# nebula-pro. Its allowlist is a repository-level ledger with one baseline number, like
+# `magento-test-deps.json`: asking it package by package would mean nine near-identical allowlists
+# in Pro and nine baselines to keep in step, and a per-package baseline cannot express "this
+# repository is at zero". The check reads every package itself from the root it is given.
+#
+# `module-sequence` joined them on 2026-09-19, and the argument is the same one twice over. Its
+# ledger, `dev-tools/module-sequence-baseline.txt`, is one file per repository, and BOTH halves of
+# what it does are repository-wide: whether a coupling is recorded, and whether a recorded line has
+# gone stale. Asked from inside one package it can see neither. In nebula-storefront, where every
+# package IS a module, each package run called all four of another package's entries stale and the
+# gate failed four times over on a ledger that is correct (nebula-frontend#237).
+
+# `css-classes` and `test-deps` are the two that answer about the estate, and in a repository whose
+# packages ARE the modules (nebula-storefront) they answer about that repository alone: its templates,
+# its stylesheets and its `packages/*/Test/Unit`, once, at the root, with no sibling needed
+# (nebula-dev-tools#77). Both scripts switch layout on `is_module_monorepo`; the runner must agree,
+# or it skips them as estate sweeps or asks them package by package.
+OWN_REPOSITORY = {"css-classes", "test-deps"}
+
+WHOLE_REPO = {"manifests", "bundle-readme", "version-policy", "mass-actions", "splits",
+              "version-policy-selftest",
+              "test-deps", "app-css", "css-sources", "okf", "a11y-selftest", "form-labels-selftest",
+              "manifests-selftest",
+              "mass-actions-selftest", "ci-root-selftest", "css-bem", "css-bem-selftest", "cs-fixer-selftest", "no-requirejs",
+              "module-sequence", "runner-selftest", "splits-selftest",
+              "module-discovery-selftest", "repo-layout-selftest", "src-layout-selftest", "release-licence-selftest",
+              "release-version-selftest", "grid-columns", "inert-buttons", "utilities"}
+
+
+def package_roots(root: Path) -> list[Path]:
+    """The roots to ask a per-package question of.
+
+    A repository usually IS the package, and this returns `[root]` — which is every repository in
+    the estate except two. A monorepo holds its packages under `packages/<name>/`, and a check that
+    looks for `code/` or `registration.php` at the root of one finds nothing: on 2026-08-18, the
+    day the nine Pro repositories became one, nine of the nineteen gates went from running to
+    SKIPPING, and the summary line said so honestly while the estate quietly lost the coverage.
+
+    That is the failure this function exists to prevent. It is not a special case for Nebula Pro:
+    any repository that carries `packages/*/composer.json` is asked package by package.
+    """
+    nested = [m.parent for m in package_manifests(root)]
+    return nested or [root]
+
+
+# A check that ran but could not see the whole estate says so with this prefix as its last line.
+# The runner treats it as its own outcome rather than folding it into PASS: the root half really
+# ran and could have failed, so it is not a skip, and it swept less than it names, so it is not a
+# full pass either. Until 2026-09-18 the distinction existed only in this file's header and in the
+# wording of the line; the summary counted those runs as plain passes.
+PARTIAL = "could not check the siblings:"
+
+
+class Outcome:
+    """What one check said about one root: pass, partial, fail or skip, and the line to print."""
+
+    def __init__(self, status: str, detail: str, where: str) -> None:
+        self.status = status
+        self.detail = detail
+        self.where = where
+
+
+# Directories a module search must not wander into. `vendor/` holds every Magento module there is,
+# so without this every repository "ships module code" and the precondition means nothing.
+IGNORED_DIRS = {"vendor", "node_modules", ".git", "dist", "web/dist"}
+
+
+def applies(needs: str | None, target: Path, is_repository_root: bool) -> bool:
+    """Does this target carry the thing the gate needs to have a question at all?
+
+    `code` is not a directory name here, it is "this target ships module code", and the two are
+    only the same in one of the estate's two layouts. Nebula-Admin and the Pro packages put modules
+    under `code/<Vendor>/<Module>/`; nebula-storefront's packages ARE Magento modules, laid out at
+    the package root with `etc/`, `view/` and `Block/` directly inside and no `code/` anywhere.
+
+    Asking for the directory therefore switched nine gates off in nebula-storefront and called it
+    "the question does not apply", which was false: run by hand at that repository's root,
+    `check_module_sequence.py` checks 11 modules and reads the baseline that has sat unread there
+    since 2026-08-14 (nebula-frontend#237). The checks were always able to answer; the runner was
+    not asking them. `check_no_requirejs.scan_roots()` already had this distinction written down,
+    for the same repository, which is why it kept working there.
+
+    Every other `needs` value in the table is a real path — a baseline file, a manifest — and is
+    still tested as one.
+    """
+    if needs is None:
+        return True
+    if needs == "code":
+        if (target / "code").is_dir() or (target / "etc/module.xml").is_file():
+            return True
+        if not is_repository_root:
+            # A PACKAGE is asked the shallow question only. Searching a package's whole tree finds
+            # the `etc/module.xml` in its test fixtures and answers yes for a package that ships no
+            # module at all: a fixture inside such a package made the template gate run and report
+            # "wrong root?" about a correct invocation. magento2-storefront-stack is one, a metapackage.
+            return False
+
+        # A REPOSITORY may hold its modules at any depth, and the depth must not be guessed:
+        # nebula-storefront's sit at `packages/<pkg>/etc/module.xml` and nebula-pro's at
+        # `packages/<pkg>/code/<Vendor>/<Module>/etc/module.xml`, three levels apart. A glob written
+        # for one silently switches the gate off for the other, which is the bug the `code/` test
+        # already had.
+        return any(
+            not set(module_xml.parts) & IGNORED_DIRS
+            for module_xml in target.rglob("etc/module.xml")
+        )
+
+    return (target / needs).exists()
+
+
+def describe(needs: str | None) -> str:
+    """What the skip line should say it looked for, so the reason is the reason."""
+    return "module code (code/ or etc/module.xml)" if needs == "code" else str(needs)
+
+
+def run_one(name: str, script: str, target: Path, root: Path, needs: str | None) -> Outcome:
+    # okf_validate takes the bundle path rather than the package root; every other check takes
+    # the root. Special-cased here rather than changing its signature, because it is also run
+    # directly and by hand against other bundles.
+    args = [str(target / needs)] if name == "okf" else [str(target)]
+    result = subprocess.run(
+        [sys.executable, str(SCRIPTS / script), *args],
+        capture_output=True,
+        text=True,
+    )
+
+    where = str(target.relative_to(root)) if target != root else target.name
+
+    if result.returncode != 0:
+        return Outcome("fail", result.stdout + result.stderr, where)
+
+    tail = result.stdout.strip().splitlines()
+    last = tail[-1] if tail else ""
+
+    # A check that looked and found the question did not apply here. Not a pass — see the header.
+    if last.startswith("skip:"):
+        return Outcome("skip", last[len("skip:"):].strip(), where)
+
+    if last.startswith(PARTIAL):
+        return Outcome("partial", last, where)
+
+    return Outcome("pass", last, where)
+
+
+def main(argv: list[str]) -> int:
+    if "--list" in argv:
+        width = max(len(n) for n in GATES)
+        for name, (_, answers, _) in GATES.items():
+            print(f"  {name:<{width}}  {answers}")
+        return 0
+
+    root = Path.cwd()
+    wanted = [a for a in argv if not a.startswith("-")]
+    local_only = [
+        n for a in argv if a.startswith("--local-only=") for n in a.split("=", 1)[1].split(",") if n
+    ]
+    # nebula-storefront keeps its bundle in `okf/` (nebula-dev-tools#79). The default is the GATES
+    # entry, so a bare call validates `docs/ai/knowledge` as it always did.
+    okf_bundle = next(
+        (a.split("=", 1)[1] for a in argv if a.startswith("--okf-bundle=")), GATES["okf"][2]
+    )
+    unknown = [n for n in local_only if n not in GATES]
+    if unknown:
+        print(f"--local-only names no gate: {', '.join(unknown)}. Try --list.", file=sys.stderr)
+        return 1
+    selected = {
+        name: gate for name, gate in GATES.items()
+        if name not in local_only and (not wanted or any(w in name for w in wanted))
+    }
+
+    if not selected and not local_only:
+        print(f"no gate matches {wanted}. Try --list.", file=sys.stderr)
+        return 1
+
+    failed: list[str] = []
+    local = list(dict.fromkeys(local_only))
+    skipped: list[tuple[str, str]] = []
+    partial: list[str] = []
+    passed: list[str] = []
+
+    packages = package_roots(root)
+    monorepo = packages != [root]
+
+    estate = estate_is_on_disk(root)
+
+    for name, (script, _, needs) in selected.items():
+        if name == "okf":
+            needs = okf_bundle
+
+        # A sweep reads `root.parent` to find what to look at, so it can only answer when the
+        # sibling checkouts are on disk. In CI they are not — one repository is cloned — and the
+        # sweep then reports the false positives nebula_packages' header describes: declarations
+        # unused, baselines stale, because the code using them was never there to be found.
+        #
+        # Measured 2026-08-21, the first CI run after the workflows were re-enabled: `test-deps`
+        # called two entries dead and `css-classes` called six baseline lines stale. All eight
+        # cover usage in nebula-pro. Both files exist ONCE in the estate, in Nebula-Admin, so a
+        # single-checkout run cannot see what they are for — and the entries were deleted on that
+        # message before the contradiction was noticed.
+        #
+        # So it says it cannot answer instead of answering wrongly. A skip is not a pass, which is
+        # the whole reason that distinction exists in this runner.
+        own_repository = name in OWN_REPOSITORY and is_module_monorepo(root)
+        if name in NEEDS_ESTATE and not estate and not own_repository:
+            skipped.append((
+                name,
+                "only this checkout is on disk, so a sweep of the estate cannot see what uses "
+                "what — the answer would be wrong rather than absent",
+            ))
+            continue
+
+        # Where to ask. A whole-repo question is asked of the repository; a sweep is asked once
+        # from inside a package, because it discovers its siblings itself; everything else is
+        # asked of each package in turn.
+        if name in WHOLE_REPO or own_repository or not monorepo:
+            targets = [root]
+        else:
+            targets = packages
+
+        answerable = [t for t in targets if applies(needs, t, t == root)]
+
+        # A sweep still runs ONCE — the header above prices what running it per package costs —
+        # but the one it runs from is now the first package that can ANSWER it, not `packages[0]`.
+        # Sort order is a function of naming, and the name that sorts first can be a package with no
+        # module in it. It could not answer, it was the only package asked, and four sweeps
+        # reported "the question does not apply in any package" about a repository holding eleven
+        # modules (nebula-dev-tools#37).
+        # Whichever package answers, the answer is the same: a sweep reads `root.parent`, so it
+        # covers the whole checkout from inside any of them.
+        swept_from_one = bool(answerable) and name in SWEEPS and targets != [root]
+        if swept_from_one:
+            answerable = answerable[:1]
+
+        if not answerable:
+            where = "in any package" if monorepo and targets != [root] else "here"
+            skipped.append((name, f"no {describe(needs)} — the question does not apply {where}"))
+            continue
+
+        outcomes = [run_one(name, script, target, root, needs) for target in answerable]
+
+        # One package failing fails the gate. Everything skipping is a skip. Otherwise it passed,
+        # and the line reports the last answer plus how many packages were asked, because "PASS"
+        # over nine packages and "PASS" over one look identical otherwise.
+        losers = [o for o in outcomes if o.status == "fail"]
+        if losers:
+            failed.append(name)
+            print(f"  \033[31mFAIL\033[0m  {name}")
+            for o in losers:
+                if len(answerable) > 1 or swept_from_one:
+                    print(f"  [{o.where}]")
+                print(o.detail.rstrip())
+            continue
+
+        # A gate that ran everywhere it was asked but could not see the estate is reported on its
+        # own row. One partial answer among several makes the gate partial: the gate's claim is
+        # only as wide as its narrowest run, and rounding that up to PASS is the thing this
+        # distinction exists to stop.
+        answered = [o for o in outcomes if o.status in ("pass", "partial")]
+        if not answered:
+            skipped.append((name, outcomes[0].detail))
+            continue
+
+        # Name the package a sweep answered from. "PASS" over a representative nobody chose reads
+        # exactly like "PASS" over the repository, and which package it was is the whole question
+        # in nebula-dev-tools#37.
+        if swept_from_one:
+            scope = f" (swept from {answered[-1].where})"
+        elif len(answered) > 1:
+            scope = f" ({len(answered)} packages)"
+        else:
+            scope = ""
+        if any(o.status == "partial" for o in answered):
+            partial.append(name)
+            detail = next(o for o in answered if o.status == "partial").detail
+            print(f"  \033[36mPART\033[0m  {name:<14} {detail}{scope}")
+            continue
+
+        passed.append(name)
+        print(f"  \033[32mPASS\033[0m  {name:<14} {answered[-1].detail}{scope}")
+
+    for name, reason in skipped:
+        print(f"  \033[33mSKIP\033[0m  {name:<14} {reason}")
+
+    for name in local:
+        print(f"  \033[35mLOCAL\033[0m {name:<14} local-only: {name} needs a Magento install; run it on a dev shop")
+
+    print()
+    print(
+        f"{len(passed)} passed, {len(partial)} partial, {len(failed)} failed, "
+        f"{len(local)} local-only, {len(skipped)} skipped (a skip is not a pass, and a partial is not a full sweep)."
+    )
+
+    return 1 if failed else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))

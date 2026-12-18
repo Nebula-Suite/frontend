@@ -1,0 +1,30 @@
+# Frozen debt: the gate fails on anything NOT in this list, so the list only shrinks.
+
+# Defined in Nebula-Suite/admin, which is not on disk in this repository's CI, so the gate sees
+# them undefined here.
+nebula-btn
+nebula-btn--ghost
+nebula-btn--soft
+nebula-btn--xs
+nebula-control
+nebula-disclosure
+nebula-field-error-msg
+nebula-form-row__note
+nebula-stack-label
+nebula-text-warning
+
+# Used in templates, not yet defined anywhere (checked against admin main and this repository).
+# Define each one or remove it from the template.
+nebula-disclosure-body
+nebula-disclosure-frame
+nebula-disclosure-list
+nebula-disclosure-marker
+nebula-disclosure-marker--chevron
+nebula-disclosure-summary
+nebula-disclosure-text
+nebula-faq
+nebula-faq-item
+nebula-fieldset__body
+nebula-review-photo-field
+nebula-review-photo-input
+nebula-review-reply-text

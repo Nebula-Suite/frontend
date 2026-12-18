@@ -1,0 +1,52 @@
+# Known-dead @source directives, accepted until the layout question is settled.
+#
+# Format: <stylesheet relative to this repo root>\t<the directive path, verbatim>
+# One line per accepted directive; a dead directive NOT listed here fails the gate, and a line
+# here that has started resolving fails too (delete it rather than leaving a stale allowance).
+#
+# WHY THESE ARE DEAD, MEASURED 2026-08-16
+#
+# A @source path resolves relative to the stylesheet declaring it, and this theme package sits at
+# a different depth below the project root in each layout it legitimately lives in. The theme's
+# CSS currently assumes THREE mutually incompatible ones at the same time:
+#
+#   app.css's hand-written glob climbs seven levels to reach `code/Siteation`, which lands on
+#   app/code only when the theme is at app/design/frontend/<Vendor>/<theme>/.
+#
+#   generated/nebula-source.css climbs six and then names `qoliber/` and `siteation/` vendor
+#   directories, which lands only when the theme is at vendor/<vendor>/<package>/. It is written
+#   by `bin/magento nebula:storefront-tailwind:sources`, which computes the path with realpath() and
+#   is therefore correct for whichever layout it last ran in — and then the result is committed.
+#
+#   The package actually lives at <monorepo>/packages/magento2-theme-storefront/, where neither
+#   resolves.
+#
+# Tailwind does not warn about a @source that matches nothing, so the build exits 0 and the
+# storefront simply renders without whatever those templates would have contributed. Confirmed
+# absent from the built bundle: `text-left` (six Nebula components) and `my-4` (the divider's
+# default spacing).
+#
+# NOT A BUG TO FIX BY MAKING THEM RESOLVE. Turning the Nebula globs on adds ~66 classes to the
+# default bundle, ~60 of which the Fylgja skin does not have — trading "both skins equally
+# unstyled" for "default correct, Fylgja wrong". That trade was deferred to WS10/WS4c on purpose
+# (plan P3-B2/P3-B4). This baseline exists so the set cannot grow while the decision is open.
+#
+# STATE ON 2026-09-18, THE FIRST TIME THIS FILE WAS EVER READ
+#
+# The harness that runs this gate did not exist here until nebula-frontend#237, so nothing had
+# checked these lines since they were written. All thirteen were dead letters: the directives they
+# name are gone. app.css no longer carries the `code/Siteation/**` glob (only a comment recounting
+# it), and generated/nebula-source.css was regenerated and now names
+# `../../../nebula-pro/packages/module-nebula-cms/...`. They are deleted rather than kept, which is
+# what the gate asks for, and the file is empty on purpose rather than by accident.
+#
+# THE GATE IS NOT IN CI YET, AND THE REASON IS NOT DRIFT. Its answer depends on what is checked out
+# beside this repository. Measured the same day: 7 dead directives with the estate side by side, 9
+# in an isolated checkout, because the regenerated paths above climb out of the repository to reach
+# nebula-pro. A baseline that makes CI green reports two stale entries on a developer's machine,
+# and a baseline that suits the developer reds CI. Both directions fail, so no baseline can be
+# correct here. What that needs is generated @source paths that do not depend on siblings, not a
+# longer list. Until then .github/workflows/ci.yml names the gates it runs and leaves this one out,
+# with the same reasoning at the call site.
+#
+

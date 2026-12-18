@@ -1,0 +1,30 @@
+{
+    "name": "nebula/frontend-dev-harness",
+    "description": "This repository's tool harness: installs nebula/dev-tools and its binaries, isolated from the packages' runtime deps.",
+    "type": "project",
+    "license": "proprietary",
+    "_comment": [
+        "This repository's tool harness, a Composer project of its own so the tools never reach a merchant's vendor tree.",
+        "The shared gates, coding standard and PHPStan configuration live in dev-tools/shared and are linked in as nebula/dev-tools through a path repository. Nothing is fetched from another repository."
+    ],
+    "repositories": [
+        {
+            "type": "path",
+            "url": "./shared",
+            "options": {
+                "symlink": true
+            }
+        }
+    ],
+    "require": {
+        "php": "~8.3.0 || ~8.4.0 || ~8.5.0",
+        "nebula/dev-tools": "1.0.0"
+    },
+    "minimum-stability": "dev",
+    "prefer-stable": true,
+    "config": {
+        "allow-plugins": {
+            "dealerdirect/phpcodesniffer-composer-installer": true
+        }
+    }
+}
