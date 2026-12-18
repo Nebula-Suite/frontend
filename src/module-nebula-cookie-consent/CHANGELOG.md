@@ -7,6 +7,10 @@ this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ## [Unreleased]
 
+### Fixed
+
+- Cookie settings switches showed a second dark thumb on the Nebula storefront (the base layer draws its own `::after` thumb on `role="switch"`). The module now removes it and sizes the switch to 44x24.
+
 ## [1.0.0] - 2026-12-13
 
 First release. It requires `nebula/magento2-storefront-core` and `nebula/magento2-theme-storefront` `^1.0 || ^2.0`.
