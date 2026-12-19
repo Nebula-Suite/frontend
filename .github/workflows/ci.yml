@@ -504,16 +504,17 @@ jobs:
           private-key: ${{ secrets.SUITE_APP_KEY }}
           repositories: frontend
           permission-contents: write
-          permission-actions: write
 
       - name: Commit and push
         working-directory: .
         env:
           GH_TOKEN: ${{ steps.app.outputs.token }}
+          DISPATCH_TOKEN: ${{ github.token }}
         run: |
           # A second run for the same head is harmless, the concurrency group keeps one.
+          # The dispatch uses the job's own token: the Suite App installation has no Actions write.
           rerun_on_main() {
-            if ! gh workflow run ci.yml --repo "$GITHUB_REPOSITORY" --ref main; then
+            if ! GH_TOKEN="$DISPATCH_TOKEN" gh workflow run ci.yml --repo "$GITHUB_REPOSITORY" --ref main; then
               echo "::error::main moved past ${GITHUB_SHA} and the rerun could not be dispatched. Run 'gh workflow run ci.yml --ref main'."
               exit 1
             fi
