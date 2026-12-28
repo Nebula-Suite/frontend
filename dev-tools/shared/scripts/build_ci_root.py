@@ -77,7 +77,8 @@ from pathlib import Path
 
 MIRROR = "https://mirror.mage-os.org/"
 PROJECT = "magento/project-community-edition"
-IGNORED_ADVISORIES = ["PKSA-f9j7-4qg7-xnh7", "PKSA-b567-hr8h-6y87", "PKSA-xn7j-m1zk-v6f1"]
+# Drop the predis ids once Magento 2.4.10 is out.
+IGNORED_ADVISORIES = ["PKSA-f9j7-4qg7-xnh7", "PKSA-b567-hr8h-6y87", "PKSA-xn7j-m1zk-v6f1", "PKSA-hqv4-17sz-1xjt", "PKSA-9dc3-9gw5-3ypy"]
 DEFAULT_MAGENTO = "2.4.9"
 
 # Module manifests live in one of two layouts, and both are always scanned; see the docstring.
