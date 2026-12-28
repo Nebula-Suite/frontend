@@ -129,7 +129,8 @@ jobs:
         # and PHPStan never executes the code. Plugins are disabled in composer.json.
         run: |
           # laminas-filter ^2.33 (via mage-os/framework) is blocked by an advisory fixed only in 3.x; owner call.
-          composer config --json policy.advisories.ignore-id '["PKSA-f9j7-4qg7-xnh7","PKSA-b567-hr8h-6y87","PKSA-xn7j-m1zk-v6f1"]'
+          # Drop the predis ids once Magento 2.4.10 is out.
+          composer config --json policy.advisories.ignore-id '["PKSA-f9j7-4qg7-xnh7","PKSA-b567-hr8h-6y87","PKSA-xn7j-m1zk-v6f1","PKSA-hqv4-17sz-1xjt","PKSA-9dc3-9gw5-3ypy","PKSA-b9nx-czcm-7mvn"]'
           composer update --no-interaction --no-progress --prefer-dist --ignore-platform-reqs
 
       - name: No Pro package in the harness
@@ -271,7 +272,8 @@ jobs:
           cd "$RUNNER_TEMP/checkout-standalone"
           composer config repositories.mage-os composer https://repo.mage-os.org/
           composer config allow-plugins false
-          composer config --json policy.advisories.ignore-id '["PKSA-f9j7-4qg7-xnh7","PKSA-b567-hr8h-6y87","PKSA-xn7j-m1zk-v6f1"]'
+          # Drop the predis ids once Magento 2.4.10 is out.
+          composer config --json policy.advisories.ignore-id '["PKSA-f9j7-4qg7-xnh7","PKSA-b567-hr8h-6y87","PKSA-xn7j-m1zk-v6f1","PKSA-hqv4-17sz-1xjt","PKSA-9dc3-9gw5-3ypy","PKSA-b9nx-czcm-7mvn"]'
           composer update --no-interaction --no-progress --prefer-dist --ignore-platform-reqs
 
   node-build:
@@ -321,7 +323,8 @@ jobs:
         working-directory: .
         run: |
           # laminas-filter ^2.33 (via mage-os/framework) is blocked by an advisory fixed only in 3.x; owner call.
-          composer config --json policy.advisories.ignore-id '["PKSA-f9j7-4qg7-xnh7","PKSA-b567-hr8h-6y87","PKSA-xn7j-m1zk-v6f1"]'
+          # Drop the predis ids once Magento 2.4.10 is out.
+          composer config --json policy.advisories.ignore-id '["PKSA-f9j7-4qg7-xnh7","PKSA-b567-hr8h-6y87","PKSA-xn7j-m1zk-v6f1","PKSA-hqv4-17sz-1xjt","PKSA-9dc3-9gw5-3ypy","PKSA-b9nx-czcm-7mvn"]'
           composer update --no-interaction --no-progress --prefer-dist --ignore-platform-reqs
 
       - name: Regenerate the template-class safelist
@@ -475,7 +478,8 @@ jobs:
         working-directory: .
         run: |
           # laminas-filter ^2.33 (via mage-os/framework) is blocked by an advisory fixed only in 3.x; owner call.
-          composer config --json policy.advisories.ignore-id '["PKSA-f9j7-4qg7-xnh7","PKSA-b567-hr8h-6y87","PKSA-xn7j-m1zk-v6f1"]'
+          # Drop the predis ids once Magento 2.4.10 is out.
+          composer config --json policy.advisories.ignore-id '["PKSA-f9j7-4qg7-xnh7","PKSA-b567-hr8h-6y87","PKSA-xn7j-m1zk-v6f1","PKSA-hqv4-17sz-1xjt","PKSA-9dc3-9gw5-3ypy","PKSA-b9nx-czcm-7mvn"]'
           composer update --no-interaction --no-progress --prefer-dist --ignore-platform-reqs
 
       - name: Regenerate the template-class safelist
@@ -611,7 +615,8 @@ jobs:
             --no-install --no-interaction --no-progress --ignore-platform-reqs
           # Magento 2.4.9 requires predis ^2.0 (every release blocked) and laminas-filter ^2.33 (fixed only in 3.x).
           # Ignored by ID so block-insecure stays on for everything else. Owner call.
-          composer config -d ci-magento --json policy.advisories.ignore-id '["PKSA-f9j7-4qg7-xnh7","PKSA-b567-hr8h-6y87","PKSA-xn7j-m1zk-v6f1"]'
+          # Drop the predis ids once Magento 2.4.10 is out.
+          composer config -d ci-magento --json policy.advisories.ignore-id '["PKSA-f9j7-4qg7-xnh7","PKSA-b567-hr8h-6y87","PKSA-xn7j-m1zk-v6f1","PKSA-hqv4-17sz-1xjt","PKSA-9dc3-9gw5-3ypy","PKSA-b9nx-czcm-7mvn"]'
           composer install -d ci-magento --no-dev --no-interaction --no-progress --ignore-platform-reqs --prefer-dist
 
       # The gates that need a Magento install find it by walking up from the checkout, so the
@@ -742,7 +747,8 @@ jobs:
             --no-install --no-interaction --no-progress --ignore-platform-reqs
           # Magento 2.4.9 requires predis ^2.0 (every release blocked) and laminas-filter ^2.33 (fixed only in 3.x).
           # Ignored by ID so block-insecure stays on for everything else. Owner call.
-          composer config -d render-magento --json policy.advisories.ignore-id '["PKSA-f9j7-4qg7-xnh7","PKSA-b567-hr8h-6y87","PKSA-xn7j-m1zk-v6f1"]'
+          # Drop the predis ids once Magento 2.4.10 is out.
+          composer config -d render-magento --json policy.advisories.ignore-id '["PKSA-f9j7-4qg7-xnh7","PKSA-b567-hr8h-6y87","PKSA-xn7j-m1zk-v6f1","PKSA-hqv4-17sz-1xjt","PKSA-9dc3-9gw5-3ypy","PKSA-b9nx-czcm-7mvn"]'
           composer install -d render-magento --no-dev --no-interaction --no-progress --ignore-platform-reqs --prefer-dist
 
       - name: Install, seed and request pages
@@ -823,7 +829,8 @@ jobs:
             --no-install --no-interaction --no-progress --ignore-platform-reqs
           # Magento 2.4.9 requires predis ^2.0 (every release blocked) and laminas-filter ^2.33 (fixed only in 3.x).
           # Ignored by ID so block-insecure stays on for everything else. Owner call.
-          composer config -d child-magento --json policy.advisories.ignore-id '["PKSA-f9j7-4qg7-xnh7","PKSA-b567-hr8h-6y87","PKSA-xn7j-m1zk-v6f1"]'
+          # Drop the predis ids once Magento 2.4.10 is out.
+          composer config -d child-magento --json policy.advisories.ignore-id '["PKSA-f9j7-4qg7-xnh7","PKSA-b567-hr8h-6y87","PKSA-xn7j-m1zk-v6f1","PKSA-hqv4-17sz-1xjt","PKSA-9dc3-9gw5-3ypy","PKSA-b9nx-czcm-7mvn"]'
           composer install -d child-magento --no-dev --no-interaction --no-progress --ignore-platform-reqs --prefer-dist
 
       - name: Build the child and request pages
@@ -933,7 +940,8 @@ jobs:
             --no-install --no-interaction --no-progress --ignore-platform-reqs
           # Magento 2.4.9 requires predis ^2.0 (every release blocked) and laminas-filter ^2.33 (fixed only in 3.x).
           # Ignored by ID so block-insecure stays on for everything else. Owner call.
-          composer config -d contrast-magento --json policy.advisories.ignore-id '["PKSA-f9j7-4qg7-xnh7","PKSA-b567-hr8h-6y87","PKSA-xn7j-m1zk-v6f1"]'
+          # Drop the predis ids once Magento 2.4.10 is out.
+          composer config -d contrast-magento --json policy.advisories.ignore-id '["PKSA-f9j7-4qg7-xnh7","PKSA-b567-hr8h-6y87","PKSA-xn7j-m1zk-v6f1","PKSA-hqv4-17sz-1xjt","PKSA-9dc3-9gw5-3ypy","PKSA-b9nx-czcm-7mvn"]'
           composer install -d contrast-magento --no-dev --no-interaction --no-progress --ignore-platform-reqs --prefer-dist
 
       - name: Install, seed and measure every skin
