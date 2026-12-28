@@ -909,8 +909,6 @@ jobs:
       - uses: actions/setup-node@v7
         with:
           node-version: '24'
-          cache: npm
-          cache-dependency-path: frontend/src/magento2-theme-storefront/web/package-lock.json
 
       # The browser lands in the runner's own Playwright cache and is reused across runs.
       - name: Install Playwright and chromium
