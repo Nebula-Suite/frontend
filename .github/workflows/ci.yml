@@ -51,7 +51,7 @@ permissions:
   contents: read
 
 env:
-  FORK_PR: ${{ github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name != 'simulated/fork' }}
+  FORK_PR: ${{ github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name != github.repository }}
 
 jobs:
   # `composer analyse` names five of the eight storefront packages: storefront-core, csp-utilities,
@@ -65,7 +65,7 @@ jobs:
   # The Pro packages live in Nebula-Suite/nebula-pro, which analyses them itself.
   php-static:
     name: phpstan ${{ matrix.php }} (five packages, see composer analyse)
-    runs-on: ${{ fromJSON((github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name != 'simulated/fork') && '["ubuntu-latest"]' || '["self-hosted","nebula"]') }}
+    runs-on: ${{ fromJSON((github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name != github.repository) && '["ubuntu-latest"]' || '["self-hosted","nebula"]') }}
     strategy:
       fail-fast: false
       matrix:
@@ -193,7 +193,7 @@ jobs:
 
   checkout-js:
     name: checkout — script tests
-    runs-on: ${{ fromJSON((github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name != 'simulated/fork') && '["ubuntu-latest"]' || '["self-hosted","nebula"]') }}
+    runs-on: ${{ fromJSON((github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name != github.repository) && '["ubuntu-latest"]' || '["self-hosted","nebula"]') }}
     defaults:
       run:
         working-directory: src/magento2-checkout/view/frontend/web/js
@@ -214,7 +214,7 @@ jobs:
 
   checkout-standalone:
     name: checkout — zero-dependency guardrail
-    runs-on: ${{ fromJSON((github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name != 'simulated/fork') && '["ubuntu-latest"]' || '["self-hosted","nebula"]') }}
+    runs-on: ${{ fromJSON((github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name != github.repository) && '["ubuntu-latest"]' || '["self-hosted","nebula"]') }}
     steps:
       - uses: actions/checkout@v7
 
@@ -284,7 +284,7 @@ jobs:
 
   node-build:
     name: theme build + typecheck + skin parity + cms-jit parity
-    runs-on: ${{ fromJSON((github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name != 'simulated/fork') && '["ubuntu-latest"]' || '["self-hosted","nebula"]') }}
+    runs-on: ${{ fromJSON((github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name != github.repository) && '["ubuntu-latest"]' || '["self-hosted","nebula"]') }}
     defaults:
       run:
         working-directory: src/magento2-theme-storefront/web
@@ -575,7 +575,7 @@ jobs:
   # four weeks.
   gates:
     name: structural gates
-    runs-on: ${{ fromJSON((github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name != 'simulated/fork') && '["ubuntu-latest"]' || '["self-hosted","nebula"]') }}
+    runs-on: ${{ fromJSON((github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name != github.repository) && '["ubuntu-latest"]' || '["self-hosted","nebula"]') }}
     defaults:
       run:
         working-directory: ci-magento/package-source/siteation/frontend
@@ -731,7 +731,7 @@ jobs:
     name: Free render smoke
     # magento-e2e marks the runner box with MariaDB and OpenSearch; the other nebula runners have neither.
     runs-on: [self-hosted, nebula, magento-e2e]
-    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == 'simulated/fork'
+    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
     timeout-minutes: 15
     steps:
       - name: Setup PHP 8.3
@@ -809,7 +809,7 @@ jobs:
   child-build:
     name: Child theme own build (${{ matrix.layout }})
     runs-on: [self-hosted, nebula, magento-e2e]
-    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == 'simulated/fork'
+    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
     timeout-minutes: 20
     strategy:
       fail-fast: false
@@ -894,7 +894,7 @@ jobs:
     name: Rendered contrast
     # magento-e2e marks the runner box with MariaDB and OpenSearch; the other nebula runners have neither.
     runs-on: [self-hosted, nebula, magento-e2e]
-    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == 'simulated/fork'
+    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
     timeout-minutes: 30
     steps:
       - name: Setup PHP 8.3
@@ -1126,7 +1126,7 @@ jobs:
     name: SEO on a Magento root (phpunit + Playwright)
     needs: [gates, standalone-packages]
     # Once per change, and never for a fork's pull request (self-hosted runner, Suite App secrets).
-    if: (github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == 'simulated/fork') || github.ref == 'refs/heads/main'
+    if: (github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository) || github.ref == 'refs/heads/main'
     # magento-e2e marks the runner box with MariaDB and OpenSearch; the other nebula runners have neither.
     runs-on: [self-hosted, nebula, magento-e2e]
     timeout-minutes: 25
