@@ -8,12 +8,8 @@
     ],
     "authors": [
         {
-            "name": "Qoliber",
-            "homepage": "https://qoliber.com"
-        },
-        {
-            "name": "Siteation",
-            "homepage": "https://siteation.dev"
+            "name": "Nebula",
+            "homepage": "https://nebula-suite.io"
         }
     ],
     "require": {

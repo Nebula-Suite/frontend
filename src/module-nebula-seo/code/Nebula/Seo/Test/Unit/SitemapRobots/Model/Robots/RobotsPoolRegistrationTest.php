@@ -27,4 +27,22 @@ class RobotsPoolRegistrationTest extends TestCase
         }
         self::assertNotSame([], $areaFiles);
     }
+
+    /**
+     * The private URLs robots.txt preset leaves these pages fetchable, so NOINDEX has to keep them out.
+     */
+    public function testSearchPagesAreRegisteredForNoindex(): void
+    {
+        $di = simplexml_load_file(dirname(__DIR__, 5) . '/etc/di.xml');
+        self::assertNotFalse($di);
+        $actions = $di->xpath(
+            '//virtualType[@name="Nebula\Seo\SitemapRobots\Model\Robots\Provider\SearchResults"]'
+            . '/arguments/argument[@name="actions"]/item'
+        );
+
+        self::assertSame(
+            ['catalogsearch_result_index', 'catalogsearch_advanced_result', 'search_term_popular'],
+            array_map('strval', $actions)
+        );
+    }
 }

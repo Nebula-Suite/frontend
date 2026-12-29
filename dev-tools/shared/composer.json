@@ -4,8 +4,10 @@
     "type": "library",
     "license": "proprietary",
     "authors": [
-        { "name": "Qoliber" },
-        { "name": "Siteation", "homepage": "https://siteation.dev" }
+        {
+            "name": "Nebula",
+            "homepage": "https://nebula-suite.io"
+        }
     ],
     "require": {
         "php": "~8.3.0 || ~8.4.0 || ~8.5.0",

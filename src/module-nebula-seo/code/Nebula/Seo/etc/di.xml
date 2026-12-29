@@ -154,6 +154,7 @@
             <argument name="actions" xsi:type="array">
                 <item name="quick" xsi:type="string">catalogsearch_result_index</item>
                 <item name="advanced" xsi:type="string">catalogsearch_advanced_result</item>
+                <item name="popular" xsi:type="string">search_term_popular</item>
             </argument>
             <argument name="robots" xsi:type="string">NOINDEX,FOLLOW</argument>
             <argument name="configFlag" xsi:type="string">nebula_sitemap_robots/search/noindex</argument>
