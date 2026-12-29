@@ -121,7 +121,7 @@ class PresetsTest extends TestCase
 
         self::assertStringContainsString(
             "User-agent: CCBot\nAllow: /\nDisallow: /checkout/\nDisallow: /customer/\n"
-            . "Disallow: /catalogsearch/\nDisallow: /search/\nDisallow: /*?price=\nDisallow: /*&price=\n\nUser-agent: ",
+            . "Disallow: /*?price=\nDisallow: /*&price=\n\nUser-agent: ",
             $text
         );
         self::assertStringContainsString("User-agent: GPTBot\nDisallow: /\n\n", $text);
@@ -193,8 +193,8 @@ class PresetsTest extends TestCase
         $text = $this->presets(true, false, true, ['price', 'product_list_order'])->compose('', 1);
 
         self::assertSame(
-            "\n\n# Nebula preset: checkout, account, search and filter URLs\nUser-agent: *\n"
-            . "Disallow: /checkout/\nDisallow: /customer/\nDisallow: /catalogsearch/\nDisallow: /search/\n"
+            "\n\n# Nebula preset: checkout, account and filter URLs\nUser-agent: *\n"
+            . "Disallow: /checkout/\nDisallow: /customer/\n"
             . "Disallow: /*?price=\nDisallow: /*&price=\nDisallow: /*?product_list_order=\nDisallow: /*&product_list_order=",
             $text
         );
