@@ -16,9 +16,8 @@ use Magento\Store\Model\ScopeInterface;
 use Magento\Store\Model\Store;
 use Magento\Store\Model\StoreManagerInterface;
 use Nebula\Seo\RichSnippets\Model\Config;
-use Nebula\Seo\RichSnippets\Model\DisplayPrice;
-use Nebula\Seo\RichSnippets\Model\GuestPrice;
 use Nebula\Seo\RichSnippets\Model\LogoUrl;
+use Nebula\Seo\RichSnippets\Model\ProductFacts;
 use Nebula\Seo\RichSnippets\Model\Schema\ProductBuilder;
 use Nebula\Seo\RichSnippets\Model\StoreIdentity;
 
@@ -49,8 +48,7 @@ class PageDefaults
         private readonly LogoUrl $logoUrl,
         private readonly Config $config,
         private readonly ProductBuilder $productBuilder,
-        private readonly GuestPrice $guestPrice,
-        private readonly DisplayPrice $displayPrice,
+        private readonly ProductFacts $facts,
         private readonly StoreManagerInterface $storeManager,
         private readonly ListingImage $listingImage
     ) {
@@ -144,14 +142,18 @@ class PageDefaults
         }
         /** @var Store $store */
         $store = $this->storeManager->getStore();
-        $price = $this->guestPrice->get((int) $product->getId(), (int) $store->getWebsiteId());
+        $price = $this->facts->guestPrice($product, $store);
         if ($price === null || $price <= 0) {
+            return [];
+        }
+        $shown = $this->facts->offerPrice($product, $price, $store);
+        if ($shown === null) {
             return [];
         }
 
         return [
-            'product:price:amount' => number_format($this->displayPrice->amount($product, $price), 2, '.', ''),
-            'product:price:currency' => $this->displayPrice->currency(),
+            'product:price:amount' => $shown['amount'],
+            'product:price:currency' => $shown['currency'],
         ];
     }
 

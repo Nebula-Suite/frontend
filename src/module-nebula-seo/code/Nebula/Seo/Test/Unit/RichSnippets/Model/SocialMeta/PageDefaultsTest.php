@@ -14,10 +14,10 @@ use Magento\Framework\UrlInterface;
 use Magento\Framework\View\Page\Config as PageConfig;
 use Magento\Framework\View\Page\Title;
 use Magento\Store\Model\StoreManagerInterface;
+use Magento\Store\Model\Store;
 use Nebula\Seo\RichSnippets\Model\Config;
-use Nebula\Seo\RichSnippets\Model\DisplayPrice;
-use Nebula\Seo\RichSnippets\Model\GuestPrice;
 use Nebula\Seo\RichSnippets\Model\LogoUrl;
+use Nebula\Seo\RichSnippets\Model\ProductFacts;
 use Nebula\Seo\RichSnippets\Model\Schema\ProductBuilder;
 use Nebula\Seo\RichSnippets\Model\SocialMeta\ListingImage;
 use Nebula\Seo\RichSnippets\Model\SocialMeta\PageDefaults;
@@ -100,7 +100,8 @@ class PageDefaultsTest extends TestCase
         ?CmsPage $cmsPage = null,
         string $pageDescription = self::PAGE_DESCRIPTION,
         string $listingImage = '',
-        string $logo = ''
+        string $logo = '',
+        ?ProductFacts $facts = null
     ): PageDefaults {
         $title = $this->createStub(Title::class);
         $title->method('getShort')->willReturn(self::PAGE_TITLE);
@@ -123,7 +124,7 @@ class PageDefaultsTest extends TestCase
         $config->method('getDescriptionAttribute')->willReturn('short_description');
 
         $productBuilder = $this->createStub(ProductBuilder::class);
-        $productBuilder->method('offerAllowed')->willReturn(false);
+        $productBuilder->method('offerAllowed')->willReturn($facts !== null);
 
         $identity = $this->createStub(StoreIdentity::class);
         $identity->method('getName')->willReturn('Shop');
@@ -133,6 +134,9 @@ class PageDefaultsTest extends TestCase
         $logoUrl->method('get')->willReturn($logo);
         $listing = $this->createStub(ListingImage::class);
         $listing->method('url')->willReturn($listingImage);
+
+        $storeManager = $this->createStub(StoreManagerInterface::class);
+        $storeManager->method('getStore')->willReturn($this->createStub(Store::class));
 
         return new PageDefaults(
             $pageConfig,
@@ -145,11 +149,44 @@ class PageDefaultsTest extends TestCase
             $logoUrl,
             $config,
             $productBuilder,
-            $this->createStub(GuestPrice::class),
-            $this->createStub(DisplayPrice::class),
-            $this->createStub(StoreManagerInterface::class),
+            $facts ?? $this->createStub(ProductFacts::class),
+            $storeManager,
             $listing
         );
+    }
+
+    public function testProductPriceTagsAreTheOfferPrice(): void
+    {
+        $tags = $this->priceTags(['amount' => '12.10', 'currency' => 'EUR']);
+
+        self::assertSame('12.10', $tags['product:price:amount']);
+        self::assertSame('EUR', $tags['product:price:currency']);
+    }
+
+    public function testProductWithoutASingleOfferPriceHasNoPriceTags(): void
+    {
+        $tags = $this->priceTags(null);
+
+        self::assertArrayNotHasKey('product:price:amount', $tags);
+        self::assertArrayNotHasKey('product:price:currency', $tags);
+    }
+
+    /**
+     * @param array{amount: string, currency: string}|null $offerPrice
+     * @return array<string, string>
+     */
+    private function priceTags(?array $offerPrice): array
+    {
+        $product = $this->getMockBuilder(Product::class)
+            ->disableOriginalConstructor()
+            ->onlyMethods(['getId', 'getProductUrl'])
+            ->getMock();
+        $product->method('getId')->willReturn(5);
+        $facts = $this->createStub(ProductFacts::class);
+        $facts->method('guestPrice')->willReturn(10.0);
+        $facts->method('offerPrice')->willReturn($offerPrice);
+
+        return $this->defaults(product: $product, facts: $facts)->forPage('catalog_product_view');
     }
 
     public function testProductPrefersMetaFields(): void

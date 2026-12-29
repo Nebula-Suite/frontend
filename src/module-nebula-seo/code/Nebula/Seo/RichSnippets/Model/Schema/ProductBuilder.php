@@ -308,7 +308,10 @@ class ProductBuilder implements SchemaBuilderInterface
             ->format('Y-m-d');
         /** @var Store $store */
         $store = $this->storeManager->getStore();
-        $shown = $this->facts->shownPrice($product, $price, $store);
+        $shown = $this->facts->offerPrice($product, $price, $store);
+        if ($shown === null) {
+            return null;
+        }
         $offer = [
             '@type' => 'Offer',
             'url' => $url,

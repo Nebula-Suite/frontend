@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased
+
+- A grouped product and a dynamic price bundle print the price the page shows in the JSON-LD Offer and
+  `og product:price:amount` (#23). They were taxed by the parent's tax class, which they do not have,
+  so a store showing prices including tax printed them without it. They are now taxed as their items.
+  When the items would show different amounts, the parent has no Offer and no price tags.
+
 ## 1.1.0 (2026-12-14)
 
 - The license changes from proprietary to the dual OSL-3.0 and AFL-3.0 pair the other Free Nebula
