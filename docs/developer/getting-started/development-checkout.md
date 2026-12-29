@@ -57,7 +57,7 @@ real store. If you only want to use the stack, follow [Installation](/storefront
 | | |
 |---|---|
 | Magento | 2.4.9, the only version the stack is verified against (`magento/framework: ~103.0.9`) |
-| PHP | 8.3 or 8.4 tested; every package declares `~8.3.0 || ~8.4.0 || ~8.5.0`, Magento 2.4.9's own range |
+| PHP | 8.3, 8.4 or 8.5; every package declares `~8.3.0 || ~8.4.0 || ~8.5.0`, Magento 2.4.9's own range |
 | Node | 22+. Install the theme's Vite build per package, see [step 4](#4-build-the-theme-assets) |
 
 </section>
