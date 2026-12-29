@@ -28,31 +28,17 @@ concurrency:
   group: ci-${{ github.ref }}
   cancel-in-progress: true
 
-# Runners: org-level self-hosted, on the Mac mini (arm64), labels `self-hosted,nebula`.
-# GitHub-hosted `ubuntu-latest` is not an option here — Siteation is a Free ORG, whose
-# 2,000 Actions minutes are shared across every private repo it owns and were spent. A
-# self-hosted runner is not metered at all.
+# Runners: org-level self-hosted, on a Mac (arm64), labels `self-hosted,nebula`.
 #
-# It is NOT ubuntu-latest, and three things follow. `shivammathur/setup-php` is NOT used:
-# on macOS it shells out to Homebrew and it HUNG here — 19 minutes at 0% CPU, blocked on a
-# pipe read, until cancelled. PHP comes off the box's own Cellar instead, which means a
-# matrix bump needs `brew install php@X` on the runner. `actions/setup-node` still
-# downloads the pinned Node 24 even though the box runs 25 — wanted, since dist currency
-# is measured against the pinned build. And the runner shares a machine with the dev
-# Magento install, so a job that writes outside its workspace can reach it.
+# `shivammathur/setup-php` is NOT used there: on macOS it shells out to Homebrew and it HUNG,
+# 19 minutes at 0% CPU, blocked on a pipe read. PHP comes off the box's own Cellar instead,
+# so a matrix bump needs `brew install php@X` on the runner. `actions/setup-node` still
+# downloads the pinned Node 24, wanted, since dist currency is measured against that build.
 #
-# Self-hosted runners are only safe on PRIVATE repos: on a public one a fork's PR can run
-# arbitrary code on the host. Every Nebula repo is private. If one is ever made public,
-# take it out of the runner group first.
-#
-# TODO(owner, before Nebula-Suite/frontend goes public): this repository is meant to be PUBLIC.
-# Decide the runner question before flipping visibility: either keep it out of the self-hosted
-# runner group and move the jobs that need no Magento box to ubuntu-latest (hosted minutes are
-# free on public repositories), or keep the group with "require approval for all outside
-# collaborators" on. Until then every self-hosted job carries `if: ${{ !github.event.pull_request.head.repo.fork }}`,
-# so a pull request from a fork never reaches the Mac mini, and it cannot read the Suite App
-# secrets those jobs need anyway. The jobs ported from the standalone module repositories
-# (standalone-packages, cookie-consent-js) were on ubuntu-latest already and stay there.
+# A pull request from a fork must never reach that runner: it shares a machine with a dev
+# Magento install. Such a run uses GitHub's runners, without secrets. The jobs that need a
+# shop are skipped there, which a required check counts as passed. A fork can edit this file,
+# so the real guard is approval of outside contributors' runs.
 #
 # Packages that joined at the consolidation (Nebula-Suite/frontend replaces nebula-storefront):
 # cookie consent, SEO and reviews were standalone repositories with their own CI, and the product
@@ -63,6 +49,9 @@ concurrency:
 
 permissions:
   contents: read
+
+env:
+  FORK_PR: ${{ github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name != github.repository }}
 
 jobs:
   # `composer analyse` names five of the eight storefront packages: storefront-core, csp-utilities,
@@ -76,8 +65,7 @@ jobs:
   # The Pro packages live in Nebula-Suite/nebula-pro, which analyses them itself.
   php-static:
     name: phpstan ${{ matrix.php }} (five packages, see composer analyse)
-    runs-on: [self-hosted, nebula]
-    if: ${{ !github.event.pull_request.head.repo.fork }}
+    runs-on: ${{ fromJSON((github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name != github.repository) && '["ubuntu-latest"]' || '["self-hosted","nebula"]') }}
     strategy:
       fail-fast: false
       matrix:
@@ -98,7 +86,17 @@ jobs:
     steps:
       - uses: actions/checkout@v7
 
+      - name: Setup PHP ${{ matrix.php }} (fork)
+        if: env.FORK_PR == 'true'
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '${{ matrix.php }}'
+          coverage: none
+          tools: composer:v2
+          ini-values: memory_limit=2G
+
       - name: Setup PHP ${{ matrix.php }}
+        if: env.FORK_PR != 'true'
         # NOT shivammathur/setup-php. On this self-hosted macOS runner that action shells out
         # to Homebrew, and it HUNG: measured 2026-08-21, `run.sh` sat at 0% CPU with no child
         # process for 19 minutes, blocked on a pipe read, until the job was cancelled. The
@@ -195,8 +193,7 @@ jobs:
 
   checkout-js:
     name: checkout — script tests
-    runs-on: [self-hosted, nebula]
-    if: ${{ !github.event.pull_request.head.repo.fork }}
+    runs-on: ${{ fromJSON((github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name != github.repository) && '["ubuntu-latest"]' || '["self-hosted","nebula"]') }}
     defaults:
       run:
         working-directory: src/magento2-checkout/view/frontend/web/js
@@ -217,12 +214,21 @@ jobs:
 
   checkout-standalone:
     name: checkout — zero-dependency guardrail
-    runs-on: [self-hosted, nebula]
-    if: ${{ !github.event.pull_request.head.repo.fork }}
+    runs-on: ${{ fromJSON((github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name != github.repository) && '["ubuntu-latest"]' || '["self-hosted","nebula"]') }}
     steps:
       - uses: actions/checkout@v7
 
+      - name: Setup PHP (fork)
+        if: env.FORK_PR == 'true'
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.4'
+          coverage: none
+          tools: composer:v2
+          ini-values: memory_limit=2G
+
       - name: Setup PHP
+        if: env.FORK_PR != 'true'
         # See the php-static job: setup-php hangs on this runner and the interpreters are
         # already installed. 8.4 pinned, matching what this job asserted before.
         run: |
@@ -278,8 +284,7 @@ jobs:
 
   node-build:
     name: theme build + typecheck + skin parity + cms-jit parity
-    runs-on: [self-hosted, nebula]
-    if: ${{ !github.event.pull_request.head.repo.fork }}
+    runs-on: ${{ fromJSON((github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name != github.repository) && '["ubuntu-latest"]' || '["self-hosted","nebula"]') }}
     defaults:
       run:
         working-directory: src/magento2-theme-storefront/web
@@ -308,7 +313,17 @@ jobs:
             exit 1
           fi
 
+      - name: Setup PHP 8.3 (fork)
+        if: env.FORK_PR == 'true'
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+          coverage: none
+          tools: composer:v2
+          ini-values: memory_limit=2G
+
       - name: Setup PHP 8.3
+        if: env.FORK_PR != 'true'
         # For the safelist regeneration only. Same box-not-download reasoning as php-static.
         working-directory: .
         run: |
@@ -360,6 +375,7 @@ jobs:
         run: dev/check-css-ascii.sh
 
       - name: Token for the Suite repositories
+        if: env.FORK_PR != 'true'
         id: app
         uses: actions/create-github-app-token@v2.0.6
         with:
@@ -374,6 +390,7 @@ jobs:
       # TODO(consolidation): switch to Nebula-Suite/pro once it replaces nebula-pro (here and in the
       # token's `repositories` above). dev/check-vocabulary.php reads either layout (packages/ or src/).
       - name: Check out nebula-pro for the vocabulary audit
+        if: env.FORK_PR != 'true'
         uses: actions/checkout@v7
         with:
           repository: Nebula-Suite/nebula-pro
@@ -381,6 +398,7 @@ jobs:
           path: .ci/nebula-pro
 
       - name: CMS component vocabulary (nebula:storefront:cms:vocabulary)
+        if: env.FORK_PR != 'true'
         # Every class nebula-pro's component templates emit must be styled by a module.css or
         # by the bundle just built, per skin. Same audit as `bin/magento nebula:storefront:cms:vocabulary`,
         # without a Magento install. module-nebula-seo, whose FAQ templates emit classes the audit must
@@ -557,13 +575,22 @@ jobs:
   # four weeks.
   gates:
     name: structural gates
-    runs-on: [self-hosted, nebula]
-    if: ${{ !github.event.pull_request.head.repo.fork }}
+    runs-on: ${{ fromJSON((github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name != github.repository) && '["ubuntu-latest"]' || '["self-hosted","nebula"]') }}
     defaults:
       run:
         working-directory: ci-magento/package-source/siteation/frontend
     steps:
+      - name: Setup PHP 8.3 (fork)
+        if: env.FORK_PR == 'true'
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+          coverage: none
+          tools: composer:v2
+          ini-values: memory_limit=2G
+
       - name: Setup PHP 8.3
+        if: env.FORK_PR != 'true'
         working-directory: ${{ github.workspace }}
         # Same box-not-download reasoning as php-static above.
         run: |
@@ -624,6 +651,10 @@ jobs:
       - uses: actions/checkout@v7
         with:
           path: ci-magento/package-source/siteation/frontend
+
+      - name: xmllint for the gates (fork)
+        if: env.FORK_PR == 'true'
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq libxml2-utils
 
       - name: Install dev-tools
         run: composer install --working-dir=dev-tools --no-interaction --no-progress --prefer-dist
@@ -697,7 +728,7 @@ jobs:
     name: Free render smoke
     # magento-e2e marks the runner box with MariaDB and OpenSearch; the other nebula runners have neither.
     runs-on: [self-hosted, nebula, magento-e2e]
-    if: ${{ !github.event.pull_request.head.repo.fork }}
+    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
     timeout-minutes: 15
     steps:
       - name: Setup PHP 8.3
@@ -775,7 +806,7 @@ jobs:
   child-build:
     name: Child theme own build (${{ matrix.layout }})
     runs-on: [self-hosted, nebula, magento-e2e]
-    if: ${{ !github.event.pull_request.head.repo.fork }}
+    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
     timeout-minutes: 20
     strategy:
       fail-fast: false
@@ -860,7 +891,7 @@ jobs:
     name: Rendered contrast
     # magento-e2e marks the runner box with MariaDB and OpenSearch; the other nebula runners have neither.
     runs-on: [self-hosted, nebula, magento-e2e]
-    if: ${{ !github.event.pull_request.head.repo.fork }}
+    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
     timeout-minutes: 30
     steps:
       - name: Setup PHP 8.3
@@ -1092,7 +1123,7 @@ jobs:
     name: SEO on a Magento root (phpunit + Playwright)
     needs: [gates, standalone-packages]
     # Once per change, and never for a fork's pull request (self-hosted runner, Suite App secrets).
-    if: (github.event_name == 'pull_request' && !github.event.pull_request.head.repo.fork) || github.ref == 'refs/heads/main'
+    if: (github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository) || github.ref == 'refs/heads/main'
     # magento-e2e marks the runner box with MariaDB and OpenSearch; the other nebula runners have neither.
     runs-on: [self-hosted, nebula, magento-e2e]
     timeout-minutes: 25
