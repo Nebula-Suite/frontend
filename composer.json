@@ -20,7 +20,7 @@
                     "nebula/magento2-theme-storefront": "1.3.x-dev",
                     "nebula/module-product-label-storefront": "1.5.0",
                     "nebula/module-reviews": "1.0.x-dev",
-                    "nebula/module-seo": "1.0.x-dev"
+                    "nebula/module-seo": "1.1.x-dev"
                 }
             }
         },
