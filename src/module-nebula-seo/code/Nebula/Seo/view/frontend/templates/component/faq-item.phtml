@@ -23,8 +23,6 @@ $group = (string) ($data['_group'] ?? '');
         <span class="nebula-disclosure-marker nebula-disclosure-marker--chevron" aria-hidden="true"></span>
     </summary>
     <?php if ($answer !== '') : ?>
-        <div class="nebula-disclosure-body px-4 py-3">
-            <div class="nebula-disclosure-text"><?= /* @noEscape */ $answer ?></div>
-        </div>
+        <div class="px-4 py-3"><?= /* @noEscape */ $answer ?></div>
     <?php endif; ?>
 </details>

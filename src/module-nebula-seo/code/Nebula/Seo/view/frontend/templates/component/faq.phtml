@@ -30,6 +30,6 @@ foreach ($childNode['children'] ?? [] as $key => $child) {
     $childNode['children'][$key] = $child;
 }
 ?>
-<div class="nebula-faq nebula-disclosure-list nebula-disclosure-frame divide-y overflow-hidden rounded border">
+<div class="nebula-faq nebula-disclosure-frame divide-y overflow-hidden rounded border">
     <?= /* @noEscape */ $renderer ? $renderer->renderChildren($childNode) : '' ?>
 </div>

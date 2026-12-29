@@ -79,7 +79,7 @@ $partial = $block->getLayout()->createBlock(\Nebula\StorefrontCore\Block\Partial
                     <?php if ($verifiedBadge->getReply((int) $review->getId()) !== '') : ?>
                         <div class="nebula-review-reply">
                             <p class="nebula-review-reply-label"><?= $escaper->escapeHtml(__('Reply from %1', $verifiedBadge->getStoreName())) ?></p>
-                            <div class="nebula-review-reply-text"><?= /* @noEscape */ nl2br($escaper->escapeHtml($verifiedBadge->getReply((int) $review->getId()))) ?></div>
+                            <div><?= /* @noEscape */ nl2br($escaper->escapeHtml($verifiedBadge->getReply((int) $review->getId()))) ?></div>
                         </div>
                     <?php endif; ?>
                 </li>
