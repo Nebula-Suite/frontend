@@ -4,7 +4,7 @@
 
 - The robots.txt preview shows the AI training crawler groups as soon as Block AI Training
   Crawlers is switched on, before Save.
-- The Filter Parameters help text shows `/*&parameter=` instead of a paragraph sign.
+- The Filter Parameters help text shows `/*&name=` instead of a paragraph sign.
 
 ## 1.1.0 (2026-12-14)
 
