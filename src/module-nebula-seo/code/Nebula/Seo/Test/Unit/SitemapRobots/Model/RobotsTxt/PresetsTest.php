@@ -87,6 +87,15 @@ class PresetsTest extends TestCase
         self::assertSame(9, substr_count($text, "Disallow: /\n") + 1);
     }
 
+    public function testTrainingSwitchOffStillGivesThePreviewItsGroups(): void
+    {
+        $segment = $this->presets(true, false, false)->segments(1)[0];
+
+        self::assertFalse($segment['enabled']);
+        self::assertStringContainsString("User-agent: GPTBot\nDisallow: /", $segment['text']);
+        self::assertSame($this->presets(true, true, false)->segments(1)[0]['text'], $segment['text']);
+    }
+
     public function testSearchBotOverrideBlocksThatBotWhileTrainingIsAllowed(): void
     {
         $presets = $this->presets(true, false, false, ['price'], ['ai_bot_oai_searchbot' => AiBotPolicy::DISALLOW]);
