@@ -10,7 +10,7 @@ use Magento\Framework\Controller\Result\Redirect;
 use Magento\Framework\Controller\Result\RedirectFactory;
 use Magento\Framework\Message\ManagerInterface;
 use Nebula\Reviews\Model\Request\OptOutLink;
-use Nebula\Reviews\Model\ResourceModel\OptOut;
+use Nebula\Reviews\Model\ResourceModel\OptOut as OptOutResource;
 
 /**
  * The opt out link from a review request email. GET on purpose: one click from the mail must be
@@ -21,14 +21,14 @@ class Optout implements HttpGetActionInterface
     /**
      * @param RequestInterface $request
      * @param OptOutLink $link
-     * @param OptOut $optOut
+     * @param OptOutResource $optOut
      * @param ManagerInterface $messages
      * @param RedirectFactory $redirectFactory
      */
     public function __construct(
         private readonly RequestInterface $request,
         private readonly OptOutLink $link,
-        private readonly OptOut $optOut,
+        private readonly OptOutResource $optOut,
         private readonly ManagerInterface $messages,
         private readonly RedirectFactory $redirectFactory
     ) {
