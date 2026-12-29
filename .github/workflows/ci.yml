@@ -1015,13 +1015,13 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        # The declared floor and the current interpreter, as in the standalone repositories.
+        # The declared floor and the interpreters above it, as in the standalone repositories.
         package:
           - module-nebula-cookie-consent
           - module-nebula-seo
           - module-nebula-reviews
           - module-nebula-product-label-storefront
-        php: ['8.3', '8.4']
+        php: ['8.3', '8.4', '8.5']
     defaults:
       run:
         working-directory: src/${{ matrix.package }}
