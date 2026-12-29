@@ -120,6 +120,12 @@ jobs:
       - name: Show the interpreter actually in use
         run: php -v && composer --version
 
+      - name: Every PHP file under src/ compiles
+        # PHPStan covers five packages only, so a class that cannot load elsewhere stayed green.
+        run: |
+          find src -name '*.php' -not -path '*/vendor/*' -not -path '*/node_modules/*' -print0 |
+            xargs -0 -n1 -P8 sh -c 'out=$(php -d display_errors=1 -l "$0" 2>&1) || { echo "$out"; exit 1; }'
+
       - name: Install the root dev harness
         # The harness resolves every package through path repos, so each one's siblings
         # are present — the reason nft-core could not have a standalone gate before the
