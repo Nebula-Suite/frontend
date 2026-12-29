@@ -659,7 +659,10 @@ jobs:
       - name: Install dev-tools
         run: composer install --working-dir=dev-tools --no-interaction --no-progress --prefer-dist
 
+      # Guards the lasting account on the Mac. setup-php stores the job's token in auth.json on
+      # GitHub's runner, which is thrown away with it.
       - name: Composer auth.json is clean after installing dev-tools
+        if: env.FORK_PR != 'true'
         run: bash dev/ci-composer-auth-guard.sh "installing dev-tools"
 
       # phpcs reads only source tokens, so it needs no Magento tree. `phpcs.xml.dist` points the
@@ -713,7 +716,7 @@ jobs:
           --local-only=inert-buttons,module-sequence
 
       - name: Composer auth.json is clean after the job
-        if: always()
+        if: always() && env.FORK_PR != 'true'
         run: bash dev/ci-composer-auth-guard.sh "the job"
 
   # ── Free render smoke ────────────────────────────────────────────────────────
