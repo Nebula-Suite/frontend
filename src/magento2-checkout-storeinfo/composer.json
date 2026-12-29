@@ -12,9 +12,8 @@
   ],
   "authors": [
     {
-      "name": "Siteation",
-      "email": "info@siteation.dev",
-      "homepage": "https://siteation.dev/"
+      "name": "Nebula",
+      "homepage": "https://nebula-suite.io"
     }
   ],
   "require": {
