@@ -85,6 +85,18 @@ class ProductFactsTest extends TestCase
         self::assertSame($facts->offerPrice($parent, 10.0, $store), $facts->shownPrice($parent, 10.0, $store));
     }
 
+    public function testGroupedProductIgnoresItsOwnTaxClass(): void
+    {
+        $type = $this->createStub(Grouped::class);
+        $type->method('getAssociatedProducts')->willReturn([$this->item(11, 0)]);
+        $parent = $this->parentProduct($type, ['tax_class_id' => '2']);
+
+        self::assertSame(
+            '10.00',
+            $this->parentFacts([11 => 10.0])->offerPrice($parent, 10.0, $this->store(1, 1))['amount'] ?? null
+        );
+    }
+
     public function testGroupedProductWithDifferentlyTaxedCheapestItemsHasNoOfferPrice(): void
     {
         $type = $this->createStub(Grouped::class);

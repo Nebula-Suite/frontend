@@ -112,8 +112,8 @@ class ProductFacts
     }
 
     /**
-     * The price of the product's own Offer, as shownPrice() returns it. A grouped product has no tax
-     * class and a dynamic price bundle's is not applied, so both are taxed as the items behind them.
+     * The price of the product's own Offer, as shownPrice() returns it. The page taxes a grouped or
+     * dynamic price bundle price by the items behind it, never by the parent's own tax class.
      *
      * @param Product $product
      * @param float $guestPrice from guestPrice() or guestPrices()
@@ -158,7 +158,7 @@ class ProductFacts
 
             return array_values($items);
         }
-        if ($type instanceof Grouped && (int) $product->getData('tax_class_id') === 0) {
+        if ($type instanceof Grouped) {
             return $this->cheapest(array_values($type->getAssociatedProducts($product)), $store);
         }
 
