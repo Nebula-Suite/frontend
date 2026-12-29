@@ -62,6 +62,7 @@ class Presets
     /**
      * Every preset in output order, enabled or not. Each text starts with a blank line, so the
      * served file is the base followed by the enabled texts, whatever the base ends with.
+     * The training text is there with its switch off too, for the preview to show before Save.
      *
      * @return list<array{preset: string, enabled: bool, text: string}>
      */
@@ -75,7 +76,7 @@ class Presets
         return [
             [
                 'preset' => self::AI_TRAINING,
-                'enabled' => $enabled && $training !== '',
+                'enabled' => $enabled && $this->config->isAiTrainingBlocked($websiteId),
                 'text' => "\n\n" . $training,
             ],
             [
@@ -108,11 +109,12 @@ class Presets
      * What each AI crawler gets, per bot: 'allow' or 'disallow'. A bot follows its purpose default
      * (search and user fetch bots allowed, training bots by the switch) unless it has an override.
      *
+     * @param bool|null $trainingBlocked the training switch to assume, or null for the saved one
      * @return array<string, string> token => AiBotPolicy::ALLOW or AiBotPolicy::DISALLOW
      */
-    public function aiBotResults(int $websiteId): array
+    public function aiBotResults(int $websiteId, ?bool $trainingBlocked = null): array
     {
-        $trainingBlocked = $this->config->isAiTrainingBlocked($websiteId);
+        $trainingBlocked ??= $this->config->isAiTrainingBlocked($websiteId);
         $results = [];
         foreach ($this->aiCrawlers->all() as $bot) {
             $policy = $this->config->getAiBotPolicy(AiCrawlers::fieldId($bot['token']), $websiteId);
@@ -126,17 +128,14 @@ class Presets
     }
 
     /**
-     * One group per training crawler the switch blocks, then the shared training opt-out group.
-     * Empty while the switch is off. A training bot set to Allow gets its own Allow group, which a
+     * What the switch adds when on: one group per training crawler it blocks, then the shared
+     * training opt-out group. A training bot set to Allow gets its own Allow group, which a
      * crawler that honours the shared group needs to stay out of it. A bot with its own group ignores
      * `User-agent: *`, so that group repeats the private Disallow lines while that preset is on.
      */
     public function aiTrainingBlock(int $websiteId): string
     {
-        if (!$this->config->isAiTrainingBlocked($websiteId)) {
-            return '';
-        }
-        $results = $this->aiBotResults($websiteId);
+        $results = $this->aiBotResults($websiteId, true);
         $groups = ['# Nebula preset: AI training crawlers'];
         $privateLines = $this->config->isPrivateUrlsDisallowed($websiteId)
             ? $this->privateLines($this->filterParams($websiteId))
