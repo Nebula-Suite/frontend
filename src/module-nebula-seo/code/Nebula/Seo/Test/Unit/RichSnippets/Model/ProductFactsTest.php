@@ -8,6 +8,7 @@ use Magento\Catalog\Helper\Data as CatalogHelper;
 use Magento\Bundle\Model\Product\Type as Bundle;
 use Magento\Bundle\Model\ResourceModel\Selection\Collection as SelectionCollection;
 use Magento\Catalog\Model\Product;
+use Magento\Catalog\Model\Product\Attribute\Source\Status;
 use Magento\GroupedProduct\Model\Product\Type\Grouped;
 use Magento\Catalog\Model\ResourceModel\Eav\Attribute;
 use Magento\Catalog\Model\ResourceModel\Product as ProductResource;
@@ -114,6 +115,32 @@ class ProductFactsTest extends TestCase
         self::assertSame(['amount' => '12.10', 'currency' => 'EUR'], $facts->offerPrice($bundle, 10.0, $this->store(1, 1)));
     }
 
+    public function testDynamicBundleSkipsDisabledAndSoldOutSelections(): void
+    {
+        $facts = $this->parentFacts([]);
+        $bundle = $this->parentProduct(
+            $this->bundleType([
+                $this->item(11, 2),
+                $this->item(12, 0, false),
+                $this->item(13, 0, true, false),
+            ]),
+            ['price_type' => '0']
+        );
+
+        self::assertSame('12.10', $facts->offerPrice($bundle, 10.0, $this->store(1, 1))['amount'] ?? null);
+    }
+
+    public function testSoldOutDynamicBundleIsStillTaxedAsItsEnabledSelections(): void
+    {
+        $facts = $this->parentFacts([]);
+        $bundle = $this->parentProduct(
+            $this->bundleType([$this->item(11, 2, true, false), $this->item(12, 0, false)]),
+            ['price_type' => '0']
+        );
+
+        self::assertSame('12.10', $facts->offerPrice($bundle, 10.0, $this->store(1, 1))['amount'] ?? null);
+    }
+
     public function testDynamicBundleIgnoresItsOwnTaxClass(): void
     {
         $facts = $this->parentFacts([]);
@@ -175,9 +202,11 @@ class ProductFactsTest extends TestCase
         return $this->facts($this->config(), $guestPrice, $displayPrice);
     }
 
-    private function item(int $id, int $taxClassId): Product
+    private function item(int $id, int $taxClassId, bool $enabled = true, bool $salable = true): Product
     {
         $item = $this->createStub(Product::class);
+        $item->method('getStatus')->willReturn($enabled ? Status::STATUS_ENABLED : Status::STATUS_DISABLED);
+        $item->method('isSalable')->willReturn($enabled && $salable);
         $item->method('getId')->willReturn($id);
         $item->method('getData')->willReturn($taxClassId);
 

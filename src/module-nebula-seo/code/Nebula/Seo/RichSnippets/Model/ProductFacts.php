@@ -7,6 +7,7 @@ namespace Nebula\Seo\RichSnippets\Model;
 use Magento\Bundle\Model\Product\Price as BundlePrice;
 use Magento\Bundle\Model\Product\Type as Bundle;
 use Magento\Catalog\Model\Product;
+use Magento\Catalog\Model\Product\Attribute\Source\Status;
 use Magento\GroupedProduct\Model\Product\Type\Grouped;
 use Magento\Store\Model\Store;
 
@@ -156,13 +157,31 @@ class ProductFacts
             /** @var array<int, Product> $items */
             $items = $type->getSelectionsCollection($type->getOptionsIds($product), $product)->getItems();
 
-            return array_values($items);
+            return $this->buyable(array_values($items));
         }
         if ($type instanceof Grouped) {
             return $this->cheapest(array_values($type->getAssociatedProducts($product)), $store);
         }
 
         return [$product];
+    }
+
+    /**
+     * The bundle selections behind the page's price: the enabled ones a shopper can buy. A sold out
+     * bundle still shows a price, so then every enabled one counts.
+     *
+     * @param list<Product> $selections
+     * @return list<Product>
+     */
+    private function buyable(array $selections): array
+    {
+        $enabled = array_filter(
+            $selections,
+            static fn (Product $product): bool => (int) $product->getStatus() === Status::STATUS_ENABLED
+        );
+        $salable = array_filter($enabled, static fn (Product $product): bool => (bool) $product->isSalable());
+
+        return array_values($salable ?: $enabled);
     }
 
     /**
