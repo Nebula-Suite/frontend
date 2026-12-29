@@ -105,7 +105,7 @@ $oid = (int) $option->getId(); ?>
             </div>
 
             <?php if ($photosOn) : ?>
-                <div class="c-field nebula-review-photo-field">
+                <div class="c-field">
                     <label for="nebula_review_photos" class="c-label"><?= $escaper->escapeHtml(__('Photos (optional)')) ?></label>
                     <input type="file" name="<?= $escaper->escapeHtmlAttr($reviewPhotos->fieldName()) ?>" id="nebula_review_photos"
                            multiple accept="<?= $escaper->escapeHtmlAttr($reviewPhotos->accept()) ?>"
@@ -115,7 +115,7 @@ $oid = (int) $option->getId(); ?>
                            data-max-bytes="<?= (int) $reviewPhotos->maxSizeMb() * 1048576 ?>"
                            data-too-many="<?= $escaper->escapeHtmlAttr(__('You can add up to %1 photos.', $reviewPhotos->maxCount())) ?>"
                            data-too-big="<?= $escaper->escapeHtmlAttr(__('%1 is larger than %2 MB.', '%1', $reviewPhotos->maxSizeMb())) ?>"
-                           class="c-input nebula-review-photo-input">
+                           class="c-input">
                     <p id="nebula_review_photos_hint" class="nebula-review-photo-hint">
                         <?= $escaper->escapeHtml(__('Up to %1 photos, JPEG, PNG or WebP, at most %2 MB each.', $reviewPhotos->maxCount(), $reviewPhotos->maxSizeMb())) ?>
                     </p>

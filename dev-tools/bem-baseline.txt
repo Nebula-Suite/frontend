@@ -133,17 +133,14 @@ src/module-nebula-cookie-consent/view/adminhtml/web/css/cookie-list.css: nebula-
 src/module-nebula-seo/code/Nebula/Seo/view/adminhtml/templates/snippet/contact-points.phtml: nebula-btn--ghost
 src/module-nebula-seo/code/Nebula/Seo/view/adminhtml/templates/snippet/contact-points.phtml: nebula-btn--soft
 src/module-nebula-seo/code/Nebula/Seo/view/adminhtml/templates/snippet/contact-points.phtml: nebula-btn--xs
-src/module-nebula-seo/code/Nebula/Seo/view/adminhtml/templates/snippet/contact-points.phtml: nebula-fieldset__body
 src/module-nebula-seo/code/Nebula/Seo/view/adminhtml/templates/snippet/contact-points.phtml: nebula-form-row__note
 src/module-nebula-seo/code/Nebula/Seo/view/adminhtml/templates/snippet/return-policies.phtml: nebula-btn--ghost
 src/module-nebula-seo/code/Nebula/Seo/view/adminhtml/templates/snippet/return-policies.phtml: nebula-btn--soft
 src/module-nebula-seo/code/Nebula/Seo/view/adminhtml/templates/snippet/return-policies.phtml: nebula-btn--xs
-src/module-nebula-seo/code/Nebula/Seo/view/adminhtml/templates/snippet/return-policies.phtml: nebula-fieldset__body
 src/module-nebula-seo/code/Nebula/Seo/view/adminhtml/templates/snippet/return-policies.phtml: nebula-form-row__note
 src/module-nebula-seo/code/Nebula/Seo/view/adminhtml/templates/snippet/shipping-details.phtml: nebula-btn--ghost
 src/module-nebula-seo/code/Nebula/Seo/view/adminhtml/templates/snippet/shipping-details.phtml: nebula-btn--soft
 src/module-nebula-seo/code/Nebula/Seo/view/adminhtml/templates/snippet/shipping-details.phtml: nebula-btn--xs
-src/module-nebula-seo/code/Nebula/Seo/view/adminhtml/templates/snippet/shipping-details.phtml: nebula-fieldset__body
 src/module-nebula-seo/code/Nebula/Seo/view/adminhtml/templates/snippet/shipping-details.phtml: nebula-form-row__note
 src/module-nebula-seo/code/Nebula/Seo/view/frontend/templates/component/faq-item.phtml: nebula-disclosure-marker--chevron
 src/module-nebula-seo/code/Nebula/Seo/view/frontend/templates/html-sitemap.phtml: nebula-sitemap__heading
