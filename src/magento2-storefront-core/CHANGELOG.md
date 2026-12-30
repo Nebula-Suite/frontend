@@ -9,6 +9,10 @@ Versions move in **lockstep** across every package in the NFT stack.
 
 ## [Unreleased]
 
+### Fixed
+
+- **The category banner finds the focal position under either of two module names.** With the module under the other name the picture was centred without an error.
+
 ## [1.3.0] - 2026-12-13
 
 ### Changed

@@ -52,7 +52,7 @@ parameters:
         # --- Nebula Pro seam ---
         # The cross stack seam test reflects Pro classes, which nft-core does not require.
         -
-            message: '#Class Nebula\\(Image|CategoryHero|CmsFrontend)\\.+ not found\.#'
+            message: '#Class Nebula\\(Image|CategoryHero|CmsFrontend|CmsPro)\\.+ not found\.#'
             path: Test/Unit/CrossStackSeamTest.php
 
         # --- Magento framework typing gaps (not our code) ---

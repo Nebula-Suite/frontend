@@ -23,6 +23,12 @@ class CategoryBanner implements ArgumentInterface
     /** Responsive widths and matching heights for the banner strip (~16:5). */
     private const SIZES = [[768, 240], [1280, 400], [1600, 500]];
 
+    /** The first installed one wins. */
+    public const FOCAL_CLASSES = [
+        'Nebula\\CmsPro\\ViewModel\\FocalPosition',
+        'Nebula\\CmsFrontend\\ViewModel\\FocalPosition',
+    ];
+
     private bool $optimiserResolved = false;
     private ?object $optimiser = null;
 
@@ -35,9 +41,15 @@ class CategoryBanner implements ArgumentInterface
     /** @var array<int, string> Hero HTML per category id, so the banner, title and description agree. */
     private array $heroCache = [];
 
+    /**
+     * @param ObjectManagerInterface $objectManager
+     * @param Resolver $layerResolver
+     * @param list<string> $focalClasses
+     */
     public function __construct(
         private readonly ObjectManagerInterface $objectManager,
-        private readonly Resolver $layerResolver
+        private readonly Resolver $layerResolver,
+        private readonly array $focalClasses = self::FOCAL_CLASSES
     ) {
     }
 
@@ -165,12 +177,16 @@ class CategoryBanner implements ArgumentInterface
     {
         if (!$this->focalResolved) {
             $this->focalResolved = true;
-            if (class_exists(\Nebula\CmsFrontend\ViewModel\FocalPosition::class)) {
+            foreach ($this->focalClasses as $class) {
+                if (!class_exists($class)) {
+                    continue;
+                }
                 try {
-                    $this->focal = $this->objectManager->get(\Nebula\CmsFrontend\ViewModel\FocalPosition::class);
+                    $this->focal = $this->objectManager->get($class);
                 } catch (\Throwable) {
                     $this->focal = null;
                 }
+                break;
             }
         }
 

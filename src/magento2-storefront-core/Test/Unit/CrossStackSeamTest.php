@@ -99,6 +99,12 @@ final class CrossStackSeamTest extends TestCase
                 ['string'],
                 'string',
             ],
+            'NebulaCmsPro::FocalPosition::position' => [
+                \Nebula\CmsPro\ViewModel\FocalPosition::class,
+                'position',
+                ['string'],
+                'string',
+            ],
             // OrderPages.php:43 — passes one order item and returns the lines as they are.
             'NebulaCheckout::OrderItemOptions::lines' => [
                 \Nebula\Checkout\ViewModel\OrderItemOptions::class,

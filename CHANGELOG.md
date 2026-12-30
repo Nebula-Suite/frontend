@@ -16,6 +16,10 @@ the consolidation were written for `Nebula-Suite/nebula-storefront` and name its
 - **Nebula-Suite/frontend replaces Nebula-Suite/nebula-storefront.** Every package moved from `packages/<name>` to `src/<name>`, with its history. Composer names, Magento module and theme names, versions and the mirror repositories are unchanged, so nothing changes for a shop. A development checkout's path repository becomes `package-source/*/src/*`.
 - **Four packages joined the monorepo**, each imported with its full history, its old repository becoming its read-only mirror: `nebula/magento2-cookie-consent` (`src/module-nebula-cookie-consent`, was the standalone Nebula-Suite/module-nebula-cookie-consent), `nebula/module-seo` (`src/module-nebula-seo`, was Nebula-Suite/module-nebula-seo), `nebula/module-reviews` (`src/module-nebula-reviews`, was Nebula-Suite/module-nebula-reviews) and `nebula/module-product-label-storefront` (`src/module-nebula-product-label-storefront`, published from nebula-admin until now). Their CI runs from this repository's root workflow; issues and pull requests are opened here.
 
+### Fixed
+
+- **The category banner finds the focal position under either of two module names.** With the module under the other name the picture was centred without an error.
+
 ## [1.3.0] - 2026-12-13
 
 This is the first public release.
