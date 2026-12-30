@@ -30,6 +30,8 @@ use Nebula\Seo\RichSnippets\Model\ProductRelations;
  * so a variant without one is left out, and a configurable with no priced variant at all (guest
  * prices hidden, offer mode `never`, no guest price indexed) prints as a plain Product (#39).
  * Grouped and bundle products keep their Product and Offer and list their items in `isRelatedTo`.
+ * A grouped or dynamic price bundle whose items show different tax amounts has no single price, so
+ * it has no Offer.
  *
  * A plain Product with none of an Offer, a review or an aggregateRating is not printed at all: it
  * would fail the same rule (#41). That covers a simple, grouped or bundle product without a guest
@@ -308,7 +310,10 @@ class ProductBuilder implements SchemaBuilderInterface
             ->format('Y-m-d');
         /** @var Store $store */
         $store = $this->storeManager->getStore();
-        $shown = $this->facts->shownPrice($product, $price, $store);
+        $shown = $this->facts->offerPrice($product, $price, $store);
+        if ($shown === null) {
+            return null;
+        }
         $offer = [
             '@type' => 'Offer',
             'url' => $url,

@@ -4,7 +4,11 @@ declare(strict_types=1);
 
 namespace Nebula\Seo\RichSnippets\Model;
 
+use Magento\Bundle\Model\Product\Price as BundlePrice;
+use Magento\Bundle\Model\Product\Type as Bundle;
 use Magento\Catalog\Model\Product;
+use Magento\Catalog\Model\Product\Attribute\Source\Status;
+use Magento\GroupedProduct\Model\Product\Type\Grouped;
 use Magento\Store\Model\Store;
 
 /**
@@ -93,7 +97,9 @@ class ProductFacts
     }
 
     /**
-     * A guest index price as the product page shows it: display tax and display currency.
+     * A guest index price as the product page shows it: display tax and display currency. A grouped or
+     * dynamic price bundle is taxed as its items, or by its own tax class when they give no single
+     * amount. Output that must not print a wrong price uses offerPrice().
      *
      * @param Product $product
      * @param float $guestPrice from guestPrice() or guestPrices()
@@ -102,10 +108,99 @@ class ProductFacts
      */
     public function shownPrice(Product $product, float $guestPrice, Store $store): array
     {
+        return $this->offerPrice($product, $guestPrice, $store)
+            ?? $this->money($this->displayPrice->amount($product, $guestPrice, $store), $store);
+    }
+
+    /**
+     * The price of the product's own Offer, as shownPrice() returns it. The page taxes a grouped or
+     * dynamic price bundle price by the items behind it, never by the parent's own tax class.
+     *
+     * @param Product $product
+     * @param float $guestPrice from guestPrice() or guestPrices()
+     * @param Store $store
+     * @return array{amount: string, currency: string}|null null when the items would show different amounts
+     */
+    public function offerPrice(Product $product, float $guestPrice, Store $store): ?array
+    {
+        $amounts = array_unique(array_map(
+            fn (Product $taxed): float => $this->displayPrice->amount($taxed, $guestPrice, $store),
+            $this->taxedAs($product, $store)
+        ));
+
+        return count($amounts) === 1 ? $this->money(reset($amounts), $store) : null;
+    }
+
+    /**
+     * @param float $amount
+     * @param Store $store
+     * @return array{amount: string, currency: string}
+     */
+    private function money(float $amount, Store $store): array
+    {
         return [
-            'amount' => number_format($this->displayPrice->amount($product, $guestPrice, $store), 2, '.', ''),
+            'amount' => number_format($amount, 2, '.', ''),
             'currency' => $this->displayPrice->currency($store),
         ];
+    }
+
+    /**
+     * @param Product $product
+     * @param Store $store
+     * @return list<Product> the products whose tax class applies to the product's price
+     */
+    private function taxedAs(Product $product, Store $store): array
+    {
+        $type = $product->getTypeInstance();
+        if ($type instanceof Bundle && (int) $product->getData('price_type') === BundlePrice::PRICE_TYPE_DYNAMIC) {
+            // Optional items count too, so an add-on at another rate also leaves no single amount.
+            /** @var array<int, Product> $items */
+            $items = $type->getSelectionsCollection($type->getOptionsIds($product), $product)->getItems();
+
+            return $this->buyable(array_values($items));
+        }
+        if ($type instanceof Grouped) {
+            return $this->cheapest(array_values($type->getAssociatedProducts($product)), $store);
+        }
+
+        return [$product];
+    }
+
+    /**
+     * The bundle selections behind the page's price: the enabled ones a shopper can buy. A sold out
+     * bundle still shows a price, so then every enabled one counts.
+     *
+     * @param list<Product> $selections
+     * @return list<Product>
+     */
+    private function buyable(array $selections): array
+    {
+        $enabled = array_filter(
+            $selections,
+            static fn (Product $product): bool => (int) $product->getStatus() === Status::STATUS_ENABLED
+        );
+        $salable = array_filter($enabled, static fn (Product $product): bool => (bool) $product->isSalable());
+
+        return array_values($salable ?: $enabled);
+    }
+
+    /**
+     * @param list<Product> $products
+     * @param Store $store
+     * @return list<Product> those with the lowest guest index price
+     */
+    private function cheapest(array $products, Store $store): array
+    {
+        $prices = $this->guestPrices($products, $store);
+        if ($prices === []) {
+            return [];
+        }
+        $lowest = min($prices);
+
+        return array_values(array_filter(
+            $products,
+            static fn (Product $product): bool => ($prices[(int) $product->getId()] ?? null) === $lowest
+        ));
     }
 
     /**

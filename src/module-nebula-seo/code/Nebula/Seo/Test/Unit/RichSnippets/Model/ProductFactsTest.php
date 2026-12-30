@@ -5,7 +5,11 @@ declare(strict_types=1);
 namespace Nebula\Seo\Test\Unit\RichSnippets\Model;
 
 use Magento\Catalog\Helper\Data as CatalogHelper;
+use Magento\Bundle\Model\Product\Type as Bundle;
+use Magento\Bundle\Model\ResourceModel\Selection\Collection as SelectionCollection;
 use Magento\Catalog\Model\Product;
+use Magento\Catalog\Model\Product\Attribute\Source\Status;
+use Magento\GroupedProduct\Model\Product\Type\Grouped;
 use Magento\Catalog\Model\ResourceModel\Eav\Attribute;
 use Magento\Catalog\Model\ResourceModel\Product as ProductResource;
 use Magento\Framework\Stdlib\DateTime\TimezoneInterface;
@@ -68,6 +72,171 @@ class ProductFactsTest extends TestCase
         self::assertSame('Gouw', $facts->brand($product, $store));
         self::assertSame([9 => 20.0], $facts->guestPrices([$product], $store));
         self::assertSame(['amount' => '24.20', 'currency' => 'USD'], $facts->shownPrice($product, 20.0, $store));
+    }
+
+    public function testGroupedProductIsTaxedAsItsCheapestItem(): void
+    {
+        $type = $this->createStub(Grouped::class);
+        $type->method('getAssociatedProducts')->willReturn([$this->item(11, 0), $this->item(12, 2)]);
+        $facts = $this->parentFacts([11 => 40.0, 12 => 10.0]);
+        $parent = $this->parentProduct($type, []);
+        $store = $this->store(1, 1);
+
+        self::assertSame(['amount' => '12.10', 'currency' => 'EUR'], $facts->offerPrice($parent, 10.0, $store));
+        self::assertSame($facts->offerPrice($parent, 10.0, $store), $facts->shownPrice($parent, 10.0, $store));
+    }
+
+    public function testGroupedProductIgnoresItsOwnTaxClass(): void
+    {
+        $type = $this->createStub(Grouped::class);
+        $type->method('getAssociatedProducts')->willReturn([$this->item(11, 0)]);
+        $parent = $this->parentProduct($type, ['tax_class_id' => '2']);
+
+        self::assertSame(
+            '10.00',
+            $this->parentFacts([11 => 10.0])->offerPrice($parent, 10.0, $this->store(1, 1))['amount'] ?? null
+        );
+    }
+
+    public function testGroupedProductWithDifferentlyTaxedCheapestItemsHasNoOfferPrice(): void
+    {
+        $type = $this->createStub(Grouped::class);
+        $type->method('getAssociatedProducts')->willReturn([$this->item(11, 0), $this->item(12, 2)]);
+        $facts = $this->parentFacts([11 => 10.0, 12 => 10.0]);
+
+        self::assertNull($facts->offerPrice($this->parentProduct($type, []), 10.0, $this->store(1, 1)));
+    }
+
+    public function testDynamicBundleIsTaxedAsItsItems(): void
+    {
+        $facts = $this->parentFacts([]);
+        $bundle = $this->parentProduct($this->bundleType([$this->item(11, 2), $this->item(12, 2)]), ['price_type' => '0']);
+
+        self::assertSame(['amount' => '12.10', 'currency' => 'EUR'], $facts->offerPrice($bundle, 10.0, $this->store(1, 1)));
+    }
+
+    public function testDynamicBundleSkipsDisabledAndSoldOutSelections(): void
+    {
+        $facts = $this->parentFacts([]);
+        $bundle = $this->parentProduct(
+            $this->bundleType([
+                $this->item(11, 2),
+                $this->item(12, 0, false),
+                $this->item(13, 0, true, false),
+            ]),
+            ['price_type' => '0']
+        );
+
+        self::assertSame('12.10', $facts->offerPrice($bundle, 10.0, $this->store(1, 1))['amount'] ?? null);
+    }
+
+    public function testSoldOutDynamicBundleIsStillTaxedAsItsEnabledSelections(): void
+    {
+        $facts = $this->parentFacts([]);
+        $bundle = $this->parentProduct(
+            $this->bundleType([$this->item(11, 2, true, false), $this->item(12, 0, false)]),
+            ['price_type' => '0']
+        );
+
+        self::assertSame('12.10', $facts->offerPrice($bundle, 10.0, $this->store(1, 1))['amount'] ?? null);
+    }
+
+    public function testDynamicBundleIgnoresItsOwnTaxClass(): void
+    {
+        $facts = $this->parentFacts([]);
+        $bundle = $this->parentProduct(
+            $this->bundleType([$this->item(11, 2), $this->item(12, 0)]),
+            ['price_type' => '0', 'tax_class_id' => '2']
+        );
+        $store = $this->store(1, 1);
+
+        self::assertNull($facts->offerPrice($bundle, 10.0, $store));
+        self::assertSame('12.10', $facts->shownPrice($bundle, 10.0, $store)['amount']);
+    }
+
+    public function testDifferentlyTaxedItemsKeepThePriceWhenTaxDoesNotShow(): void
+    {
+        $displayPrice = $this->createStub(DisplayPrice::class);
+        $displayPrice->method('amount')->willReturnArgument(1);
+        $displayPrice->method('currency')->willReturn('EUR');
+        $facts = $this->facts($this->config(), $this->guestPrice(10.0), $displayPrice);
+        $bundle = $this->parentProduct($this->bundleType([$this->item(11, 2), $this->item(12, 0)]), ['price_type' => '0']);
+
+        self::assertSame('10.00', $facts->offerPrice($bundle, 10.0, $this->store(1, 1))['amount'] ?? null);
+    }
+
+    public function testFixedPriceBundleKeepsItsOwnTaxClass(): void
+    {
+        $facts = $this->parentFacts([]);
+        $bundle = $this->parentProduct(
+            $this->bundleType([$this->item(11, 0)]),
+            ['price_type' => '1', 'tax_class_id' => '2']
+        );
+
+        self::assertSame('12.10', $facts->offerPrice($bundle, 10.0, $this->store(1, 1))['amount'] ?? null);
+    }
+
+    public function testJsonLdLeavesTheOfferOutWithoutASinglePrice(): void
+    {
+        $facts = $this->createStub(ProductFacts::class);
+        $facts->method('guestPrice')->willReturn(10.0);
+        $facts->method('offerPrice')->willReturn(null);
+
+        $node = $this->builder($facts, $this->product(), $this->store(1, 1))->build();
+
+        self::assertNull($node);
+    }
+
+    /** 21% tax on top for tax class 2, none otherwise. */
+    private function parentFacts(array $itemPrices): ProductFacts
+    {
+        $guestPrice = $this->createStub(GuestPrice::class);
+        $guestPrice->method('getMany')->willReturn($itemPrices);
+        $displayPrice = $this->createStub(DisplayPrice::class);
+        $displayPrice->method('amount')->willReturnCallback(
+            static fn (Product $product, float $price): float
+                => (int) $product->getData('tax_class_id') === 2 ? round($price * 1.21, 2) : $price
+        );
+        $displayPrice->method('currency')->willReturn('EUR');
+
+        return $this->facts($this->config(), $guestPrice, $displayPrice);
+    }
+
+    private function item(int $id, int $taxClassId, bool $enabled = true, bool $salable = true): Product
+    {
+        $item = $this->createStub(Product::class);
+        $item->method('getStatus')->willReturn($enabled ? Status::STATUS_ENABLED : Status::STATUS_DISABLED);
+        $item->method('isSalable')->willReturn($enabled && $salable);
+        $item->method('getId')->willReturn($id);
+        $item->method('getData')->willReturn($taxClassId);
+
+        return $item;
+    }
+
+    /**
+     * @param list<Product> $items
+     */
+    private function bundleType(array $items): Bundle
+    {
+        $selections = $this->createStub(SelectionCollection::class);
+        $selections->method('getItems')->willReturn($items);
+        $type = $this->createStub(Bundle::class);
+        $type->method('getOptionsIds')->willReturn([1]);
+        $type->method('getSelectionsCollection')->willReturn($selections);
+
+        return $type;
+    }
+
+    /**
+     * @param array<string, string> $data
+     */
+    private function parentProduct(Grouped|Bundle $type, array $data): Product
+    {
+        $product = $this->createStub(Product::class);
+        $product->method('getTypeInstance')->willReturn($type);
+        $product->method('getData')->willReturnCallback(static fn (string $key = ''): mixed => $data[$key] ?? null);
+
+        return $product;
     }
 
     public function testDescriptionSurvivesTheReviewBlockClearingIt(): void

@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- A grouped product and a dynamic price bundle print the price the page shows in the JSON-LD Offer and
+  `og product:price:amount` (#23). They were taxed by the parent's tax class, which they do not have,
+  so a store showing prices including tax printed them without it. They are now taxed as their items.
+  When the items would show different amounts, the parent has no Offer and no price tags.
 - The private URLs robots.txt preset no longer disallows `/catalogsearch/` and `/search/`, so
   crawlers can read the NOINDEX on search results. Filter parameters stay disallowed.
 - The popular search terms page (`/search/term/popular/`) prints NOINDEX,FOLLOW, under the same
