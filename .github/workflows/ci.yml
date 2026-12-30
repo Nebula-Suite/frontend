@@ -1116,18 +1116,9 @@ jobs:
   # Ported from module-nebula-seo's `magento-root` job. What the jobs above cannot reach without a
   # shop: the SEO unit tests its phpunit.xml.dist excludes, and the Playwright specs that run against
   # any catalog (precedence, sitemap-hreflang, robots-meta-defaults). The shop is the one
-  # nebula-sample's own CI builds (Magento 2.4.9, Nebula Free, the sample catalog) with SEO added;
-  # src/module-nebula-seo/dev/ci-magento-root.sh then adds a second store view and serves it. Its own
-  # database and OpenSearch prefix, dropped on exit.
-  #
-  # TODO(consolidation): nebula-sample's dev-tools/ci-install.sh reads a fixed workspace of sibling
-  # checkouts: src/nebula-admin (code/Nebula/*), src/nebula-storefront/packages/* and
-  # src/module-nebula-seo. This job fakes that layout from this checkout with two symlinks (see
-  # "Workspace layout for ci-install.sh"). Rework it when Nebula-Suite/sample-data replaces
-  # nebula-sample and its install script learns the src/ layout, and switch nebula-admin to
-  # Nebula-Suite/admin then. Note that ci-install.sh pins every storefront package to 1.0.0, so the
-  # stack's `nebula/module-product-label-storefront: ^1.4` resolves only while the admin checkout
-  # still carries its own copy of the bridge.
+  # Nebula-Suite/sample-data's CI builds (Magento 2.4.9, Nebula Free, the sample catalog) with SEO
+  # added; src/module-nebula-seo/dev/ci-magento-root.sh then adds a second store view and serves it.
+  # Its own database and OpenSearch prefix, dropped on exit.
   seo-magento-root:
     name: SEO on a Magento root (phpunit + Playwright)
     needs: [gates, standalone-packages]
@@ -1160,13 +1151,6 @@ jobs:
           persist-credentials: false
           path: src/nebula-storefront
 
-      - name: Workspace layout for ci-install.sh
-        run: |
-          ln -sfn src src/nebula-storefront/packages
-          ln -sfn nebula-storefront/src/module-nebula-seo src/module-nebula-seo
-          test -f src/nebula-storefront/packages/magento2-storefront-stack/composer.json
-          test -x src/module-nebula-seo/dev/ci-magento-root.sh
-
       - name: Token for the Suite source repositories
         id: suite
         uses: actions/create-github-app-token@v2.0.6
@@ -1174,36 +1158,27 @@ jobs:
           app-id: ${{ secrets.SUITE_APP_ID }}
           private-key: ${{ secrets.SUITE_APP_KEY }}
           owner: Nebula-Suite
-          repositories: nebula-sample,nebula-admin,magento2-seed
+          repositories: sample-data,admin
 
-      - name: Check out nebula-sample
+      - name: Check out sample-data
         uses: actions/checkout@v7
         with:
-          repository: Nebula-Suite/nebula-sample
+          repository: Nebula-Suite/sample-data
           ref: main
           token: ${{ steps.suite.outputs.token }}
           persist-credentials: false
           path: sample
 
-      - name: Check out nebula-admin
+      - name: Check out admin
         uses: actions/checkout@v7
         with:
-          repository: Nebula-Suite/nebula-admin
+          repository: Nebula-Suite/admin
           ref: main
           token: ${{ steps.suite.outputs.token }}
           persist-credentials: false
           path: src/nebula-admin
 
-      - name: Check out magento2-seed
-        uses: actions/checkout@v7
-        with:
-          repository: Nebula-Suite/magento2-seed
-          ref: main
-          token: ${{ steps.suite.outputs.token }}
-          persist-credentials: false
-          path: src/magento2-seed
-
-      - name: Harness files for the nebula-admin checkout
+      - name: Harness files for the admin checkout
         run: cp -R src/nebula-storefront/dev-tools/admin-harness/. src/nebula-admin/dev-tools/
 
       - name: Check out the StoreInfo modules
@@ -1227,7 +1202,7 @@ jobs:
       - name: phpunit and Playwright on the shop
         run: |
           PORT="$(php -r '$s = stream_socket_server("tcp://127.0.0.1:0"); echo explode(":", stream_socket_get_name($s, false))[1];')"
-          src/module-nebula-seo/dev/ci-magento-root.sh "$WORK/shop" src/nebula-admin "$PORT"
+          src/nebula-storefront/src/module-nebula-seo/dev/ci-magento-root.sh "$WORK/shop" src/nebula-admin "$PORT"
 
       - name: Upload Playwright traces
         if: failure()
