@@ -39,7 +39,7 @@ never remove one. `Test/Unit/SitemapRobots/Model/Robots/RobotsPoolTest` pins thi
 | 2 | override | 20 | `entity` | the entity's `nebula_robots`, else the page type default (master switch on) |
 | 3 | override | 1000 | `store_default` | core's Design > Search Engine Robots default |
 | 4 | restrict | 10 | `not_found` | NOINDEX on the CMS 404 page |
-| 5 | restrict | 20 | `search` | NOINDEX,FOLLOW on quick and advanced search results |
+| 5 | restrict | 20 | `search` | NOINDEX,FOLLOW on quick and advanced search results and popular search terms |
 | 6 | restrict | 30 | `filter` | NOINDEX,FOLLOW on URLs with a filterable attribute or `cat` parameter |
 
 A value set on the page itself wins over the pool: layout XML, Find Pro's filtered category rule,
@@ -48,8 +48,8 @@ left out of the sitemap.
 
 ### Search results default
 
-Search results pages print NOINDEX,FOLLOW by default, so crawlers follow the product links without
-indexing the result pages. The opt out is per store view: Stores > Configuration > Nebula >
+Search results pages and the popular search terms page print NOINDEX,FOLLOW by default, so crawlers
+follow their links without indexing them. The opt out is per store view: Stores > Configuration > Nebula >
 Sitemap & Robots > Search Results > Noindex Search Results = No
 (`nebula_sitemap_robots/search/noindex`). It applies with the master switch off too.
 

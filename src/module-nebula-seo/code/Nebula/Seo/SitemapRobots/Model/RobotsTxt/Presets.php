@@ -22,12 +22,10 @@ class Presets
     public const AI_OVERRIDES = 'ai_bot_overrides';
     public const PRIVATE_URLS = 'disallow_private';
 
-    /** Checkout, account and search pages: no search value, and per-visitor content. */
+    /** Search pages stay fetchable so that crawlers read their NOINDEX. */
     public const PRIVATE_PATHS = [
         '/checkout/',
         '/customer/',
-        '/catalogsearch/',
-        '/search/',
     ];
 
     public function __construct(
@@ -178,7 +176,7 @@ class Presets
     {
         return implode(
             "\n",
-            array_merge(['# Nebula preset: checkout, account, search and filter URLs', 'User-agent: *'], $this->privateLines($filterParams))
+            array_merge(['# Nebula preset: checkout, account and filter URLs', 'User-agent: *'], $this->privateLines($filterParams))
         );
     }
 

@@ -29,10 +29,10 @@ Stores > Configuration > Nebula > Sitemap & Robots (`nebula_sitemap_robots/*`, A
 | `robots_meta/product` | store | empty | Robots meta on product pages; empty keeps the store default |
 | `robots_meta/category` | store | empty | Robots meta on category pages; empty keeps the store default |
 | `robots_meta/cms_page` | store | empty | Robots meta on CMS pages and the home page; empty keeps the store default |
-| `search/noindex` | store | `1` | NOINDEX,FOLLOW on search results pages; applies with the master switch off too |
+| `search/noindex` | store | `1` | NOINDEX,FOLLOW on search results pages and the popular search terms page; applies with the master switch off too |
 | `robots_txt/block_ai_training` | website | `0` | Adds a group per AI training crawler (and the `__usage_ai-training` opt-out token) that disallows the whole shop. Search and user fetch crawlers stay allowed |
 | `robots_txt/ai_bot_<token>` | website | `follow` | Per crawler override: `follow` (the purpose default), `allow` or `disallow`. 18 crawlers, field id is the lower case token with underscores, such as `ai_bot_oai_searchbot` |
-| `robots_txt/disallow_private` | website | `0` | Adds a `User-agent: *` group that disallows checkout, account, search and filter URLs |
+| `robots_txt/disallow_private` | website | `0` | Adds a `User-agent: *` group that disallows checkout, account and filter URLs |
 | `robots_txt/filter_params` | website | `price,cat,product_list_order,product_list_dir,product_list_mode,product_list_limit` | Extra query parameters the private preset disallows (sorting, page size), a `Disallow: /*?<param>=` and a `Disallow: /*&<param>=` line each. The parameters of the `filter` rule below are added automatically |
 
 The `hreflang/*` values are read only by the default provider. With Nebula Canonical & Hreflang
@@ -357,7 +357,7 @@ Restrict providers then tighten that value. They add NOINDEX or NOFOLLOW and nev
 | sortOrder | Provider | Adds | When |
 |---|---|---|---|
 | 10 | `not_found` | NOINDEX | the CMS 404 page (`cms_noroute_index`) |
-| 20 | `search` | NOINDEX,FOLLOW | quick and advanced search results, unless Search Results > Noindex Search Results is No for the store view (default Yes) |
+| 20 | `search` | NOINDEX,FOLLOW | quick and advanced search results and the popular search terms page, unless Search Results > Noindex Search Results is No for the store view (default Yes) |
 | 30 | `filter` | NOINDEX,FOLLOW | any URL with a non empty `cat` parameter or a parameter named after a filterable attribute (Filterable in layered navigation or in search results, `price` included), unless every such attribute on the URL is in Layered Navigation Filters > Keep Indexable for the store view (default empty) |
 
 A value set on the page itself still wins over the pool: layout XML, Find Pro's filtered
@@ -421,15 +421,15 @@ robots.txt group sets them per website.
   the `User-agent: *` rules for that bot. Some user fetch bots ignore robots.txt (marked in the
   admin table). The old `block_ai_crawlers` value is migrated to `block_ai_training` by
   `Setup\Patch\Data\SplitAiCrawlerPreset`.
-- **Checkout, account, search and filter URLs:** a `User-agent: *` group with `/checkout/`,
-  `/customer/`, `/catalogsearch/`, `/search/` and two lines per filter parameter (`/*?<param>=` and `/*&<param>=`, so `colour` never matches `base_colour`): the configured
+- **Checkout, account and filter URLs:** a `User-agent: *` group with `/checkout/`,
+  `/customer/` and two lines per filter parameter (`/*?<param>=` and `/*&<param>=`, so `colour` never matches `base_colour`): the configured
   ones plus every parameter the `filter` robots rule watches (`cat`, filterable attributes), minus
   Layered Navigation Filters > Keep Indexable. A website with several store views disallows only
   what every one of them watches, so a parameter any view keeps indexable stays fetchable. A
-  crawler cannot fetch a disallowed URL, so it never reads the NOINDEX on search results or
-  filtered pages there, and a search engine can still list such a URL from links to it. Crawlers merge
-  groups for the same user agent (RFC 9309), so this adds to the custom instructions' own
-  `User-agent: *` group. Off by default.
+  crawler cannot fetch a disallowed URL, so it never reads the NOINDEX on filtered pages there, and
+  a search engine can still list such a URL from links to it. Crawlers merge groups for the same user
+  agent (RFC 9309), so this adds to the custom instructions' own `User-agent: *` group. Search result
+  pages are not disallowed, so crawlers read their NOINDEX. Off by default.
 - **How it's served:** `Plugin\Robots\AppendPresets` on `Magento\Robots\Model\Robots::getData()`
   (frontend area) calls `Model\RobotsTxt\Presets::compose()`. When the master switch is off for
   the website (website-scope value), the core value is returned unchanged. When it's on, trailing
