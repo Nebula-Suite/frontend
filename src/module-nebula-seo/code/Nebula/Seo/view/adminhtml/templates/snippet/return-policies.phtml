@@ -55,7 +55,7 @@ $config = [
     ],
 ];
 ?>
-<div class="nebula-fieldset__body space-y-3"
+<div class="space-y-3"
      x-data="{
         config: <?= $escaper->escapeHtmlAttr((string) json_encode($config, JSON_HEX_APOS | JSON_HEX_QUOT)) ?>,
         rows: [],

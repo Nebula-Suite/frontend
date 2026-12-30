@@ -425,8 +425,9 @@ robots.txt group sets them per website.
   `/customer/`, `/catalogsearch/`, `/search/` and two lines per filter parameter (`/*?<param>=` and `/*&<param>=`, so `colour` never matches `base_colour`): the configured
   ones plus every parameter the `filter` robots rule watches (`cat`, filterable attributes), minus
   Layered Navigation Filters > Keep Indexable. A website with several store views disallows only
-  what every one of them watches. Robots.txt and the NOINDEX rule share one list, so Google never
-  meets a NOINDEX on a URL it may not fetch. Crawlers merge
+  what every one of them watches, so a parameter any view keeps indexable stays fetchable. A
+  crawler cannot fetch a disallowed URL, so it never reads the NOINDEX on search results or
+  filtered pages there, and a search engine can still list such a URL from links to it. Crawlers merge
   groups for the same user agent (RFC 9309), so this adds to the custom instructions' own
   `User-agent: *` group. Off by default.
 - **How it's served:** `Plugin\Robots\AppendPresets` on `Magento\Robots\Model\Robots::getData()`

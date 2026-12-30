@@ -64,7 +64,7 @@ npm run typecheck
 npm run build   # rewrites the committed module.js
 ```
 
-CI (`.github/workflows/ci.yml`) runs the same commands on PHP 8.3 and 8.4, and fails when `module.js`
+CI (`.github/workflows/ci.yml`) runs the same commands on PHP 8.3, 8.4 and 8.5, and fails when `module.js`
 differs from what the sources build.
 
 ## How it works

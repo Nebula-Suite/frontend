@@ -6,6 +6,9 @@
   `og product:price:amount` (#23). They were taxed by the parent's tax class, which they do not have,
   so a store showing prices including tax printed them without it. They are now taxed as their items.
   When the items would show different amounts, the parent has no Offer and no price tags.
+- The robots.txt preview shows the AI training crawler groups as soon as Block AI Training
+  Crawlers is switched on, before Save.
+- The Filter Parameters help text shows `/*&name=` instead of a paragraph sign.
 
 ## 1.1.0 (2026-12-14)
 
