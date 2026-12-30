@@ -84,6 +84,19 @@ The settings for payment marks and a USP strip, **Show Payment / Trust Badges** 
 
 <section class="panel">
 
+## Terms and conditions
+
+Magento's own terms and conditions appear in the payment step, above the **Place order** button. Turn them on with **Stores > Configuration > Sales > Checkout > Checkout Options > Enable Terms and Conditions** and write the texts under **Stores > Settings > Terms and Conditions**. Each text can be limited to certain store views.
+
+- **Applied: Manually** shows a checkbox. The order is only placed once the shopper has ticked it, and a shopper who forgets is taken to the box with a message.
+- **Applied: Automatically** shows the text without a checkbox.
+
+The content of each text opens under **Read the full text**.
+
+</section>
+
+<section class="panel">
+
 ## Payment gateways that redirect
 
 Most payment methods tell the checkout where to send the shopper after the order is placed. For the few that do not, **Payment > Payment Gateway Redirect Map** takes one `method_code=route/path` per line, for example `mollie_methods_ideal=mollie/checkout/redirect`. Ask your developer or payment provider for the method code. It is only needed for gateways that do not declare their own redirect.

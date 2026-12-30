@@ -49,6 +49,7 @@
                     <argument name="product_image" xsi:type="object">Nebula\Checkout\ViewModel\ProductImage</argument>
                     <argument name="directory" xsi:type="object">Nebula\Checkout\ViewModel\Directory</argument>
                     <argument name="recaptcha" xsi:type="object">Nebula\Checkout\ViewModel\ReCaptcha</argument>
+                    <argument name="agreements" xsi:type="object">Nebula\Checkout\ViewModel\Agreements</argument>
                     <argument name="item_options" xsi:type="object">Nebula\Checkout\ViewModel\ItemOptions</argument>
                 </arguments>
                 <!-- Extension points: add-ons (e.g. a commercial skin, express-pay, an

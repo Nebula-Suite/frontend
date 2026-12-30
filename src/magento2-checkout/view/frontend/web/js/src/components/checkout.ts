@@ -16,6 +16,7 @@ import type { SavedAddress } from '../addresses';
 import { readConfig } from '../config';
 import { requestMolliePaymentToken } from '../mollie';
 import { getToken } from '../recaptcha';
+import { mountAgreementHtml } from '../agreements';
 import { keptRegionId, regionComplete, regionField, regionPayload } from '../regions';
 import type { CountryRegions, RegionConfig, RegionOption } from '../regions';
 
@@ -47,6 +48,7 @@ interface CheckoutConfig {
     defaultCountry?: string;
     /** reCAPTCHA v3 site key for the place_order form; empty when disabled. */
     recaptchaSiteKey?: string;
+    requiredAgreements?: string[];
     /** Logged-in customer's saved address, billing for a virtual quote (country pre-guarded server-side). */
     prefill?: Partial<Record<string, string>>;
     /** A coupon already on the quote (e.g. applied on the cart page). */
@@ -117,6 +119,12 @@ export interface CheckoutComponent {
     saveShipping(): Promise<void>;
     editDelivery(): void;
     placeOrder(): Promise<void>;
+    /** Ids of the ticked terms and conditions. */
+    acceptedAgreements: string[];
+    /** A required box still not ticked after the shopper tried to order. */
+    isAgreementMissing(id: string): boolean;
+    _requiredAgreements: string[];
+    _agreementsChecked: boolean;
     applyCoupon(): Promise<void>;
     removeCoupon(): Promise<void>;
     readonly canEstimate: boolean;
@@ -142,8 +150,13 @@ export interface CheckoutComponent {
 /** Thrown when the checkout session is gone (a login/redirect or non-JSON reply). */
 class SessionLostError extends Error {}
 
-async function post(url: string, data: Record<string, string>): Promise<any> {
-    const body = new URLSearchParams({ ...data, form_key: formKey() });
+async function post(url: string, data: Record<string, string | string[]>): Promise<any> {
+    const body = new URLSearchParams({ form_key: formKey() });
+    for (const [name, value] of Object.entries(data)) {
+        for (const item of [value].flat()) {
+            body.append(name, item);
+        }
+    }
     const res = await fetch(url, {
         method: 'POST',
         headers: { 'X-Requested-With': 'XMLHttpRequest', 'Content-Type': 'application/x-www-form-urlencoded' },
@@ -214,6 +227,9 @@ export default function checkout(): CheckoutComponent {
         ratesRequested: false,
         error: '',
         _debounce: 0 as unknown as ReturnType<typeof setTimeout>,
+        acceptedAgreements: [] as string[],
+        _requiredAgreements: [] as string[],
+        _agreementsChecked: false,
         _recaptchaSiteKey: '',
         _guestCartId: '',
         _regions: {} as RegionConfig,
@@ -228,6 +244,8 @@ export default function checkout(): CheckoutComponent {
             this.countryId = cfg.defaultCountry || '';
             this.billingCountryId = cfg.defaultCountry || '';
             this._recaptchaSiteKey = cfg.recaptchaSiteKey || '';
+            this._requiredAgreements = cfg.requiredAgreements || [];
+            mountAgreementHtml(this.$el);
             this.appliedCoupon = cfg.appliedCoupon || '';
             this._regions = cfg.regions || {};
             this._addresses = Array.isArray(cfg.addresses) ? cfg.addresses : [];
@@ -455,7 +473,7 @@ export default function checkout(): CheckoutComponent {
                 }
                 this.totals = data.totals || {};
                 this.step = 'payment';
-                this.focusHeading('paymentHeading');
+                this.focusRef('paymentHeading');
             } catch (e) {
                 if (e instanceof SessionLostError) {
                     bounceToCart();
@@ -470,12 +488,12 @@ export default function checkout(): CheckoutComponent {
         // Re-open the collapsed delivery step to edit it.
         editDelivery() {
             this.step = 'shipping';
-            this.focusHeading('deliveryHeading');
+            this.focusRef('deliveryHeading');
         },
 
-        // Move focus to the newly-active step's heading (a11y — prevents focus loss
-        // when the button that triggered the change collapses away). Best-effort.
-        focusHeading(ref: string) {
+        // Move focus once the DOM has updated, to a newly active step's heading or to the
+        // field that needs attention (a11y). Best-effort.
+        focusRef(ref: string) {
             (this as any).$nextTick?.(() => {
                 try {
                     ((this as any).$refs?.[ref] as HTMLElement | undefined)?.focus();
@@ -503,8 +521,19 @@ export default function checkout(): CheckoutComponent {
             );
         },
 
+        isAgreementMissing(id: string) {
+            return this._agreementsChecked && !this.acceptedAgreements.includes(id);
+        },
+
         async placeOrder() {
             if (!this.canPlaceOrder) {
+                return;
+            }
+            this._agreementsChecked = true;
+            const missing = this._requiredAgreements.find((id) => this.isAgreementMissing(id));
+            if (missing) {
+                this.error = '';
+                this.focusRef(`agreement-${missing}`);
                 return;
             }
             this.placingOrder = true;
@@ -529,6 +558,7 @@ export default function checkout(): CheckoutComponent {
                 const data = await post('/nft/checkout/paymentInformation', {
                     method: this.paymentMethod,
                     po_number: this.poNumber,
+                    'agreement_ids[]': this.acceptedAgreements,
                     'g-recaptcha-response': recaptchaToken,
                     billing_same: this.billingSame ? '1' : '0',
                     billing_firstname: this.billingFirstname,
@@ -611,6 +641,6 @@ export default function checkout(): CheckoutComponent {
         _debounce: ReturnType<typeof setTimeout>;
         _recaptchaSiteKey: string;
         postCoupon(payload: Record<string, string>): Promise<void>;
-        focusHeading(ref: string): void;
+        focusRef(ref: string): void;
     };
 }
