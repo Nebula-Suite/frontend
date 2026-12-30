@@ -44,3 +44,74 @@
 .nebula-sitemap__list a:hover {
     color: var(--color-accent);
 }
+
+/* FAQ block: native details elements that share the disclosure classes with Nebula CMS. */
+@layer properties, theme, base, nft-prose, components, utilities;
+
+@layer components {
+.nebula-disclosure-summary {
+    list-style: none;
+}
+
+.nebula-disclosure-summary::-webkit-details-marker {
+    display: none;
+}
+
+.nebula-disclosure-summary:focus-visible {
+    outline: 2px solid var(--ring-focus, currentColor);
+    outline-offset: -2px;
+}
+
+.nebula-disclosure-marker {
+    position: relative;
+    flex: none;
+    inline-size: 0.75rem;
+    block-size: 0.75rem;
+}
+
+.nebula-disclosure-marker--chevron::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    margin: auto;
+    inline-size: 0.5rem;
+    block-size: 0.5rem;
+    border-block-end: 2px solid currentColor;
+    border-inline-end: 2px solid currentColor;
+    transform: translateY(-25%) rotate(45deg);
+    transition: transform 0.2s;
+}
+
+.nebula-disclosure[open] > .nebula-disclosure-summary > .nebula-disclosure-marker--chevron::before {
+    transform: translateY(25%) rotate(-135deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .nebula-disclosure-marker--chevron::before {
+        transition: none;
+    }
+}
+
+.nebula-disclosure-frame,
+.nebula-disclosure-frame > * {
+    border-color: var(--color-border, #e5e7eb);
+}
+
+.nebula-faq {
+    background-color: var(--color-surface, #fff);
+    color: var(--color-fg, #1f2937);
+}
+
+.nebula-faq-item[open] {
+    background-color: color-mix(in oklab, var(--color-fg, #111827) 4%, var(--color-surface, #fff));
+}
+
+.nebula-faq-item > .nebula-disclosure-summary:hover {
+    color: var(--color-accent, currentColor);
+}
+
+/* A row on a brand colour rebinds --color-fg to its on-colour, which is unreadable on the surface. */
+.nebula-row[style*="--color-fg:"] :is(.nebula-faq, .nebula-faq-item[open]) {
+    background-color: transparent;
+}
+}
