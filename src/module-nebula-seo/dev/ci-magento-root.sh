@@ -1,9 +1,9 @@
 #!/usr/bin/env bash
-# The SEO checks that need a Magento root, on the shop nebula-sample's dev-tools/ci-install.sh
+# The SEO checks that need a Magento root, on the shop Nebula-Suite/sample-data's dev-tools/ci-install.sh
 # leaves behind (its `baseline` and `install` steps): the unit tests phpunit.xml.dist excludes, and
 # the Playwright specs that run against any catalog.
 #
-#   dev/ci-magento-root.sh <shop root> <nebula-admin checkout> <port>
+#   dev/ci-magento-root.sh <shop root> <admin checkout> <port>
 #
 # The install has rewrites off, a base URL that does not resolve and two-step login on. This turns
 # rewrites on, serves the shop on 127.0.0.1:<port> with PHP's built-in server and seeds a second
