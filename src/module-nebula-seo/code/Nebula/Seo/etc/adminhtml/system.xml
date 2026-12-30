@@ -66,7 +66,7 @@
                 <field id="noindex" translate="label comment" type="select" sortOrder="10" showInDefault="1"
                     showInWebsite="1" showInStore="1">
                     <label>Noindex Search Results</label>
-                    <comment>Search results pages print NOINDEX,FOLLOW, so crawlers follow the product links without indexing the result pages. Works with the master switch off too.</comment>
+                    <comment>Search results pages and the popular search terms page print NOINDEX,FOLLOW, so crawlers follow their links without indexing them. Works with the master switch off too.</comment>
                     <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
                 </field>
             </group>
@@ -277,8 +277,8 @@
                 </field>
                 <field id="disallow_private" translate="label comment" type="select" sortOrder="40" showInDefault="1"
                     showInWebsite="1" showInStore="0">
-                    <label>Disallow Checkout, Account, Search and Filter URLs</label>
-                    <comment>Keeps crawlers out of /checkout/, /customer/, the search results and URLs with the filter parameters below.</comment>
+                    <label>Disallow Checkout, Account and Filter URLs</label>
+                    <comment>Keeps crawlers out of /checkout/, /customer/ and URLs with the filter parameters below. Search results stay fetchable, so that crawlers read their NOINDEX.</comment>
                     <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
                 </field>
                 <field id="filter_params" translate="label comment" type="textarea" sortOrder="50" showInDefault="1"

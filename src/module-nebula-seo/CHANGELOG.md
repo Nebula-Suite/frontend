@@ -6,6 +6,10 @@
   `og product:price:amount` (#23). They were taxed by the parent's tax class, which they do not have,
   so a store showing prices including tax printed them without it. They are now taxed as their items.
   When the items would show different amounts, the parent has no Offer and no price tags.
+- The private URLs robots.txt preset no longer disallows `/catalogsearch/` and `/search/`, so
+  crawlers can read the NOINDEX on search results. Filter parameters stay disallowed.
+- The popular search terms page (`/search/term/popular/`) prints NOINDEX,FOLLOW, under the same
+  Noindex Search Results setting.
 - The robots.txt preview shows the AI training crawler groups as soon as Block AI Training
   Crawlers is switched on, before Save.
 - The Filter Parameters help text shows `/*&name=` instead of a paragraph sign.
