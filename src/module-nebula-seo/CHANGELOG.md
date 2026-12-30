@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- The FAQ block is styled without the Pro CMS (nebula-pro#218): marker, borders, open state and
+  focus ring.
 - The robots.txt preview shows the AI training crawler groups as soon as Block AI Training
   Crawlers is switched on, before Save.
 - The Filter Parameters help text shows `/*&name=` instead of a paragraph sign.

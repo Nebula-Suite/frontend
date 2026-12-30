@@ -114,4 +114,12 @@
 .nebula-row[style*="--color-fg:"] :is(.nebula-faq, .nebula-faq-item[open]) {
     background-color: transparent;
 }
+
+.nebula-row[style*="--color-fg:"] :is(.nebula-disclosure-frame, .nebula-disclosure-frame > *) {
+    border-color: color-mix(in oklab, currentColor 45%, transparent);
+}
+
+.nebula-row[style*="--color-fg:"] .nebula-disclosure-summary:focus-visible {
+    outline-color: currentColor;
+}
 }

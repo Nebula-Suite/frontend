@@ -346,6 +346,10 @@
     font-weight: var(--accent-weight, inherit);
 }
 
+.nebula-row[style*="--color-fg:"] .nebula-title-accent {
+    color: inherit;
+}
+
 .nebula-heading-intro {
     margin-block-start: 0.5rem;
 }
@@ -372,6 +376,22 @@
 
 .nebula-text-icon svg {
     display: block;
+}
+
+/* Neighbouring buttons sit side by side; an aligned one needs the full width to align in. */
+.nebula-button {
+    display: inline-flex;
+    margin-block: 0.25rem;
+}
+
+.nebula-button.text-center {
+    display: flex;
+    justify-content: center;
+}
+
+.nebula-button.text-right {
+    display: flex;
+    justify-content: flex-end;
 }
 
 .nebula-btn {
@@ -449,13 +469,17 @@
 }
 
 /* A row on a brand colour rebinds --color-fg to its on-colour, which a surface button would lose. */
-.nebula-row[style*="--color-fg:"] .nebula-btn--secondary {
+.nebula-row[style*="--color-fg:"] :is(.nebula-btn--secondary, .nebula-btn--subtle) {
     border-color: currentColor;
     background: transparent;
 }
 
-.nebula-row[style*="--color-fg:"] .nebula-btn--secondary:hover {
-    background: color-mix(in oklab, var(--color-fg) 12%, transparent);
+.nebula-row[style*="--color-fg:"] :is(.nebula-btn--secondary, .nebula-btn--subtle):hover {
+    text-decoration: underline;
+}
+
+.nebula-row[style*="--color-fg:"] .nebula-btn--subtle:not(:hover) {
+    border-color: color-mix(in oklab, currentColor 45%, transparent);
 }
 
 .nebula-row[style*="--color-fg:"] :is(.nebula-btn, .nebula-btn--link):focus-visible {
@@ -477,6 +501,16 @@
     position: relative;
     display: block;
     overflow: hidden;
+}
+
+/* The prose styles round the image; the overlay above it has to follow. */
+.cms-content .nebula-image-frame {
+    border-radius: var(--radius-surface, 0.5rem);
+}
+
+/* A mosaic tile has a fixed height, which an image inside a column only fills through its wrapper. */
+.nebula-columns.auto-rows-\[13rem\] > .nebula-column > .nebula-image:only-child {
+    block-size: 100%;
 }
 
 .nebula-image-img {

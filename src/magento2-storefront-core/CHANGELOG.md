@@ -9,6 +9,10 @@ Versions move in **lockstep** across every package in the NFT stack.
 
 ## [Unreleased]
 
+### Added
+
+- **Styles for the light CMS blocks (nebula-pro#218).** Row, grid, column, heading, text, button, image, divider, gap, video, block, widget and variable are styled without Storefront Pro. On a row with a brand colour the buttons, accent phrase, divider and focus ring follow the row's text colour, so they stay readable.
+
 ## [1.3.0] - 2026-12-13
 
 ### Changed
