@@ -220,7 +220,7 @@ jobs:
 
   checkout-standalone:
     name: checkout — zero-dependency guardrail
-    runs-on: ${{ fromJSON((github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name != github.repository) && '["ubuntu-latest"]' || '["self-hosted","light"]') }}
+    runs-on: ${{ fromJSON((github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name != github.repository) && '["ubuntu-latest"]' || '["self-hosted","nebula"]') }}
     steps:
       - uses: actions/checkout@v7
 
