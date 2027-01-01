@@ -9,6 +9,11 @@ Versions move in **lockstep** across every package in the NFT stack.
 
 ## [Unreleased]
 
+### Fixed
+
+- The payment step shows the terms and conditions of the store view. Stores with a required agreement
+  could not take orders, because the page had no box to tick and Magento refused the order.
+
 ## [1.3.0] - 2026-12-13
 
 ### Fixed
