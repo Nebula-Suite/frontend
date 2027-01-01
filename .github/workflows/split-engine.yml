@@ -66,7 +66,7 @@ permissions:
 jobs:
   plan:
     name: Read ${{ inputs.splits_file }}
-    runs-on: [self-hosted, nebula]
+    runs-on: [self-hosted, light]
     outputs:
       matrix: ${{ steps.plan.outputs.matrix }}
     steps:
@@ -124,7 +124,8 @@ jobs:
     needs: plan
     # Self-hosted: the org's hosted minutes are shared and nearly spent, and this matrix is the
     # costliest workflow in the estate. The runner is a Mac, so `git subtree` comes from its git.
-    runs-on: [self-hosted, nebula]
+    # "light": git and python only, so it does not wait behind the shop jobs.
+    runs-on: [self-hosted, light]
     # A job may wait for the mirror lock for up to an hour before it publishes.
     timeout-minutes: 120
     strategy:
