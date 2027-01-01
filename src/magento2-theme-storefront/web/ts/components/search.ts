@@ -44,6 +44,8 @@ export interface FindOption {
     /** Category path, page snippet or formatted product price; empty for terms. */
     meta: string;
     image: string;
+    imageWidth?: number;
+    imageHeight?: number;
 }
 
 interface FindResponse {

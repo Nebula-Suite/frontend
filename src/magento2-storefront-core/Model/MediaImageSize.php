@@ -57,9 +57,9 @@ class MediaImageSize
         if (!preg_match('/<svg\b[^>]*>/i', $source, $tag)) {
             return null;
         }
-        if (preg_match('/\swidth=["\']([\d.]+)(?:px)?["\']/', $tag[0], $width)
-            && preg_match('/\sheight=["\']([\d.]+)(?:px)?["\']/', $tag[0], $height)
-        ) {
+        $hasSize = preg_match('/\swidth=["\']([\d.]+)(?:px)?["\']/', $tag[0], $width)
+            && preg_match('/\sheight=["\']([\d.]+)(?:px)?["\']/', $tag[0], $height);
+        if ($hasSize) {
             return $this->size((float) $width[1], (float) $height[1]);
         }
 
