@@ -146,6 +146,8 @@
     max-inline-size: 100%;
 }
 :is(.card-labels, .card-labels-row) > * > img {
+    inline-size: auto;
+    block-size: auto;
     display: block;
     max-block-size: 1.5rem;
 }

@@ -75,16 +75,17 @@ $monoClass = $monochrome ? ' nft-logo-mono' : '';
 
 // Class tokens use escapeHtml (not escapeHtmlAttr) so Tailwind's spaces/colons
 // stay readable rather than entity-encoded (project convention, see header-search.phtml).
-$img = static function (string $url, string $extra) use ($escaper, $alt, $width, $height, $loading, $fetchPriority, $fixedHeightClass): string {
+$img = static function (string $url, string $extra) use ($logo, $escaper, $alt, $width, $height, $loading, $fetchPriority, $fixedHeightClass): string {
     if (!$width || !$height) {
         $extra = str_replace('h-auto', $fixedHeightClass, $extra);
     }
 
+    $size = $logo->imageSize($url);
+
     return '<img src="' . $escaper->escapeUrl($url) . '"'
         . ' alt="' . $escaper->escapeHtmlAttr($alt) . '"'
         . ' class="' . $escaper->escapeHtml(trim($extra)) . '"'
-        . ($width ? ' width="' . (int) $width . '"' : '')
-        . ($height ? ' height="' . (int) $height . '"' : '')
+        . ($size ? ' width="' . $size['width'] . '" height="' . $size['height'] . '"' : '')
         . ' loading="' . $loading . '" fetchpriority="' . $fetchPriority . '" decoding="async">';
 };
 

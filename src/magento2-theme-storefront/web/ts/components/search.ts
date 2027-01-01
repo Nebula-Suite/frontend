@@ -188,7 +188,16 @@ export default function search(): AlpineComponent<SearchComponent> {
                 } else if (key === 'products') {
                     meta = String(row.price ?? '');
                 }
-                rows.push({ section: key, label, url, meta, image: key === 'products' ? String(row.image ?? '') : '' });
+                const product = key === 'products';
+                rows.push({
+                    section: key,
+                    label,
+                    url,
+                    meta,
+                    image: product ? String(row.image ?? '') : '',
+                    imageWidth: product ? Number(row.image_width) || undefined : undefined,
+                    imageHeight: product ? Number(row.image_height) || undefined : undefined,
+                });
             }
         }
         return rows.map((row, index) => ({ ...row, index, id: `${listId}-opt-${index}` }));
