@@ -13,6 +13,8 @@ Versions move in **lockstep** across every package in the NFT stack.
 
 - The payment step shows the terms and conditions of the store view. Stores with a required agreement
   could not take orders, because the page had no box to tick and Magento refused the order.
+- A long unbroken text next to a checkbox or radio button, such as a bare link, wraps. It no longer
+  widens the page on a phone or shrinks the box.
 
 ## [1.3.0] - 2026-12-13
 
