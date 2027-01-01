@@ -78,6 +78,7 @@ final class ImageDimensionsTest extends TestCase
     private function tags(string $source, bool $template): array
     {
         $source = (string) preg_replace('~/\*.*?\*/~s', '', $source);
+        $source = (string) preg_replace('~<\?php\s*//.*?\?>~s', '', $source);
         $pattern = $template
             ? '~<img\b(?=[\s/]|<\?)(?:<\?.*?\?>|"[^"<]*(?:(?:<\?.*?\?>|<)[^"<]*)*"|[^>])*>~s'
             : '~\'<img\s[^;]*;~s';
