@@ -14,6 +14,7 @@ Versions move in **lockstep** across every package in the NFT stack.
 
 ### Fixed
 
+- **One long word no longer overflows a text swatch or an applied filter chip.** The word wraps inside the swatch or chip, which grows in height, and the hover preview of a colour or image swatch keeps to a readable width.
 - **Long text without spaces no longer overflows** a layered navigation filter option or the wishlist RSS row. The text now wraps, and the checkbox and product count keep their size.
 - **A long store name shown as the header logo no longer runs into the search button on phones.** It wraps in the space the icons leave, breaking a long word if it must, and uses the base text size below 30rem.
 - **A wide header logo no longer runs under the header icons on phones.** The logo now shrinks, keeping its ratio, in the space the icons leave. In the Compact header the icons no longer spill over it below 64rem.
