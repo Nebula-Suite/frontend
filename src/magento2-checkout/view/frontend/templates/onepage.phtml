@@ -17,6 +17,7 @@
  *
  * @var \Nebula\Checkout\Block\Checkout $block
  * @var \Magento\Framework\Escaper $escaper
+ * @var \Magento\Framework\View\Helper\SecureHtmlRenderer $secureRenderer
  */
 /** @var \Nebula\Checkout\ViewModel\Price $price */
 $price = $block->getPrice();
@@ -39,6 +40,9 @@ $loginUrl = $block->getUrl('customer/account/login', ['referer' => base64_encode
 $recaptcha = $block->getRecaptcha();
 $rcFormId = \Nebula\Checkout\ViewModel\ReCaptcha::FORM_PLACE_ORDER;
 $rcOn = $recaptcha && $recaptcha->isV3($rcFormId);
+/** @var \Nebula\Checkout\ViewModel\Agreements|null $agreementsVm */
+$agreementsVm = $block->getData('agreements');
+$agreements = $agreementsVm ? $agreementsVm->getList() : [];
 // Prefill the first step from the customer's saved address, else from the cart's
 // shipping estimate; drop the country when it is no longer an allowed destination.
 $prefill = $block->getCustomerDefaultAddress() ?? $block->getQuoteShippingEstimate();
@@ -61,6 +65,7 @@ $config = [
     'isVirtual' => $isVirtual,
     'defaultCountry' => $directory->getDefaultCountry(),
     'recaptchaSiteKey' => $rcOn ? $recaptcha->getSiteKey($rcFormId) : '',
+    'requiredAgreements' => $agreementsVm ? $agreementsVm->getRequiredIds() : [],
     'prefill' => $prefill,
     'appliedCoupon' => (string) $block->getQuote()->getCouponCode(),
     'regions' => $directory->getRegions(),
@@ -367,6 +372,55 @@ continue; } ?>
                     <?php endif; ?>
                     </div>
                 </div>
+                <?php endif; ?>
+
+                <?php /* Merchant HTML waits in a <template>, so an unclosed tag in it cannot break the
+                         form, and x-ignore keeps Alpine from reading it. The component moves it in. */ ?>
+                <?php if ($agreements) : ?>
+                <fieldset class="c-methods">
+                    <legend class="c-card-subtitle"><?= $escaper->escapeHtml(__('Terms and conditions')) ?></legend>
+                    <?php foreach ($agreements as $agreement) : ?>
+                        <?php $agreementId = 'agreement-' . $agreement['id']; ?>
+                        <div class="c-agreement">
+                            <?php if ($agreement['required']) : ?>
+                            <label class="c-check c-agreement-check">
+                                <input type="checkbox" id="<?= $escaper->escapeHtmlAttr($agreementId) ?>" x-ref="<?= $escaper->escapeHtmlAttr($agreementId) ?>"
+                                       value="<?= (int) $agreement['id'] ?>" x-model="acceptedAgreements" required
+                                       :aria-invalid="isAgreementMissing('<?= (int) $agreement['id'] ?>')"
+                                       :aria-describedby="isAgreementMissing('<?= (int) $agreement['id'] ?>') ? '<?= $escaper->escapeHtmlAttr($agreementId) ?>-error' : null">
+                            <?php else : ?>
+                            <div class="c-agreement-text">
+                            <?php endif; ?>
+                                <?php if ($agreement['is_html']) : ?>
+                                    <span id="<?= $escaper->escapeHtmlAttr($agreementId) ?>-label" x-ignore data-agreement-html><template><?= /* @noEscape */ $agreement['label'] ?></template></span>
+                                <?php else : ?>
+                                    <span id="<?= $escaper->escapeHtmlAttr($agreementId) ?>-label" x-ignore><?= /* @noEscape */ $agreement['label'] ?></span>
+                                <?php endif; ?>
+                            <?php if ($agreement['required']) : ?>
+                            </label>
+                            <p id="<?= $escaper->escapeHtmlAttr($agreementId) ?>-error" x-show="isAgreementMissing('<?= (int) $agreement['id'] ?>')" x-cloak class="c-alert c-alert--error"><?= $escaper->escapeHtml(__('Tick this box to place your order.')) ?></p>
+                            <?php else : ?>
+                            </div>
+                            <?php endif; ?>
+                            <?php if (trim($agreement['content']) !== '') : ?>
+                            <details class="c-agreement-details">
+                                <summary aria-describedby="<?= $escaper->escapeHtmlAttr($agreementId) ?>-label"><?= $escaper->escapeHtml(__('Read the full text')) ?></summary>
+                                <div id="<?= $escaper->escapeHtmlAttr($agreementId) ?>-content" class="c-agreement-content" role="region" tabindex="0"
+                                     aria-labelledby="<?= $escaper->escapeHtmlAttr($agreementId) ?>-label" x-ignore<?= $agreement['is_html'] ? ' data-agreement-html' : '' ?>>
+                                    <?php if ($agreement['is_html']) : ?>
+                                        <template><?= /* @noEscape */ $agreement['content'] ?></template>
+                                    <?php else : ?>
+                                        <?= /* @noEscape */ $agreement['content'] ?>
+                                    <?php endif; ?>
+                                </div>
+                            </details>
+                            <?php if ($agreement['height'] !== '') : ?>
+                                <?= /* @noEscape */ $secureRenderer->renderStyleAsTag('max-height:' . $agreement['height'], '#' . $agreementId . '-content') ?>
+                            <?php endif; ?>
+                            <?php endif; ?>
+                        </div>
+                    <?php endforeach; ?>
+                </fieldset>
                 <?php endif; ?>
 
                 <p x-show="error" x-cloak x-text="error" class="c-alert c-alert--error" role="alert"></p>

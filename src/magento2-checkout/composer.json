@@ -20,6 +20,7 @@
         "magento/module-catalog": "^104.0"
     },
     "suggest": {
+        "magento/module-checkout-agreements": "Shows the terms and conditions in the payment step (resolved at runtime, no hard dependency).",
         "magento/module-re-captcha-ui": "Enables reCAPTCHA v3 protection on place-order (resolved at runtime, no hard dependency).",
         "mollie/magento2": "Enables the built-in Mollie post-order redirect resolver (self-suppresses when absent).",
         "nebula/magento2-layout-strip": "On Nebula Storefront themes, keeps the checkout layout from being stripped (this module and nft-core register the opt-out; not needed on stock/Luma themes)."
