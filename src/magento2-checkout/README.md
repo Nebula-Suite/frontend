@@ -34,7 +34,7 @@ feature to the theme. This module reunites the feature and makes it installable 
 | Module name / namespace | `Nebula_Checkout` / `Nebula\Checkout\` |, |
 | Composer package | `nebula/magento2-checkout` | sits beside the other `siteation/magento2-*` packages |
 | Route | **joins** the existing `nft` route, keeps `nft/checkout/*` paths | the compiled Alpine bundle hardcodes those endpoints; no breakage during extraction |
-| View models | the module ships its **own** `Price`, `ProductImage`, `Directory`, `ReCaptcha` (`ViewModel/`) | zero Siteation dependency, installs on any theme with just Magento (they were briefly reused from storefront-core; now owned, trimmed to what checkout needs) |
+| View models | the module ships its **own** `Price`, `ProductImage`, `Directory`, `ReCaptcha`, `Agreements` (`ViewModel/`) | zero Siteation dependency, installs on any theme with just Magento (they were briefly reused from storefront-core; now owned, trimmed to what checkout needs) |
 | reCAPTCHA / Mollie / layout strip | runtime-guarded, **not** required/sequenced | module installs cleanly without them; the layout strip opt-outs are strings in `di.xml` (checkout page in storefront-core, success page here), inert where the strip is absent |
 | Frontend build | **module owns it** (own esbuild), ship prebuilt `checkout.js` | drop-in install with no theme Node build |
 | Styling | semantic classes + `tokens.css`, swappable skin | remove hard Tailwind lock-in; Fylgja-ready |

@@ -14,6 +14,7 @@
         "Magento\\Catalog": "magento/module-catalog",
         "Magento\\CatalogInventory": "magento/module-catalog-inventory",
         "Magento\\Checkout": "magento/module-checkout",
+        "Magento\\CheckoutAgreements": "magento/module-checkout-agreements",
         "Magento\\Cms": "magento/module-cms",
         "Magento\\Config": "magento/module-config",
         "Magento\\ConfigurableProduct": "magento/module-configurable-product",
