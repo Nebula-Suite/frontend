@@ -106,13 +106,6 @@ final class StorefrontImageryTest extends TestCase
         }
     }
 
-    private function requireFocal(): void
-    {
-        if (!class_exists(\Nebula\CmsFrontend\ViewModel\FocalPosition::class)) {
-            self::markTestSkipped('Nebula_CmsFrontend is not on the autoloader (standalone clone).');
-        }
-    }
-
     // ---------------------------------------------------------------- harness
 
     private function scopeConfig(): ScopeConfigInterface
@@ -284,9 +277,17 @@ final class StorefrontImageryTest extends TestCase
         };
     }
 
-    private function makeBanner(?object $service, ?\Throwable $error = null): CategoryBanner
-    {
-        return new CategoryBanner($this->objectManager($service, $error), $this->createStub(Resolver::class));
+    /** @param list<string> $focalClasses */
+    private function makeBanner(
+        ?object $service,
+        ?\Throwable $error = null,
+        array $focalClasses = CategoryBanner::FOCAL_CLASSES
+    ): CategoryBanner {
+        return new CategoryBanner(
+            $this->objectManager($service, $error),
+            $this->createStub(Resolver::class),
+            $focalClasses
+        );
     }
 
     /** A stand-in for Qoliber's category hero view model. */
@@ -702,7 +703,6 @@ final class StorefrontImageryTest extends TestCase
 
     public function testTheBannerUsesTheAssetFocalPositionForItsImage(): void
     {
-        $this->requireFocal();
         $focal = new class {
             /** @var list<string> */
             public array $seen = [];
@@ -715,15 +715,52 @@ final class StorefrontImageryTest extends TestCase
             }
         };
 
-        $banner = $this->makeBanner($focal);
+        $banner = $this->makeBanner($focal, focalClasses: [\stdClass::class]);
 
         self::assertSame('50% 20%', $banner->focalPosition($this->category(7, 'Tops', 'https://x/media/a.jpg')));
         self::assertSame(['https://x/media/a.jpg'], $focal->seen);
     }
 
+    public function testTheBannerKnowsBothNamesOfTheFocalViewModel(): void
+    {
+        self::assertSame(
+            ['Nebula\\CmsPro\\ViewModel\\FocalPosition', 'Nebula\\CmsFrontend\\ViewModel\\FocalPosition'],
+            CategoryBanner::FOCAL_CLASSES
+        );
+    }
+
+    /**
+     * stdClass stands for the installed name.
+     *
+     * @param list<string> $focalClasses
+     * @param string $expected
+     */
+    #[DataProvider('installedFocalNames')]
+    public function testTheBannerUsesWhicheverFocalNameIsInstalled(array $focalClasses, string $expected): void
+    {
+        $focal = new class {
+            public function position(string $reference): string
+            {
+                return '50% 20%';
+            }
+        };
+        $banner = $this->makeBanner($focal, focalClasses: $focalClasses);
+
+        self::assertSame($expected, $banner->focalPosition($this->category(7, 'Tops', 'https://x/a.jpg')));
+    }
+
+    /** @return array<string, array{list<string>, string}> */
+    public static function installedFocalNames(): array
+    {
+        return [
+            'the first name' => [[\stdClass::class, 'Nebula\\Absent\\Second'], '50% 20%'],
+            'the second name' => [['Nebula\\Absent\\First', \stdClass::class], '50% 20%'],
+            'neither' => [['Nebula\\Absent\\First', 'Nebula\\Absent\\Second'], ''],
+        ];
+    }
+
     public function testAFailingFocalLookupLeavesTheBannerCentred(): void
     {
-        $this->requireFocal();
         $focal = new class {
             public function position(string $reference): string
             {
@@ -731,7 +768,7 @@ final class StorefrontImageryTest extends TestCase
             }
         };
 
-        self::assertSame('', $this->makeBanner($focal)->focalPosition($this->category(7, 'Tops', 'https://x/a.jpg')));
+        self::assertSame('', $this->makeBanner($focal, focalClasses: [\stdClass::class])->focalPosition($this->category(7, 'Tops', 'https://x/a.jpg')));
     }
 
     public function testTheHeroModuleRendersTheBannerWhenItIsInstalled(): void
