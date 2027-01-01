@@ -33,6 +33,9 @@ use Nebula\StorefrontCore\ViewModel\ThemeConfig;
  */
 class CardStyle extends Template
 {
+    /** The 1.5rem height cap of a label image in the theme's card.css, in pixels. */
+    private const LABEL_IMAGE_HEIGHT = 24;
+
     private const TYPE = 'card';
 
     /**
@@ -105,7 +108,9 @@ class CardStyle extends Template
      */
     private function withImageSize(array $label): array
     {
-        return $label['image'] === '' ? $label : $label + ($this->imageSize->of($label['image']) ?? []);
+        $image = $label['image'];
+
+        return $image === '' ? $label : $label + ($this->imageSize->of($image, self::LABEL_IMAGE_HEIGHT) ?? []);
     }
 
     /**

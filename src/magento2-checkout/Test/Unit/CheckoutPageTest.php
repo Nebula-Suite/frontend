@@ -123,7 +123,13 @@ class CheckoutPageTest extends TestCase
     {
         $block = $this->checkoutBlock([Config::XML_PATH_LOGO => $logo], media: $content);
 
-        $this->assertSame($expected, $block->getLogoSize());
+        // Magento turns every PHP notice into an exception.
+        set_error_handler(static fn (int $level, string $message) => throw new \ErrorException($message));
+        try {
+            $this->assertSame($expected, $block->getLogoSize());
+        } finally {
+            restore_error_handler();
+        }
     }
 
     /**
@@ -139,6 +145,8 @@ class CheckoutPageTest extends TestCase
             'a raster file' => ['logo.png', $png, ['width' => 2, 'height' => 1]],
             'an SVG with a viewBox' => ['logo.svg', '<svg viewBox="0 0 120 32">', ['width' => 120, 'height' => 32]],
             'an SVG without one' => ['logo.svg', '<svg>', null],
+            'an empty file' => ['logo.png', '', null],
+            'a cut off file' => ['logo.png', substr($png, 0, 2), null],
             'a missing file' => ['logo.png', null, null],
             'no logo' => ['', null, null],
         ];

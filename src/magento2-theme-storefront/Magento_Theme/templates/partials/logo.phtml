@@ -80,12 +80,16 @@ $img = static function (string $url, string $extra) use ($logo, $escaper, $alt, 
         $extra = str_replace('h-auto', $fixedHeightClass, $extra);
     }
 
-    $size = $logo->imageSize($url);
+    // A storefront-core from before imageSize() still satisfies this theme's requirement.
+    $size = method_exists($logo, 'imageSize')
+        ? $logo->imageSize($url)
+        : array_filter(['width' => (int) $width, 'height' => (int) $height]);
 
     return '<img src="' . $escaper->escapeUrl($url) . '"'
         . ' alt="' . $escaper->escapeHtmlAttr($alt) . '"'
         . ' class="' . $escaper->escapeHtml(trim($extra)) . '"'
-        . ($size ? ' width="' . $size['width'] . '" height="' . $size['height'] . '"' : '')
+        . (isset($size['width']) ? ' width="' . $size['width'] . '"' : '')
+        . (isset($size['height']) ? ' height="' . $size['height'] . '"' : '')
         . ' loading="' . $loading . '" fetchpriority="' . $fetchPriority . '" decoding="async">';
 };
 

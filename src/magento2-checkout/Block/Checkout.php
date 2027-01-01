@@ -310,16 +310,17 @@ class Checkout extends Template
                 return null;
             }
             $source = $media->readFile($file);
+            if (str_ends_with(strtolower($file), '.svg')) {
+                $viewBox = '/<svg\b[^>]*\sviewBox=["\']\s*\S+[\s,]+\S+[\s,]+([\d.]+)[\s,]+([\d.]+)/i';
+                $size = preg_match($viewBox, $source, $box)
+                    ? [(int) round((float) $box[1]), (int) round((float) $box[2])]
+                    : null;
+            } else {
+                // Inside the try: PHP raises a notice on an empty file, which Magento turns into an exception.
+                $size = getimagesizefromstring($source) ?: null;
+            }
         } catch (\Throwable) {
             return null;
-        }
-
-        if (str_ends_with(strtolower($file), '.svg')) {
-            $size = preg_match('/<svg\b[^>]*\sviewBox=["\']\s*\S+[\s,]+\S+[\s,]+([\d.]+)[\s,]+([\d.]+)/i', $source, $box)
-                ? [(int) round((float) $box[1]), (int) round((float) $box[2])]
-                : null;
-        } else {
-            $size = getimagesizefromstring($source) ?: null;
         }
 
         return $size && $size[0] && $size[1] ? ['width' => (int) $size[0], 'height' => (int) $size[1]] : null;

@@ -246,7 +246,7 @@ final class StorefrontImageryTest extends TestCase
             $this->filesystem($filesystemError),
             $pathResolver,
             $sizeResolver,
-            new MediaImageSize($this->filesystem($filesystemError)),
+            new MediaImageSize($this->filesystem($filesystemError), $this->storeManager(error: $storeError)),
             $this->objectManager($optimiser, $optimiser === null ? new \RuntimeException('absent') : null)
         );
     }

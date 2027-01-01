@@ -8,6 +8,7 @@ use Magento\Framework\Escaper;
 use Magento\Framework\Filesystem;
 use Magento\Framework\Translate\InlineInterface;
 use Magento\Framework\ZendEscaper;
+use Magento\Store\Model\StoreManagerInterface;
 use Nebula\StorefrontCore\Model\MediaImageSize;
 use Nebula\StorefrontCore\ViewModel\MenuEntry;
 use PHPUnit\Framework\TestCase;
@@ -27,7 +28,10 @@ final class MenuEntryTest extends TestCase
         (new \ReflectionProperty(Escaper::class, 'translateInline'))
             ->setValue($escaper, $this->createStub(InlineInterface::class));
         (new \ReflectionProperty(Escaper::class, 'escaper'))->setValue($escaper, new ZendEscaper());
-        $this->entry = new MenuEntry($escaper, new MediaImageSize($this->createStub(Filesystem::class)));
+        $this->entry = new MenuEntry($escaper, new MediaImageSize(
+            $this->createStub(Filesystem::class),
+            $this->createStub(StoreManagerInterface::class)
+        ));
     }
 
     public function testACategoryNodeRendersAPlainLink(): void
