@@ -11,6 +11,7 @@ Versions move in **lockstep** across every package in the NFT stack.
 
 ### Fixed
 
+- **The checkout logo carries width and height**, read from the logo file.
 - The payment step shows the terms and conditions of the store view. Stores with a required agreement
   could not take orders, because the page had no box to tick and Magento refused the order.
 - A long unbroken text next to a checkbox or radio button, such as a bare link, wraps. It no longer

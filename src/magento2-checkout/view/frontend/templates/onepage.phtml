@@ -75,6 +75,7 @@ $config = [
 ];
 // Checkout-owned top bar (the storefront header is stripped on checkout).
 $logoUrl = $block->getLogoUrl();
+$logoSize = $block->getLogoSize();
 $logoAlt = $block->getLogoAlt();
 $shopUrl = $block->getShopUrl();
 $showBackLink = $block->isBackLinkEnabled();
@@ -98,7 +99,8 @@ $renderZone = static function (string $alias, string $cmsZone, string $modifier)
     <header class="c-topbar">
         <a href="<?= $escaper->escapeUrl($shopUrl) ?>" class="c-topbar-brand" aria-label="<?= $escaper->escapeHtmlAttr($logoAlt) ?>">
             <?php if ($logoUrl) : ?>
-                <img src="<?= $escaper->escapeUrl($logoUrl) ?>" alt="<?= $escaper->escapeHtmlAttr($logoAlt) ?>" class="c-topbar-logo">
+                <img src="<?= $escaper->escapeUrl($logoUrl) ?>" alt="<?= $escaper->escapeHtmlAttr($logoAlt) ?>" class="c-topbar-logo"<?php if ($logoSize) :
+?> width="<?= (int) $logoSize['width'] ?>" height="<?= (int) $logoSize['height'] ?>"<?php endif; ?>>
             <?php else : ?>
                 <span class="c-topbar-brand-text"><?= $escaper->escapeHtml($logoAlt) ?></span>
             <?php endif; ?>
