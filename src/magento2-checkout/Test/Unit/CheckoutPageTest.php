@@ -14,6 +14,8 @@ use Magento\Customer\Api\Data\RegionInterface;
 use Magento\Customer\Model\Session as CustomerSession;
 use Magento\Framework\App\Config\ScopeConfigInterface;
 use Magento\Framework\Exception\NoSuchEntityException;
+use Magento\Framework\Filesystem;
+use Magento\Framework\Filesystem\Directory\ReadInterface;
 use Magento\Framework\Phrase;
 use Magento\Framework\Pricing\PriceCurrencyInterface;
 use Magento\Framework\Stdlib\DateTime\TimezoneInterface;
@@ -113,6 +115,40 @@ class CheckoutPageTest extends TestCase
             'the theme logo, no slash' => ['design/header/logo_src', 'theme.png', $theme],
             'the theme logo, one slash' => ['design/header/logo_src', '/theme.png', $theme],
             'the theme logo, several' => ['design/header/logo_src', '///theme.png', $theme],
+        ];
+    }
+
+    #[DataProvider('logoSizeProvider')]
+    public function testTheLogoSizeIsReadFromTheFile(string $logo, ?string $content, ?array $expected): void
+    {
+        $block = $this->checkoutBlock([Config::XML_PATH_LOGO => $logo], media: $content);
+
+        // Magento turns every PHP notice into an exception.
+        set_error_handler(static fn (int $level, string $message) => throw new \ErrorException($message));
+        try {
+            $this->assertSame($expected, $block->getLogoSize());
+        } finally {
+            restore_error_handler();
+        }
+    }
+
+    /**
+     * @return array<string, array{0: string, 1: string|null, 2: array{width: int, height: int}|null}>
+     */
+    public static function logoSizeProvider(): array
+    {
+        $png = (string) base64_decode(
+            'iVBORw0KGgoAAAANSUhEUgAAAAIAAAABCAYAAAD0In+KAAAAC0lEQVR4nGNgQAcAABIAAeRVjecAAAAASUVORK5CYII='
+        );
+
+        return [
+            'a raster file' => ['logo.png', $png, ['width' => 2, 'height' => 1]],
+            'an SVG with a viewBox' => ['logo.svg', '<svg viewBox="0 0 120 32">', ['width' => 120, 'height' => 32]],
+            'an SVG without one' => ['logo.svg', '<svg>', null],
+            'an empty file' => ['logo.png', '', null],
+            'a cut off file' => ['logo.png', substr($png, 0, 2), null],
+            'a missing file' => ['logo.png', null, null],
+            'no logo' => ['', null, null],
         ];
     }
 
@@ -409,7 +445,8 @@ class CheckoutPageTest extends TestCase
         mixed $address = null,
         array $styles = ['minimal' => ['label' => 'Minimal']],
         bool $virtual = false,
-        array $estimate = []
+        array $estimate = [],
+        ?string $media = null
     ): Checkout {
         $customerSession = $this->createStub(CustomerSession::class);
         $customerSession->method('isLoggedIn')->willReturn($loggedIn);
@@ -504,7 +541,7 @@ class CheckoutPageTest extends TestCase
         $checkoutSession->method('getQuote')->willReturn($quote);
 
         return new Checkout(
-            $this->blockContext($config),
+            $this->blockContext($config, media: $media),
             $checkoutSession,
             $customerSession,
             $this->createStub(CheckoutHelper::class),
@@ -560,7 +597,7 @@ class CheckoutPageTest extends TestCase
      *
      * @param array<string, mixed> $config
      */
-    private function blockContext(array $config, string $today = '2026-08-16'): Context
+    private function blockContext(array $config, string $today = '2026-08-16', ?string $media = null): Context
     {
         $context = $this->createStub(Context::class);
         $context->method('getScopeConfig')->willReturn($this->scopeConfig($config));
@@ -569,6 +606,13 @@ class CheckoutPageTest extends TestCase
         $localeDate = $this->createStub(TimezoneInterface::class);
         $localeDate->method('date')->willReturn(new \DateTime($today));
         $context->method('getLocaleDate')->willReturn($localeDate);
+
+        $directory = $this->createStub(ReadInterface::class);
+        $directory->method('isFile')->willReturn($media !== null);
+        $directory->method('readFile')->willReturn((string) $media);
+        $filesystem = $this->createStub(Filesystem::class);
+        $filesystem->method('getDirectoryRead')->willReturn($directory);
+        $context->method('getFilesystem')->willReturn($filesystem);
 
         return $context;
     }

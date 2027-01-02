@@ -10,6 +10,7 @@ use Magento\Customer\Api\AddressRepositoryInterface;
 use Magento\Customer\Api\CustomerRepositoryInterface;
 use Magento\Customer\Api\Data\AddressInterface;
 use Magento\Customer\Model\Session as CustomerSession;
+use Magento\Framework\App\Filesystem\DirectoryList;
 use Magento\Framework\UrlInterface;
 use Magento\Framework\View\Element\Template;
 use Magento\Framework\View\Element\Template\Context;
@@ -288,6 +289,42 @@ class Checkout extends Template
        Observer\FocusedCheckoutShell), so the checkout renders its own minimal top
        bar: a store logo + a back-to-shop link. Both are config-driven and skin-
        agnostic (semantic .c-topbar__* classes against the --checkout-* tokens). */
+
+    /**
+     * Pixel size of the checkout logo file, or null when it cannot be read.
+     *
+     * @return array{width: int, height: int}|null
+     */
+    public function getLogoSize(): ?array
+    {
+        $url = (string) $this->getLogoUrl();
+        $mediaBase = $this->storeManager->getStore()->getBaseUrl(UrlInterface::URL_TYPE_MEDIA);
+        $file = substr($url, strlen($mediaBase));
+        if ($url === '' || str_contains($file, '..')) {
+            return null;
+        }
+
+        try {
+            $media = $this->_filesystem->getDirectoryRead(DirectoryList::MEDIA);
+            if (!$media->isFile($file)) {
+                return null;
+            }
+            $source = $media->readFile($file);
+            if (str_ends_with(strtolower($file), '.svg')) {
+                $viewBox = '/<svg\b[^>]*\sviewBox=["\']\s*\S+[\s,]+\S+[\s,]+([\d.]+)[\s,]+([\d.]+)/i';
+                $size = preg_match($viewBox, $source, $box)
+                    ? [(int) round((float) $box[1]), (int) round((float) $box[2])]
+                    : null;
+            } else {
+                // Inside the try: PHP raises a notice on an empty file, which Magento turns into an exception.
+                $size = getimagesizefromstring($source) ?: null;
+            }
+        } catch (\Throwable) {
+            return null;
+        }
+
+        return $size && $size[0] && $size[1] ? ['width' => (int) $size[0], 'height' => (int) $size[1]] : null;
+    }
 
     /**
      * Absolute URL of the checkout logo, or null to fall back to the store-name
