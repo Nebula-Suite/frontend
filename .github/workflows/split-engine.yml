@@ -350,7 +350,7 @@ jobs:
             held=""
             if [ -n "$remote_sha" ]; then
               if [ "$IS_TAG" = "true" ]; then
-                held="$(git log --format='%H %T' "$remote_sha" | awk -v t="$tree" '$2 == t {print $1; exit}')"
+                held="$(git log --format='%H %T' "$remote_sha" | awk -v t="$tree" '$2 == t && !found {print $1; found = 1}')"
               elif [ "$(git rev-parse "${remote_sha}^{tree}")" = "$tree" ]; then
                 held="$remote_sha"
               fi
